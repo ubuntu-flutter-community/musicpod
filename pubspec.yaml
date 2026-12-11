@@ -36,7 +36,7 @@ dependencies:
   flutter_markdown: ^0.7.7+1
   flutter_riverpod: ^3.4.3
   flutter_tabler_icons: ^1.43.0
-  flutter_widget_from_html_core: ^0.17.4
+  flutter_widget_from_html_core: ^0.18.0
   genius_lyrics: ^1.0.1
   get_it: ^9.3.0
   github: ^9.26.0
