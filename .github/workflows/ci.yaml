@@ -156,5 +156,17 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-spm-
 
-      - name: Build macOS app
-        run: flutter build macos --release -v
+      - name: Configure macOS project
+        run: flutter build macos --release --config-only
+
+      - name: Build macOS app (unsigned)
+        working-directory: macos
+        run: >-
+          xcodebuild -workspace Runner.xcworkspace
+          -scheme Runner
+          -configuration Release
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+          build
