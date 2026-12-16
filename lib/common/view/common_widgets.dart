@@ -1,38 +1,31 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../extensions/platform_x.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
+import '../../extensions/build_context_x.dart';
 
-class CommonSwitch extends ConsumerWidget {
+class CommonSwitch extends StatelessWidget {
   const CommonSwitch({super.key, required this.value, this.onChanged});
 
   final bool value;
   final void Function(bool)? onChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-    return useYaruTheme
+  Widget build(BuildContext context) {
+    return context.isYaruTheme
         ? YaruSwitch(value: value, onChanged: onChanged)
         : Switch(value: value, onChanged: onChanged);
   }
 }
 
-class CommonCheckBox extends ConsumerWidget {
+class CommonCheckBox extends StatelessWidget {
   const CommonCheckBox({super.key, required this.value, this.onChanged});
 
   final bool value;
   final void Function(bool?)? onChanged;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-    return useYaruTheme
+  Widget build(BuildContext context) {
+    return context.isYaruTheme
         ? YaruCheckbox(value: value, onChanged: onChanged)
         : Checkbox(value: value, onChanged: onChanged);
   }

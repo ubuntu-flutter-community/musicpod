@@ -5,12 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/data/audio_type.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import '../../radio/manager/radio_manager.dart';
-import '../../search/manager/search_manager.dart';
+import '../../search/manager/search_trigger_manager.dart';
 import '../full_window_mode_manager.dart';
 import '../page_ids.dart';
 import '../routing_manager.dart';
@@ -51,32 +50,12 @@ class MouseAndKeyboardCommandWrapper extends ConsumerWidget {
       actions: <Type, Action<Intent>>{
         _SearchIntent: CallbackAction<_SearchIntent>(
           onInvoke: (intent) {
-            final routingManager = ref.read(routingManagerProvider.notifier);
-            final currentPageId = ref.read(routingManagerProvider);
-            final fullWindowNotifier = ref.read(
-              fullWindowModeManagerProvider.notifier,
-            );
-
-            if (currentPageId == PageIDs.searchPage) {
-              if (ref.read(fullWindowModeManagerProvider)) {
-                fullWindowNotifier.setFullWindowMode(false);
-              } else {
-                routingManager.pop();
-              }
-            } else {
-              if (ref.read(fullWindowModeManagerProvider)) {
-                fullWindowNotifier.setFullWindowMode(false);
-              }
-              ref.read(searchManagerProvider.notifier).setAudioType(
-                switch (currentPageId) {
-                  PageIDs.localAudio => AudioType.local,
-                  PageIDs.radio => AudioType.radio,
-                  _ => AudioType.podcast,
-                },
-              );
-              routingManager.push(pageId: PageIDs.searchPage);
+            if (ref.read(fullWindowModeManagerProvider)) {
+              ref
+                  .read(fullWindowModeManagerProvider.notifier)
+                  .setFullWindowMode(false);
             }
-
+            ref.read(searchTriggerManagerProvider.notifier).open();
             return null;
           },
         ),

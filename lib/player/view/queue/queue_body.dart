@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../common/data/audio.dart';
-import '../../../common/view/confirm.dart';
+import '../../../common/view/adaptive_modal.dart';
 import '../../../common/view/icons.dart';
 import '../../../common/view/progress.dart';
 import '../../../common/view/ui_constants.dart';
@@ -175,7 +175,7 @@ class _QueueBodyState extends ConsumerState<QueueBody>
                   tooltip: l10n.createNewPlaylist,
                   onPressed: queue.audios.where((e) => e.isLocal).isEmpty
                       ? null
-                      : () => ConfirmationDialog.show(
+                      : () => AdaptiveModal.show(
                           context: context,
                           title: Text(l10n.createNewPlaylist + '?'),
                           content: Column(

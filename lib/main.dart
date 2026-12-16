@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:system_theme/system_theme.dart';
 import 'package:yaru/yaru.dart' show YaruWindowTitleBar;
 
@@ -22,5 +23,10 @@ Future<void> main(List<String> args) async {
     await SystemTheme.accentColor.load();
   }
 
-  runApp(const MusicPod());
+  runApp(
+    const ProviderScope(
+      observers: [MusicPodRiverpodObserver()],
+      child: MusicPod(),
+    ),
+  );
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/yaru.dart';
 
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/sliver_app_bar_bottom_space.dart';
 import '../../common/view/ui_constants.dart';
@@ -72,8 +72,8 @@ class _PodcastPageSearchFieldState
               style: IconButton.styleFrom(
                 shape: const RoundedRectangleBorder(
                   borderRadius: BorderRadius.only(
-                    bottomRight: Radius.circular(kYaruButtonRadius),
-                    topRight: Radius.circular(kYaruButtonRadius),
+                    bottomRight: Radius.circular(A.buttonRadius),
+                    topRight: Radius.circular(A.buttonRadius),
                   ),
                 ),
               ),

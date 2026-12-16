@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import 'stream_provider_share_button.dart';
 
 class CopyClipboardContent extends StatefulWidget {
@@ -58,7 +58,7 @@ class _CopyClipboardContentState extends State<CopyClipboardContent> {
           if (widget.showActions)
             StreamProviderRow(
               iconColor: theme.snackBarTheme.backgroundColor != null
-                  ? contrastColor(theme.snackBarTheme.backgroundColor!)
+                  ? theme.snackBarTheme.backgroundColor!.contrastColor
                   : theme.colorScheme.primary,
               onSearch: widget.onSearch,
               text: widget.text,

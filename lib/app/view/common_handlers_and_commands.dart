@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../common/view/audio_page_type.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../dependencies.dart';
@@ -52,7 +52,7 @@ mixin CommonHandlersAndCommandsMixin {
       final version = di<PackageInfo>().version;
       if (!ref.read(specialNotesDisposedManagerProvider) &&
           specialNotes[version] != null) {
-        ConfirmationDialog.show(
+        AdaptiveModal.show(
           context: context,
           barrierDismissible: false,
           showCancel: false,

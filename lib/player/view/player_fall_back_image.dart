@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../common/data/audio_type.dart';
 import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 
 class PlayerFallBackImage extends StatelessWidget {
@@ -50,7 +50,7 @@ class PlayerFallBackImage extends StatelessWidget {
             : Icon(
                 audioType?.iconData ?? Iconz.musicNote,
                 size: iconSize,
-                color: contrastColor(color),
+                color: color.contrastColor,
               ),
       ),
     );

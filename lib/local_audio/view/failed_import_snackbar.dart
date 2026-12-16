@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 
@@ -51,7 +51,7 @@ class _Content extends StatelessWidget {
     final theme = context.theme;
     final textColor = theme.snackBarTheme.backgroundColor == null
         ? theme.colorScheme.primary
-        : contrastColor(theme.snackBarTheme.backgroundColor!);
+        : theme.snackBarTheme.backgroundColor!.contrastColor;
     return SizedBox(
       height: 200,
       width: 200,

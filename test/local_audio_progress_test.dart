@@ -7,29 +7,22 @@ import 'package:get_it/get_it.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/app/routing_manager.dart';
+import 'package:musicpod/common/theme/app_theme.dart';
 import 'package:musicpod/common/view/progress.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/local_audio/data/local_audio_state.dart';
 import 'package:musicpod/local_audio/manager/local_audio_manager.dart';
 import 'package:musicpod/local_audio/service/local_audio_service.dart';
 import 'package:musicpod/local_audio/view/local_audio_page.dart';
-import 'package:musicpod/search/manager/search_manager.dart';
-import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:yaru/yaru.dart';
 
 import 'local_audio_progress_test.mocks.dart';
 
-@GenerateMocks([
-  LocalAudioService,
-  SettingsService,
-  RoutingManager,
-  SearchManager,
-])
+@GenerateMocks([LocalAudioService, SettingsService, RoutingManager])
 void main() {
   late MockLocalAudioService mockAudioService;
   late MockSettingsService mockSettingsService;
-  late MockSearchManager mockSearchManager;
 
   void Function(double progress)? capturedUpdateProgress;
   Completer<({List<String> failedImports})>? initCompleter;
@@ -69,13 +62,11 @@ void main() {
     await GetIt.I.reset();
     mockAudioService = MockLocalAudioService();
     mockSettingsService = MockSettingsService();
-    mockSearchManager = MockSearchManager();
     setupMockAudioService();
     setupMockSettingsService();
 
     GetIt.I.registerSingleton<LocalAudioService>(mockAudioService);
     GetIt.I.registerSingleton<SettingsService>(mockSettingsService);
-    GetIt.I.registerSingleton<SearchManager>(mockSearchManager);
   });
 
   tearDown(() async {
@@ -284,14 +275,13 @@ void main() {
     testWidgets(
       'UI displays updated progress value in YaruCircularProgressIndicator when useYaruTheme is true',
       (tester) async {
-        when(mockSettingsService.getBool(SPKeys.useYaruTheme)).thenReturn(true);
-
         await tester.pumpWidget(
-          const ProviderScope(
+          ProviderScope(
             child: MaterialApp(
+              theme: ThemeData(extensions: const [AppThemeStyle.yaru()]),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              home: LocalAudioPage(),
+              home: const LocalAudioPage(),
             ),
           ),
         );

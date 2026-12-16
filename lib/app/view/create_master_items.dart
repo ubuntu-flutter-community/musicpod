@@ -6,6 +6,7 @@ import '../../common/view/icons.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
 import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_content_page.dart';
+import '../../discover/view/discover_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/view/album_page.dart';
 import '../../local_audio/view/liked_audio_page.dart';
@@ -19,7 +20,6 @@ import '../../radio/view/radio_page.dart';
 import '../../radio/view/station_page.dart';
 import '../../radio/view/station_page_icon.dart';
 import '../../radio/view/station_title.dart';
-import '../../search/view/search_page.dart';
 import '../../settings/view/settings_page.dart';
 import '../page_ids.dart';
 import 'main_page_icon.dart';
@@ -40,10 +40,10 @@ Iterable<MasterItem> getAllMasterItems({
 
 Iterable<MasterItem> permanentMasterItems = [
   MasterItem(
-    titleBuilder: (context) => Text(context.l10n.search),
-    pageBuilder: (_) => const SearchPage(),
-    iconBuilder: (_) => Icon(Iconz.search),
-    pageId: PageIDs.searchPage,
+    titleBuilder: (context) => Text(context.l10n.discover),
+    pageBuilder: (_) => const DiscoverPage(),
+    iconBuilder: (_) => Icon(Iconz.explore),
+    pageId: PageIDs.discover,
     audioPageType: AudioPageType.none,
   ),
   MasterItem(

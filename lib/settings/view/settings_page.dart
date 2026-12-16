@@ -4,10 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/search_button.dart';
-import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
-import '../../extensions/build_context_x.dart';
 
 import '../manager/settings_manager.dart';
 import 'about_section.dart';
@@ -55,15 +52,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ? (width - maxListViewWidth) / 2
         : 0;
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(context.l10n.settings),
-        actions: [
-          Padding(
-            padding: appBarSingleActionSpacing,
-            child: const SearchButton(),
-          ),
-        ],
-      ),
+      appBar: const HeaderBar(),
       body: Center(
         child: ListView(
           padding: EdgeInsets.symmetric(

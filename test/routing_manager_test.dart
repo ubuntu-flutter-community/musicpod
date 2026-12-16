@@ -32,18 +32,12 @@ void main() {
     'initial state and setSelectedPageId updates state and selectedPageId',
     () async {
       final routingManager = container.read(routingManagerProvider.notifier);
-      expect(
-        container.read(routingManagerProvider),
-        equals(PageIDs.searchPage),
-      );
-      expect(routingManager.selectedPageId, equals(PageIDs.searchPage));
+      expect(container.read(routingManagerProvider), equals(PageIDs.discover));
+      expect(routingManager.selectedPageId, equals(PageIDs.discover));
 
-      await routingManager.setSelectedPageId(PageIDs.localAudio);
-      expect(
-        container.read(routingManagerProvider),
-        equals(PageIDs.localAudio),
-      );
-      expect(routingManager.selectedPageId, equals(PageIDs.localAudio));
+      await routingManager.setSelectedPageId(PageIDs.radio);
+      expect(container.read(routingManagerProvider), equals(PageIDs.radio));
+      expect(routingManager.selectedPageId, equals(PageIDs.radio));
     },
   );
 
@@ -75,7 +69,7 @@ void main() {
     // Step 2: Pop back
     routingManager.pop();
     await tester.pumpAndSettle();
-    expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+    expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
     // Step 3: Click station page again
     await routingManager.push(
@@ -87,7 +81,7 @@ void main() {
   });
 
   testWidgets(
-    'RoutingManager navigating back to search via push(pageId: searchPage)',
+    'RoutingManager navigating back to root via push(pageId: discover)',
     (tester) async {
       final routingManager = container.read(routingManagerProvider.notifier);
 
@@ -97,13 +91,13 @@ void main() {
           child: MaterialApp(
             navigatorKey: shellNavigatorKey,
             navigatorObservers: [routingManager],
-            home: const Scaffold(body: Text('Search Page')),
+            home: const Scaffold(body: Text('Discover Page')),
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      // 1. User is on search page, taps station
+      // 1. User is on discover page, taps station
       await routingManager.push(
         pageId: 'station-uuid-1',
         builder: (context) => const Scaffold(body: Text('Station Page')),
@@ -111,10 +105,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(routingManager.currentRouteName, equals('station-uuid-1'));
 
-      // 2. User navigates back to search page by clicking Search in sidebar
-      await routingManager.push(pageId: PageIDs.searchPage);
+      // 2. User navigates back to discover page by clicking Discover in sidebar
+      await routingManager.push(pageId: PageIDs.discover);
       await tester.pumpAndSettle();
-      expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+      expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
       await routingManager.push(
         pageId: 'station-uuid-1',
@@ -134,13 +128,13 @@ void main() {
         child: MaterialApp(
           navigatorKey: shellNavigatorKey,
           navigatorObservers: [routingManager],
-          home: const Scaffold(body: Text('Search Page')),
+          home: const Scaffold(body: Text('Discover Page')),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+    expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
     // 1. Push podcast page
     const feedUrl = 'https://example.com/podcast.xml';
@@ -156,7 +150,7 @@ void main() {
     routingManager.pop();
     await tester.pumpAndSettle();
 
-    expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+    expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
     // 3. Click on podcast_card again
     await routingManager.push(
@@ -181,8 +175,9 @@ void main() {
             navigatorObservers: [routingManager],
             onGenerateRoute: (settings) {
               return MaterialPageRoute(
-                settings: const RouteSettings(name: '/search'),
-                builder: (context) => const Scaffold(body: Text('Search Page')),
+                settings: const RouteSettings(name: '/discover'),
+                builder: (context) =>
+                    const Scaffold(body: Text('Discover Page')),
               );
             },
           ),
@@ -190,8 +185,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // The base route '/search' should NOT be treated as a top route
-      expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+      // The base route '/discover' should NOT be treated as a top route
+      expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
       // Push detail route
       const feedUrl = 'https://example.com/podcast.xml';
@@ -202,12 +197,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(routingManager.currentRouteName, equals(feedUrl));
 
-      // Pop back to /search: previousRoute is '/search'
+      // Pop back to /discover: previousRoute is '/discover'
       routingManager.pop();
       await tester.pumpAndSettle();
 
-      // _topRouteName must be null because prevName '/search' starts with '/'
-      expect(routingManager.currentRouteName, equals(PageIDs.searchPage));
+      // _topRouteName must be null because prevName '/discover' starts with '/'
+      expect(routingManager.currentRouteName, equals(PageIDs.discover));
 
       // Click on podcast again: must push successfully
       await routingManager.push(

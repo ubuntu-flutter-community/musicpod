@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
-import '../../extensions/platform_x.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
 
-class Progress extends ConsumerWidget {
+class Progress extends StatelessWidget {
   const Progress({
     super.key,
     this.value,
@@ -34,10 +30,8 @@ class Progress extends ConsumerWidget {
   final bool adaptive;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-    return useYaruTheme
+  Widget build(BuildContext context) {
+    return context.isYaruTheme
         ? YaruCircularProgressIndicator(
             strokeWidth: strokeWidth,
             value: value,
@@ -67,7 +61,7 @@ class Progress extends ConsumerWidget {
   }
 }
 
-class LinearProgress extends ConsumerWidget {
+class LinearProgress extends StatelessWidget {
   const LinearProgress({
     super.key,
     this.color,
@@ -81,10 +75,8 @@ class LinearProgress extends ConsumerWidget {
   final double? trackHeight;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-    return useYaruTheme
+  Widget build(BuildContext context) {
+    return context.isYaruTheme
         ? YaruLinearProgressIndicator(
             value: value,
             strokeWidth: trackHeight,

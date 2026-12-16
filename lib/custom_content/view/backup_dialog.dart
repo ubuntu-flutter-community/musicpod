@@ -6,7 +6,7 @@ import '../../dependencies.dart';
 
 import '../../common/data/audio_type.dart';
 import '../../common/view/common_widgets.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/backup_manager.dart';
@@ -28,7 +28,7 @@ class BackupDialog extends ConsumerWidget {
     final podcastBackup = backupState.podcast;
     final confirmEnabled = backupState.confirmEnabled;
 
-    return ConfirmationDialog(
+    return AdaptiveModal(
       showCancel: false,
       barrierDismissible: !breakingChange,
       onConfirm: confirmEnabled

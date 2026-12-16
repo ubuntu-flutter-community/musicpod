@@ -1,18 +1,14 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:radio_browser_api/radio_browser_api.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/tapable_text.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
+import 'radio_tag_page.dart';
 
 class RadioPageTagBar extends ConsumerWidget {
   const RadioPageTagBar({
@@ -85,17 +81,12 @@ class RadioPageTagBar extends ConsumerWidget {
               TapAbleText(
                 style: style,
                 wrapInFlexible: false,
-                onTap: () {
-                  ref.read(searchManagerProvider.notifier)
-                    ..setTag(Tag(name: e, stationCount: 1))
-                    ..setAudioType(AudioType.radio)
-                    ..setSearchType(SearchType.radioTag)
-                    ..search(clear: true);
-
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(pageId: PageIDs.searchPage);
-                },
+                onTap: () => ref
+                    .read(routingManagerProvider.notifier)
+                    .push(
+                      pageId: 'radio-tag:${e.toLowerCase()}',
+                      builder: (_) => RadioTagPage(tag: e),
+                    ),
                 text: e.length > 20 ? e.substring(0, 19) : e,
               ),
               if (i != tags.length - 1) const Text(' · '),

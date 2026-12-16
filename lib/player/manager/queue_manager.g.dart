@@ -41,7 +41,7 @@ final class QueueManagerProvider
   }
 }
 
-String _$queueManagerHash() => r'3ad3c95f2894b8ddc5d297c0e039afec98a92541';
+String _$queueManagerHash() => r'1414e828beff3fd75a19603d260336733b943618';
 
 abstract class _$QueueManager extends $Notifier<Queue> {
   Queue build();

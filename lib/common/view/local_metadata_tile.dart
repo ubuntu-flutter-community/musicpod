@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/yaru.dart';
+import 'package:yaru/yaru.dart'
+    hide YaruColorExtension, YaruColorSchemeExtension;
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
 import '../../l10n/app_localizations.dart';
 import '../../local_audio/manager/change_local_meta_data_manager.dart';
 import '../../local_audio/data/change_metadata_capsule.dart';

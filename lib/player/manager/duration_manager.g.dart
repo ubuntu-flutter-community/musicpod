@@ -41,7 +41,7 @@ final class DurationManagerProvider
   }
 }
 
-String _$durationManagerHash() => r'083a1282ce5b9047875a227b5719f5be7dae55d3';
+String _$durationManagerHash() => r'fc75acadbb0fd17c3219cf017f84d0fd8c4155ab';
 
 abstract class _$DurationManager extends $Notifier<Duration?> {
   Duration? build();

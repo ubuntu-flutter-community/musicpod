@@ -42,7 +42,7 @@ final class AudioProgressManagerProvider
 }
 
 String _$audioProgressManagerHash() =>
-    r'064da433f4de0544c51149bdfc160ac2cf85418c';
+    r'098d287a8ceba65c228cce48f5d9b21de3bc34d8';
 
 abstract class _$AudioProgressManager extends $Notifier<AudioProgressState> {
   AudioProgressState build();

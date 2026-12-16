@@ -5,15 +5,13 @@ import 'package:yaru/yaru.dart';
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/data/playlist_action.dart';
 import '../../local_audio/manager/has_tracks_manager.dart';
 import '../../local_audio/manager/playlist_ids_manager.dart';
-import '../../search/manager/search_manager.dart';
 import '../../settings/view/settings_action.dart';
 import '../manager/external_playlist_drafts_manager.dart';
 
@@ -134,7 +132,7 @@ class _CustomPlaylistsSectionState
           ],
         ),
         TextButton(
-          onPressed: () => ConfirmationDialog.show(
+          onPressed: () => AdaptiveModal.show(
             context: context,
             initialFuture: () => ref
                 .read(externalPlaylistDraftsManagerProvider.notifier)
@@ -174,14 +172,9 @@ class _CustomPlaylistsSectionState
                   ),
                   foregroundColor: YaruInfoType.warning.getColor(context),
                 ),
-                onPressed: () {
-                  ref
-                      .read(searchManagerProvider.notifier)
-                      .setAudioType(AudioType.radio);
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(pageId: PageIDs.searchPage);
-                },
+                onPressed: () => ref
+                    .read(routingManagerProvider.notifier)
+                    .push(pageId: PageIDs.discover),
                 child: Text(l10n.search),
               ),
               subtitle: Text(l10n.onlyLocalAudioForPlaylists),

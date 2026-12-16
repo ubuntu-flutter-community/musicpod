@@ -12,10 +12,7 @@ class OfflinePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(context.l10n.offline),
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: const HeaderBar(backgroundColor: Colors.transparent),
       body: OfflineBody(action: action),
     );
   }

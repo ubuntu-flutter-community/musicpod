@@ -41,7 +41,7 @@ final class PauseTimerManagerProvider
   }
 }
 
-String _$pauseTimerManagerHash() => r'fd809f3c4adbeb0c0fe9938a632899a6efbed610';
+String _$pauseTimerManagerHash() => r'f0a34515fc49d8f37f37e07d59fb9171ddfdc702';
 
 abstract class _$PauseTimerManager extends $Notifier<bool> {
   bool build();

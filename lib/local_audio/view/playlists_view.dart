@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/yaru.dart';
+import 'package:yaru/yaru.dart'
+    hide YaruColorExtension, YaruColorSchemeExtension;
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
@@ -9,6 +10,8 @@ import '../../common/view/round_image_container.dart';
 import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_playlists_section.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
+import '../../extensions/color_x.dart';
 import 'playlist_page.dart';
 
 class PlaylistsView extends ConsumerWidget {
@@ -93,9 +96,9 @@ class PlaylistsView extends ConsumerWidget {
                 RoundImageContainerVignette(
                   text: id,
                   backgroundColor: Colors.transparent,
-                  textColor: contrastColor(
-                    getAlphabetColor(id).scale(saturation: -0.2),
-                  ),
+                  textColor: getAlphabetColor(
+                    id,
+                  ).scale(saturation: -0.2).contrastColor,
                 ),
             ],
           ),

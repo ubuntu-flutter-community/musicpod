@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
+import '../theme/app_dimens.dart';
 import 'theme.dart';
 
 class AudioCardVignette extends StatefulWidget {
@@ -21,8 +21,8 @@ class _AudioCardVignetteState extends State<AudioCardVignette> {
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
     const borderRadius = BorderRadius.only(
-      bottomLeft: Radius.circular(kYaruContainerRadius),
-      topRight: Radius.circular(kYaruContainerRadius),
+      bottomLeft: Radius.circular(A.containerRadius),
+      topRight: Radius.circular(A.containerRadius),
     );
     return Tooltip(
       message: context.l10n.unPinAlbum,

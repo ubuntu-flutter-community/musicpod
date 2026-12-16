@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app/app_config.dart';
-import '../common/view/confirm.dart';
+import '../common/view/adaptive_modal.dart';
 import '../common/view/progress.dart';
 import '../extensions/build_context_x.dart';
 import 'manager/recent_patch_notes_disposed_manager.dart';
@@ -14,7 +14,7 @@ class PatchNotesDialog extends ConsumerStatefulWidget {
 
   final bool presentAsBottomSheet;
 
-  static Future<void> show(BuildContext context) => ConfirmationDialog.show(
+  static Future<void> show(BuildContext context) => AdaptiveModal.show(
     context: context,
     builder: (context, asBottomSheet) =>
         PatchNotesDialog(presentAsBottomSheet: asBottomSheet),
@@ -34,7 +34,7 @@ class _PatchNotesDialogState extends ConsumerState<PatchNotesDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => ConfirmationDialog(
+  Widget build(BuildContext context) => AdaptiveModal(
     barrierDismissible: false,
     presentAsBottomSheet: widget.presentAsBottomSheet,
     scrollable: true,

@@ -41,7 +41,7 @@ final class IsVideoManagerProvider
   }
 }
 
-String _$isVideoManagerHash() => r'c06d163daeb7e48c7f30ffda939a47bec8c4518e';
+String _$isVideoManagerHash() => r'316b9cc671364c2793d47cd4fe56ec8b8da50075';
 
 abstract class _$IsVideoManager extends $Notifier<bool> {
   bool build();

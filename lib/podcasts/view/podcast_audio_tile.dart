@@ -15,8 +15,6 @@ import '../../extensions/duration_x.dart';
 import '../../extensions/int_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../player/manager/queue_manager.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
 import 'download_button.dart';
 import 'podcast_mark_done_button.dart';
 import 'podcast_replay_button.dart';
@@ -50,8 +48,7 @@ class PodcastAudioTile extends ConsumerWidget {
         : context.l10n.unknown;
     final label = '$date, ${context.l10n.duration}: $duration';
 
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
+    final useYaruTheme = context.isYaruTheme;
     final radius =
         (useYaruTheme
             ? kYaruTitleBarItemHeight
@@ -202,16 +199,15 @@ class _Center extends StatelessWidget {
   }
 }
 
-class _Description extends ConsumerWidget {
+class _Description extends StatelessWidget {
   const _Description({required this.description, required this.title});
 
   final String? description;
   final String? title;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
+  Widget build(BuildContext context) {
+    final useYaruTheme = context.isYaruTheme;
     final theme = context.theme;
     return InkWell(
       borderRadius: BorderRadius.circular(8),

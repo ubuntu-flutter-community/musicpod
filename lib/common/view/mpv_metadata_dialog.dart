@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../player/data/mpv_meta_data.dart';
+import '../theme/app_dimens.dart';
 import 'icons.dart';
 import 'modals.dart';
 import 'safe_network_image.dart';
@@ -40,8 +40,8 @@ class MpvMetadataDialog extends StatelessWidget {
         if (_mode == ModalMode.dialog)
           ClipRRect(
             borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(kYaruContainerRadius),
-              topRight: Radius.circular(kYaruContainerRadius),
+              topLeft: Radius.circular(A.containerRadius),
+              topRight: Radius.circular(A.containerRadius),
             ),
             child: SizedBox(
               width: 250,

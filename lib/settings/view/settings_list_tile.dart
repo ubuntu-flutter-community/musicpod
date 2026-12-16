@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 
@@ -79,18 +79,18 @@ class SettingsListTile extends StatelessWidget {
   BorderRadius getBorderRadius() {
     return switch (position) {
       ListTilePosition.first => BorderRadius.vertical(
-        top: Radius.circular(borderRadius?.topLeft.x ?? kYaruContainerRadius),
+        top: Radius.circular(borderRadius?.topLeft.x ?? A.containerRadius),
         bottom: Radius.circular(borderRadius?.bottomLeft.x ?? 0),
       ),
       ListTilePosition.middle => BorderRadius.zero,
       ListTilePosition.last => BorderRadius.vertical(
         top: Radius.circular(borderRadius?.topLeft.x ?? 0),
         bottom: Radius.circular(
-          borderRadius?.bottomLeft.x ?? kYaruContainerRadius,
+          borderRadius?.bottomLeft.x ?? A.containerRadius,
         ),
       ),
       ListTilePosition.single => BorderRadius.all(
-        Radius.circular(borderRadius?.topLeft.x ?? kYaruContainerRadius),
+        Radius.circular(borderRadius?.topLeft.x ?? A.containerRadius),
       ),
     };
   }

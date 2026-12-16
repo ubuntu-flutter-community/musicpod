@@ -10,12 +10,11 @@ import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/podcasts/data/podcast_short_info.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/podcasts/view/podcast_page_header.dart';
-import 'package:musicpod/search/manager/search_manager.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
 import 'podcast_page_header_test.mocks.dart';
 
-@GenerateMocks([PodcastService, RoutingManager, SearchManager, SettingsService])
+@GenerateMocks([PodcastService, RoutingManager, SettingsService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -25,14 +24,12 @@ void main() {
   setUp(() async {
     await GetIt.I.reset();
     mockService = MockPodcastService();
-    final mockSearch = MockSearchManager();
     final mockSettings = MockSettingsService();
     when(mockSettings.getInt(any)).thenReturn(0);
     when(mockSettings.getBool(any)).thenReturn(false);
     when(mockSettings.getString(any)).thenReturn(null);
 
     GetIt.I.registerSingleton<PodcastService>(mockService);
-    GetIt.I.registerSingleton<SearchManager>(mockSearch);
     GetIt.I.registerSingleton<SettingsService>(mockSettings);
 
     when(mockService.getPodcastShortInfo(feedUrl)).thenAnswer(

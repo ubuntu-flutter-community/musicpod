@@ -3,6 +3,8 @@ import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
+import '../../search/view/musicpod_search_bar.dart';
+import '../theme/app_dimens.dart';
 import 'global_keys.dart';
 import 'icons.dart';
 import 'nav_back_button.dart';
@@ -21,6 +23,7 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.heroTag,
     this.hideOnMobile = false,
+    this.showSearchBar = true,
   });
 
   final Widget? title;
@@ -34,6 +37,7 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leading;
   final Object? heroTag;
   final bool hideOnMobile;
+  final bool showSearchBar;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +59,9 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
       }
     }
 
+    final effectiveTitle =
+        title ?? (showSearchBar ? const MusicPodSearchBar() : const Text(''));
+
     if (isMobile) {
       if (hideOnMobile) {
         return SizedBox(height: context.isPortrait ? 60 : 10);
@@ -63,13 +70,25 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         backgroundColor: backgroundColor,
         titleSpacing: titleSpacing,
         centerTitle: true,
-        title: title ?? const Text(''),
+        title: effectiveTitle,
         actions: actions,
         foregroundColor: foregroundColor,
         automaticallyImplyLeading: includeBackButton,
         leading: leading ?? defaultLeading,
       );
     }
+
+    final needsMacOSTrafficLightsInset =
+        isMacOS && !context.showMasterPanel && leading == null;
+    final desktopTitle = needsMacOSTrafficLightsInset
+        ? Padding(
+            padding: const EdgeInsets.only(
+              left: A.macOSTrafficLightsWidth,
+              right: A.smallSpacing,
+            ),
+            child: effectiveTitle,
+          )
+        : effectiveTitle;
 
     return Theme(
       data: context.theme.copyWith(
@@ -83,7 +102,7 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         actions: [
           if ((!context.showMasterPanel && isMacOS) && defaultLeading != null)
             Padding(
-              padding: const EdgeInsets.only(left: 10),
+              padding: const EdgeInsets.only(left: A.mediumSpacing),
               child: defaultLeading,
             ),
           ...?actions,
@@ -91,7 +110,7 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         leading:
             leading ??
             (!context.showMasterPanel && isMacOS ? null : defaultLeading),
-        title: title ?? const Text(''),
+        title: desktopTitle,
         border: BorderSide.none,
         backgroundColor:
             backgroundColor ?? context.theme.scaffoldBackgroundColor,

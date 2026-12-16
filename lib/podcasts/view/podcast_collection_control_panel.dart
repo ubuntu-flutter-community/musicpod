@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/common_control_panel.dart';
-import '../../common/view/confirm.dart';
 import '../../extensions/build_context_x.dart';
 import '../data/podcast_update_capsule.dart';
 import '../manager/podcast_collection_filter_manager.dart';
@@ -42,7 +42,7 @@ class PodcastCollectionControlPanel extends ConsumerWidget {
                           ?.length ??
                       0;
                   if (subLength > 10) {
-                    ConfirmationDialog.show(
+                    AdaptiveModal.show(
                       context: context,
                       title: Text(context.l10n.checkForUpdates),
                       confirmLabel: context.l10n.checkForUpdates,

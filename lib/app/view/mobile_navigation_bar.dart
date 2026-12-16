@@ -28,11 +28,11 @@ class MobileNavigationBar extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             IconButton(
-              isSelected: selectedPageId == PageIDs.searchPage,
-              selectedIcon: Icon(Iconz.search, semanticLabel: l10n.search),
-              icon: Icon(Iconz.search, semanticLabel: l10n.search),
-              tooltip: l10n.search,
-              onPressed: () => routing.push(pageId: PageIDs.searchPage),
+              isSelected: selectedPageId == PageIDs.discover,
+              selectedIcon: Icon(Iconz.explore, semanticLabel: l10n.discover),
+              icon: Icon(Iconz.explore, semanticLabel: l10n.discover),
+              tooltip: l10n.discover,
+              onPressed: () => routing.push(pageId: PageIDs.discover),
             ),
             IconButton(
               isSelected: selectedPageId == PageIDs.localAudio,

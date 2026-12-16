@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 import 'theme.dart';
 import 'ui_constants.dart';

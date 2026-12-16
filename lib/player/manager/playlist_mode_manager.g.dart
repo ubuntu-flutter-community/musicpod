@@ -42,7 +42,7 @@ final class PlaylistModeManagerProvider
 }
 
 String _$playlistModeManagerHash() =>
-    r'eb5f5232ef0e44bc8a4a0f9c76fdc57b051c8f6b';
+    r'3030c786a090bee291e74855b1754b91d84b0289';
 
 abstract class _$PlaylistModeManager extends $Notifier<PlaylistMode> {
   PlaylistMode build();

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
 import '../data/audio.dart';
 import 'icons.dart';
 import 'theme.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 
 class AudioFallBackIcon extends StatelessWidget {
@@ -48,7 +48,7 @@ class AudioFallBackIcon extends StatelessWidget {
       child: Icon(
         audio?.audioType.iconData ?? Iconz.musicNote,
         size: iconSize,
-        color: contrastColor(gradientColor).withValues(alpha: 0.7),
+        color: gradientColor.contrastColor.withValues(alpha: 0.7),
       ),
     );
   }

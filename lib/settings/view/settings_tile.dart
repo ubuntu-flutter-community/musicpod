@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../app/app_config.dart';
 import '../../app/latest_release_manager.dart';
@@ -13,6 +12,7 @@ import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
 
 class SettingsTile extends ConsumerWidget {
   const SettingsTile({super.key});

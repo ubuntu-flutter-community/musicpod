@@ -1,20 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:radio_browser_api/radio_browser_api.dart';
-import 'package:yaru/yaru.dart';
+import 'package:yaru/yaru.dart'
+    hide YaruColorExtension, YaruColorSchemeExtension;
 
-import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
+import '../../extensions/color_x.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import 'open_radio_discover_page_button.dart';
+import 'radio_tag_page.dart';
 
 class FavoriteRadioTagsGrid extends ConsumerWidget {
   const FavoriteRadioTagsGrid({super.key});
@@ -30,7 +28,7 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
           children: [
             Text(context.l10n.noStarredTags),
             const SizedBox(height: kLargestSpace),
-            const OpenRadioSearchButton(searchType: SearchType.radioTag),
+            const OpenRadioSearchButton(),
           ],
         ),
       );
@@ -42,20 +40,16 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
       itemBuilder: (context, index) {
         final text = favTags.elementAt(index);
         final color = getAlphabetColor(text).scale(saturation: -0.2);
-        final textColor = contrastColor(color);
+        final textColor = color.contrastColor;
         final tag = favTags.elementAt(index);
         return YaruSelectableContainer(
           selected: false,
-          onTap: () {
-            ref
-                .read(routingManagerProvider.notifier)
-                .push(pageId: PageIDs.searchPage);
-            ref.read(searchManagerProvider.notifier)
-              ..setSearchType(SearchType.radioTag)
-              ..setTag(Tag(name: tag.toLowerCase(), stationCount: 1))
-              ..setAudioType(AudioType.radio)
-              ..search(clear: true);
-          },
+          onTap: () => ref
+              .read(routingManagerProvider.notifier)
+              .push(
+                pageId: 'radio-tag:${tag.toLowerCase()}',
+                builder: (_) => RadioTagPage(tag: tag),
+              ),
           borderRadius: BorderRadius.circular(300),
           child: Stack(
             alignment: Alignment.center,
@@ -64,7 +58,7 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
                 width: double.infinity,
                 height: double.infinity,
                 child: RoundImageContainer(
-                  images: [],
+                  images: const [],
                   fallBackText: text,
                   backgroundColor: color,
                 ),

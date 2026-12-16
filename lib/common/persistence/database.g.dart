@@ -7337,10 +7337,11 @@ class $$ArtistTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (albumTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           ArtistTableData,
                           $ArtistTableTable,
-                          AlbumTableData
+                          AlbumTableData,
+                          $AlbumTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$ArtistTableTableReferences
@@ -7351,17 +7352,16 @@ class $$ArtistTableTableTableManager
                                 table,
                                 p0,
                               ).albumTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.artist == item.name,
-                              ),
+                          currentColumn: 'name',
+                          referencedColumn: 'artist',
                           typedResults: items,
                         ),
                       if (tracksByArtist)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           ArtistTableData,
                           $ArtistTableTable,
-                          TrackTableData
+                          TrackTableData,
+                          $TrackTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$ArtistTableTableReferences
@@ -7372,17 +7372,16 @@ class $$ArtistTableTableTableManager
                                 table,
                                 p0,
                               ).tracksByArtist,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.artist == item.name,
-                              ),
+                          currentColumn: 'name',
+                          referencedColumn: 'artist',
                           typedResults: items,
                         ),
                       if (tracksByAlbumArtist)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           ArtistTableData,
                           $ArtistTableTable,
-                          TrackTableData
+                          TrackTableData,
+                          $TrackTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$ArtistTableTableReferences
@@ -7393,10 +7392,8 @@ class $$ArtistTableTableTableManager
                                 table,
                                 p0,
                               ).tracksByAlbumArtist,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.albumArtist == item.name,
-                              ),
+                          currentColumn: 'name',
+                          referencedColumn: 'album_artist',
                           typedResults: items,
                         ),
                     ];
@@ -7846,10 +7843,11 @@ class $$AlbumTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (albumArtTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           AlbumTableData,
                           $AlbumTableTable,
-                          AlbumArtTableData
+                          AlbumArtTableData,
+                          $AlbumArtTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$AlbumTableTableReferences
@@ -7860,17 +7858,16 @@ class $$AlbumTableTableTableManager
                                 table,
                                 p0,
                               ).albumArtTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.album == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'album',
                           typedResults: items,
                         ),
                       if (trackTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           AlbumTableData,
                           $AlbumTableTable,
-                          TrackTableData
+                          TrackTableData,
+                          $TrackTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$AlbumTableTableReferences
@@ -7881,10 +7878,8 @@ class $$AlbumTableTableTableManager
                                 table,
                                 p0,
                               ).trackTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.album == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'album',
                           typedResults: items,
                         ),
                     ];
@@ -8386,10 +8381,11 @@ class $$GenreTableTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (tracksByGenre)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       GenreTableData,
                       $GenreTableTable,
-                      TrackTableData
+                      TrackTableData,
+                      $TrackTableTable
                     >(
                       currentTable: table,
                       referencedTable: $$GenreTableTableReferences
@@ -8400,8 +8396,8 @@ class $$GenreTableTableTableManager
                             table,
                             p0,
                           ).tracksByGenre,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.genre == item.name),
+                      currentColumn: 'name',
+                      referencedColumn: 'genre',
                       typedResults: items,
                     ),
                 ];
@@ -9286,10 +9282,11 @@ class $$TrackTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (playlistTrackTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           TrackTableData,
                           $TrackTableTable,
-                          PlaylistTrackTableData
+                          PlaylistTrackTableData,
+                          $PlaylistTrackTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$TrackTableTableReferences
@@ -9300,17 +9297,16 @@ class $$TrackTableTableTableManager
                                 table,
                                 p0,
                               ).playlistTrackTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.track == item.path,
-                              ),
+                          currentColumn: 'path',
+                          referencedColumn: 'track',
                           typedResults: items,
                         ),
                       if (likedTrackTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           TrackTableData,
                           $TrackTableTable,
-                          LikedTrackTableData
+                          LikedTrackTableData,
+                          $LikedTrackTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$TrackTableTableReferences
@@ -9321,10 +9317,8 @@ class $$TrackTableTableTableManager
                                 table,
                                 p0,
                               ).likedTrackTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.trackId == item.path,
-                              ),
+                          currentColumn: 'path',
+                          referencedColumn: 'track_id',
                           typedResults: items,
                         ),
                     ];
@@ -9587,10 +9581,11 @@ class $$PlaylistTableTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (playlistTrackTableRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       PlaylistTableData,
                       $PlaylistTableTable,
-                      PlaylistTrackTableData
+                      PlaylistTrackTableData,
+                      $PlaylistTrackTableTable
                     >(
                       currentTable: table,
                       referencedTable: $$PlaylistTableTableReferences
@@ -9601,8 +9596,8 @@ class $$PlaylistTableTableTableManager
                             table,
                             p0,
                           ).playlistTrackTableRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.playlist == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'playlist',
                       typedResults: items,
                     ),
                 ];
@@ -11734,10 +11729,11 @@ class $$PodcastTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (podcastUpdateTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PodcastTableData,
                           $PodcastTableTable,
-                          PodcastUpdateTableData
+                          PodcastUpdateTableData,
+                          $PodcastUpdateTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$PodcastTableTableReferences
@@ -11748,17 +11744,16 @@ class $$PodcastTableTableTableManager
                                 table,
                                 p0,
                               ).podcastUpdateTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.podcastFeedUrl == item.feedUrl,
-                              ),
+                          currentColumn: 'feed_url',
+                          referencedColumn: 'podcast_feed_url',
                           typedResults: items,
                         ),
                       if (episodesByFeedUrl)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PodcastTableData,
                           $PodcastTableTable,
-                          PodcastEpisodeTableData
+                          PodcastEpisodeTableData,
+                          $PodcastEpisodeTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$PodcastTableTableReferences
@@ -11769,17 +11764,16 @@ class $$PodcastTableTableTableManager
                                 table,
                                 p0,
                               ).episodesByFeedUrl,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.podcastFeedUrl == item.feedUrl,
-                              ),
+                          currentColumn: 'feed_url',
+                          referencedColumn: 'podcast_feed_url',
                           typedResults: items,
                         ),
                       if (episodesByDescription)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PodcastTableData,
                           $PodcastTableTable,
-                          PodcastEpisodeTableData
+                          PodcastEpisodeTableData,
+                          $PodcastEpisodeTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$PodcastTableTableReferences
@@ -11790,17 +11784,16 @@ class $$PodcastTableTableTableManager
                                 table,
                                 p0,
                               ).episodesByDescription,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.podcastDescription == item.description,
-                              ),
+                          currentColumn: 'description',
+                          referencedColumn: 'podcast_description',
                           typedResults: items,
                         ),
                       if (podcastGenreRelationTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PodcastTableData,
                           $PodcastTableTable,
-                          PodcastGenreRelationTableData
+                          PodcastGenreRelationTableData,
+                          $PodcastGenreRelationTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$PodcastTableTableReferences
@@ -11811,10 +11804,8 @@ class $$PodcastTableTableTableManager
                                 table,
                                 p0,
                               ).podcastGenreRelationTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.feedUrl == item.feedUrl,
-                              ),
+                          currentColumn: 'feed_url',
+                          referencedColumn: 'feed_url',
                           typedResults: items,
                         ),
                     ];
@@ -12718,10 +12709,11 @@ class $$PodcastEpisodeTableTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (downloadedPodcastEpisodeTableRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           PodcastEpisodeTableData,
                           $PodcastEpisodeTableTable,
-                          DownloadedPodcastEpisodeTableData
+                          DownloadedPodcastEpisodeTableData,
+                          $DownloadedPodcastEpisodeTableTable
                         >(
                           currentTable: table,
                           referencedTable: $$PodcastEpisodeTableTableReferences
@@ -12732,10 +12724,8 @@ class $$PodcastEpisodeTableTableTableManager
                                 table,
                                 p0,
                               ).downloadedPodcastEpisodeTableRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.episodeId == item.contentUrl,
-                              ),
+                          currentColumn: 'content_url',
+                          referencedColumn: 'episode_id',
                           typedResults: items,
                         ),
                     ];
@@ -12978,10 +12968,11 @@ class $$PodcastGenreTableTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (podcastGenreRelationTableRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       PodcastGenreTableData,
                       $PodcastGenreTableTable,
-                      PodcastGenreRelationTableData
+                      PodcastGenreRelationTableData,
+                      $PodcastGenreRelationTableTable
                     >(
                       currentTable: table,
                       referencedTable: $$PodcastGenreTableTableReferences
@@ -12992,8 +12983,8 @@ class $$PodcastGenreTableTableTableManager
                             table,
                             p0,
                           ).podcastGenreRelationTableRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.genreId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'genre_id',
                       typedResults: items,
                     ),
                 ];

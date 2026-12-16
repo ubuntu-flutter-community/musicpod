@@ -15,10 +15,7 @@ class CustomContentPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(l10n.customContentTitle),
-        actions: [const SizedBox(width: 10)],
-      ),
+      appBar: const HeaderBar(actions: [SizedBox(width: 10)]),
       body: Padding(
         padding: const EdgeInsets.all(kLargestSpace),
         child: Center(

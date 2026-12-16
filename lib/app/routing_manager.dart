@@ -40,8 +40,11 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
 
   @override
   String build() {
-    return _settingsService.getString(SPKeys.selectedPage) ??
-        PageIDs.searchPage;
+    final saved = _settingsService.getString(SPKeys.selectedPage);
+    if (saved == null || saved == 'searchPageId') {
+      return PageIDs.discover;
+    }
+    return saved;
   }
 
   String get selectedPageId => state;
@@ -51,8 +54,10 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
       await _settingsService.setValue(SPKeys.selectedPage, pageId);
       state = pageId;
     } else {
-      state =
-          _settingsService.getString(SPKeys.selectedPage) ?? PageIDs.searchPage;
+      final saved = _settingsService.getString(SPKeys.selectedPage);
+      state = (saved == null || saved == 'searchPageId')
+          ? PageIDs.discover
+          : saved;
     }
   }
 
@@ -127,24 +132,6 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
     bool replace = false,
   }) async {
     if (pageId == currentRouteName) {
-      return;
-    }
-
-    if (pageId == PageIDs.searchPage) {
-      if (shellNavigatorKey.currentState?.canPop() == true) {
-        shellNavigatorKey.currentState?.popUntil((route) => route.isFirst);
-      }
-
-      _topRouteName = null;
-      unawaited(setSelectedPageId(PageIDs.searchPage));
-
-      final isAtSearchRoot =
-          router.routeInformationProvider.value.uri.path ==
-          locationForPageId(PageIDs.searchPage);
-
-      if (!isAtSearchRoot) {
-        router.go(locationForPageId(PageIDs.searchPage));
-      }
       return;
     }
 

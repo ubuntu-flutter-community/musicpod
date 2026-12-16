@@ -13,26 +13,27 @@ final GlobalKey<NavigatorState> shellNavigatorKey = GlobalKey<NavigatorState>(
 );
 
 String locationForPageId(String pageId) => switch (pageId) {
-  PageIDs.searchPage => '/search',
+  PageIDs.discover => '/discover',
   PageIDs.localAudio => '/localAudio',
   PageIDs.radio => '/radio',
   PageIDs.podcasts => '/podcasts',
   PageIDs.likedAudios => '/likedAudios',
   PageIDs.settings => '/settings',
   PageIDs.customContent => '/customContent',
+  'searchPageId' => '/discover',
   _ => '/page?id=${Uri.encodeQueryComponent(pageId)}',
 };
 
 String pageIdForLocation(Uri uri) => switch (uri.path) {
-  '/search' => PageIDs.searchPage,
+  '/discover' => PageIDs.discover,
   '/localAudio' => PageIDs.localAudio,
   '/radio' => PageIDs.radio,
   '/podcasts' => PageIDs.podcasts,
   '/likedAudios' => PageIDs.likedAudios,
   '/settings' => PageIDs.settings,
   '/customContent' => PageIDs.customContent,
-  '/page' => uri.queryParameters['id'] ?? PageIDs.searchPage,
-  _ => uri.queryParameters['id'] ?? PageIDs.searchPage,
+  '/page' => uri.queryParameters['id'] ?? PageIDs.discover,
+  _ => uri.queryParameters['id'] ?? PageIDs.discover,
 };
 
 GoRouter createAppRouter({
@@ -48,12 +49,13 @@ GoRouter createAppRouter({
       observers: observers,
       builder: (context, state, child) => MasterDetailShell(child: child),
       routes: [
-        GoRoute(path: '/', redirect: (_, __) => initialLocation),
+        GoRoute(path: '/', redirect: (_, _) => initialLocation),
+        GoRoute(path: '/search', redirect: (_, _) => '/discover'),
         GoRoute(
-          path: '/search',
+          path: '/discover',
           pageBuilder: (context, state) => const NoTransitionPage(
-            key: ValueKey(PageIDs.searchPage),
-            child: MasterItemPage(pageId: PageIDs.searchPage),
+            key: ValueKey(PageIDs.discover),
+            child: MasterItemPage(pageId: PageIDs.discover),
           ),
         ),
         GoRoute(
@@ -101,8 +103,7 @@ GoRouter createAppRouter({
         GoRoute(
           path: '/page',
           pageBuilder: (context, state) {
-            final pageId =
-                state.uri.queryParameters['id'] ?? PageIDs.searchPage;
+            final pageId = state.uri.queryParameters['id'] ?? PageIDs.discover;
             return NoTransitionPage(
               key: ValueKey(pageId),
               child: MasterItemPage(pageId: pageId),

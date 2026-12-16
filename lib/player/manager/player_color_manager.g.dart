@@ -42,7 +42,7 @@ final class PlayerColorManagerProvider
 }
 
 String _$playerColorManagerHash() =>
-    r'd60c32f132750d82b92cda8d325472b6ac2611e9';
+    r'ea4026802850f8b746d3eedb98e356976f0cffaf';
 
 abstract class _$PlayerColorManager extends $Notifier<Color?> {
   Color? build();

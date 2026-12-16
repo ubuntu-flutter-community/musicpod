@@ -40,4 +40,4 @@ final class PlayerMessageProvider
   }
 }
 
-String _$playerMessageHash() => r'ba37a8b7f00b00fac528c10ac8525b1d89d500d2';
+String _$playerMessageHash() => r'd258d19ede3001869941af8f8303ee88eab2faac';
