@@ -4,26 +4,20 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/genre_bar.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/local_audio_tile.dart';
-import '../../common/view/search_button.dart';
-import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/data/queue.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
 import '../manager/playlist_manager.dart';
 import '../manager/local_audio_manager.dart';
 import '../data/playlist_action.dart';
@@ -75,29 +69,7 @@ class PlaylistPage extends ConsumerWidget {
             ),
           ),
       child: Scaffold(
-        appBar: HeaderBar(
-          title: Text(pageId),
-
-          actions: [
-            Padding(
-              padding: appBarSingleActionSpacing,
-              child: SearchButton(
-                onPressed: () {
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(pageId: PageIDs.searchPage);
-                  final searchManager = ref.read(
-                    searchManagerProvider.notifier,
-                  );
-                  searchManager
-                    ..setAudioType(AudioType.local)
-                    ..setSearchType(SearchType.localTitle)
-                    ..search();
-                },
-              ),
-            ),
-          ],
-        ),
+        appBar: const HeaderBar(),
         body: isInitializing
             ? const Center(child: CircularProgressIndicator())
             : _PlaylistPageBody(

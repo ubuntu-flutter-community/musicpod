@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../dependencies.dart';
 import 'package:podcast_search/podcast_search.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../common/view/common_widgets.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/service/custom_content_service.dart';
+import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
 import '../../extensions/string_x.dart';
 import '../../podcasts/manager/download_manager.dart';
 import '../../podcasts/manager/podcast_load_genres_manager.dart';
@@ -81,7 +80,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
             value: usePodcastIndex,
             onChanged: (v) {
               if (!v) {
-                ConfirmationDialog.show(
+                AdaptiveModal.show(
                   modalLevel: ModalLevel.warning,
                   context: context,
                   title: Text(l10n.iTunes + '?'),
@@ -189,7 +188,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
                 trailing: ElevatedButton(
                   onPressed: value.text.isEmpty
                       ? null
-                      : () => ConfirmationDialog.show(
+                      : () => AdaptiveModal.show(
                           context: context,
                           title: Text(l10n.usePodcastIndex + '?'),
                           onConfirm: () async {
@@ -232,7 +231,7 @@ class _ControlCollectionTile extends ConsumerWidget {
               semanticLabel: context.l10n.exportPodcastsToOpmlFile,
             ),
             tooltip: context.l10n.exportPodcastsToOpmlFile,
-            onPressed: () => ConfirmationDialog.show(
+            onPressed: () => AdaptiveModal.show(
               context: context,
               initialFuture: () =>
                   di<CustomContentService>().exportPodcastsToOpmlFile(),
@@ -246,7 +245,7 @@ class _ControlCollectionTile extends ConsumerWidget {
               semanticLabel: context.l10n.importPodcastsFromOpmlFile,
             ),
             tooltip: context.l10n.importPodcastsFromOpmlFile,
-            onPressed: () => ConfirmationDialog.show(
+            onPressed: () => AdaptiveModal.show(
               context: context,
               initialFuture: () =>
                   di<CustomContentService>().importPodcastsFromOpmlFile(),
@@ -257,7 +256,7 @@ class _ControlCollectionTile extends ConsumerWidget {
           IconButton(
             icon: Icon(Iconz.remove),
             tooltip: context.l10n.podcasts,
-            onPressed: () => ConfirmationDialog.show(
+            onPressed: () => AdaptiveModal.show(
               modalLevel: ModalLevel.error,
               headerIconData: Iconz.remove,
               context: context,
@@ -293,7 +292,7 @@ class _DownloadsTile extends ConsumerWidget {
       trailing: ElevatedButton(
         onPressed: () {
           context.dialog(
-            (context) => ConfirmationDialog(
+            (context) => AdaptiveModal(
               content: SizedBox(
                 width: 300,
                 child: Text(

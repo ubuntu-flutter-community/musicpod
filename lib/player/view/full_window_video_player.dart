@@ -201,13 +201,16 @@ class SimpleFullHeightVideoPlayer extends StatelessWidget {
   final Widget Function(VideoState)? controls;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: context.isPortrait && isMobile
-        ? const EdgeInsets.only(bottom: 40)
-        : EdgeInsets.zero,
-    child: Video(
-      controller: di<PlayerService>().controller,
-      controls: controls,
+  Widget build(BuildContext context) => ColoredBox(
+    color: Colors.black,
+    child: Padding(
+      padding: context.isPortrait && isMobile
+          ? const EdgeInsets.only(bottom: 40)
+          : EdgeInsets.zero,
+      child: Video(
+        controller: di<PlayerService>().controller,
+        controls: controls,
+      ),
     ),
   );
 }

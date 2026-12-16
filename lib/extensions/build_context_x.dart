@@ -1,19 +1,21 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:yaru/yaru.dart';
 
+import '../common/theme/app_dimens.dart';
 import '../common/view/ui_constants.dart';
 import '../l10n/app_localizations.dart';
 import 'navigator_state_x.dart';
+import 'theme_data_x.dart';
 
 extension BuildContextX on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 
   ThemeData get theme => Theme.of(this);
+  bool get isYaruTheme => theme.isYaru;
   ColorScheme get colorScheme => theme.colorScheme;
   TextTheme get textTheme => theme.textTheme;
-  double get buttonRadius => kYaruButtonRadius;
+  double get buttonRadius => A.buttonRadius;
   double get buttonHeight => theme.buttonTheme.height;
 
   Size get mediaQuerySize => MediaQuery.sizeOf(this);

@@ -195,14 +195,14 @@ void main() {
         );
         addTearDown(container.dispose);
 
-        expect(container.exists(likedAudiosManagerProvider), isFalse);
+        expect(container.read(likedAudiosManagerProvider.exists), isFalse);
 
         await container.read(likedAudioPathsManagerProvider.future);
         await container
             .read(likedAudioPathsManagerProvider.notifier)
             .addLikedAudios([song1]);
 
-        expect(container.exists(likedAudiosManagerProvider), isFalse);
+        expect(container.read(likedAudiosManagerProvider.exists), isFalse);
       },
     );
 
@@ -220,7 +220,7 @@ void main() {
         await container.read(likedAudioPathsManagerProvider.future);
         await container.read(likedAudiosManagerProvider.future);
 
-        expect(container.exists(likedAudiosManagerProvider), isTrue);
+        expect(container.read(likedAudiosManagerProvider.exists), isTrue);
 
         // 1. Add via audiosManager updates both
         await container

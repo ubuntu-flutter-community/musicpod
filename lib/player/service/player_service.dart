@@ -8,11 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:media_kit/media_kit.dart' hide PlayerState;
 import 'package:media_kit_video/media_kit_video.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/logging.dart';
+import '../../extensions/color_x.dart';
 import '../../expose/service/expose_service.dart';
 import '../../extensions/media_file_x.dart';
 import '../../extensions/string_x.dart';

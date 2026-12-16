@@ -41,7 +41,7 @@ final class BufferManagerProvider
   }
 }
 
-String _$bufferManagerHash() => r'b27aa24efc2b91c994e0dfae9659ade2675af662';
+String _$bufferManagerHash() => r'c4a0ea8f244dc5880d4405d9896ba1317bd5fe58';
 
 abstract class _$BufferManager extends $Notifier<Duration?> {
   Duration? build();

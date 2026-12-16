@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
+import 'package:yaru/yaru.dart'
+    hide YaruColorExtension, YaruColorSchemeExtension;
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
 import 'four_images_grid.dart';
 import 'theme.dart';
 

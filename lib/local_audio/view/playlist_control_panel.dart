@@ -6,7 +6,7 @@ import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/avatar_play_button.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -74,7 +74,7 @@ class PlaylistControlPanel extends ConsumerWidget {
           ),
           IconButton(
             icon: Icon(Iconz.remove),
-            onPressed: () => ConfirmationDialog.show(
+            onPressed: () => AdaptiveModal.show(
               title: Text(l10n.deletePlaylist),
               modalLevel: ModalLevel.error,
               headerIconData: Iconz.remove,

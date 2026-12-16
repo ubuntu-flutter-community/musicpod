@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../app/routing_manager.dart';
-import '../../extensions/platform_x.dart';
-import '../../settings/data/shared_preferences_keys.dart';
+import '../../extensions/build_context_x.dart';
 import '../../settings/manager/settings_manager.dart';
 import 'icons.dart';
 
@@ -18,10 +17,7 @@ class NavBackButton extends ConsumerWidget {
       ref.read(routingManagerProvider.notifier).pop();
     }
 
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-
-    if (useYaruTheme) {
+    if (context.isYaruTheme) {
       return YaruBackButton(
         style: YaruBackButtonStyle.rounded,
         onPressed: onTap,

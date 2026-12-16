@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:url_launcher/url_launcher.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../app/app_config.dart';
 import '../../app/latest_release_manager.dart';
@@ -11,6 +10,8 @@ import '../../common/view/progress.dart';
 import '../../common/view/tapable_text.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 import 'about_page.dart';
 import 'licenses_dialog.dart';

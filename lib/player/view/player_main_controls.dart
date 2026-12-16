@@ -10,8 +10,6 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../radio/view/next_station_button.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
 import '../manager/current_audio_manager.dart';
 import '../manager/queue_manager.dart';
 import 'play_button.dart';
@@ -76,17 +74,10 @@ class PlayerMainControls extends ConsumerWidget {
           : null,
     );
 
-    final playButton = Consumer(
-      builder: (context, ref, _) {
-        final useYaruTheme =
-            ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ??
-            isLinux;
-        final radius = getBigAvatarButtonRadius(useYaruTheme);
-        return avatarPlayButton
-            ? SizedBox.square(dimension: 2 * radius, child: rawPlayButton)
-            : rawPlayButton;
-      },
-    );
+    final radius = getBigAvatarButtonRadius(context.isYaruTheme);
+    final playButton = avatarPlayButton
+        ? SizedBox.square(dimension: 2 * radius, child: rawPlayButton)
+        : rawPlayButton;
 
     final children = <Widget>[
       ?leading,
@@ -183,9 +174,7 @@ class PlayerCompactControls extends ConsumerWidget {
       active: active,
     );
 
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
-    final radius = getSmallAvatarButtonRadius(useYaruTheme);
+    final radius = getSmallAvatarButtonRadius(context.isYaruTheme);
     final playButtonWidget = CircleAvatar(
       radius: radius,
       backgroundColor:

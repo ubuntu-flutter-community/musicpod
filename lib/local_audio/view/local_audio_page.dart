@@ -1,20 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/default_page_body.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/search_button.dart';
-import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
+import '../../search/view/musicpod_search_bar.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 import '../../settings/view/settings_action.dart';
@@ -63,7 +57,7 @@ class LocalAudioPage extends StatelessWidget {
 
         ref.listen<AsyncValue<bool>>(tracksSyncedManagerProvider, (prev, next) {
           if (next.value == false && prev?.value != false) {
-            ConfirmationDialog.show(
+            AdaptiveModal.show(
               context: context,
               title: Text(context.l10n.localAudioWatchDialogTitle),
               content: Text(context.l10n.localAudioWatchDialogDescription),
@@ -79,30 +73,7 @@ class LocalAudioPage extends StatelessWidget {
         final progress = (audioAsync.progress as double?) ?? 0.0;
 
         return Scaffold(
-          appBar: HeaderBar(
-            titleSpacing: 0,
-            actions: [
-              Padding(
-                padding: appBarSingleActionSpacing,
-                child: SearchButton(
-                  active: false,
-                  onPressed: () {
-                    ref
-                        .read(routingManagerProvider.notifier)
-                        .push(pageId: PageIDs.searchPage);
-                    final searchManager = ref.read(
-                      searchManagerProvider.notifier,
-                    );
-                    searchManager
-                      ..setAudioType(AudioType.local)
-                      ..setSearchType(SearchType.localTitle)
-                      ..search();
-                  },
-                ),
-              ),
-            ],
-            title: Text(context.l10n.localAudio),
-          ),
+          appBar: const HeaderBar(titleSpacing: 0, title: MusicPodSearchBar()),
           body: isRunning
               ? Center(
                   child: Column(

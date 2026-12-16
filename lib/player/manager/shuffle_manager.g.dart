@@ -41,7 +41,7 @@ final class ShuffleManagerProvider
   }
 }
 
-String _$shuffleManagerHash() => r'a405defdf4a8831e1c94ae204f885b6c4e7830d0';
+String _$shuffleManagerHash() => r'e4df080066a03f98f6e7b35101a265ae059e8fcc';
 
 abstract class _$ShuffleManager extends $Notifier<bool> {
   bool build();

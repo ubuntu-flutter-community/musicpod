@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
 
-const kLargestSpace = 20.0;
+import '../theme/app_colors.dart';
+import '../theme/app_dimens.dart';
 
-const kMediumSpace = 10.0;
+const kLargestSpace = A.largeSpacing;
 
-const kMediumPlusSpace = 15.0;
+const kMediumSpace = A.mediumSpacing;
 
-const kSmallestSpace = 5.0;
+const kMediumPlusSpace = A.mediumPlusSpacing;
 
-const kTinyButtonSize = 30.0;
+const kSmallestSpace = A.smallestSpacing;
 
-const kTinyButtonIconSize = 13.0;
+const kTinyButtonSize = A.tinyButtonSize;
 
-const kDesktopSearchBarWidth = 335.0;
+const kTinyButtonIconSize = A.tinyButtonIconSize;
 
-const kMobileSearchBarWidth = 300.0;
+const kDesktopSearchBarWidth = A.desktopSearchBarWidth;
 
-const kFullWindowPlayerImageSize = 300.0;
+const kMobileSearchBarWidth = A.mobileSearchBarWidth;
 
-const kPlayerExplorerWidth = 500.0;
+const kFullWindowPlayerImageSize = A.fullWindowPlayerImageSize;
 
-const kMaxAudioPageHeaderHeight = 200.0;
+const kPlayerExplorerWidth = A.playerExplorerWidth;
+
+const kMaxAudioPageHeaderHeight = A.maxAudioPageHeaderHeight;
 
 const kSnackBarDuration = Duration(seconds: 10);
 
@@ -80,10 +83,10 @@ const kAudioHeaderDescriptionWidth = 400.0;
 
 const kShowLeadingThreshold = 500;
 
-const kMusicPodDefaultColor = Color(0xFFed3c63);
+const kMusicPodDefaultColor = AppColors.defaultAccent;
 
-const kMobileScaffoldBackgroundColor = Color.fromARGB(255, 14, 14, 14);
+const kMobileScaffoldBackgroundColor = AppColors.mobileScaffoldBackground;
 
-const kDialogWidthMedium = 480.0;
-const kDialogWidthSmall = 343.0;
-const kDialogWidthLarge = 900.0;
+const kDialogWidthMedium = A.dialogWidthMedium;
+const kDialogWidthSmall = A.dialogWidthSmall;
+const kDialogWidthLarge = A.dialogWidthLarge;

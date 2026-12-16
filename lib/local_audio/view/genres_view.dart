@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/yaru.dart';
+import 'package:yaru/yaru.dart'
+    hide YaruColorExtension, YaruColorSchemeExtension;
 
 import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
@@ -8,6 +9,7 @@ import '../../common/view/round_image_container.dart';
 import '../../common/view/sliver_fill_remaining_progress.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
+import '../../extensions/color_x.dart';
 import 'genre_page.dart';
 
 class GenresView extends ConsumerWidget {
@@ -39,7 +41,7 @@ class GenresView extends ConsumerWidget {
       itemBuilder: (context, index) {
         final text = genres!.elementAt(index);
         final color = getAlphabetColor(text).scale(saturation: -0.2);
-        final textColor = contrastColor(color);
+        final textColor = color.contrastColor;
         return YaruSelectableContainer(
           selected: false,
           onTap: () => ref

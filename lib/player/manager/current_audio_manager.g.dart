@@ -42,7 +42,7 @@ final class CurrentAudioManagerProvider
 }
 
 String _$currentAudioManagerHash() =>
-    r'172222ce316555a41ea422a1984f2590b774fed3';
+    r'4b7afe4be1110d856adea35fc348bb322ee2773e';
 
 abstract class _$CurrentAudioManager extends $Notifier<Audio?> {
   Audio? build();

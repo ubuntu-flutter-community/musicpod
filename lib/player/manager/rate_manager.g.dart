@@ -40,7 +40,7 @@ final class RateManagerProvider extends $NotifierProvider<RateManager, double> {
   }
 }
 
-String _$rateManagerHash() => r'a62ea5f52c627f116b0b9f471c1f564cf7304f67';
+String _$rateManagerHash() => r'de2aefb2af7fb48a0824f997f639cc595bb9916a';
 
 abstract class _$RateManager extends $Notifier<double> {
   double build();

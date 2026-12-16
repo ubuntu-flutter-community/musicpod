@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
+import '../../discover/view/radio_discover_stations_page.dart';
 import '../../extensions/build_context_x.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
+import '../data/radio_discover_filter.dart';
+import '../manager/radio_discover_manager.dart';
 
 class OpenRadioSearchButton extends ConsumerWidget {
-  const OpenRadioSearchButton({super.key, required this.searchType});
+  const OpenRadioSearchButton({
+    super.key,
+    this.mode = RadioDiscoverMode.country,
+  });
 
-  final SearchType searchType;
+  final RadioDiscoverMode mode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ElevatedButton(
     onPressed: () {
-      ref.read(searchManagerProvider.notifier)
-        ..setAudioType(AudioType.radio)
-        ..setSearchType(searchType)
-        ..search(clear: true);
+      ref.read(radioDiscoverFilterManagerProvider.notifier).setMode(mode);
       ref
           .read(routingManagerProvider.notifier)
-          .push(pageId: PageIDs.searchPage);
+          .push(
+            pageId: 'radio-discover',
+            builder: (_) => const RadioDiscoverStationsPage(),
+          );
     },
     child: Text(context.l10n.discover),
   );

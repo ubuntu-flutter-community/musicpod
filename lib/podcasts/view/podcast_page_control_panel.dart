@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -46,7 +46,7 @@ class PodcastPageControlPanel extends ConsumerWidget {
       return;
     }
 
-    ConfirmationDialog.show(
+    AdaptiveModal.show(
       dialogWidth: DialogWidth.medium,
       modalLevel: ModalLevel.success,
       headerIconData: Iconz.playFilled,

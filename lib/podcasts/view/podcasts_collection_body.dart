@@ -5,9 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
-import '../../common/data/audio_type.dart';
+import '../../common/theme/app_dimens.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/clean_up_caches.dart';
-import '../../common/view/confirm.dart';
 import '../../common/view/default_page_body.dart';
 import '../../common/view/error_page.dart';
 import '../../common/view/no_search_result_page.dart';
@@ -15,7 +15,6 @@ import '../../common/view/progress.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../search/manager/search_manager.dart';
 import '../../settings/view/settings_action.dart';
 import '../data/podcast_update_capsule.dart';
 import '../manager/podcast_clean_manager.dart';
@@ -86,7 +85,7 @@ class _PodcastsCollectionBodyState
       controlPanelSuffix: const SettingsButton.icon(scrollIndex: 1),
       onStretchTrigger: () async {
         if (subsLength > 10) {
-          await ConfirmationDialog.show(
+          await AdaptiveModal.show(
             context: context,
             title: Text(context.l10n.checkForUpdates),
             confirmLabel: context.l10n.checkForUpdates,
@@ -129,17 +128,11 @@ class _PodcastsCollectionBodyState
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(context.l10n.noPodcastSubsFound),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: A.mediumSpacing),
                   ElevatedButton(
-                    onPressed: () {
-                      ref
-                          .read(routingManagerProvider.notifier)
-                          .push(pageId: PageIDs.searchPage);
-                      ref.read(searchManagerProvider.notifier)
-                        ..setAudioType(AudioType.podcast)
-                        ..setSearchQuery(null)
-                        ..search();
-                    },
+                    onPressed: () => ref
+                        .read(routingManagerProvider.notifier)
+                        .push(pageId: PageIDs.discover),
                     child: Text(context.l10n.discover),
                   ),
                 ],

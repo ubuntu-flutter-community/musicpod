@@ -2,15 +2,14 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_header_html_description.dart';
+import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../l10n/app_localizations.dart';
-import '../../search/manager/search_manager.dart';
+import '../../search/manager/search_trigger_manager.dart';
 import '../manager/podcast_genre_manager.dart';
 import '../manager/podcast_load_genres_manager.dart';
 import '../manager/podcast_short_info_manager.dart';
@@ -50,20 +49,12 @@ class PodcastPageHeader extends ConsumerWidget {
             ),
       title: title ?? shortInfo?.name.unEscapeHtml ?? '',
       onLabelTab: (text) => _onGenreTap(l10n: l10n, text: text, ref: ref),
-      onSubTitleTab: (text) => _onArtistTap(l10n: l10n, text: text, ref: ref),
+      onSubTitleTab: (text) => _onArtistTap(text: text, ref: ref),
     );
   }
 
-  void _onArtistTap({
-    required AppLocalizations l10n,
-    required String text,
-    required WidgetRef ref,
-  }) {
-    ref.read(routingManagerProvider.notifier).push(pageId: PageIDs.searchPage);
-    ref.read(searchManagerProvider.notifier)
-      ..setAudioType(AudioType.podcast)
-      ..setSearchQuery(text)
-      ..search();
+  void _onArtistTap({required String text, required WidgetRef ref}) {
+    ref.read(searchTriggerManagerProvider.notifier).open(initialQuery: text);
   }
 
   Future<void> _onGenreTap({
@@ -81,18 +72,14 @@ class PodcastPageHeader extends ConsumerWidget {
     );
 
     if (genreOrNull != null) {
-      ref.read(searchManagerProvider.notifier)
-        ..setAudioType(AudioType.podcast)
-        ..setPodcastGenre(genreOrNull)
-        ..search();
+      await ref
+          .read(routingManagerProvider.notifier)
+          .push(
+            pageId: 'podcast-charts:${genreOrNull.id}',
+            builder: (_) => PodcastGenreChartsPage(genre: genreOrNull),
+          );
     } else {
-      _onArtistTap(l10n: l10n, text: text, ref: ref);
+      _onArtistTap(text: text, ref: ref);
     }
-
-    await Future.delayed(const Duration(milliseconds: 100));
-
-    await ref
-        .read(routingManagerProvider.notifier)
-        .push(pageId: PageIDs.searchPage);
   }
 }

@@ -3,28 +3,24 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i6;
+
+import 'dart:async' as _i5;
 
 import 'package:flutter/material.dart' as _i3;
 import 'package:go_router/go_router.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i14;
-import 'package:musicpod/app/routing_manager.dart' as _i13;
-import 'package:musicpod/common/data/audio.dart' as _i10;
-import 'package:musicpod/common/data/audio_type.dart' as _i18;
-import 'package:musicpod/common/view/audio_filter.dart' as _i11;
-import 'package:musicpod/common/view/languages.dart' as _i9;
-import 'package:musicpod/podcasts/data/podcast_genre.dart' as _i8;
-import 'package:musicpod/podcasts/data/podcast_short_info.dart' as _i12;
-import 'package:musicpod/podcasts/service/podcast_service.dart' as _i5;
-import 'package:musicpod/search/data/search_state.dart' as _i4;
-import 'package:musicpod/search/data/search_type.dart' as _i19;
-import 'package:musicpod/search/manager/search_manager.dart' as _i17;
-import 'package:musicpod/settings/service/settings_service.dart' as _i21;
-import 'package:podcast_search/podcast_search.dart' as _i7;
-import 'package:radio_browser_api/radio_browser_api.dart' as _i20;
-import 'package:riverpod_annotation/riverpod_annotation.dart' as _i15;
-import 'package:state_notifier/state_notifier.dart' as _i16;
+import 'package:mockito/src/dummies.dart' as _i13;
+import 'package:musicpod/app/routing_manager.dart' as _i12;
+import 'package:musicpod/common/data/audio.dart' as _i9;
+import 'package:musicpod/common/view/audio_filter.dart' as _i10;
+import 'package:musicpod/common/view/languages.dart' as _i8;
+import 'package:musicpod/podcasts/data/podcast_genre.dart' as _i7;
+import 'package:musicpod/podcasts/data/podcast_short_info.dart' as _i11;
+import 'package:musicpod/podcasts/service/podcast_service.dart' as _i4;
+import 'package:musicpod/settings/service/settings_service.dart' as _i16;
+import 'package:podcast_search/podcast_search.dart' as _i6;
+import 'package:riverpod/src/framework.dart' as _i15;
+import 'package:riverpod_annotation/riverpod_annotation.dart' as _i14;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -53,15 +49,10 @@ class _FakeGlobalKey_1<T extends _i3.State<_i3.StatefulWidget>>
     : super(parent, parentInvocation);
 }
 
-class _FakeSearchState_2 extends _i1.SmartFake implements _i4.SearchState {
-  _FakeSearchState_2(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
 /// A class which mocks [PodcastService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
+class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
   MockPodcastService() {
     _i1.throwOnMissingStub(this);
   }
@@ -75,12 +66,12 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
           as Set<String>);
 
   @override
-  _i6.Future<Set<String>> get ascendingPodcasts =>
+  _i5.Future<Set<String>> get ascendingPodcasts =>
       (super.noSuchMethod(
             Invocation.getter(#ascendingPodcasts),
-            returnValue: _i6.Future<Set<String>>.value(<String>{}),
+            returnValue: _i5.Future<Set<String>>.value(<String>{}),
           )
-          as _i6.Future<Set<String>>);
+          as _i5.Future<Set<String>>);
 
   @override
   set feedsWithDownloads(Set<String>? value) => super.noSuchMethod(
@@ -89,30 +80,30 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
   );
 
   @override
-  void initSearchProvider(_i7.SearchProvider? searchProvider) =>
+  void initSearchProvider(_i6.SearchProvider? searchProvider) =>
       super.noSuchMethod(
         Invocation.method(#initSearchProvider, [searchProvider]),
         returnValueForMissingStub: null,
       );
 
   @override
-  _i6.Future<List<_i8.PodcastGenre>> loadGenres({bool? force = false}) =>
+  _i5.Future<List<_i7.PodcastGenre>> loadGenres({bool? force = false}) =>
       (super.noSuchMethod(
             Invocation.method(#loadGenres, [], {#force: force}),
-            returnValue: _i6.Future<List<_i8.PodcastGenre>>.value(
-              <_i8.PodcastGenre>[],
+            returnValue: _i5.Future<List<_i7.PodcastGenre>>.value(
+              <_i7.PodcastGenre>[],
             ),
           )
-          as _i6.Future<List<_i8.PodcastGenre>>);
+          as _i5.Future<List<_i7.PodcastGenre>>);
 
   @override
-  _i6.Future<_i7.SearchResult?> search({
+  _i5.Future<_i6.SearchResult?> search({
     String? searchQuery,
-    _i8.PodcastGenre? podcastGenre = _i8.PodcastGenre.all,
-    _i7.Country? country,
-    _i9.SimpleLanguage? language,
+    _i7.PodcastGenre? podcastGenre = _i7.PodcastGenre.all,
+    _i6.Country? country,
+    _i8.SimpleLanguage? language,
     int? limit = 10,
-    _i7.Attribute? attribute = _i7.Attribute.none,
+    _i6.Attribute? attribute = _i6.Attribute.none,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#search, [], {
@@ -123,12 +114,12 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #limit: limit,
               #attribute: attribute,
             }),
-            returnValue: _i6.Future<_i7.SearchResult?>.value(),
+            returnValue: _i5.Future<_i6.SearchResult?>.value(),
           )
-          as _i6.Future<_i7.SearchResult?>);
+          as _i5.Future<_i6.SearchResult?>);
 
   @override
-  _i6.Future<Map<String, Set<_i10.Audio>>> checkForUpdates({
+  _i5.Future<Map<String, Set<_i9.Audio>>> checkForUpdates({
     required Iterable<String>? feedUrls,
     void Function(double)? updateProgress,
   }) =>
@@ -137,17 +128,17 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #feedUrls: feedUrls,
               #updateProgress: updateProgress,
             }),
-            returnValue: _i6.Future<Map<String, Set<_i10.Audio>>>.value(
-              <String, Set<_i10.Audio>>{},
+            returnValue: _i5.Future<Map<String, Set<_i9.Audio>>>.value(
+              <String, Set<_i9.Audio>>{},
             ),
           )
-          as _i6.Future<Map<String, Set<_i10.Audio>>>);
+          as _i5.Future<Map<String, Set<_i9.Audio>>>);
 
   @override
-  _i6.Future<List<_i10.Audio>> findEpisodes({
+  _i5.Future<List<_i9.Audio>> findEpisodes({
     required String? feedUrl,
     required bool? tryFromDbOnly,
-    _i11.AudioSortOrder? order,
+    _i10.AudioSortOrder? order,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#findEpisodes, [], {
@@ -155,21 +146,21 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #tryFromDbOnly: tryFromDbOnly,
               #order: order,
             }),
-            returnValue: _i6.Future<List<_i10.Audio>>.value(<_i10.Audio>[]),
+            returnValue: _i5.Future<List<_i9.Audio>>.value(<_i9.Audio>[]),
           )
-          as _i6.Future<List<_i10.Audio>>);
+          as _i5.Future<List<_i9.Audio>>);
 
   @override
-  _i6.Future<void> loadDownloads() =>
+  _i5.Future<void> loadDownloads() =>
       (super.noSuchMethod(
             Invocation.method(#loadDownloads, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> addDownload({
+  _i5.Future<void> addDownload({
     required String? url,
     required String? path,
     required String? feedUrl,
@@ -180,13 +171,13 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #path: path,
               #feedUrl: feedUrl,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> removeDownload({
+  _i5.Future<void> removeDownload({
     required String? url,
     required String? feedUrl,
   }) =>
@@ -195,92 +186,92 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #url: url,
               #feedUrl: feedUrl,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> removeAllDownloads() =>
+  _i5.Future<void> removeAllDownloads() =>
       (super.noSuchMethod(
             Invocation.method(#removeAllDownloads, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<bool> isPodcastSubscribed(String? pageId) =>
+  _i5.Future<bool> isPodcastSubscribed(String? pageId) =>
       (super.noSuchMethod(
             Invocation.method(#isPodcastSubscribed, [pageId]),
-            returnValue: _i6.Future<bool>.value(false),
+            returnValue: _i5.Future<bool>.value(false),
           )
-          as _i6.Future<bool>);
+          as _i5.Future<bool>);
 
   @override
-  _i6.Future<Set<String>> getSubscribedPodcasts() =>
+  _i5.Future<Set<String>> getSubscribedPodcasts() =>
       (super.noSuchMethod(
             Invocation.method(#getSubscribedPodcasts, []),
-            returnValue: _i6.Future<Set<String>>.value(<String>{}),
+            returnValue: _i5.Future<Set<String>>.value(<String>{}),
           )
-          as _i6.Future<Set<String>>);
+          as _i5.Future<Set<String>>);
 
   @override
-  _i6.Future<_i12.PodcastShortInfo?> getPodcastShortInfo(String? feedUrl) =>
+  _i5.Future<_i11.PodcastShortInfo?> getPodcastShortInfo(String? feedUrl) =>
       (super.noSuchMethod(
             Invocation.method(#getPodcastShortInfo, [feedUrl]),
-            returnValue: _i6.Future<_i12.PodcastShortInfo?>.value(),
+            returnValue: _i5.Future<_i11.PodcastShortInfo?>.value(),
           )
-          as _i6.Future<_i12.PodcastShortInfo?>);
+          as _i5.Future<_i11.PodcastShortInfo?>);
 
   @override
-  _i6.Future<void> togglePodcastSubscription({required String? feedUrl}) =>
+  _i5.Future<void> togglePodcastSubscription({required String? feedUrl}) =>
       (super.noSuchMethod(
             Invocation.method(#togglePodcastSubscription, [], {
               #feedUrl: feedUrl,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> addPodcasts(
+  _i5.Future<void> addPodcasts(
     List<({String artist, String feedUrl, String? imageUrl, String name})>?
     podcasts,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#addPodcasts, [podcasts]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> reorderPodcast({
+  _i5.Future<void> reorderPodcast({
     required String? feedUrl,
-    required _i11.AudioSortOrder? order,
+    required _i10.AudioSortOrder? order,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#reorderPodcast, [], {
               #feedUrl: feedUrl,
               #order: order,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<Set<String>> getPodcastUpdates() =>
+  _i5.Future<Set<String>> getPodcastUpdates() =>
       (super.noSuchMethod(
             Invocation.method(#getPodcastUpdates, []),
-            returnValue: _i6.Future<Set<String>>.value(<String>{}),
+            returnValue: _i5.Future<Set<String>>.value(<String>{}),
           )
-          as _i6.Future<Set<String>>);
+          as _i5.Future<Set<String>>);
 
   @override
-  _i6.Future<void> removePodcastUpdates({
+  _i5.Future<void> removePodcastUpdates({
     required Iterable<String>? feedUrls,
     required void Function(double)? updateProgress,
   }) =>
@@ -289,39 +280,39 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #feedUrls: feedUrls,
               #updateProgress: updateProgress,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> updateAudioDuration(_i10.Audio? audio) =>
+  _i5.Future<void> updateAudioDuration(_i9.Audio? audio) =>
       (super.noSuchMethod(
             Invocation.method(#updateAudioDuration, [audio]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<void> wipeAndBuildPodcastLibrary() =>
+  _i5.Future<void> wipeAndBuildPodcastLibrary() =>
       (super.noSuchMethod(
             Invocation.method(#wipeAndBuildPodcastLibrary, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<String?> findPodcastGenre(String? feedUrl) =>
+  _i5.Future<String?> findPodcastGenre(String? feedUrl) =>
       (super.noSuchMethod(
             Invocation.method(#findPodcastGenre, [feedUrl]),
-            returnValue: _i6.Future<String?>.value(),
+            returnValue: _i5.Future<String?>.value(),
           )
-          as _i6.Future<String?>);
+          as _i5.Future<String?>);
 
   @override
-  _i6.Future<void> addPodcastGenre({
+  _i5.Future<void> addPodcastGenre({
     required String? feedUrl,
     required String? genreName,
   }) =>
@@ -330,33 +321,33 @@ class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
               #feedUrl: feedUrl,
               #genreName: genreName,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<Set<String>?> deleteUnsubscribedPodcastData() =>
+  _i5.Future<Set<String>?> deleteUnsubscribedPodcastData() =>
       (super.noSuchMethod(
             Invocation.method(#deleteUnsubscribedPodcastData, []),
-            returnValue: _i6.Future<Set<String>?>.value(),
+            returnValue: _i5.Future<Set<String>?>.value(),
           )
-          as _i6.Future<Set<String>?>);
+          as _i5.Future<Set<String>?>);
 
   @override
-  _i6.Future<void> reclaimDiskSpace() =>
+  _i5.Future<void> reclaimDiskSpace() =>
       (super.noSuchMethod(
             Invocation.method(#reclaimDiskSpace, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 }
 
 /// A class which mocks [RoutingManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
+class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
   MockRoutingManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -384,7 +375,7 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
   String get selectedPageId =>
       (super.noSuchMethod(
             Invocation.getter(#selectedPageId),
-            returnValue: _i14.dummyValue<String>(
+            returnValue: _i13.dummyValue<String>(
               this,
               Invocation.getter(#selectedPageId),
             ),
@@ -397,21 +388,21 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
           as bool);
 
   @override
-  _i15.Ref get ref =>
+  _i14.Ref get ref =>
       (super.noSuchMethod(
             Invocation.getter(#ref),
-            returnValue: _i14.dummyValue<_i15.Ref>(
+            returnValue: _i13.dummyValue<_i14.Ref>(
               this,
               Invocation.getter(#ref),
             ),
           )
-          as _i15.Ref);
+          as _i14.Ref);
 
   @override
   String get state =>
       (super.noSuchMethod(
             Invocation.getter(#state),
-            returnValue: _i14.dummyValue<String>(
+            returnValue: _i13.dummyValue<String>(
               this,
               Invocation.getter(#state),
             ),
@@ -428,7 +419,7 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
   String build() =>
       (super.noSuchMethod(
             Invocation.method(#build, []),
-            returnValue: _i14.dummyValue<String>(
+            returnValue: _i13.dummyValue<String>(
               this,
               Invocation.method(#build, []),
             ),
@@ -436,13 +427,13 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
           as String);
 
   @override
-  _i6.Future<void> setSelectedPageId(String? pageId) =>
+  _i5.Future<void> setSelectedPageId(String? pageId) =>
       (super.noSuchMethod(
             Invocation.method(#setSelectedPageId, [pageId]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
   void didPush(_i3.Route<dynamic>? route, _i3.Route<dynamic>? previousRoute) =>
@@ -504,7 +495,7 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
   );
 
   @override
-  _i6.Future<void> push({
+  _i5.Future<void> push({
     required String? pageId,
     _i3.Widget Function(_i3.BuildContext)? builder,
     bool? maintainState = false,
@@ -517,10 +508,10 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
               #maintainState: maintainState,
               #replace: replace,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
   void pop() => super.noSuchMethod(
@@ -529,7 +520,7 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
   );
 
   @override
-  _i16.RemoveListener listenSelf(
+  _i15.RemoveListener listenSelf(
     void Function(String?, String)? listener, {
     void Function(Object, StackTrace)? onError,
   }) =>
@@ -537,7 +528,7 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
             Invocation.method(#listenSelf, [listener], {#onError: onError}),
             returnValue: () {},
           )
-          as _i16.RemoveListener);
+          as _i15.RemoveListener);
 
   @override
   bool updateShouldNotify(String? previous, String? next) =>
@@ -548,186 +539,21 @@ class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
           as bool);
 }
 
-/// A class which mocks [SearchManager].
-///
-/// See the documentation for Mockito's code generation for more information.
-class MockSearchManager extends _i1.Mock implements _i17.SearchManager {
-  MockSearchManager() {
-    _i1.throwOnMissingStub(this);
-  }
-
-  @override
-  _i18.AudioType get audioType =>
-      (super.noSuchMethod(
-            Invocation.getter(#audioType),
-            returnValue: _i18.AudioType.local,
-          )
-          as _i18.AudioType);
-
-  @override
-  _i15.Ref get ref =>
-      (super.noSuchMethod(
-            Invocation.getter(#ref),
-            returnValue: _i14.dummyValue<_i15.Ref>(
-              this,
-              Invocation.getter(#ref),
-            ),
-          )
-          as _i15.Ref);
-
-  @override
-  _i4.SearchState get state =>
-      (super.noSuchMethod(
-            Invocation.getter(#state),
-            returnValue: _FakeSearchState_2(this, Invocation.getter(#state)),
-          )
-          as _i4.SearchState);
-
-  @override
-  set state(_i4.SearchState? newState) => super.noSuchMethod(
-    Invocation.setter(#state, newState),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  _i4.SearchState build() =>
-      (super.noSuchMethod(
-            Invocation.method(#build, []),
-            returnValue: _FakeSearchState_2(
-              this,
-              Invocation.method(#build, []),
-            ),
-          )
-          as _i4.SearchState);
-
-  @override
-  void setAudioType(_i18.AudioType? value) => super.noSuchMethod(
-    Invocation.method(#setAudioType, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setSearchType(_i19.SearchType? value) => super.noSuchMethod(
-    Invocation.method(#setSearchType, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setSearchQuery(String? value) => super.noSuchMethod(
-    Invocation.method(#setSearchQuery, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setCountry(_i7.Country? value) => super.noSuchMethod(
-    Invocation.method(#setCountry, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setLanguage(_i9.SimpleLanguage? value) => super.noSuchMethod(
-    Invocation.method(#setLanguage, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setTag(_i20.Tag? value) => super.noSuchMethod(
-    Invocation.method(#setTag, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setPodcastGenre(_i8.PodcastGenre? value) => super.noSuchMethod(
-    Invocation.method(#setPodcastGenre, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void setPodcastSearchAttribute(_i7.Attribute? value) => super.noSuchMethod(
-    Invocation.method(#setPodcastSearchAttribute, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void incrementPodcastLimit(int? value) => super.noSuchMethod(
-    Invocation.method(#incrementPodcastLimit, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void incrementRadioLimit(int? value) => super.noSuchMethod(
-    Invocation.method(#incrementRadioLimit, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void incrementLimit(int? value) => super.noSuchMethod(
-    Invocation.method(#incrementLimit, [value]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void search({bool? clear = false, bool? manualFilter = false}) =>
-      super.noSuchMethod(
-        Invocation.method(#search, [], {
-          #clear: clear,
-          #manualFilter: manualFilter,
-        }),
-        returnValueForMissingStub: null,
-      );
-
-  @override
-  _i6.Future<void> refresh() =>
-      (super.noSuchMethod(
-            Invocation.method(#refresh, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
-
-  @override
-  _i6.Future<List<_i10.Audio>?> radioNameSearch(String? searchQuery) =>
-      (super.noSuchMethod(
-            Invocation.method(#radioNameSearch, [searchQuery]),
-            returnValue: _i6.Future<List<_i10.Audio>?>.value(),
-          )
-          as _i6.Future<List<_i10.Audio>?>);
-
-  @override
-  _i16.RemoveListener listenSelf(
-    void Function(_i4.SearchState?, _i4.SearchState)? listener, {
-    void Function(Object, StackTrace)? onError,
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#listenSelf, [listener], {#onError: onError}),
-            returnValue: () {},
-          )
-          as _i16.RemoveListener);
-
-  @override
-  bool updateShouldNotify(_i4.SearchState? previous, _i4.SearchState? next) =>
-      (super.noSuchMethod(
-            Invocation.method(#updateShouldNotify, [previous, next]),
-            returnValue: false,
-          )
-          as bool);
-}
-
 /// A class which mocks [SettingsService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSettingsService extends _i1.Mock implements _i21.SettingsService {
+class MockSettingsService extends _i1.Mock implements _i16.SettingsService {
   MockSettingsService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i6.Future<String?> get downloadsDirOrDefault =>
+  _i5.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
-            returnValue: _i6.Future<String?>.value(),
+            returnValue: _i5.Future<String?>.value(),
           )
-          as _i6.Future<String?>);
+          as _i5.Future<String?>);
 
   @override
   String? getString(String? key) =>
@@ -751,7 +577,7 @@ class MockSettingsService extends _i1.Mock implements _i21.SettingsService {
           as List<String>?);
 
   @override
-  _i6.Future<bool> setValue(
+  _i5.Future<bool> setValue(
     String? key,
     dynamic value, {
     bool? throwOnError = true,
@@ -762,16 +588,16 @@ class MockSettingsService extends _i1.Mock implements _i21.SettingsService {
               [key, value],
               {#throwOnError: throwOnError},
             ),
-            returnValue: _i6.Future<bool>.value(false),
+            returnValue: _i5.Future<bool>.value(false),
           )
-          as _i6.Future<bool>);
+          as _i5.Future<bool>);
 
   @override
-  _i6.Future<void> wipeAllSettings() =>
+  _i5.Future<void> wipeAllSettings() =>
       (super.noSuchMethod(
             Invocation.method(#wipeAllSettings, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 }

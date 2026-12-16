@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../extensions/build_context_x.dart';
-import '../../extensions/platform_x.dart';
 import '../../extensions/string_x.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
 import 'icons.dart';
 import 'languages.dart';
 import 'theme.dart';
 
-class LanguageAutoComplete extends ConsumerWidget {
+class LanguageAutoComplete extends StatelessWidget {
   const LanguageAutoComplete({
     super.key,
     this.onSelected,
@@ -49,10 +45,9 @@ class LanguageAutoComplete extends ConsumerWidget {
   final bool autofocus;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = context.theme;
-    final useYaruTheme =
-        ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ?? isLinux;
+    final useYaruTheme = context.isYaruTheme;
 
     return SizedBox(
       height: height ?? getInputHeight(),

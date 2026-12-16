@@ -1,67 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gtk/gtk.dart';
+import 'package:system_theme/system_theme.dart';
+import 'package:yaru/yaru.dart';
 
 import '../../common/logging.dart';
-import '../../common/view/error_page.dart';
+import '../../common/view/theme.dart';
 import '../../dependencies.dart';
 import '../../extensions/platform_x.dart';
+import '../../player/manager/player_color_manager.dart';
 import '../../player/service/player_service.dart';
-import 'app.dart';
-import 'splash_screen.dart';
+import '../../settings/data/shared_preferences_keys.dart';
+import '../../settings/manager/settings_manager.dart';
+import '../app_init_manager.dart';
+import 'musicpod_material_app.dart';
 
 final ValueNotifier<UniqueKey> appRestartNotifier = ValueNotifier(UniqueKey());
 
-class MusicPod extends StatefulWidget {
+class MusicPod extends ConsumerWidget {
   const MusicPod({super.key});
 
   @override
-  State<MusicPod> createState() => _MusicPodState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isInitialized = ref.watch(
+      appInitManagerProvider.select((s) => s.hasValue),
+    );
+    final playerColor = isInitialized
+        ? ref.watch(playerColorManagerProvider)
+        : null;
+    final useCustomThemeColor = isInitialized
+        ? (ref.watch(settingsBoolManagerProvider(SPKeys.useCustomThemeColor)) ??
+              false)
+        : false;
+    final customThemeColor = isInitialized
+        ? ref.watch(settingsIntManagerProvider(SPKeys.customThemeColor))
+        : null;
+    final usePlayerColor = isInitialized
+        ? (ref.watch(settingsBoolManagerProvider(SPKeys.usePlayerColor)) ??
+              true)
+        : true;
 
-class _MusicPodState extends State<MusicPod> {
-  late Future<void> _allReady;
+    final Color? accentOverride = playerColor != null && usePlayerColor
+        ? playerColor
+        : customThemeColor != null && useCustomThemeColor
+        ? Color(customThemeColor)
+        : null;
 
-  @override
-  void initState() {
-    super.initState();
-    _allReady = configureDependencies();
-  }
+    final app = ValueListenableBuilder<UniqueKey>(
+      valueListenable: appRestartNotifier,
+      builder: (context, restartKey, _) {
+        if (isLinux) {
+          return YaruTheme(
+            builder: (context, yaru, _) {
+              final yaruLightFlavor = accentOverride == null
+                  ? yaru.theme
+                  : createYaruLightTheme(primaryColor: accentOverride);
+              final yaruDarkFlavor = accentOverride == null
+                  ? yaru.darkTheme
+                  : createYaruDarkTheme(primaryColor: accentOverride);
 
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: appRestartNotifier,
-    builder: (context, value, child) {
-      return FutureBuilder(
-        future: _allReady,
-        builder: (context, snapshot) => snapshot.hasError
-            ? SplashScreen(
-                body: ErrorBody(
-                  error: snapshot.error,
-                  stackTrace: snapshot.stackTrace,
-                  addQuitButton: true,
-                ),
-              )
-            : (snapshot.hasData ||
-                  snapshot.connectionState == ConnectionState.done)
-            ? ProviderScope(
-                observers: const [_MusicPodRiverpodObserver()],
-                child: isLinux
-                    ? GtkApplication(
-                        onCommandLine: (args) =>
-                            di<PlayerService>().playPath(args.firstOrNull),
-                        child: const YaruMusicPodApp(),
-                      )
-                    : const MaterialMusicPodApp(),
-              )
-            : const SplashScreen(),
+              return MusicPodMaterialApp(
+                key: restartKey,
+                highContrastTheme: yaruHighContrastLight,
+                highContrastDarkTheme: yaruHighContrastDark,
+                accent: accentOverride,
+                yaruLightTheme: yaruLightWithTweaks(yaruLightFlavor),
+                yaruDarkTheme: yaruDarkWithTweaks(yaruDarkFlavor),
+              );
+            },
+          );
+        }
+
+        return SystemThemeBuilder(
+          builder: (context, systemAccent) => MusicPodMaterialApp(
+            key: restartKey,
+            accent: accentOverride ?? systemAccent.accent,
+          ),
+        );
+      },
+    );
+
+    if (isLinux) {
+      return GtkApplication(
+        onCommandLine: (args) async {
+          try {
+            await ref.read(appInitManagerProvider.future);
+          } catch (_) {
+            return;
+          }
+          if (di.isRegistered<PlayerService>()) {
+            di<PlayerService>().playPath(args.firstOrNull);
+          }
+        },
+        child: app,
       );
-    },
-  );
+    }
+
+    return app;
+  }
 }
 
-final class _MusicPodRiverpodObserver extends ProviderObserver {
-  const _MusicPodRiverpodObserver();
+final class MusicPodRiverpodObserver extends ProviderObserver {
+  const MusicPodRiverpodObserver();
 
   @override
   void didAddProvider(ProviderObserverContext context, Object? value) {

@@ -8,7 +8,7 @@ import '../../dependencies.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/service/custom_content_service.dart';
@@ -53,7 +53,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
   Widget build(BuildContext context) {
     final routingManager = ref.read(routingManagerProvider.notifier);
     final l10n = context.l10n;
-    return ConfirmationDialog(
+    return AdaptiveModal(
       scrollable: true,
       content: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

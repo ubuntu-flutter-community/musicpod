@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/search_button.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
-import '../../extensions/platform_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
-import '../../search/data/search_type.dart';
-import '../../search/manager/search_manager.dart';
 import '../data/podcast_update_capsule.dart';
 import '../manager/episodes_manager.dart';
 import '../manager/podcast_clean_manager.dart';
@@ -24,7 +16,6 @@ import 'podcast_loading_page.dart';
 import 'podcast_page_control_panel.dart';
 import 'podcast_page_header.dart';
 import 'podcast_page_search_field.dart';
-import 'podcast_page_title.dart';
 import 'sliver_podcast_page_list.dart';
 
 class PodcastPage extends ConsumerStatefulWidget {
@@ -118,24 +109,7 @@ class _PodcastPage extends ConsumerWidget {
         false;
 
     return Scaffold(
-      appBar: HeaderBar(
-        title: isMobile ? null : PodcastPageTitle(feedUrl: feedUrl),
-        actions: [
-          Padding(
-            padding: appBarSingleActionSpacing,
-            child: SearchButton(
-              onPressed: () {
-                ref
-                    .read(routingManagerProvider.notifier)
-                    .push(pageId: PageIDs.searchPage);
-                ref.read(searchManagerProvider.notifier)
-                  ..setAudioType(AudioType.podcast)
-                  ..setSearchType(SearchType.podcastTitle);
-              },
-            ),
-          ),
-        ],
-      ),
+      appBar: const HeaderBar(),
       body: RefreshIndicator(
         onRefresh: isSubscribed
             ? () => ref

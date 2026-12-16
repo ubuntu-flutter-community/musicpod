@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
+
+import '../common/theme/app_theme.dart';
+import 'color_x.dart';
 
 extension ThemeDataX on ThemeData {
   bool get isLight => brightness == Brightness.light;
+  bool get isYaru => extension<AppThemeStyle>()?.isYaru ?? false;
   Color get contrastyPrimary =>
       colorScheme.primary.scale(lightness: isLight ? -0.3 : 0.3, saturation: 1);
 

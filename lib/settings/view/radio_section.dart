@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../dependencies.dart';
@@ -33,7 +33,7 @@ class RadioSection extends StatelessWidget {
                   Iconz.export,
                   semanticLabel: l10n.exportStarredStationsToOpmlFile,
                 ),
-                onPressed: () => ConfirmationDialog.show(
+                onPressed: () => AdaptiveModal.show(
                   context: context,
                   initialFuture: () => di<CustomContentService>()
                       .exportStarredStationsToOpmlFile(),
@@ -45,7 +45,7 @@ class RadioSection extends StatelessWidget {
                 builder: (context, ref, _) => IconButton(
                   tooltip: l10n.importStarredStationsFromOpmlFile,
                   icon: Icon(Iconz.import),
-                  onPressed: () => ConfirmationDialog.show(
+                  onPressed: () => AdaptiveModal.show(
                     context: context,
                     initialFuture: () => di<CustomContentService>()
                         .importStarredStationsFromOpmlFile()
@@ -67,7 +67,7 @@ class RadioSection extends StatelessWidget {
                     semanticLabel: l10n.removeAllStarredStations,
                   ),
                   tooltip: context.l10n.removeAllStarredStations,
-                  onPressed: () => ConfirmationDialog.show(
+                  onPressed: () => AdaptiveModal.show(
                     context: context,
                     modalLevel: ModalLevel.error,
                     headerIconData: Iconz.remove,

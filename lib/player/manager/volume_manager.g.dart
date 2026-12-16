@@ -41,7 +41,7 @@ final class VolumeManagerProvider
   }
 }
 
-String _$volumeManagerHash() => r'cca15b0eec347b658d9db6ad726da42a81fdb800';
+String _$volumeManagerHash() => r'558e0813bb37c97692eea25ed5f569024a6447a9';
 
 abstract class _$VolumeManager extends $Notifier<double?> {
   double? build();

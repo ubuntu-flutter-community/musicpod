@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/confirm.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/view/backup_dialog.dart';
@@ -45,7 +45,7 @@ class ResetSection extends ConsumerWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: theme.colorScheme.error,
             ),
-            onPressed: () => ConfirmationDialog.show(
+            onPressed: () => AdaptiveModal.show(
               context: context,
               modalLevel: ModalLevel.error,
               barrierDismissible: false,

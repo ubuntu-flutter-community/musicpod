@@ -2,20 +2,37 @@
 
 import 'package:chinese_font_library/chinese_font_library.dart';
 import 'package:flutter/material.dart';
-import 'package:phoenix_theme/phoenix_theme.dart' hide ColorX, ColorSchemeX;
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_dimens.dart';
+import '../theme/app_theme.dart';
 import 'icons.dart';
 import 'ui_constants.dart';
 
 ThemeData? yaruDarkWithTweaks(ThemeData? darkTheme) {
-  return darkTheme?.copyWith(
-    textTheme: createTextTheme(
-      darkTheme.colorScheme.onSurface,
-    ).useSystemChineseFont(Brightness.dark),
+  if (darkTheme == null) return null;
+  final mergedTextTheme = darkTheme.textTheme
+      .merge(createTextTheme(darkTheme.colorScheme.onSurface))
+      .useSystemChineseFont(Brightness.dark);
+  return darkTheme.copyWith(
+    extensions: [...darkTheme.extensions.values, const AppThemeStyle.yaru()],
+    textTheme: mergedTextTheme,
+    listTileTheme: ListTileThemeData(
+      iconColor: darkTheme.listTileTheme.iconColor,
+      textColor: darkTheme.listTileTheme.textColor,
+      selectedColor: darkTheme.listTileTheme.selectedColor,
+      selectedTileColor: darkTheme.listTileTheme.selectedTileColor,
+      tileColor: darkTheme.listTileTheme.tileColor,
+      shape: darkTheme.listTileTheme.shape,
+      contentPadding: darkTheme.listTileTheme.contentPadding,
+      minVerticalPadding: darkTheme.listTileTheme.minVerticalPadding,
+      visualDensity: darkTheme.listTileTheme.visualDensity,
+    ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (context) => Icon(Iconz.goBack),
     ),
@@ -36,10 +53,24 @@ ThemeData? yaruDarkWithTweaks(ThemeData? darkTheme) {
 const fallbackFonts = ['NotoColorEmoji'];
 
 ThemeData? yaruLightWithTweaks(ThemeData? theme) {
-  return theme?.copyWith(
-    textTheme: createTextTheme(
-      theme.colorScheme.onSurface,
-    ).useSystemChineseFont(Brightness.light),
+  if (theme == null) return null;
+  final mergedTextTheme = theme.textTheme
+      .merge(createTextTheme(theme.colorScheme.onSurface))
+      .useSystemChineseFont(Brightness.light);
+  return theme.copyWith(
+    extensions: [...theme.extensions.values, const AppThemeStyle.yaru()],
+    textTheme: mergedTextTheme,
+    listTileTheme: ListTileThemeData(
+      iconColor: theme.listTileTheme.iconColor,
+      textColor: theme.listTileTheme.textColor,
+      selectedColor: theme.listTileTheme.selectedColor,
+      selectedTileColor: theme.listTileTheme.selectedTileColor,
+      tileColor: theme.listTileTheme.tileColor,
+      shape: theme.listTileTheme.shape,
+      contentPadding: theme.listTileTheme.contentPadding,
+      minVerticalPadding: theme.listTileTheme.minVerticalPadding,
+      visualDensity: theme.listTileTheme.visualDensity,
+    ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (context) => Icon(Iconz.goBack),
     ),
@@ -139,7 +170,7 @@ TextTheme textThemeWithEmojis(ThemeData theme) => theme.textTheme.copyWith(
 IconButtonThemeData iconButtonTheme(ThemeData? data) {
   return IconButtonThemeData(
     style: data?.iconButtonTheme.style?.copyWith(
-      iconSize: const WidgetStatePropertyAll(kYaruIconSize),
+      iconSize: const WidgetStatePropertyAll(A.iconSize),
       iconColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.disabled)
             ? data.disabledColor
@@ -154,7 +185,7 @@ IconButtonThemeData iconButtonTheme(ThemeData? data) {
   );
 }
 
-const yaruFixDarkDividerColor = Color.fromARGB(19, 255, 255, 255);
+const yaruFixDarkDividerColor = AppColors.yaruFixDarkDivider;
 
 const alphabetColors = {
   'A': Colors.red,
@@ -194,7 +225,7 @@ double get searchBarWidth =>
     isMobile ? kMobileSearchBarWidth : kDesktopSearchBarWidth;
 
 double getSearchBarBorderRadius(bool useYaruTheme) =>
-    useYaruTheme ? kYaruButtonRadius : 100;
+    useYaruTheme ? A.buttonRadius : 100;
 
 InputDecoration createMaterialDecoration({
   required ColorScheme colorScheme,
@@ -218,7 +249,7 @@ InputDecoration createMaterialDecoration({
     prefixIcon: prefixIcon,
     suffixIcon: suffixIcon,
     suffixIconConstraints: BoxConstraints(
-      maxHeight: isMobile ? kToolbarHeight : kYaruTitleBarItemHeight,
+      maxHeight: isMobile ? kToolbarHeight : A.titleBarItemHeight,
     ),
     hintText: hintText,
     fillColor: fillColor,
@@ -288,7 +319,7 @@ double get progressStrokeWidth => 3.0;
 
 double getSmallAvatarButtonRadius(bool useYaruTheme) =>
     (useYaruTheme
-        ? kYaruTitleBarItemHeight
+        ? A.titleBarItemHeight
         : isMobile
         ? 50
         : 38) /

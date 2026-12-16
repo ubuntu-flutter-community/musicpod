@@ -5,15 +5,36 @@ on:
     branches:
       - main
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
+    inputs:
+      build_windows:
+        description: 'Build Windows'
+        type: boolean
+        default: false
+      build_macos:
+        description: 'Build macOS'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-
   analyze:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
       - run: flutter pub get
       - run: flutter analyze --fatal-infos
 
@@ -22,6 +43,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
       - run: flutter pub get
       - run: dart format --set-exit-if-changed .
 
@@ -30,14 +59,114 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
+      - run: flutter pub get
       - run: flutter test
 
   build:
+    name: Build Linux
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+      - uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
       - run: sudo apt update
       - run: sudo apt install -y clang cmake curl libgtk-3-dev ninja-build pkg-config unzip libunwind-dev libmpv-dev libnotify-dev
       - run: flutter pub get
       - run: flutter build linux -v
+
+  build-windows:
+    name: Build Windows
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.build_windows) ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.body, '- [x] Build Windows'))
+    needs: [analyze, format, test]
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Flutter via FVM
+        uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/AppData/Local/Pub/Cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows app
+        run: flutter build windows --release -v
+
+  build-macos:
+    name: Build macOS
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.build_macos) ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.body, '- [x] Build macOS'))
+    needs: [analyze, format, test]
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Flutter via FVM
+        uses: kuhnroyal/flutter-fvm-config-action/setup@v3
+        with:
+          cache: true
+
+      - name: Cache pub dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Cache Swift Package Manager & DerivedData
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/Library/Caches/org.swift.swiftpm
+            ~/Library/Developer/Xcode/DerivedData
+          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.swift', '**/Package.resolved', 'macos/**') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Configure macOS project
+        run: flutter build macos --release --config-only
+
+      - name: Build macOS app (unsigned)
+        working-directory: macos
+        run: >-
+          xcodebuild -workspace Runner.xcworkspace
+          -scheme Runner
+          -configuration Release
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+          build

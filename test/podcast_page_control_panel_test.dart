@@ -10,7 +10,7 @@ import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
 import 'package:musicpod/common/view/audio_filter.dart';
 import 'package:musicpod/common/view/avatar_play_button.dart';
-import 'package:musicpod/common/view/confirm.dart';
+import 'package:musicpod/common/view/adaptive_modal.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/player/data/player_change.dart';
 import 'package:musicpod/player/data/queue.dart';
@@ -146,7 +146,7 @@ void main() {
     await tester.pump();
 
     // No dialog shown
-    expect(find.byType(ConfirmationDialog), findsNothing);
+    expect(find.byType(AdaptiveModal), findsNothing);
     // Player called with all episodes
     verify(
       mockPlayerService.play(audios: allEpisodes, listName: feedUrl),
@@ -170,7 +170,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Dialog is displayed
-      expect(find.byType(ConfirmationDialog), findsOneWidget);
+      expect(find.byType(AdaptiveModal), findsOneWidget);
       expect(find.text('Play all?'), findsOneWidget);
 
       // Choose loaded subset: "Play only 25"
@@ -180,7 +180,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Dialog dismissed
-      expect(find.byType(ConfirmationDialog), findsNothing);
+      expect(find.byType(AdaptiveModal), findsNothing);
 
       // Only loaded episodes played
       verify(
@@ -206,7 +206,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Dialog is displayed
-      expect(find.byType(ConfirmationDialog), findsOneWidget);
+      expect(find.byType(AdaptiveModal), findsOneWidget);
 
       // Choose all episodes: "Play all 60"
       final playAllOption = find.text('Play all 60');
@@ -215,7 +215,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Dialog dismissed
-      expect(find.byType(ConfirmationDialog), findsNothing);
+      expect(find.byType(AdaptiveModal), findsNothing);
 
       // All episodes played
       verify(
@@ -251,7 +251,7 @@ void main() {
           listName: anyNamed('listName'),
         ),
       );
-      expect(find.byType(ConfirmationDialog), findsNothing);
+      expect(find.byType(AdaptiveModal), findsNothing);
     },
   );
 }

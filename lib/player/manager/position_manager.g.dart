@@ -41,7 +41,7 @@ final class PositionManagerProvider
   }
 }
 
-String _$positionManagerHash() => r'23c6f4814ff3e2273e935b079dab76579c29256e';
+String _$positionManagerHash() => r'5f03d43224cc8a76483e1528d91a3c9ed3bffc76';
 
 abstract class _$PositionManager extends $Notifier<Duration?> {
   Duration? build();

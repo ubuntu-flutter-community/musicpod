@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:phoenix_theme/phoenix_theme.dart';
 
 import '../../common/data/audio_type.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_x.dart';
+import '../../extensions/theme_data_x.dart';
 import '../../radio/manager/online_art_manager.dart';
 import '../manager/current_audio_manager.dart';
 import '../manager/mpv_metadata_manager.dart';

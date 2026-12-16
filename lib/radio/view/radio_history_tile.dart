@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/copy_clipboard_content.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
@@ -14,8 +13,7 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../player/manager/blocked_icy_titles_manager.dart';
 import '../../player/manager/mpv_metadata_history_manager.dart';
-import '../../search/data/search_type.dart';
-import '../../search/manager/search_manager.dart';
+import '../manager/radio_manager.dart';
 import '../manager/online_art_manager.dart';
 import 'radio_history_tile_image.dart';
 import 'station_page.dart';
@@ -145,20 +143,20 @@ class RadioHistoryTile extends ConsumerWidget {
           onTap: !allowNavigation || icyName == null
               ? null
               : () {
-                  final searchManager = ref.read(searchManagerProvider.notifier)
-                    ..setSearchType(SearchType.radioName)
-                    ..setSearchQuery(icyName)
-                    ..setAudioType(AudioType.radio);
-                  searchManager.radioNameSearch(icyName).then((v) {
-                    if (v?.firstOrNull?.uuid != null) {
-                      ref
-                          .read(routingManagerProvider.notifier)
-                          .push(
-                            builder: (_) => StationPage(uuid: v.first.uuid!),
-                            pageId: v!.first.uuid!,
-                          );
-                    }
-                  });
+                  ref
+                      .read(radioManagerProvider.notifier)
+                      .search(name: icyName, limit: 5)
+                      .then((v) {
+                        final uuid = v?.firstOrNull?.uuid;
+                        if (uuid != null) {
+                          ref
+                              .read(routingManagerProvider.notifier)
+                              .push(
+                                builder: (_) => StationPage(uuid: uuid),
+                                pageId: uuid,
+                              );
+                        }
+                      });
                 },
         ),
       ),

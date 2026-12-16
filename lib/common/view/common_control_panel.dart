@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
-import 'icons.dart';
-import 'theme.dart';
+import '../theme/app_dimens.dart';
+import 'scrollable_horizontal_bar.dart';
 
 class CommonControlPanel extends StatelessWidget {
   const CommonControlPanel({
@@ -17,20 +16,24 @@ class CommonControlPanel extends StatelessWidget {
   final void Function(int index)? onSelected;
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.center,
-    child: YaruChoiceChipBar(
-      clearOnSelect: false,
-      selectedFirst: false,
-      showCheckMarks: false,
-      style: YaruChoiceChipBarStyle.stack,
-      shrinkWrap: true,
-      goNextIcon: Icon(Iconz.goNext),
-      goPreviousIcon: Icon(Iconz.goBack),
-      chipHeight: chipHeight,
-      labels: labels,
-      isSelected: isSelected,
-      onSelected: onSelected,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final selectedIndex = isSelected.indexWhere((selected) => selected);
+    return Align(
+      alignment: Alignment.center,
+      child: ScrollableHorizontalBar(
+        shrinkWrap: true,
+        spacing: A.smallSpacing,
+        selectedIndex: selectedIndex >= 0 ? selectedIndex : null,
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            ChoiceChip(
+              showCheckmark: false,
+              label: labels[i],
+              selected: i < isSelected.length && isSelected[i],
+              onSelected: onSelected == null ? null : (_) => onSelected!(i),
+            ),
+        ],
+      ),
+    );
+  }
 }

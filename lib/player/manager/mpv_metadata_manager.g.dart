@@ -42,7 +42,7 @@ final class MpvMetadataManagerProvider
 }
 
 String _$mpvMetadataManagerHash() =>
-    r'78a9f1402938675220b663cc4f2a3b8ca57be314';
+    r'7e97a04c938dafd366a29e789d5788d1029fcda8';
 
 abstract class _$MpvMetadataManager extends $Notifier<MpvMetaData?> {
   MpvMetaData? build();

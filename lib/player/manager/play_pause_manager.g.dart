@@ -41,7 +41,7 @@ final class PlayPauseManagerProvider
   }
 }
 
-String _$playPauseManagerHash() => r'e3b1d105e624215c3c7ab8944680c925b49acdf7';
+String _$playPauseManagerHash() => r'9d78c98e547e6e873306dedbd5bcb29fe44697de';
 
 abstract class _$PlayPauseManager extends $Notifier<bool> {
   bool build();

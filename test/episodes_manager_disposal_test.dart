@@ -93,14 +93,14 @@ void main() {
       await tester.pumpAndSettle();
 
       // 1. episodesManagerProvider is active
-      expect(container.exists(episodesManagerProvider(feedUrl)), isTrue);
+      expect(container.read(episodesManagerProvider(feedUrl).exists), isTrue);
 
       // 2. Unmount widget
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
 
       // 3. Provider auto-disposes
-      expect(container.exists(episodesManagerProvider(feedUrl)), isFalse);
+      expect(container.read(episodesManagerProvider(feedUrl).exists), isFalse);
     },
   );
 
@@ -145,21 +145,21 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      expect(container.exists(episodesManagerProvider(feedUrl)), isTrue);
+      expect(container.read(episodesManagerProvider(feedUrl).exists), isTrue);
 
       // Close Widget A only
       await tester.tap(find.text('Close A'));
       await tester.pumpAndSettle();
 
       // Still alive because Widget B is watching
-      expect(container.exists(episodesManagerProvider(feedUrl)), isTrue);
+      expect(container.read(episodesManagerProvider(feedUrl).exists), isTrue);
 
       // Close Widget B (last remaining watcher)
       await tester.tap(find.text('Close B'));
       await tester.pumpAndSettle();
 
       // Auto-disposed!
-      expect(container.exists(episodesManagerProvider(feedUrl)), isFalse);
+      expect(container.read(episodesManagerProvider(feedUrl).exists), isFalse);
     },
   );
 }

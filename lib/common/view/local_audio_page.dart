@@ -1,14 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../extensions/build_context_x.dart';
-import '../../extensions/platform_x.dart';
-import '../../search/manager/search_manager.dart';
-import '../../search/data/search_type.dart';
 import '../data/audio.dart';
-import '../data/audio_type.dart';
 import 'adaptive_multi_layout_body.dart';
 import 'audio_page_header.dart';
 import 'audio_page_type.dart';
@@ -16,11 +9,9 @@ import 'avatar_play_button.dart';
 import 'header_bar.dart';
 import 'no_search_result_page.dart';
 import 'progress.dart';
-import 'search_button.dart';
 import 'sliver_local_audio_tile_list.dart';
-import 'theme.dart';
 
-class LocalAudioPage extends ConsumerWidget {
+class LocalAudioPage extends StatelessWidget {
   const LocalAudioPage({
     super.key,
     required this.pageId,
@@ -59,31 +50,9 @@ class LocalAudioPage extends ConsumerWidget {
   final bool startNewPlaylistOnTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: HeaderBar(
-        title: isMobile ? null : Text(pageTitle ?? ''),
-        actions: [
-          Padding(
-            padding: appBarSingleActionSpacing,
-            child: SearchButton(
-              onPressed: () {
-                ref
-                    .read(routingManagerProvider.notifier)
-                    .push(pageId: PageIDs.searchPage);
-                final searchManager = ref.read(searchManagerProvider.notifier);
-                if (searchManager.audioType != AudioType.local) {
-                  searchManager
-                    ..setAudioType(AudioType.local)
-                    ..setSearchType(SearchType.localTitle)
-                    ..setSearchQuery(null)
-                    ..search();
-                }
-              },
-            ),
-          ),
-        ],
-      ),
+      appBar: const HeaderBar(),
       body: AdaptiveMultiLayoutBody(
         header: AudioPageHeader(
           title: pageTitle ?? context.l10n.album,

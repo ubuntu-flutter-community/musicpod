@@ -4,12 +4,10 @@ import 'package:yaru/yaru.dart';
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/data/audio_type.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_star_station_manager.dart';
 import '../../radio/manager/radio_manager.dart';
-import '../../search/manager/search_manager.dart';
 
 class CustomStationSection extends ConsumerStatefulWidget {
   const CustomStationSection({super.key});
@@ -57,14 +55,9 @@ class _AddStationDialogState extends ConsumerState<CustomStationSection> {
                 ),
                 foregroundColor: YaruInfoType.warning.getColor(context),
               ),
-              onPressed: () {
-                ref
-                    .read(searchManagerProvider.notifier)
-                    .setAudioType(AudioType.radio);
-                ref
-                    .read(routingManagerProvider.notifier)
-                    .push(pageId: PageIDs.searchPage);
-              },
+              onPressed: () => ref
+                  .read(routingManagerProvider.notifier)
+                  .push(pageId: PageIDs.discover),
               child: Text(l10n.search),
             ),
             subtitle: Text(l10n.customStationWarning),
