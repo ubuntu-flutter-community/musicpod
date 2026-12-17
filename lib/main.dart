@@ -7,6 +7,8 @@ import 'app/view/musicpod.dart';
 import 'common/logging.dart';
 import 'extensions/platform_x.dart';
 
+Duration? _noRetry(int retryCount, Object error) => null;
+
 Future<void> main(List<String> args) async {
   if (isMobile) {
     WidgetsFlutterBinding.ensureInitialized();
@@ -25,6 +27,7 @@ Future<void> main(List<String> args) async {
 
   runApp(
     const ProviderScope(
+      retry: _noRetry,
       observers: [MusicPodRiverpodObserver()],
       child: MusicPod(),
     ),

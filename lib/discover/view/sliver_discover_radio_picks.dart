@@ -9,15 +9,17 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/icons.dart';
+import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../common/view/stared_station_icon_button.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/object_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../radio/manager/radio_discover_manager.dart';
+import '../../radio/manager/radio_manager.dart';
 import '../../radio/view/station_page.dart';
 import 'discover_section_header.dart';
 import 'radio_discover_stations_page.dart';
@@ -33,8 +35,8 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
     final currentAudio = ref.watch(currentAudioManagerProvider);
 
     const rowCount = 3;
-    const tileHeight = 60.0;
-    const gridHeight = rowCount * tileHeight + (rowCount - 1) * A.smallSpacing;
+    const gridHeight =
+        rowCount * A.mediaTileCardHeight + (rowCount - 1) * A.smallSpacing;
 
     return SliverMainAxisGroup(
       slivers: [
@@ -56,13 +58,31 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
           child: SizedBox(
             height: gridHeight,
             child: discoverAsync.when(
+              skipLoadingOnRefresh: false,
               loading: () => const Center(child: Progress()),
-              error: (_, _) => Center(
-                child: OutlinedButton.icon(
-                  onPressed: () =>
-                      ref.read(radioDiscoverManagerProvider.notifier).refresh(),
-                  icon: Icon(Iconz.refresh, size: A.iconSize),
-                  label: Text(l10n.retry),
+              error: (error, _) => Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: A.smallSpacing,
+                  children: [
+                    Text(
+                      error.localizedErrorMessage(l10n),
+                      textAlign: TextAlign.center,
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        color: context.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        ref.read(radioManagerProvider.notifier).reconnect();
+                        ref
+                            .read(radioDiscoverManagerProvider.notifier)
+                            .refresh();
+                      },
+                      icon: Icon(Iconz.refresh, size: A.iconSize),
+                      label: Text(l10n.retry),
+                    ),
+                  ],
                 ),
               ),
               data: (stations) {
@@ -81,7 +101,7 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
                           crossAxisCount: rowCount,
                           mainAxisSpacing: A.compactSpacing,
                           crossAxisSpacing: A.smallSpacing,
-                          mainAxisExtent: 310,
+                          mainAxisExtent: A.radioPickCardWidth,
                         ),
                     itemBuilder: (context, index) {
                       final station = picks[index];
@@ -120,68 +140,32 @@ class _DiscoverRadioPickTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = context.theme;
 
-    return Material(
-      color: selected
-          ? context.colorScheme.surfaceContainerHighest
-          : context.colorScheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(A.buttonRadius),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => ref
-            .read(playAnywhereManagerProvider.notifier)
-            .play(
-              PlayAnywhereParam(
-                pageId: station.uuid!,
-                audioPageType: AudioPageType.radio,
-              ),
+    return MediaTileCard(
+      selected: selected,
+      onTap: () => ref
+          .read(playAnywhereManagerProvider.notifier)
+          .play(
+            PlayAnywhereParam(
+              pageId: station.uuid!,
+              audioPageType: AudioPageType.radio,
             ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
-          child: Row(
-            spacing: A.compactSpacing,
-            children: [
-              AudioTileImage(size: kAudioTrackWidth, audio: station),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: () => ref
-                          .read(routingManagerProvider.notifier)
-                          .push(
-                            pageId: station.uuid!,
-                            builder: (_) => StationPage(uuid: station.uuid!),
-                          ),
-                      child: Text(
-                        station.title ?? context.l10n.station,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w500,
-                          color: selected ? theme.contrastyPrimary : null,
-                        ),
-                      ),
-                    ),
-                    if (station.tags?.isNotEmpty == true)
-                      Text(
-                        station.tags!.take(2).join(' · '),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: context.textTheme.bodySmall?.copyWith(
-                          color: context.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              StaredStationIconButton(
-                audio: station,
-                color: selected && playing ? theme.contrastyPrimary : null,
-              ),
-            ],
           ),
-        ),
+      leading: AudioTileImage(size: A.audioTrackWidth, audio: station),
+      title: GestureDetector(
+        onTap: () => ref
+            .read(routingManagerProvider.notifier)
+            .push(
+              pageId: station.uuid!,
+              builder: (_) => StationPage(uuid: station.uuid!),
+            ),
+        child: Text(station.title ?? context.l10n.station),
+      ),
+      subtitle: station.tags?.isNotEmpty == true
+          ? Text(station.tags!.take(2).join(' · '))
+          : null,
+      trailing: StaredStationIconButton(
+        audio: station,
+        color: selected && playing ? theme.contrastyPrimary : null,
       ),
     );
   }

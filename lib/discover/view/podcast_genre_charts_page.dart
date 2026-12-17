@@ -67,6 +67,7 @@ class _PodcastGenreChartsPageState
           SliverPadding(
             padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
             sliver: chartsAsync.when(
+              skipLoadingOnRefresh: false,
               loading: () => SliverGrid.builder(
                 itemCount: 24,
                 gridDelegate: audioCardGridDelegate,

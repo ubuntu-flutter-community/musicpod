@@ -3,11 +3,13 @@ import 'dart:math';
 
 import 'package:basic_utils/basic_utils.dart';
 import 'package:collection/collection.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/logging.dart';
+import '../../extensions/object_x.dart';
 import '../persistence/radio_dao.dart';
 import '../data/radio_exceptions.dart';
 
@@ -51,24 +53,49 @@ class RadioService {
     // Radio Browser recommends picking a random host to distribute load.
     var pool = _hosts.where((h) => !excludeHosts.contains(h)).toList();
     if (pool.isEmpty) {
-      pool = _hosts;
+      pool = List<String>.from(_hosts);
     }
+    pool.shuffle(Random());
 
-    if (pool.isNotEmpty) {
-      final host = pool[Random().nextInt(pool.length)];
+    Object? lastError;
+    for (final host in pool) {
       try {
+        await _verifyHost(host);
         _radioBrowserApi = RadioBrowserApi.fromHost(host);
-      } on Exception catch (e) {
-        throw RadioBrowserServerUnavailableException(e.toString());
+        return _radioBrowserApi?.host;
+      } catch (e, s) {
+        lastError = e;
+        e.logError(
+          'RadioBrowser host $host unreachable',
+          tag: '$RadioService',
+          trace: s,
+        );
       }
     }
 
-    if (_radioBrowserApi?.host == null) {
-      _radioBrowserApi = null;
-      throw RadioBrowserServerUnavailableException();
-    }
+    _radioBrowserApi = null;
+    throw RadioBrowserServerUnavailableException(lastError?.toString());
+  }
 
-    return _radioBrowserApi?.host;
+  Future<void> _verifyHost(String host) async {
+    final dio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 5),
+      ),
+    );
+    try {
+      final response = await dio.get<Object?>(
+        Uri(scheme: 'https', host: host, path: '/json/stats').toString(),
+      );
+      if (response.statusCode != 200 || response.data is! Map) {
+        throw RadioBrowserServerUnavailableException(
+          'Host $host returned HTTP ${response.statusCode}',
+        );
+      }
+    } finally {
+      dio.close();
+    }
   }
 
   /// Runs a Radio Browser API [request], retrying on a different host when the
@@ -87,8 +114,14 @@ class RadioService {
         throw RadioBrowserApiNotConnectedException();
       }
       try {
-        return await request(api);
+        return await request(api).timeout(const Duration(seconds: 8));
       } on FormatException catch (e) {
+        lastError = e;
+        excluded.add(api.host);
+        if (identical(_radioBrowserApi, api)) {
+          _radioBrowserApi = null;
+        }
+      } on TimeoutException catch (e) {
         lastError = e;
         excluded.add(api.host);
         if (identical(_radioBrowserApi, api)) {

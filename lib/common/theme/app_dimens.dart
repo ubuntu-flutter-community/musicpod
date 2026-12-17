@@ -9,7 +9,10 @@ abstract final class A {
   static const double desktopSearchBarWidth = 520.0;
   static const double mobileSearchBarWidth = 300.0;
   static const double searchResultChipWidth = 200.0;
-  static const double radioSearchCardHeight = 96.0;
+  static const double mediaTileCardHeight = 60.0;
+  static const double mediaTileCardWidth = 240.0;
+  static const double radioPickCardWidth = 310.0;
+  static const double radioSearchCardHeight = 76.0;
   static const double filterInputWidth = 300.0;
   static const double macOSTrafficLightsWidth = 76.0;
   static const double playerExplorerWidth = 500.0;

@@ -75,12 +75,12 @@ class ErrorBody extends StatelessWidget {
     );
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(kLargestSpace),
         child: SizedBox(
           width: 350,
-          child: ListView(
-            shrinkWrap: true,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               SelectableText(
                 error.localizedErrorMessage(context.l10n),
