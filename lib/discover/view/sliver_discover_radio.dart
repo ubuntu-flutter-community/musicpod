@@ -6,6 +6,7 @@ import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_discover_manager.dart';
+import '../../radio/manager/radio_manager.dart';
 import '../../radio/view/sliver_radio_station_grid.dart';
 
 class SliverDiscoverRadio extends ConsumerWidget {
@@ -19,6 +20,7 @@ class SliverDiscoverRadio extends ConsumerWidget {
     );
 
     return discoverAsync.when(
+      skipLoadingOnRefresh: false,
       loading: () => const SliverFillRemaining(
         hasScrollBody: false,
         child: Center(child: Progress()),
@@ -28,8 +30,10 @@ class SliverDiscoverRadio extends ConsumerWidget {
         child: ErrorBody(
           error: error,
           stackTrace: stackTrace,
-          onRetry: () =>
-              ref.read(radioDiscoverManagerProvider.notifier).refresh(),
+          onRetry: () {
+            ref.read(radioManagerProvider.notifier).reconnect();
+            ref.read(radioDiscoverManagerProvider.notifier).refresh();
+          },
         ),
       ),
       data: (stations) {

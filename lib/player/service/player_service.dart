@@ -377,7 +377,6 @@ class PlayerService {
           .timeout(
             PlayTimeoutException.timeoutDuration,
             onTimeout: () {
-              unawaited(stop());
               throw PlayTimeoutException();
             },
           );

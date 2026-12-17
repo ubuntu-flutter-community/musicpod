@@ -9,9 +9,11 @@ import '../../common/view/progress.dart';
 import '../../discover/view/discover_genre_tile.dart';
 import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/object_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
+import '../../radio/manager/radio_manager.dart';
 import '../../radio/view/radio_tag_page.dart';
 import '../../radio/view/sliver_radio_station_grid.dart';
 import '../manager/radio_quick_search_manager.dart';
@@ -89,16 +91,42 @@ class _SliverSearchResultsRadioState
             ),
           ),
         stationsAsync.when(
+          skipLoadingOnRefresh: false,
           loading: () => const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.all(A.defaultSpacing),
               child: Center(child: Progress()),
             ),
           ),
-          error: (_, _) => SliverToBoxAdapter(
+          error: (error, _) => SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: A.smallSpacing),
-              child: Text(l10n.noStationFound),
+              child: Wrap(
+                spacing: A.compactSpacing,
+                runSpacing: A.smallSpacing,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    error.localizedErrorMessage(l10n),
+                    style: context.textTheme.bodyMedium?.copyWith(
+                      color: context.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () {
+                      ref.read(radioManagerProvider.notifier).reconnect();
+                      ref.invalidate(
+                        radioQuickSearchManagerProvider(
+                          widget.query,
+                          limit: _limit,
+                        ),
+                      );
+                    },
+                    icon: Icon(Iconz.refresh, size: A.iconSize),
+                    label: Text(l10n.retry),
+                  ),
+                ],
+              ),
             ),
           ),
           data: (stations) {

@@ -37,12 +37,13 @@ class EpisodesManager extends _$EpisodesManager
     ref.watch(audioProgressManagerProvider);
     ref.watch(downloadManagerProvider);
 
-    if (_rawEpisodes.isEmpty) {
-      _rawEpisodes = await _podcastService.findEpisodes(
-        feedUrl: feedUrl,
-        tryFromDbOnly: true,
-        order: _order,
-      );
+    final wasEmpty = _rawEpisodes.isEmpty;
+    _rawEpisodes = await _podcastService.findEpisodes(
+      feedUrl: feedUrl,
+      tryFromDbOnly: true,
+      order: _order,
+    );
+    if (wasEmpty) {
       ref.invalidate(podcastShortInfoManagerProvider(feedUrl));
     }
 

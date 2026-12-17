@@ -5,6 +5,7 @@ import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/icons.dart';
+import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../common/view/ui_constants.dart';
@@ -81,7 +82,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                       children: [
                         SearchResultsSubHeader(title: l10n.albums),
                         SizedBox(
-                          height: 64,
+                          height: A.mediaTileCardHeight,
                           child: ScrollableHorizontalBar(
                             scrollViewBuilder: (context, controller) =>
                                 ListView.separated(
@@ -93,35 +94,26 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                   itemBuilder: (context, index) {
                                     final albumId = albums[index];
                                     return SizedBox(
-                                      width: 240,
-                                      child: Material(
-                                        color: context
-                                            .colorScheme
-                                            .surfaceContainerLow,
-                                        borderRadius: BorderRadius.circular(
-                                          A.buttonRadius,
+                                      width: A.mediaTileCardWidth,
+                                      child: MediaTileCard(
+                                        leading: AlbumPageSideBarIcon(
+                                          albumId: albumId,
                                         ),
-                                        clipBehavior: Clip.antiAlias,
-                                        child: ListTile(
-                                          leading: AlbumPageSideBarIcon(
-                                            albumId: albumId,
-                                          ),
-                                          title: AlbumPageSideBarName(
-                                            albumId: albumId,
-                                          ),
-                                          subtitle: AlbumPageSideBarArtist(
-                                            albumId: albumId,
-                                          ),
-                                          onTap: () => ref
-                                              .read(
-                                                routingManagerProvider.notifier,
-                                              )
-                                              .push(
-                                                pageId: albumId.toString(),
-                                                builder: (_) =>
-                                                    AlbumPage(id: albumId),
-                                              ),
+                                        title: AlbumPageSideBarName(
+                                          albumId: albumId,
                                         ),
+                                        subtitle: AlbumPageSideBarArtist(
+                                          albumId: albumId,
+                                        ),
+                                        onTap: () => ref
+                                            .read(
+                                              routingManagerProvider.notifier,
+                                            )
+                                            .push(
+                                              pageId: albumId.toString(),
+                                              builder: (_) =>
+                                                  AlbumPage(id: albumId),
+                                            ),
                                       ),
                                     );
                                   },
@@ -202,40 +194,43 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                 SliverToBoxAdapter(
                   child: SearchResultsSubHeader(title: l10n.titles),
                 ),
-                SliverList.builder(
+                SliverGrid.builder(
                   itemCount: titles.length,
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: A.playerExplorerWidth,
+                    mainAxisExtent: A.mediaTileCardHeight,
+                    crossAxisSpacing: A.defaultSpacing,
+                    mainAxisSpacing: A.smallSpacing,
+                  ),
                   itemBuilder: (context, index) {
                     final audio = titles[index];
                     final selected = currentAudio?.path == audio.path;
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: A.tinySpacing),
-                      child: ListTile(
-                        selected: selected,
-                        leading: AudioTileImage(
-                          size: kAudioTrackWidth,
-                          audio: audio,
-                        ),
-                        title: Text(
-                          audio.title ?? l10n.unknown,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        subtitle: Text(
-                          [
-                            if (audio.artist?.isNotEmpty == true) audio.artist!,
-                            if (audio.album?.isNotEmpty == true) audio.album!,
-                          ].join(' · '),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        onTap: () => ref
-                            .read(playPauseManagerProvider.notifier)
-                            .play(
-                              audios: titles,
-                              index: index,
-                              listName: 'search:$query',
-                            ),
+                    return MediaTileCard(
+                      selected: selected,
+                      leading: AudioTileImage(
+                        size: A.audioTrackWidth,
+                        audio: audio,
                       ),
+                      title: Text(audio.title ?? l10n.unknown),
+                      subtitle:
+                          (audio.artist?.isNotEmpty == true ||
+                              audio.album?.isNotEmpty == true)
+                          ? Text(
+                              [
+                                if (audio.artist?.isNotEmpty == true)
+                                  audio.artist!,
+                                if (audio.album?.isNotEmpty == true)
+                                  audio.album!,
+                              ].join(' · '),
+                            )
+                          : null,
+                      onTap: () => ref
+                          .read(playPauseManagerProvider.notifier)
+                          .play(
+                            audios: titles,
+                            index: index,
+                            listName: 'search:$query',
+                          ),
                     );
                   },
                 ),
