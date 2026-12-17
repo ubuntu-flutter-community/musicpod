@@ -124,15 +124,10 @@ class _PlaylistAddAudioAutoCompleteState
                             ? TextAlignVertical.center
                             : null,
                         cursorWidth: useYaruTheme ? 1 : 2.0,
-                        decoration: useYaruTheme
-                            ? createYaruDecoration(
-                                theme: theme,
-                                hintText: hintText,
-                              )
-                            : createMaterialDecoration(
-                                colorScheme: colorScheme,
-                                hintText: hintText,
-                              ),
+                        decoration: createInputDecoration(
+                          theme: theme,
+                          hintText: hintText,
+                        ),
 
                         focusNode: focusNode,
                         onSubmitted: (String value) {

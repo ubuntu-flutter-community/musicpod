@@ -951,5 +951,6 @@
                 "type": "String"
             }
         }
-    }    
+    },
+    "codec": "Codec"
 }

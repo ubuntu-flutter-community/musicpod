@@ -2485,4 +2485,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Spela endast $length';
   }
+
+  @override
+  String get codec => 'Codec';
 }

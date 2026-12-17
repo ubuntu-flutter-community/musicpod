@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
+import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/data/podcast_genre.dart';
 import '../../podcasts/manager/podcast_load_genres_manager.dart';
@@ -39,27 +40,30 @@ class SliverDiscoverPodcastGenres extends ConsumerWidget {
         SliverToBoxAdapter(
           child: SizedBox(
             height: gridHeight,
-            child: GridView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: genres.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: rowCount,
-                mainAxisSpacing: A.smallSpacing,
-                crossAxisSpacing: A.smallSpacing,
-                mainAxisExtent: 190,
+            child: ScrollableHorizontalBar(
+              scrollViewBuilder: (context, controller) => GridView.builder(
+                controller: controller,
+                scrollDirection: Axis.horizontal,
+                itemCount: genres.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: rowCount,
+                  mainAxisSpacing: A.smallSpacing,
+                  crossAxisSpacing: A.smallSpacing,
+                  mainAxisExtent: 190,
+                ),
+                itemBuilder: (context, index) {
+                  final genre = genres[index];
+                  return DiscoverGenreTile(
+                    label: genre.localize(l10n),
+                    onTap: () => ref
+                        .read(routingManagerProvider.notifier)
+                        .push(
+                          pageId: 'podcast-charts:${genre.id}',
+                          builder: (_) => PodcastGenreChartsPage(genre: genre),
+                        ),
+                  );
+                },
               ),
-              itemBuilder: (context, index) {
-                final genre = genres[index];
-                return DiscoverGenreTile(
-                  label: genre.localize(l10n),
-                  onTap: () => ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: 'podcast-charts:${genre.id}',
-                        builder: (_) => PodcastGenreChartsPage(genre: genre),
-                      ),
-                );
-              },
             ),
           ),
         ),

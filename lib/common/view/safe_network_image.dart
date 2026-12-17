@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../logging.dart';
+import '../theme/app_dimens.dart';
 import '../util/failed_image_urls.dart';
+import '../util/image_cache_manager.dart';
 import 'icons.dart';
 import 'progress.dart';
 
@@ -88,7 +90,7 @@ class SafeNetworkImage extends StatelessWidget {
         (effectiveCacheWidth == null ? maxDecodeDimension : null);
 
     return CachedNetworkImage(
-      cacheManager: _cacheManager,
+      cacheManager: appImageCacheManager,
       imageUrl: url,
       height: height,
       width: width,
@@ -109,20 +111,36 @@ class SafeNetworkImage extends StatelessWidget {
           filterQuality: filterQuality,
         );
       },
-      placeholder: (context, url) =>
-          loadingWidget ??
-          Center(
-            child: SizedBox.square(dimension: height, child: const Progress()),
+      placeholder: (context, url) {
+        if (loadingWidget != null) return loadingWidget!;
+        final spinnerSize = height != null
+            ? (height! * 0.5).clamp(A.defaultSpacing, A.extraBigSpacing)
+            : A.bigSpacing;
+        return Center(
+          child: SizedBox.square(
+            dimension: spinnerSize,
+            child: const Progress(strokeWidth: 2),
           ),
+        );
+      },
+      unsupportedImageBuilder: (context, url, _) {
+        if (url.isNotEmpty) {
+          FailedImageUrls.add(url);
+        }
+        return errorWidget;
+      },
       errorBuilder: (context, error, _) {
-        final message = switch (error.runtimeType) {
-          final NetworkImageLoadException e => switch (e.statusCode) {
-            403 => 'Access forbidden to the resource.',
-            404 => 'Resource not found at $url.',
-            500 => 'Server error occurred while fetching the image.',
-            _ => 'Failed to load image: HTTP ${e.statusCode}.',
-          },
-          _ => 'Unknown error occurred: $error',
+        final statusCode = switch (error) {
+          final HttpExceptionWithStatus e => e.statusCode,
+          final NetworkImageLoadException e => e.statusCode,
+          _ => null,
+        };
+        final message = switch (statusCode) {
+          403 => 'Access forbidden to the resource.',
+          404 => 'Resource not found at $url.',
+          500 => 'Server error occurred while fetching the image.',
+          final int code => 'Failed to load image: HTTP $code.',
+          null => 'Unknown error occurred: $error',
         };
         Logger.r(
           'Failed to load image: $url, error: $message',
@@ -130,7 +148,7 @@ class SafeNetworkImage extends StatelessWidget {
           tag: '$SafeNetworkImage',
           reportType: logType,
         );
-        if (url.isEmpty) {
+        if (url.isNotEmpty) {
           FailedImageUrls.add(url);
         }
         return errorWidget;
@@ -138,12 +156,3 @@ class SafeNetworkImage extends StatelessWidget {
     );
   }
 }
-
-final _cacheManager = DefaultCacheManager(
-  stalePeriod: const Duration(days: 1),
-  maxNrOfCacheObjects: 100,
-  connectionParameters: ConnectionParameters(
-    connectionTimeout: const Duration(seconds: 10),
-    requestTimeout: const Duration(seconds: 30),
-  ),
-);

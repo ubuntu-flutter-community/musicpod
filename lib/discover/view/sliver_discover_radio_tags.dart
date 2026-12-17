@@ -5,6 +5,7 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
+import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
@@ -88,31 +89,34 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
         SliverToBoxAdapter(
           child: SizedBox(
             height: gridHeight,
-            child: GridView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: tags.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: rowCount,
-                mainAxisSpacing: A.smallSpacing,
-                crossAxisSpacing: A.smallSpacing,
-                mainAxisExtent: 170,
+            child: ScrollableHorizontalBar(
+              scrollViewBuilder: (context, controller) => GridView.builder(
+                controller: controller,
+                scrollDirection: Axis.horizontal,
+                itemCount: tags.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: rowCount,
+                  mainAxisSpacing: A.smallSpacing,
+                  crossAxisSpacing: A.smallSpacing,
+                  mainAxisExtent: 170,
+                ),
+                itemBuilder: (context, index) {
+                  final tagName = tags[index];
+                  final isFav = favTagsLower.contains(tagName.toLowerCase());
+                  return DiscoverGenreTile(
+                    label: tagName.capitalized,
+                    trailing: isFav
+                        ? Icon(Iconz.starFilled, size: A.tinyButtonIconSize)
+                        : null,
+                    onTap: () => ref
+                        .read(routingManagerProvider.notifier)
+                        .push(
+                          pageId: 'radio-tag:${tagName.toLowerCase()}',
+                          builder: (_) => RadioTagPage(tag: tagName),
+                        ),
+                  );
+                },
               ),
-              itemBuilder: (context, index) {
-                final tagName = tags[index];
-                final isFav = favTagsLower.contains(tagName.toLowerCase());
-                return DiscoverGenreTile(
-                  label: tagName.capitalized,
-                  trailing: isFav
-                      ? Icon(Iconz.starFilled, size: A.tinyButtonIconSize)
-                      : null,
-                  onTap: () => ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: 'radio-tag:${tagName.toLowerCase()}',
-                        builder: (_) => RadioTagPage(tag: tagName),
-                      ),
-                );
-              },
             ),
           ),
         ),

@@ -4782,6 +4782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play only {length}'**
   String playOnlyLoadedEpisodes(String length);
+
+  /// No description provided for @codec.
+  ///
+  /// In en, this message translates to:
+  /// **'Codec'**
+  String get codec;
 }
 
 class _AppLocalizationsDelegate

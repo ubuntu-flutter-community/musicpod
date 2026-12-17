@@ -6,6 +6,7 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/icons.dart';
+import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/data/podcast_genre.dart';
@@ -85,21 +86,26 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
                 if (items.isEmpty) {
                   return Center(child: Text(l10n.noPodcastFound));
                 }
-                return ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) =>
-                      const SizedBox(width: A.compactSpacing),
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return SizedBox(
-                      width: audioCardDimension,
-                      child: DiscoverPodcastCard(
-                        key: ValueKey(item.feedUrl ?? index),
-                        item: item,
+                return ScrollableHorizontalBar(
+                  scrollStep: audioCardDimension * 2,
+                  scrollViewBuilder: (context, controller) =>
+                      ListView.separated(
+                        controller: controller,
+                        scrollDirection: Axis.horizontal,
+                        itemCount: items.length,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(width: A.compactSpacing),
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return SizedBox(
+                            width: audioCardDimension,
+                            child: DiscoverPodcastCard(
+                              key: ValueKey(item.feedUrl ?? index),
+                              item: item,
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
                 );
               },
             ),

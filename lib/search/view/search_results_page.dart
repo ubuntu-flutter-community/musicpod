@@ -24,47 +24,54 @@ class SearchResultsPage extends ConsumerWidget with RadioConnectMixin {
 
     return Scaffold(
       appBar: const HeaderBar(),
-      body: LayoutBuilder(
-        builder: (context, constraints) => CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: kGridPadding.copyWith(
-                top: A.defaultSpacing,
-                bottom: A.defaultSpacing,
-              ),
-              sliver: SliverToBoxAdapter(
-                child: Text(
-                  '${context.l10n.search}: $trimmed',
-                  style: context.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+      body: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: kGridPadding.copyWith(
+              top: A.defaultSpacing,
+              bottom: A.defaultSpacing,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Text(
+                '${context.l10n.search}: $trimmed',
+                style: context.textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w300,
                 ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
+            ),
+          ),
+          SliverPadding(
+            padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+            sliver: const SliverToBoxAdapter(
+              child: Divider(height: 0.1, thickness: 0.0),
+            ),
+          ),
+          SliverSearchResultsLocal(
+            query: trimmed,
+            showTrailingDivider: trimmed.length >= 2,
+          ),
+          if (trimmed.length >= 2) ...[
+            SliverPadding(
+              padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+              sliver: SliverSearchResultsPodcasts(query: trimmed),
             ),
             SliverPadding(
               padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
-              sliver: SliverSearchResultsLocal(query: trimmed),
+              sliver: const SliverToBoxAdapter(
+                child: Divider(height: 0.1, thickness: 0.0),
+              ),
             ),
-            if (trimmed.length >= 2) ...[
-              SliverPadding(
-                padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
-                sliver: SliverSearchResultsPodcasts(query: trimmed),
+            SliverPadding(
+              padding: kGridPadding.copyWith(
+                top: 0,
+                bottom: bottomPlayerPageGap,
               ),
-              SliverPadding(
-                padding: kGridPadding.copyWith(
-                  top: 0,
-                  bottom: bottomPlayerPageGap,
-                ),
-                sliver: SliverSearchResultsRadio(
-                  query: trimmed,
-                  width: constraints.maxWidth,
-                ),
-              ),
-            ],
+              sliver: SliverSearchResultsRadio(query: trimmed),
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

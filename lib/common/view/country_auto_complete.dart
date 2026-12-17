@@ -60,11 +60,9 @@ class CountryAutoComplete extends StatelessWidget {
           return Autocomplete<Country>(
             key: ValueKey(value?.name),
             initialValue: TextEditingValue(
-              text:
-                  '${value?.flag ?? ''} ${value?.localize(context.l10n) ?? ''}',
+              text: value?.localize(context.l10n) ?? '',
             ),
-            displayStringForOption: (option) =>
-                '${option.flag} ${option.localize(context.l10n)}',
+            displayStringForOption: (option) => option.localize(context.l10n),
             fieldViewBuilder:
                 (context, textEditingController, focusNode, onFieldSubmitted) {
                   textEditingController.selection = TextSelection(
@@ -89,27 +87,17 @@ class CountryAutoComplete extends StatelessWidget {
                         ? TextAlignVertical.center
                         : null,
                     cursorWidth: useYaruTheme ? 1 : 2.0,
-                    decoration: useYaruTheme
-                        ? createYaruDecoration(
-                            theme: theme,
-                            style: style,
-                            fillColor: fillColor,
-                            contentPadding: contentPadding,
-                            hintText: hintText,
-                            border: border,
-                            suffixIcon: suffixIcon,
-                          )
-                        : createMaterialDecoration(
-                            colorScheme: theme.colorScheme,
-                            style: style,
-                            isDense: isDense,
-                            border: border,
-                            filled: filled,
-                            fillColor: fillColor,
-                            contentPadding: contentPadding,
-                            hintText: hintText,
-                            suffixIcon: suffixIcon,
-                          ),
+                    decoration: createInputDecoration(
+                      theme: theme,
+                      style: style,
+                      isDense: isDense,
+                      border: border,
+                      filled: filled,
+                      fillColor: fillColor,
+                      contentPadding: contentPadding,
+                      hintText: hintText,
+                      suffixIcon: suffixIcon,
+                    ),
                     controller: textEditingController,
                     focusNode: focusNode,
                     onSubmitted: (String value) {
@@ -231,7 +219,7 @@ class _CountryTile extends StatelessWidget {
       title: Tooltip(
         message: t.localize(context.l10n),
         child: Text(
-          '${t.flag} ${t.localize(context.l10n)}',
+          t.localize(context.l10n),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

@@ -2493,4 +2493,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Esita vaid laaditud osad kestusega $length';
   }
+
+  @override
+  String get codec => 'Codec';
 }

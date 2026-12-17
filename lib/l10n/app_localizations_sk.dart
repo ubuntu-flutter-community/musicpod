@@ -2492,4 +2492,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Prehrať iba $length';
   }
+
+  @override
+  String get codec => 'Codec';
 }

@@ -19,35 +19,33 @@ class RadioDiscoverStationsPage extends ConsumerWidget with RadioConnectMixin {
 
     return Scaffold(
       appBar: const HeaderBar(),
-      body: LayoutBuilder(
-        builder: (context, constraints) => CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: kGridPadding.copyWith(bottom: A.smallSpacing),
-              sliver: SliverToBoxAdapter(
-                child: Wrap(
-                  spacing: A.mediumSpacing,
-                  runSpacing: A.smallSpacing,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      '${context.l10n.radio} · ${context.l10n.discover}',
-                      style: context.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+      body: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: kGridPadding.copyWith(bottom: A.smallSpacing),
+            sliver: SliverToBoxAdapter(
+              child: Wrap(
+                spacing: A.mediumSpacing,
+                runSpacing: A.smallSpacing,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    '${context.l10n.radio} · ${context.l10n.discover}',
+                    style: context.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
                     ),
-                    const DiscoverRadioFilterControls(),
-                  ],
-                ),
+                  ),
+                  const DiscoverRadioFilterControls(),
+                ],
               ),
             ),
-            SliverPadding(
-              padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
-              sliver: SliverDiscoverRadio(width: constraints.maxWidth),
-            ),
-          ],
-        ),
+          ),
+          SliverPadding(
+            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+            sliver: const SliverDiscoverRadio(),
+          ),
+        ],
       ),
     );
   }

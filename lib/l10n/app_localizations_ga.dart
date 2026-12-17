@@ -2504,4 +2504,7 @@ class AppLocalizationsGa extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Seinn $length amháin';
   }
+
+  @override
+  String get codec => 'Codec';
 }

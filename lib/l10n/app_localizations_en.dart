@@ -2481,4 +2481,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Play only $length';
   }
+
+  @override
+  String get codec => 'Codec';
 }

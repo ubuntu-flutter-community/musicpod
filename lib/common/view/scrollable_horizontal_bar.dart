@@ -17,25 +17,33 @@ class ScrollableHorizontalBar extends StatefulWidget {
     super.key,
     this.child,
     this.children,
+    this.scrollViewBuilder,
     this.selectedIndex,
     this.onSelectedIndexChanged,
     this.spacing = 0,
     this.padding,
     this.scrollStep = 220,
     this.shrinkWrap = false,
+    this.chevronSize = A.titleBarSearchHeight,
   }) : assert(
-         (child != null) != (children != null),
-         'Provide either child or children, but not both.',
+         (child != null ? 1 : 0) +
+                 (children != null ? 1 : 0) +
+                 (scrollViewBuilder != null ? 1 : 0) ==
+             1,
+         'Provide exactly one of child, children, or scrollViewBuilder.',
        );
 
   final Widget? child;
   final List<Widget>? children;
+  final Widget Function(BuildContext context, ScrollController controller)?
+  scrollViewBuilder;
   final int? selectedIndex;
   final void Function(int)? onSelectedIndexChanged;
   final double spacing;
   final EdgeInsetsGeometry? padding;
   final double scrollStep;
   final bool shrinkWrap;
+  final double chevronSize;
 
   @override
   State<ScrollableHorizontalBar> createState() =>
@@ -144,26 +152,30 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
         );
         return false;
       },
-      child: SingleChildScrollView(
-        controller: _controller,
-        scrollDirection: Axis.horizontal,
-        padding: widget.padding,
-        child:
-            widget.child ??
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < widget.children!.length; i++)
-                  Padding(
-                    padding: EdgeInsets.only(left: i == 0 ? 0 : widget.spacing),
-                    child: KeyedSubtree(
-                      key: _itemKeys[i],
-                      child: widget.children![i],
-                    ),
-                  ),
-              ],
-            ),
-      ),
+      child:
+          widget.scrollViewBuilder?.call(context, _controller) ??
+          SingleChildScrollView(
+            controller: _controller,
+            scrollDirection: Axis.horizontal,
+            padding: widget.padding,
+            child:
+                widget.child ??
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < widget.children!.length; i++)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: i == 0 ? 0 : widget.spacing,
+                        ),
+                        child: KeyedSubtree(
+                          key: _itemKeys[i],
+                          child: widget.children![i],
+                        ),
+                      ),
+                  ],
+                ),
+          ),
     );
 
     final Widget content = (_canScrollLeft || _canScrollRight)
@@ -201,6 +213,7 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
           visible: showLeft,
           icon: Iconz.goBack,
           tooltip: l10n.back,
+          size: widget.chevronSize,
           onPressed: stepMode
               ? () => widget.onSelectedIndexChanged!(widget.selectedIndex! - 1)
               : () => _scrollBy(-widget.scrollStep),
@@ -213,6 +226,7 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
           visible: showRight,
           icon: Iconz.goNext,
           tooltip: l10n.next,
+          size: widget.chevronSize,
           onPressed: stepMode
               ? () => widget.onSelectedIndexChanged!(widget.selectedIndex! + 1)
               : () => _scrollBy(widget.scrollStep),
@@ -227,46 +241,53 @@ class _ScrollChevronButton extends StatelessWidget {
     required this.visible,
     required this.icon,
     required this.tooltip,
+    required this.size,
     required this.onPressed,
   });
 
   final bool visible;
   final IconData icon;
   final String tooltip;
+  final double size;
   final void Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 180),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: SizeTransition(
-          axis: Axis.horizontal,
-          sizeFactor: animation,
-          child: child,
+    return Center(
+      widthFactor: 1,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 180),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: SizeTransition(
+            axis: Axis.horizontal,
+            sizeFactor: animation,
+            child: Center(widthFactor: 1, child: child),
+          ),
         ),
-      ),
-      child: visible
-          ? Padding(
-              key: ValueKey(icon),
-              padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
-              child: IconButton(
-                style: IconButton.styleFrom(
-                  backgroundColor: context.colorScheme.primaryContainer,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(1000),
+        child: visible
+            ? Padding(
+                key: ValueKey(icon),
+                padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
+                child: IconButton(
+                  style: IconButton.styleFrom(
+                    backgroundColor: context.colorScheme.primaryContainer,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    minimumSize: Size.square(size),
+                    fixedSize: Size.square(size),
+                    padding: EdgeInsets.zero,
+                    shape: const CircleBorder(),
                   ),
+                  iconSize: A.iconSize,
+                  icon: Icon(icon),
+                  tooltip: tooltip,
+                  onPressed: onPressed,
                 ),
-                icon: Icon(icon),
-                tooltip: tooltip,
-                visualDensity: VisualDensity.compact,
-                onPressed: onPressed,
-              ),
-            )
-          : const SizedBox.shrink(key: ValueKey('hidden')),
+              )
+            : const SizedBox.shrink(key: ValueKey('hidden')),
+      ),
     );
   }
 }
