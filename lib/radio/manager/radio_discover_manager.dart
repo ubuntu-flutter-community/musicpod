@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:podcast_search/podcast_search.dart';
+import 'package:radio_browser_api/radio_browser_api.dart' hide Country;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../common/data/audio.dart';
@@ -58,6 +59,14 @@ class RadioDiscoverFilterManager extends _$RadioDiscoverFilterManager {
     );
   }
 
+  void setTag(Tag? tag) {
+    state = state.copyWith(
+      mode: RadioDiscoverMode.tag,
+      tag: () => tag,
+      limit: RadioDiscoverFilter.defaultLimit,
+    );
+  }
+
   void incrementLimit([int step = 32]) {
     state = state.copyWith(limit: state.limit + step);
   }
@@ -80,6 +89,10 @@ class RadioDiscoverManager extends _$RadioDiscoverManager {
       ),
       RadioDiscoverMode.language => _radioService.search(
         language: filter.language?.name.toLowerCase(),
+        limit: filter.limit,
+      ),
+      RadioDiscoverMode.tag => _radioService.search(
+        tag: filter.tag?.name,
         limit: filter.limit,
       ),
     };

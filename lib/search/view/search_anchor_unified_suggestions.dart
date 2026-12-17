@@ -11,6 +11,7 @@ import 'search_anchor_local_suggestions.dart';
 import 'search_anchor_podcast_suggestions.dart';
 import 'search_anchor_radio_suggestions.dart';
 import 'search_anchor_section_header.dart';
+import 'search_results_page.dart';
 
 class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
   const SearchAnchorUnifiedSuggestions({
@@ -82,6 +83,21 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
           SearchAnchorSectionHeader(title: l10n.radio),
           SearchAnchorRadioSuggestions(query: trimmed, onDismiss: onDismiss),
         ],
+        const Divider(height: 1),
+        ListTile(
+          dense: true,
+          leading: Icon(Iconz.search),
+          title: Text('${l10n.all}: "$trimmed"'),
+          onTap: () {
+            onDismiss();
+            ref
+                .read(routingManagerProvider.notifier)
+                .push(
+                  pageId: 'search:${trimmed.toLowerCase()}',
+                  builder: (_) => SearchResultsPage(query: trimmed),
+                );
+          },
+        ),
       ],
     );
   }

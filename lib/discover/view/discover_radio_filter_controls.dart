@@ -10,6 +10,7 @@ import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/data/radio_discover_filter.dart';
 import '../../radio/manager/radio_discover_manager.dart';
+import '../../radio/view/radio_discover_tag_picker.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 
@@ -121,6 +122,10 @@ class DiscoverRadioFilterControls extends ConsumerWidget {
                     )
                     .set(v?.code);
               },
+            ),
+            RadioDiscoverMode.tag => RadioDiscoverTagPicker(
+              width: A.filterInputWidth,
+              border: inputBorder,
             ),
             RadioDiscoverMode.language => LanguageAutoComplete(
               value: filter.language,
