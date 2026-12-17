@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
@@ -8,6 +9,7 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../manager/search_trigger_manager.dart';
 import 'search_anchor_unified_suggestions.dart';
+import 'search_results_page.dart';
 
 class MusicPodSearchBar extends ConsumerStatefulWidget {
   const MusicPodSearchBar({super.key});
@@ -25,6 +27,21 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
     if (controller.isAttached && controller.isOpen) {
       controller.closeView('');
     }
+  }
+
+  void _submitQuery(String rawQuery) {
+    final trimmed = rawQuery.trim();
+    if (trimmed.isEmpty) return;
+    final controller = _attachedController;
+    if (controller != null) {
+      _closeViewIfOpen(controller);
+    }
+    ref
+        .read(routingManagerProvider.notifier)
+        .push(
+          pageId: 'search:${trimmed.toLowerCase()}',
+          builder: (_) => SearchResultsPage(query: trimmed),
+        );
   }
 
   @override
@@ -75,6 +92,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
               minHeight: 240,
               maxHeight: 560,
             ),
+            viewOnSubmitted: _submitQuery,
             builder: (context, controller) {
               _attachedController = controller;
               return TextField(

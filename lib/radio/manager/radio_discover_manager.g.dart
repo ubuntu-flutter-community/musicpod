@@ -43,7 +43,7 @@ final class RadioDiscoverFilterManagerProvider
 }
 
 String _$radioDiscoverFilterManagerHash() =>
-    r'429a29539b7032ea4703e17120181a6059870d4a';
+    r'e2e24c72f7e29b1923938a9045aa840ae3811ae7';
 
 abstract class _$RadioDiscoverFilterManager
     extends $Notifier<RadioDiscoverFilter> {
@@ -89,7 +89,7 @@ final class RadioDiscoverManagerProvider
 }
 
 String _$radioDiscoverManagerHash() =>
-    r'd50f403a65ac516ecf8a4eb1639df0ed4bc3f379';
+    r'12df5ff463eaaddf7527ee137c83d1b7e8dc7053';
 
 abstract class _$RadioDiscoverManager extends $AsyncNotifier<List<Audio>> {
   FutureOr<List<Audio>> build();

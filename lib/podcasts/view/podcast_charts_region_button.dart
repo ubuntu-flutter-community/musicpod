@@ -37,7 +37,21 @@ class PodcastChartsRegionButton extends ConsumerWidget {
       icon: usePodcastIndex
           ? Icon(Iconz.globe)
           : country != null
-          ? Text(country.flag, style: context.textTheme.titleMedium)
+          ? Center(
+              child: Text(
+                country.flag,
+                textAlign: TextAlign.center,
+                textHeightBehavior: const TextHeightBehavior(
+                  applyHeightToFirstAscent: false,
+                  applyHeightToLastDescent: false,
+                ),
+                style: const TextStyle(
+                  fontSize: A.iconSize,
+                  height: 1.0,
+                  letterSpacing: 0,
+                ),
+              ),
+            )
           : Icon(Iconz.globe),
       onPressed: () => AdaptiveModal.show(
         context: context,

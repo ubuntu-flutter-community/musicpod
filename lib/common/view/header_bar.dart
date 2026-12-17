@@ -102,7 +102,10 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         actions: [
           if ((!context.showMasterPanel && isMacOS) && defaultLeading != null)
             Padding(
-              padding: const EdgeInsets.only(left: A.mediumSpacing),
+              padding: const EdgeInsets.only(
+                left: A.mediumSpacing,
+                right: A.smallSpacing,
+              ),
               child: defaultLeading,
             ),
           ...?actions,

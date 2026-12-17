@@ -16,7 +16,7 @@ final class PodcastQuickSearchManagerProvider
     extends $AsyncNotifierProvider<PodcastQuickSearchManager, SearchResult?> {
   PodcastQuickSearchManagerProvider._({
     required PodcastQuickSearchManagerFamily super.from,
-    required String super.argument,
+    required (String, {int limit}) super.argument,
   }) : super(
          retry: null,
          name: r'podcastQuickSearchManagerProvider',
@@ -32,7 +32,7 @@ final class PodcastQuickSearchManagerProvider
   String toString() {
     return r'podcastQuickSearchManagerProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -52,7 +52,7 @@ final class PodcastQuickSearchManagerProvider
 }
 
 String _$podcastQuickSearchManagerHash() =>
-    r'e5b36d1c2f26cd941d1746855519ea24e29bdca6';
+    r'1a9c15309df55a8b677c30700234f1377e43de49';
 
 final class PodcastQuickSearchManagerFamily extends $Family
     with
@@ -61,7 +61,7 @@ final class PodcastQuickSearchManagerFamily extends $Family
           AsyncValue<SearchResult?>,
           SearchResult?,
           FutureOr<SearchResult?>,
-          String
+          (String, {int limit})
         > {
   PodcastQuickSearchManagerFamily._()
     : super(
@@ -72,8 +72,13 @@ final class PodcastQuickSearchManagerFamily extends $Family
         isAutoDispose: true,
       );
 
-  PodcastQuickSearchManagerProvider call(String query) =>
-      PodcastQuickSearchManagerProvider._(argument: query, from: this);
+  PodcastQuickSearchManagerProvider call(
+    String query, {
+    int limit = PodcastQuickSearchManager.quickLimit,
+  }) => PodcastQuickSearchManagerProvider._(
+    argument: (query, limit: limit),
+    from: this,
+  );
 
   @override
   String toString() => r'podcastQuickSearchManagerProvider';
@@ -81,10 +86,14 @@ final class PodcastQuickSearchManagerFamily extends $Family
 
 abstract class _$PodcastQuickSearchManager
     extends $AsyncNotifier<SearchResult?> {
-  late final _$args = ref.$arg as String;
-  String get query => _$args;
+  late final _$args = ref.$arg as (String, {int limit});
+  String get query => _$args.$1;
+  int get limit => _$args.limit;
 
-  FutureOr<SearchResult?> build(String query);
+  FutureOr<SearchResult?> build(
+    String query, {
+    int limit = PodcastQuickSearchManager.quickLimit,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -97,6 +106,9 @@ abstract class _$PodcastQuickSearchManager
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(
+      ref,
+      () => build(_$args.$1, limit: _$args.limit),
+    );
   }
 }

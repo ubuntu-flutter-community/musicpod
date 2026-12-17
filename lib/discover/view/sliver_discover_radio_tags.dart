@@ -6,11 +6,40 @@ import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
 import '../../radio/view/radio_tag_page.dart';
 import 'discover_genre_tile.dart';
 import 'discover_section_header.dart';
+import 'radio_all_tags_page.dart';
+
+const _curatedRadioTags = [
+  'pop',
+  'rock',
+  'metal',
+  'indie',
+  'alternative',
+  'jazz',
+  'classical',
+  'electronic',
+  'techno',
+  'house',
+  'chillout',
+  'ambient',
+  'hiphop',
+  'soul',
+  'funk',
+  'blues',
+  'country',
+  'reggae',
+  'oldies',
+  '80s',
+  '90s',
+  'news',
+  'talk',
+  'sports',
+];
 
 class SliverDiscoverRadioTags extends ConsumerWidget {
   const SliverDiscoverRadioTags({super.key});
@@ -22,10 +51,15 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
         ref.watch(radioLoadTagsManagerProvider).value ?? const <Tag>[];
     final favTags = ref.watch(radioFavTagManagerProvider).value ?? const {};
 
+    final availableTagNames = allTags.map((t) => t.name.toLowerCase()).toSet();
+    final favTagsLower = favTags.map((t) => t.toLowerCase()).toSet();
+
     final tags = [
-      ...allTags.where((t) => favTags.contains(t.name)),
-      ...allTags.where((t) => !favTags.contains(t.name)),
-    ].take(30).toList();
+      ...favTags.where((t) => availableTagNames.contains(t.toLowerCase())),
+      ..._curatedRadioTags.where(
+        (t) => !favTagsLower.contains(t) && availableTagNames.contains(t),
+      ),
+    ];
 
     if (tags.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
@@ -38,7 +72,18 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
-          child: DiscoverSectionHeader(title: '${l10n.radio} · ${l10n.tags}'),
+          child: DiscoverSectionHeader(
+            title: '${l10n.radio} · ${l10n.tags}',
+            trailing: TextButton(
+              onPressed: () => ref
+                  .read(routingManagerProvider.notifier)
+                  .push(
+                    pageId: 'radio-all-tags',
+                    builder: (_) => const RadioAllTagsPage(),
+                  ),
+              child: Text(l10n.all),
+            ),
+          ),
         ),
         SliverToBoxAdapter(
           child: SizedBox(
@@ -53,18 +98,18 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
                 mainAxisExtent: 170,
               ),
               itemBuilder: (context, index) {
-                final tag = tags[index];
-                final isFav = favTags.contains(tag.name);
+                final tagName = tags[index];
+                final isFav = favTagsLower.contains(tagName.toLowerCase());
                 return DiscoverGenreTile(
-                  label: tag.name,
+                  label: tagName.capitalized,
                   trailing: isFav
                       ? Icon(Iconz.starFilled, size: A.tinyButtonIconSize)
                       : null,
                   onTap: () => ref
                       .read(routingManagerProvider.notifier)
                       .push(
-                        pageId: 'radio-tag:${tag.name}',
-                        builder: (_) => RadioTagPage(tag: tag.name),
+                        pageId: 'radio-tag:${tagName.toLowerCase()}',
+                        builder: (_) => RadioTagPage(tag: tagName),
                       ),
                 );
               },

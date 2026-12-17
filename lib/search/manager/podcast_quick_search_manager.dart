@@ -16,15 +16,20 @@ part 'podcast_quick_search_manager.g.dart';
 
 @riverpod
 class PodcastQuickSearchManager extends _$PodcastQuickSearchManager {
+  static const int quickLimit = 8;
+  static const int pageDefaultLimit = 24;
+
   @override
-  Future<SearchResult?> build(String query) async {
+  Future<SearchResult?> build(String query, {int limit = quickLimit}) async {
     final trimmed = query.trim();
     if (trimmed.length < 2) return null;
 
     var disposed = false;
     ref.onDispose(() => disposed = true);
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-    if (disposed) return null;
+    if (limit == quickLimit) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      if (disposed) return null;
+    }
 
     ref.cacheFor(const Duration(minutes: 2));
     final settingsService = di<SettingsService>();
@@ -42,7 +47,7 @@ class PodcastQuickSearchManager extends _$PodcastQuickSearchManager {
       searchQuery: trimmed,
       country: country,
       language: language,
-      limit: 8,
+      limit: limit,
     );
   }
 }

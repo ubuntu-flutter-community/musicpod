@@ -16,7 +16,7 @@ final class RadioQuickSearchManagerProvider
     extends $AsyncNotifierProvider<RadioQuickSearchManager, List<Audio>> {
   RadioQuickSearchManagerProvider._({
     required RadioQuickSearchManagerFamily super.from,
-    required String super.argument,
+    required (String, {int limit}) super.argument,
   }) : super(
          retry: null,
          name: r'radioQuickSearchManagerProvider',
@@ -32,7 +32,7 @@ final class RadioQuickSearchManagerProvider
   String toString() {
     return r'radioQuickSearchManagerProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -52,7 +52,7 @@ final class RadioQuickSearchManagerProvider
 }
 
 String _$radioQuickSearchManagerHash() =>
-    r'3cd7a5a98ec4e70a8c8a27a58a19223d3e380d2c';
+    r'd8f0caf457226acb5065358e6178a019d0039e60';
 
 final class RadioQuickSearchManagerFamily extends $Family
     with
@@ -61,7 +61,7 @@ final class RadioQuickSearchManagerFamily extends $Family
           AsyncValue<List<Audio>>,
           List<Audio>,
           FutureOr<List<Audio>>,
-          String
+          (String, {int limit})
         > {
   RadioQuickSearchManagerFamily._()
     : super(
@@ -72,18 +72,27 @@ final class RadioQuickSearchManagerFamily extends $Family
         isAutoDispose: true,
       );
 
-  RadioQuickSearchManagerProvider call(String query) =>
-      RadioQuickSearchManagerProvider._(argument: query, from: this);
+  RadioQuickSearchManagerProvider call(
+    String query, {
+    int limit = RadioQuickSearchManager.quickLimit,
+  }) => RadioQuickSearchManagerProvider._(
+    argument: (query, limit: limit),
+    from: this,
+  );
 
   @override
   String toString() => r'radioQuickSearchManagerProvider';
 }
 
 abstract class _$RadioQuickSearchManager extends $AsyncNotifier<List<Audio>> {
-  late final _$args = ref.$arg as String;
-  String get query => _$args;
+  late final _$args = ref.$arg as (String, {int limit});
+  String get query => _$args.$1;
+  int get limit => _$args.limit;
 
-  FutureOr<List<Audio>> build(String query);
+  FutureOr<List<Audio>> build(
+    String query, {
+    int limit = RadioQuickSearchManager.quickLimit,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -96,6 +105,9 @@ abstract class _$RadioQuickSearchManager extends $AsyncNotifier<List<Audio>> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(
+      ref,
+      () => build(_$args.$1, limit: _$args.limit),
+    );
   }
 }
