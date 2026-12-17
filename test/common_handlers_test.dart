@@ -9,12 +9,14 @@ import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/notifications/notifications_service.dart';
+import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/podcasts/data/podcast_short_info.dart';
 import 'package:musicpod/podcasts/data/podcast_update_capsule.dart';
 import 'package:musicpod/podcasts/manager/podcast_updates_manager.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
+import 'mpv_metadata_manager_test.mocks.dart' show MockPlayerService;
 import 'podcast_updates_disposal_test.mocks.dart';
 
 class FakeNotificationsService implements NotificationsService {
@@ -55,13 +57,21 @@ void main() {
 
   late MockPodcastService mockPodcastService;
   late MockSettingsService mockSettingsService;
+  late MockPlayerService mockPlayerService;
   late FakeNotificationsService fakeNotificationsService;
 
   setUp(() async {
     await GetIt.I.reset();
     mockPodcastService = MockPodcastService();
     mockSettingsService = MockSettingsService();
+    mockPlayerService = MockPlayerService();
     fakeNotificationsService = FakeNotificationsService();
+
+    when(mockPlayerService.isPlaying).thenReturn(false);
+    when(mockPlayerService.changes).thenAnswer((_) => const Stream.empty());
+    when(
+      mockPlayerService.messageStream,
+    ).thenAnswer((_) => const Stream.empty());
 
     when(mockSettingsService.getInt(any)).thenReturn(0);
     when(mockSettingsService.getBool(any)).thenReturn(false);
@@ -83,6 +93,7 @@ void main() {
     );
     GetIt.I.registerSingleton<PodcastService>(mockPodcastService);
     GetIt.I.registerSingleton<SettingsService>(mockSettingsService);
+    GetIt.I.registerSingleton<PlayerService>(mockPlayerService);
     GetIt.I.registerSingleton<NotificationsService>(fakeNotificationsService);
   });
 

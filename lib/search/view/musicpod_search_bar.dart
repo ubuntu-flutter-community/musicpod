@@ -47,9 +47,8 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
-    final useYaruTheme = context.isYaruTheme;
     final hintText = context.l10n.search;
-    final barRadius = getSearchBarBorderRadius(useYaruTheme);
+    final barRadius = getSearchBarBorderRadius(context.isYaruTheme);
     final barHeight = isMobile ? getInputHeight() : A.titleBarSearchHeight;
     final borderless = OutlineInputBorder(
       borderRadius: BorderRadius.circular(barRadius),
@@ -72,7 +71,6 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: A.desktopSearchBarWidth),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(barRadius),
         child: SizedBox(
           width: double.infinity,
           height: barHeight,
@@ -98,34 +96,22 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
               return TextField(
                 controller: controller,
                 readOnly: true,
-                style: useYaruTheme ? theme.textTheme.bodyMedium : null,
+                style: theme.textTheme.bodyMedium,
                 textAlignVertical: TextAlignVertical.center,
                 onTap: () {
                   controller.clear();
                   controller.openView();
                 },
-                decoration: useYaruTheme
-                    ? createYaruDecoration(
-                        theme: theme,
-                        hintText: hintText,
-                        fillColor: fillColor,
-                        border: borderless,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: A.compactSpacing,
-                        ),
-                        prefixIcon: Icon(Iconz.search, size: A.iconSize),
-                      )
-                    : createMaterialDecoration(
-                        colorScheme: theme.colorScheme,
-                        hintText: hintText,
-                        fillColor: fillColor,
-                        border: borderless,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: A.compactSpacing,
-                        ),
-                        prefixIcon: Icon(Iconz.search, size: A.iconSize),
-                      ),
+                decoration: createInputDecoration(
+                  theme: theme,
+                  hintText: hintText,
+                  fillColor: fillColor,
+                  border: borderless,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: A.compactSpacing,
+                  ),
+                  prefixIcon: Icon(Iconz.search, size: A.iconSize),
+                ),
               );
             },
             suggestionsBuilder: (context, controller) => [

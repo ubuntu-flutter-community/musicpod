@@ -4,22 +4,24 @@ import 'package:radio_browser_api/src/models/tag.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../common/data/audio.dart';
+import '../../common/util/action_gate.dart';
 import '../../dependencies.dart';
 import '../service/radio_service.dart';
 
 part 'radio_manager.g.dart';
 
 @Riverpod(keepAlive: true)
-class RadioManager extends _$RadioManager {
+class RadioManager extends _$RadioManager with AsyncActions<String?> {
   late final RadioService _radioService = di<RadioService>();
 
   @override
   Future<String?> build() => _radioService.connectToServer();
 
-  Future<void> reconnect() async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() => _radioService.connectToServer());
-  }
+  Future<void> reconnect() => runAction(
+    _radioService.connectToServer,
+    mode: ActionMode.drop,
+    dropWhileBuilding: true,
+  );
 
   Future<List<Audio>?> search({
     String? country,
@@ -72,16 +74,16 @@ class RadioManager extends _$RadioManager {
 }
 
 @riverpod
-class SimilarStationManager extends _$SimilarStationManager {
+class SimilarStationManager extends _$SimilarStationManager
+    with AsyncActions<Audio?> {
   @override
   FutureOr<Audio?> build() => null;
 
   Future<Audio?> findSimilarStation(Audio audio) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
+    final result = await runAction(() async {
       await ref.watch(radioManagerProvider.future);
       return ref.watch(radioManagerProvider.notifier).findSimilarStation(audio);
-    });
-    return state.value;
+    }, mode: ActionMode.restart);
+    return result.valueOrNull;
   }
 }

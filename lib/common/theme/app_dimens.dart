@@ -8,6 +8,8 @@ abstract final class A {
   static const double adaptiveContainerBreakPoint = 1200.0;
   static const double desktopSearchBarWidth = 520.0;
   static const double mobileSearchBarWidth = 300.0;
+  static const double searchResultChipWidth = 200.0;
+  static const double radioSearchCardHeight = 96.0;
   static const double filterInputWidth = 300.0;
   static const double macOSTrafficLightsWidth = 76.0;
   static const double playerExplorerWidth = 500.0;

@@ -78,27 +78,17 @@ class LanguageAutoComplete extends StatelessWidget {
                         ? TextAlignVertical.center
                         : null,
                     cursorWidth: useYaruTheme ? 1 : 2.0,
-                    decoration: useYaruTheme
-                        ? createYaruDecoration(
-                            theme: theme,
-                            style: style,
-                            fillColor: fillColor,
-                            contentPadding: contentPadding,
-                            hintText: hintText,
-                            border: border,
-                            suffixIcon: suffixIcon,
-                          )
-                        : createMaterialDecoration(
-                            colorScheme: theme.colorScheme,
-                            style: style,
-                            isDense: isDense,
-                            border: border,
-                            filled: filled,
-                            fillColor: fillColor,
-                            contentPadding: contentPadding,
-                            hintText: hintText,
-                            suffixIcon: suffixIcon,
-                          ),
+                    decoration: createInputDecoration(
+                      theme: theme,
+                      style: style,
+                      isDense: isDense,
+                      border: border,
+                      filled: filled,
+                      fillColor: fillColor,
+                      contentPadding: contentPadding,
+                      hintText: hintText,
+                      suffixIcon: suffixIcon,
+                    ),
                     controller: textEditingController,
                     focusNode: focusNode,
                     onSubmitted: (String value) {

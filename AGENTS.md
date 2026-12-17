@@ -29,6 +29,10 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
 - **Widgets & Granularity**:
   - Prefer explicit inline function types (`void Function(T)`) over typedef aliases like `ValueChanged<T>` for widget callbacks.
   - Keep `build()` methods as small as possible. Always extract subtrees into dedicated `Widget` classes in their own files — **NEVER** write `_buildXxx()` helper methods.
+  - **Input Decoration**: Always use `createInputDecoration(theme: theme, ...)` (`lib/common/view/theme.dart`) instead of branching on Yaru vs. Material.
+  - **Horizontal Scrolling**: Wrap horizontally scrollable rows/grids in `ScrollableHorizontalBar` (`lib/common/view/scrollable_horizontal_bar.dart`; use `scrollViewBuilder` for lazy `ListView`/`GridView`). Keep `showButtons: false` (default, edge-fade only) on multi-bar screens; enable `showButtons: true` only on standalone bars.
+  - **Dropdown Chips**: Use `MenuAnchor` + `FilterChip` (avoid `PopupMenuButton` wrapping `IgnorePointer(child: FilterChip)`) for native rounded splashes without hover jitter.
+  - **No Emoji Country Flags**: Do not render Unicode flag emojis (unsupported on Windows); display localized country names instead.
 
 ### 2. Localization (i18n / l10n)
 - **Zero Hardcoded User-Facing Strings**: NEVER put raw user-facing strings into UI widgets.
@@ -50,6 +54,7 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
   - Always use **class-based, code-generated** providers (`@riverpod`). Only use `@Riverpod(keepAlive: true)` when genuinely required.
   - NEVER fake synchronous managers for async work via `Future.microtask` — use an async (`Future`-returning) notifier instead.
   - NEVER store hidden mutable instance state alongside `state` inside a Riverpod notifier.
+  - **Concurrency Guard for Async Mutations**: Mix in `AsyncActions<T>` (`lib/common/util/action_gate.dart`) and use `runAction(..., mode: ActionMode.drop | queue | restart)` instead of manually writing `state = const AsyncLoading(); state = await AsyncValue.guard(...)` so concurrency semantics, `build()` coordination, and `ref.mounted` checks are always explicit (`drop` with optional `dropWhileBuilding: true` for idempotent refresh/scan/wipe/reconnect, `queue` for likes/playlists, `restart` for latest-wins). For non-`AsyncNotifier` classes or services, use `ActionGate` directly. For custom state/progress managers, guard explicitly with `if (state.isLoading)` / `if (state.isRunning)`.
 - **Strict Manager Isolation (No Cross-Manager `.notifier` Calls)**:
   - A manager must **NEVER** call `.notifier` on another manager (`ref.read(otherManagerProvider.notifier)...` is forbidden).
   - Calling `ref.watch(...)` on another provider inside a manager is permitted only when needed for pure derived state.
@@ -60,6 +65,11 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
 - **Off-Thread Parsing & `FutureBuilder`**:
   - Run heavy JSON/asset/metadata parsing off the UI isolate via `compute(...)` when appropriate.
   - For one-shot `Future`s in a `StatefulWidget`, store `late final Future<T> _future` in `initState()` and bind via `FutureBuilder<T>`.
+- **Artwork Caching & Media Controls**:
+  - Use the shared `appImageCacheManager` (`lib/common/util/image_cache_manager.dart`, rooted in `getWorkingDir()` so `file://` URIs work across Linux/Snap MPRIS, Windows SMTC, and macOS Now Playing).
+  - Resolve remote and local artwork to cached `file://` URIs (or `null` on failure) before passing `MediaItem.artUri` to `audio_service`, avoiding `audio_service`'s hardcoded 404 console prints.
+- **Error Logging**:
+  - Use `e.logError(context, tag: ..., trace: s)` from `lib/extensions/object_x.dart` in service `catch` blocks so transient HTTP/network failures (`404`, `429`, `502`/`503`/`504`, timeouts, offline) log compact warnings while unexpected errors keep full stack traces.
 
 ### 4. Modals & Bottom Sheets (`AdaptiveModal`)
 - **Always use `AdaptiveModal`** (`lib/common/view/adaptive_modal.dart`) for confirmation, info, and form dialogs/bottom sheets — avoid raw `showDialog` or `showModalBottomSheet` in feature views.
@@ -76,6 +86,7 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
   ```bash
   fvm dart run build_runner build
   ```
+  (Use `--build-filter="<path>"` when regenerating a single target; `.gitattributes` enforces LF line endings for Dart/config files across Windows/Linux/macOS.)
 - Use `@GenerateMocks` / `mockito` for service mocks in tests.
 - **Zero Hallucination**: Never guess route IDs, design tokens, l10n keys, or Drift/service APIs — always verify them in the codebase first.
 - All tests must pass 100% green before finishing any task.

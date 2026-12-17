@@ -7,6 +7,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../app/app_config.dart';
 import '../../common/logging.dart';
+import '../../extensions/object_x.dart';
 import '../../extensions/string_x.dart';
 
 const _kMusicBrainzAddress = 'https://musicbrainz.org/ws/2/recording/';
@@ -97,7 +98,11 @@ Future<String?> _fetchAlbumArt(FetchAlbumArtParam capsule) async {
 
     return albumArtUrl;
   } on Exception catch (e, s) {
-    Logger.e(e, trace: s, tag: '$OnlineArtService');
+    e.logError(
+      '${capsule.icyTitle}: MusicBrainz request failed',
+      tag: '$OnlineArtService',
+      trace: s,
+    );
     return null;
   }
 }
@@ -140,14 +145,10 @@ Future<String?> _fetchAlbumArtUrlFromReleaseId({
       return url?.replaceAll('http://', 'https://');
     }
   } on Exception catch (e, s) {
-    Logger.r(
-      e,
-      trace: s,
+    e.logError(
+      'CoverArtArchive request failed for $releaseId',
       tag: '$OnlineArtService',
-      reportType: switch (e.runtimeType) {
-        DioException => ReportType.warning,
-        _ => ReportType.error,
-      },
+      trace: s,
     );
     return null;
   }

@@ -28,37 +28,25 @@ class PodcastChartsRegionButton extends ConsumerWidget {
       podcastChartsFilterManagerProvider.select((f) => f.language),
     );
 
+    final label = usePodcastIndex
+        ? (language?.name ?? l10n.all)
+        : (country?.localize(l10n) ?? l10n.all);
     final tooltip = usePodcastIndex
-        ? '${l10n.language}: ${language?.name ?? l10n.all}'
-        : '${l10n.country}: ${country?.localize(l10n) ?? l10n.all}';
+        ? '${l10n.language}: $label'
+        : '${l10n.country}: $label';
 
-    return IconButton(
-      tooltip: tooltip,
-      icon: usePodcastIndex
-          ? Icon(Iconz.globe)
-          : country != null
-          ? Center(
-              child: Text(
-                country.flag,
-                textAlign: TextAlign.center,
-                textHeightBehavior: const TextHeightBehavior(
-                  applyHeightToFirstAscent: false,
-                  applyHeightToLastDescent: false,
-                ),
-                style: const TextStyle(
-                  fontSize: A.iconSize,
-                  height: 1.0,
-                  letterSpacing: 0,
-                ),
-              ),
-            )
-          : Icon(Iconz.globe),
-      onPressed: () => AdaptiveModal.show(
-        context: context,
-        showConfirm: false,
-        headerIcon: const SizedBox.shrink(),
-        title: Text(usePodcastIndex ? l10n.language : l10n.country),
-        content: const _PodcastChartsRegionPicker(),
+    return Tooltip(
+      message: tooltip,
+      child: TextButton.icon(
+        icon: Icon(Iconz.globe, size: A.iconSize),
+        label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        onPressed: () => AdaptiveModal.show(
+          context: context,
+          showConfirm: false,
+          headerIcon: const SizedBox.shrink(),
+          title: Text(usePodcastIndex ? l10n.language : l10n.country),
+          content: const _PodcastChartsRegionPicker(),
+        ),
       ),
     );
   }

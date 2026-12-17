@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../common/persistence/database.dart';
+import '../../common/util/action_gate.dart';
 import '../../dependencies.dart';
 import '../../local_audio/manager/find_all_album_i_ds_manager.dart';
 import '../../local_audio/manager/find_all_artists_manager.dart';
@@ -31,59 +32,56 @@ part 'wipe_manager.g.dart';
 enum WipeType { podcasts, radio, localAudio, player, settings }
 
 @Riverpod(keepAlive: true)
-class WipeManager extends _$WipeManager {
+class WipeManager extends _$WipeManager with AsyncActions<void> {
   @override
   FutureOr<void> build() {}
 
-  Future<void> wipe([Set<WipeType>? param]) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      final wipeTypes = param ?? WipeType.values.toSet();
+  Future<void> wipe([Set<WipeType>? param]) => runAction(() async {
+    final wipeTypes = param ?? WipeType.values.toSet();
 
-      if (wipeTypes.contains(WipeType.podcasts)) {
-        await di<PodcastService>().wipeAndBuildPodcastLibrary();
-        await ref.read(audioProgressManagerProvider.notifier).clearAll();
-        ref.invalidate(subscribedPodcastsManagerProvider);
-      }
+    if (wipeTypes.contains(WipeType.podcasts)) {
+      await di<PodcastService>().wipeAndBuildPodcastLibrary();
+      await ref.read(audioProgressManagerProvider.notifier).clearAll();
+      ref.invalidate(subscribedPodcastsManagerProvider);
+    }
 
-      if (wipeTypes.contains(WipeType.radio)) {
-        await di<RadioService>().wipeRadioLibrary();
-        ref.invalidate(radioStarStationManagerProvider);
-        ref.invalidate(radioFavTagManagerProvider);
-      }
+    if (wipeTypes.contains(WipeType.radio)) {
+      await di<RadioService>().wipeRadioLibrary();
+      ref.invalidate(radioStarStationManagerProvider);
+      ref.invalidate(radioFavTagManagerProvider);
+    }
 
-      if (wipeTypes.contains(WipeType.localAudio)) {
-        await di<LocalAudioService>().init(newDirectory: '', forceInit: true);
-        ref.invalidate(localAudioManagerProvider);
-        ref.invalidate(pinnedAlbumIDsManagerProvider);
-        ref.invalidate(likedAudiosManagerProvider);
-        ref.invalidate(likedAudioPathsManagerProvider);
-        ref.invalidate(playlistIDsManagerProvider);
-        ref.invalidate(tracksSyncedManagerProvider);
-        ref.invalidate(findAllTracksManagerProvider);
-        ref.invalidate(findAllAlbumIDsManagerProvider);
-        ref.invalidate(findAllArtistsManagerProvider);
-        ref.invalidate(findAllGenresManagerProvider);
-        ref.invalidate(hasTracksManagerProvider);
-      }
+    if (wipeTypes.contains(WipeType.localAudio)) {
+      await di<LocalAudioService>().init(newDirectory: '', forceInit: true);
+      ref.invalidate(localAudioManagerProvider);
+      ref.invalidate(pinnedAlbumIDsManagerProvider);
+      ref.invalidate(likedAudiosManagerProvider);
+      ref.invalidate(likedAudioPathsManagerProvider);
+      ref.invalidate(playlistIDsManagerProvider);
+      ref.invalidate(tracksSyncedManagerProvider);
+      ref.invalidate(findAllTracksManagerProvider);
+      ref.invalidate(findAllAlbumIDsManagerProvider);
+      ref.invalidate(findAllArtistsManagerProvider);
+      ref.invalidate(findAllGenresManagerProvider);
+      ref.invalidate(hasTracksManagerProvider);
+    }
 
-      if (wipeTypes.contains(WipeType.player)) {
-        await di<PlayerService>().resetPlayerState();
-      }
+    if (wipeTypes.contains(WipeType.player)) {
+      await di<PlayerService>().resetPlayerState();
+    }
 
-      if (wipeTypes.contains(WipeType.settings)) {
-        await di<SettingsService>().wipeAllSettings();
-        ref.invalidate(localAudioManagerProvider);
-        ref.invalidate(pinnedAlbumIDsManagerProvider);
-        ref.invalidate(settingsBoolManagerProvider);
-        ref.invalidate(settingsIntManagerProvider);
-        ref.invalidate(settingsDoubleManagerProvider);
-        ref.invalidate(settingsStringManagerProvider);
-        ref.invalidate(settingsStringListManagerProvider);
-        ref.invalidate(settingsScrollIndexProvider);
-      }
+    if (wipeTypes.contains(WipeType.settings)) {
+      await di<SettingsService>().wipeAllSettings();
+      ref.invalidate(localAudioManagerProvider);
+      ref.invalidate(pinnedAlbumIDsManagerProvider);
+      ref.invalidate(settingsBoolManagerProvider);
+      ref.invalidate(settingsIntManagerProvider);
+      ref.invalidate(settingsDoubleManagerProvider);
+      ref.invalidate(settingsStringManagerProvider);
+      ref.invalidate(settingsStringListManagerProvider);
+      ref.invalidate(settingsScrollIndexProvider);
+    }
 
-      await di<Database>().reclaimDiskSpace();
-    });
-  }
+    await di<Database>().reclaimDiskSpace();
+  }, mode: ActionMode.drop);
 }

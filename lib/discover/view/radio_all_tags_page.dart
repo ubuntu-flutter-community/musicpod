@@ -75,42 +75,23 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                       style: useYaruTheme ? theme.textTheme.bodyMedium : null,
                       textAlignVertical: TextAlignVertical.center,
                       onChanged: (value) => setState(() => _query = value),
-                      decoration: useYaruTheme
-                          ? createYaruDecoration(
-                              theme: theme,
-                              hintText: '${l10n.search}: ${l10n.tags}',
-                              border: inputBorder,
-                              prefixIcon: Icon(Iconz.search, size: A.iconSize),
-                              suffixIcon: _query.isEmpty
-                                  ? null
-                                  : IconButton(
-                                      padding: EdgeInsets.zero,
-                                      visualDensity: VisualDensity.compact,
-                                      icon: Icon(Iconz.close),
-                                      onPressed: () {
-                                        _filterController.clear();
-                                        setState(() => _query = '');
-                                      },
-                                    ),
-                            )
-                          : createMaterialDecoration(
-                              colorScheme: theme.colorScheme,
-                              hintText: '${l10n.search}: ${l10n.tags}',
-                              border: inputBorder,
-                              isDense: true,
-                              prefixIcon: Icon(Iconz.search, size: A.iconSize),
-                              suffixIcon: _query.isEmpty
-                                  ? null
-                                  : IconButton(
-                                      padding: EdgeInsets.zero,
-                                      visualDensity: VisualDensity.compact,
-                                      icon: Icon(Iconz.close),
-                                      onPressed: () {
-                                        _filterController.clear();
-                                        setState(() => _query = '');
-                                      },
-                                    ),
-                            ),
+                      decoration: createInputDecoration(
+                        theme: theme,
+                        hintText: '${l10n.search}: ${l10n.tags}',
+                        border: inputBorder,
+                        prefixIcon: Icon(Iconz.search, size: A.iconSize),
+                        suffixIcon: _query.isEmpty
+                            ? null
+                            : IconButton(
+                                padding: EdgeInsets.zero,
+                                visualDensity: VisualDensity.compact,
+                                icon: Icon(Iconz.close),
+                                onPressed: () {
+                                  _filterController.clear();
+                                  setState(() => _query = '');
+                                },
+                              ),
+                      ),
                     ),
                   ),
                 ],

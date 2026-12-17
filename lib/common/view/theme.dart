@@ -226,10 +226,10 @@ double get searchBarWidth =>
 double getSearchBarBorderRadius(bool useYaruTheme) =>
     useYaruTheme ? A.buttonRadius : 100;
 
-InputDecoration createMaterialDecoration({
-  required ColorScheme colorScheme,
+InputDecoration createInputDecoration({
+  required ThemeData theme,
   TextStyle? style,
-  bool isDense = false,
+  bool isDense = true,
   bool filled = true,
   OutlineInputBorder? border,
   Color? fillColor,
@@ -238,12 +238,16 @@ InputDecoration createMaterialDecoration({
   Widget? suffixIcon,
   Widget? prefixIcon,
 }) {
+  final colorScheme = theme.colorScheme;
+  final effectiveFill = fillColor ?? theme.inputDecorationTheme.fillColor;
   final outlineInputBorder =
       border ??
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(100),
+        borderRadius: BorderRadius.circular(A.inputDecorationRadius),
         borderSide: BorderSide(width: 1, color: colorScheme.outline),
       );
+  final textStyle = style ?? theme.textTheme.bodyMedium;
+
   return InputDecoration(
     prefixIcon: prefixIcon,
     suffixIcon: suffixIcon,
@@ -251,12 +255,21 @@ InputDecoration createMaterialDecoration({
       maxHeight: isMobile ? kToolbarHeight : A.titleBarItemHeight,
     ),
     hintText: hintText,
-    fillColor: fillColor,
     filled: filled,
+    fillColor: effectiveFill,
+    hoverColor: effectiveFill?.scale(lightness: 0.1),
     contentPadding: isMobile
-        ? const EdgeInsets.only(top: 16, bottom: 0, left: 15, right: 15)
+        ? const EdgeInsets.only(
+            top: A.defaultSpacing,
+            bottom: 0,
+            left: A.mediumPlusSpacing,
+            right: A.mediumPlusSpacing,
+          )
         : contentPadding ??
-              const EdgeInsets.only(top: 10, bottom: 10, left: 15, right: 15),
+              const EdgeInsets.symmetric(
+                horizontal: A.mediumPlusSpacing,
+                vertical: A.mediumSpacing,
+              ),
     border: outlineInputBorder,
     errorBorder: outlineInputBorder,
     enabledBorder: outlineInputBorder,
@@ -265,48 +278,10 @@ InputDecoration createMaterialDecoration({
     ),
     disabledBorder: outlineInputBorder,
     focusedErrorBorder: outlineInputBorder,
-    helperStyle: isMobile ? null : style,
-    hintStyle: isMobile ? null : style,
-    labelStyle: isMobile ? null : style,
+    helperStyle: isMobile ? null : textStyle,
+    hintStyle: isMobile ? null : textStyle,
+    labelStyle: isMobile ? null : textStyle,
     isDense: isMobile ? false : isDense,
-  );
-}
-
-InputDecoration createYaruDecoration({
-  required ThemeData theme,
-  TextStyle? style,
-  Color? fillColor,
-  EdgeInsets? contentPadding,
-  String? hintText,
-  OutlineInputBorder? border,
-  Widget? suffixIcon,
-  Widget? prefixIcon,
-}) {
-  final fill = theme.inputDecorationTheme.fillColor;
-
-  final textStyle =
-      style ?? const TextStyle(fontSize: 14, fontWeight: FontWeight.normal);
-
-  return InputDecoration(
-    prefixIcon: prefixIcon,
-    suffixIcon: suffixIcon,
-    hintText: hintText,
-    filled: true,
-    fillColor: fillColor ?? fill,
-    hoverColor: (fillColor ?? fill)?.scale(lightness: 0.1),
-    border: border,
-    errorBorder: border,
-    enabledBorder: border,
-    focusedBorder: border,
-    disabledBorder: border,
-    focusedErrorBorder: border,
-    isDense: true,
-    contentPadding:
-        contentPadding ??
-        const EdgeInsets.symmetric(horizontal: 15, vertical: 10.5),
-    helperStyle: textStyle,
-    hintStyle: textStyle,
-    labelStyle: textStyle,
   );
 }
 

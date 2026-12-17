@@ -6,6 +6,8 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../app/app_config.dart';
 import '../app/data/play_anywhere_bad_audios_exception.dart';
+import '../common/data/app_exceptions.dart';
+import '../common/logging.dart';
 import '../common/view/audio_page_type.dart';
 import '../l10n/app_localizations.dart';
 import '../lyrics/data/online_lyrics_exceptions.dart';
@@ -42,6 +44,7 @@ extension ObjectX on Object? {
           ? l10n.podcastEpisodesNotFound
           : (this as PodcastFailedException).message,
     SearchTimeoutException() => l10n.searchTimeoutMessage,
+    PlayAudiosByIdTimeoutException() => l10n.playingMediaTimedOut,
     FetchOnlineLyricsTimeoutException() =>
       l10n.fetchingLyricsOnlineTimeoutMessage,
     SocketException() => l10n.lookUpRadioBrowserHostsFailed,
@@ -66,4 +69,38 @@ extension ObjectX on Object? {
     Exception() => (this as Exception).toString(),
     _ => this.toString(),
   };
+
+  void logError(String context, {required String tag, StackTrace? trace}) {
+    if (this case final DioException e) {
+      final status = e.response?.statusCode;
+      final detail = status != null ? 'HTTP $status' : e.type.name;
+      final isTransient =
+          status == 404 ||
+          status == 429 ||
+          status == 502 ||
+          status == 503 ||
+          status == 504 ||
+          switch (e.type) {
+            DioExceptionType.connectionTimeout ||
+            DioExceptionType.sendTimeout ||
+            DioExceptionType.receiveTimeout ||
+            DioExceptionType.connectionError ||
+            DioExceptionType.cancel => true,
+            _ => false,
+          };
+
+      if (isTransient) {
+        Logger.w('$context ($detail)', tag: tag);
+      } else {
+        Logger.e(
+          '$context ($detail)${e.message != null ? ': ${e.message}' : ''}',
+          trace: trace,
+          tag: tag,
+        );
+      }
+      return;
+    }
+
+    Logger.e(this, trace: trace, tag: tag);
+  }
 }

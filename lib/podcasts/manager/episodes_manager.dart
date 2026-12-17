@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../common/data/audio.dart';
+import '../../common/util/action_gate.dart';
 import '../../common/view/audio_filter.dart';
 import '../../dependencies.dart';
 import '../../player/manager/audio_progress_manager.dart';
@@ -16,7 +17,8 @@ import 'podcast_short_info_manager.dart';
 part 'episodes_manager.g.dart';
 
 @riverpod
-class EpisodesManager extends _$EpisodesManager {
+class EpisodesManager extends _$EpisodesManager
+    with AsyncActions<EpisodesState> {
   static const int pageSize = 25;
 
   late final PodcastService _podcastService = di<PodcastService>();
@@ -182,10 +184,9 @@ class EpisodesManager extends _$EpisodesManager {
     );
   }
 
-  Future<void> refresh() async {
-    _displayedCount = pageSize;
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
+  Future<void> refresh() => runAction(
+    () async {
+      _displayedCount = pageSize;
       _rawEpisodes = await _podcastService.findEpisodes(
         feedUrl: feedUrl,
         tryFromDbOnly: false,
@@ -198,6 +199,8 @@ class EpisodesManager extends _$EpisodesManager {
         hideCompletedEpisodes: hideCompleted,
         showDownloadsOnly: showDownloadsOnly,
       );
-    });
-  }
+    },
+    mode: ActionMode.drop,
+    dropWhileBuilding: true,
+  );
 }

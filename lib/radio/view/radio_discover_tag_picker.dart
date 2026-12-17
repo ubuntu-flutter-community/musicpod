@@ -70,17 +70,11 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
                       onFieldSubmitted();
                     }
                   },
-                  decoration: useYaruTheme
-                      ? createYaruDecoration(
-                          theme: theme,
-                          hintText: hintText,
-                          border: border,
-                        )
-                      : createMaterialDecoration(
-                          colorScheme: theme.colorScheme,
-                          hintText: hintText,
-                          border: border,
-                        ),
+                  decoration: createInputDecoration(
+                    theme: theme,
+                    hintText: hintText,
+                    border: border,
+                  ),
                 );
               },
           optionsViewBuilder: (context, onSelected, options) => Align(

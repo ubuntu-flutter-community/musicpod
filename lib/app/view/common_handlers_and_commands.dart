@@ -19,6 +19,7 @@ import '../../patch_notes/patch_notes_dialog.dart';
 import '../../patch_notes/special_notes.dart';
 import '../../player/data/play_timeout_exception.dart';
 import '../../player/manager/current_audio_manager.dart';
+import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/player_message_manager.dart';
 import '../../podcasts/data/download_manager_state.dart';
 import '../../podcasts/data/podcast_download.dart';
@@ -126,6 +127,12 @@ mixin CommonHandlersAndCommandsMixin {
       }
     });
 
+    ref.listen<bool>(playPauseManagerProvider, (prev, next) {
+      if (prev == false && next) {
+        context.clearToasts();
+      }
+    });
+
     ref.listen<AsyncValue<String>>(playerMessageProvider, (prev, next) {
       if (next.hasError) {
         final audio = ref.read(currentAudioManagerProvider);
@@ -139,6 +146,10 @@ mixin CommonHandlersAndCommandsMixin {
           ),
           duration: const Duration(seconds: 8),
           showCloseIcon: true,
+          action: SnackBarAction(
+            label: context.l10n.stopPlayback,
+            onPressed: () => ref.read(playPauseManagerProvider.notifier).stop(),
+          ),
         );
       } else if (next.hasValue && next.value != null) {
         context.toast(Text(next.value!));
@@ -164,7 +175,14 @@ mixin CommonHandlersAndCommandsMixin {
           duration: const Duration(seconds: 99),
         );
       } else if (next.hasError) {
-        context.toast(Text(next.error.localizedErrorMessage(context.l10n)));
+        context.toast(
+          Text(next.error.localizedErrorMessage(context.l10n)),
+          showCloseIcon: true,
+          action: SnackBarAction(
+            label: context.l10n.stopPlayback,
+            onPressed: () => ref.read(playPauseManagerProvider.notifier).stop(),
+          ),
+        );
       } else if (next.hasValue && next.value != null) {
         context.clearToasts();
         switch (next.value!.param.audioPageType) {

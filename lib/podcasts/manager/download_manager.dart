@@ -89,6 +89,7 @@ class PodcastEpisodeDownloadManager extends _$PodcastEpisodeDownloadManager {
   }
 
   Future<void> startDownload() async {
+    if (state.isLoading) return;
     final cancelToken = CancelToken();
     _cancelToken = cancelToken;
     state = const AsyncLoading(progress: 0.0);

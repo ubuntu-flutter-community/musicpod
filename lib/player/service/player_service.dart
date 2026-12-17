@@ -64,6 +64,7 @@ class PlayerService {
   StreamSubscription<Tracks>? _tracksSub;
   StreamSubscription<double>? _rateSub;
   StreamSubscription<String>? _errorSub;
+  Timer? _errorDebounceTimer;
 
   // Used to notify whoever is listening
   final _changesController = StreamController<PlayerChange>.broadcast();
@@ -78,7 +79,13 @@ class PlayerService {
     });
 
     _errorSub ??= player.stream.error.listen((event) {
-      _messageController.addError(event);
+      Logger.w('mpv error: $event', tag: '$PlayerService');
+      _errorDebounceTimer?.cancel();
+      _errorDebounceTimer = Timer(const Duration(seconds: 2), () {
+        if (!_isPlaying) {
+          _messageController.addError(event);
+        }
+      });
     });
 
     _durationSub ??= player.stream.duration.listen((newDuration) {
@@ -160,6 +167,8 @@ class PlayerService {
     _bufferSub = null;
     await _errorSub?.cancel();
     _errorSub = null;
+    _errorDebounceTimer?.cancel();
+    _errorDebounceTimer = null;
     _timer?.cancel();
     _timer = null;
     if (disposePlayer) {
@@ -250,6 +259,10 @@ class PlayerService {
   bool _isPlaying = false;
   bool get isPlaying => _isPlaying;
   void setIsPlaying(bool value) {
+    if (value) {
+      _errorDebounceTimer?.cancel();
+      _errorDebounceTimer = null;
+    }
     if (value == _isPlaying) return;
     _isPlaying = value;
     _changesController.add(IsPlayingChange(_isPlaying));
@@ -364,6 +377,7 @@ class PlayerService {
           .timeout(
             PlayTimeoutException.timeoutDuration,
             onTimeout: () {
+              unawaited(stop());
               throw PlayTimeoutException();
             },
           );
@@ -846,10 +860,15 @@ class PlayerService {
     _nextAudio = null;
     _queue = const Queue.empty();
     _oldQueue = const Queue.empty();
+    _changesController.add(QueueChange(_queue));
     _position = Duration.zero;
+    _changesController.add(PositionChange(_position));
     _duration = null;
+    _changesController.add(const DurationChange(null));
     _buffer = null;
+    _changesController.add(const BufferChange(null));
     _isPlaying = false;
+    _changesController.add(const IsPlayingChange(false));
     if (_playlistMode != PlaylistMode.none) {
       _playlistMode = PlaylistMode.none;
       _changesController.add(const PlaylistModeChange(PlaylistMode.none));

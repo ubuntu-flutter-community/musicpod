@@ -2502,4 +2502,10 @@ class AppLocalizationsEu extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return 'Erreproduzitu $length bakarrik';
   }
+
+  @override
+  String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }

@@ -2482,4 +2482,10 @@ class AppLocalizationsTa extends AppLocalizations {
   String playOnlyLoadedEpisodes(String length) {
     return '';
   }
+
+  @override
+  String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }

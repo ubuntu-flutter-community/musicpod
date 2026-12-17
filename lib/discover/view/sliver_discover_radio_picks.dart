@@ -10,6 +10,7 @@ import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
+import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../common/view/stared_station_icon_button.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
@@ -69,25 +70,30 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
                 if (picks.isEmpty) {
                   return Center(child: Text(l10n.noStationFound));
                 }
-                return GridView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: picks.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: rowCount,
-                    mainAxisSpacing: A.compactSpacing,
-                    crossAxisSpacing: A.smallSpacing,
-                    mainAxisExtent: 310,
+                return ScrollableHorizontalBar(
+                  scrollStep: 320,
+                  scrollViewBuilder: (context, controller) => GridView.builder(
+                    controller: controller,
+                    scrollDirection: Axis.horizontal,
+                    itemCount: picks.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: rowCount,
+                          mainAxisSpacing: A.compactSpacing,
+                          crossAxisSpacing: A.smallSpacing,
+                          mainAxisExtent: 310,
+                        ),
+                    itemBuilder: (context, index) {
+                      final station = picks[index];
+                      final selected = currentAudio?.uuid == station.uuid;
+                      return _DiscoverRadioPickTile(
+                        key: ValueKey(station.uuid),
+                        station: station,
+                        selected: selected,
+                        playing: playing,
+                      );
+                    },
                   ),
-                  itemBuilder: (context, index) {
-                    final station = picks[index];
-                    final selected = currentAudio?.uuid == station.uuid;
-                    return _DiscoverRadioPickTile(
-                      key: ValueKey(station.uuid),
-                      station: station,
-                      selected: selected,
-                      playing: playing,
-                    );
-                  },
                 );
               },
             ),

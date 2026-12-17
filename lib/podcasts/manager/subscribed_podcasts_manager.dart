@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../common/util/action_gate.dart';
 import '../../dependencies.dart';
 import '../data/podcast_toggle_capsule.dart';
 import '../service/podcast_service.dart';
@@ -10,7 +11,8 @@ import 'podcast_short_info_manager.dart';
 part 'subscribed_podcasts_manager.g.dart';
 
 @Riverpod(keepAlive: true)
-class SubscribedPodcastsManager extends _$SubscribedPodcastsManager {
+class SubscribedPodcastsManager extends _$SubscribedPodcastsManager
+    with AsyncActions<Set<String>> {
   @override
   Future<Set<String>> build() => di<PodcastService>().getSubscribedPodcasts();
 
@@ -35,8 +37,9 @@ class SubscribedPodcastsManager extends _$SubscribedPodcastsManager {
         artist: param.artist,
       );
 
-  Future<void> refresh() async {
-    state = const AsyncLoading();
-    state = AsyncData(await di<PodcastService>().getSubscribedPodcasts());
-  }
+  Future<void> refresh() => runAction(
+    di<PodcastService>().getSubscribedPodcasts,
+    mode: ActionMode.drop,
+    dropWhileBuilding: true,
+  );
 }

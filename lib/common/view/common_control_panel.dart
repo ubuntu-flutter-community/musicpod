@@ -22,6 +22,7 @@ class CommonControlPanel extends StatelessWidget {
       alignment: Alignment.center,
       child: ScrollableHorizontalBar(
         shrinkWrap: true,
+        showButtons: true,
         spacing: A.smallSpacing,
         selectedIndex: selectedIndex >= 0 ? selectedIndex : null,
         children: [

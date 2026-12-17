@@ -85,17 +85,30 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
           return Future.value();
         },
     onSetMetaData: ({required Uri? artUri, required Audio audio}) {
-      if (audioHandler.mediaItem.value?.artUri.toString() == artUri?.toString())
+      final current = audioHandler.mediaItem.value;
+      final id = audio.toString();
+      final title = audio.title ?? AppConfig.appTitle;
+      final artist = audio.artist ?? audio.copyright ?? audio.language ?? '';
+      final duration = audio.durationMs == null
+          ? null
+          : Duration(milliseconds: audio.durationMs!.toInt());
+
+      if (current != null &&
+          current.id == id &&
+          current.title == title &&
+          current.artist == artist &&
+          current.artUri?.toString() == artUri?.toString() &&
+          current.duration == duration) {
         return;
+      }
+
       audioHandler.mediaItem.add(
         MediaItem(
-          id: audio.toString(),
-          title: audio.title ?? AppConfig.appTitle,
-          artist: audio.artist ?? audio.copyright ?? audio.language ?? '',
+          id: id,
+          title: title,
+          artist: artist,
           artUri: artUri,
-          duration: audio.durationMs == null
-              ? null
-              : Duration(milliseconds: audio.durationMs!.toInt()),
+          duration: duration,
         ),
       );
     },

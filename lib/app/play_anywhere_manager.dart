@@ -21,29 +21,37 @@ part 'play_anywhere_manager.g.dart';
 class PlayAnywhereManager extends _$PlayAnywhereManager {
   PlayAnywhereParam? _activeParam;
   PlayAnywhereParam? get activeParam => _activeParam;
+  int _requestId = 0;
 
   @override
   AsyncValue<PlayAnywhereResult?> build() => const AsyncData(null);
 
   Future<PlayAnywhereResult?> play(PlayAnywhereParam param) async {
+    final requestId = ++_requestId;
     _activeParam = param;
     state = const AsyncLoading();
 
-    state = await AsyncValue.guard(() {
-      return _playAudiosById(param).timeout(
-        PlayAudiosByIdTimeoutException.timeoutDuration,
-        onTimeout: () {
-          throw PlayAudiosByIdTimeoutException(param.pageId);
-        },
-      );
-    });
+    final nextState = await AsyncValue.guard(
+      () => _playAudiosById(param, requestId: requestId),
+    );
 
-    _activeParam = null;
+    if (_requestId == requestId) {
+      state = nextState;
+      _activeParam = null;
+    }
+
     return state.value;
   }
 
-  Future<PlayAnywhereResult?> _playAudiosById(PlayAnywhereParam param) async {
-    final result = await _getAudiosById(param: param);
+  Future<PlayAnywhereResult?> _playAudiosById(
+    PlayAnywhereParam param, {
+    required int requestId,
+  }) async {
+    final result = await _getAudiosById(param: param).timeout(
+      PlayAudiosByIdTimeoutException.timeoutDuration,
+      onTimeout: () => throw PlayAudiosByIdTimeoutException(param.pageId),
+    );
+    if (requestId != _requestId) return null;
 
     if (result == null || result.audios.isEmpty) {
       throw PlayAnywhereBadAudiosException(

@@ -17,6 +17,8 @@ class PodcastUpdatesManager extends _$PodcastUpdatesManager {
   PodcastUpdatesState build() => const PodcastUpdatesState();
 
   Future<void> run(PodcastUpdateCapsule capsule) async {
+    if (state.isRunning) return;
+
     state = state.copyWith(
       isRunning: true,
       progress: 0.0,

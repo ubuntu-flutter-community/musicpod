@@ -951,5 +951,7 @@
                 "type": "String"
             }
         }
-    }    
+    },
+    "codec": "Codec",
+    "stopPlayback": "Stop playback"
 }
