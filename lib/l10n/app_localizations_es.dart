@@ -2507,4 +2507,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }

@@ -53,9 +53,10 @@ class SearchResultRadioCard extends ConsumerWidget {
     );
 
     return Material(
+      type: selected ? MaterialType.canvas : MaterialType.transparency,
       color: selected
           ? colorScheme.primaryContainer.withValues(alpha: 0.35)
-          : colorScheme.surfaceContainerLow,
+          : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(A.buttonRadius),
         side: BorderSide(

@@ -2405,6 +2405,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).

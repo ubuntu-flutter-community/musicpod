@@ -952,5 +952,6 @@
             }
         }
     },
-    "codec": "Codec"
+    "codec": "Codec",
+    "stopPlayback": "Stop playback"
 }

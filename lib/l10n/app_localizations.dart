@@ -4788,6 +4788,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Codec'**
   String get codec;
+
+  /// No description provided for @stopPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop playback'**
+  String get stopPlayback;
 }
 
 class _AppLocalizationsDelegate

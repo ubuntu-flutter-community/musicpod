@@ -2442,6 +2442,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

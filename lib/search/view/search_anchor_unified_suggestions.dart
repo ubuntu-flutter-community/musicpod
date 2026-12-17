@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../discover/view/radio_discover_stations_page.dart';
@@ -85,6 +86,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
         ],
         const Divider(height: 1),
         ListTile(
+          contentPadding: const EdgeInsets.all(A.mediumPlusSpacing),
           dense: true,
           leading: Icon(Iconz.search),
           title: Text('${l10n.all}: "$trimmed"'),

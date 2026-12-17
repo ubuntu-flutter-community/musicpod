@@ -59,6 +59,7 @@ class RadioStationFilterBar extends StatelessWidget {
             ),
           Expanded(
             child: ScrollableHorizontalBar(
+              showButtons: true,
               spacing: A.smallSpacing,
               chevronSize: itemHeight,
               children: [
@@ -66,9 +67,9 @@ class RadioStationFilterBar extends StatelessWidget {
                   icon: Iconz.descending,
                   label: sortLabel(filter.sort),
                   selected: filter.sort != RadioStationSort.clicks,
-                  items: [
+                  entries: [
                     for (final sort in RadioStationSort.values)
-                      PopupMenuItem(value: sort, child: Text(sortLabel(sort))),
+                      (value: sort, label: sortLabel(sort)),
                   ],
                   onSelected: (sort) => onChanged(filter.copyWith(sort: sort)),
                 ),
@@ -78,10 +79,10 @@ class RadioStationFilterBar extends StatelessWidget {
                         ? l10n.quality
                         : '≥ ${filter.minBitRate} kbps',
                     selected: filter.minBitRate != null,
-                    items: [
-                      PopupMenuItem(value: 0, child: Text(l10n.all)),
+                    entries: [
+                      (value: 0, label: l10n.all),
                       for (final rate in bitRates)
-                        PopupMenuItem(value: rate, child: Text('≥ $rate kbps')),
+                        (value: rate, label: '≥ $rate kbps'),
                     ],
                     onSelected: (rate) => onChanged(
                       rate == 0
@@ -93,10 +94,9 @@ class RadioStationFilterBar extends StatelessWidget {
                   _FilterMenuChip<String>(
                     label: filter.codec ?? l10n.codec,
                     selected: filter.codec != null,
-                    items: [
-                      PopupMenuItem(value: '', child: Text(l10n.all)),
-                      for (final codec in codecs)
-                        PopupMenuItem(value: codec, child: Text(codec)),
+                    entries: [
+                      (value: '', label: l10n.all),
+                      for (final codec in codecs) (value: codec, label: codec),
                     ],
                     onSelected: (codec) => onChanged(
                       codec.isEmpty
@@ -109,13 +109,10 @@ class RadioStationFilterBar extends StatelessWidget {
                     icon: Iconz.globe,
                     label: filter.language?.capitalized ?? l10n.language,
                     selected: filter.language != null,
-                    items: [
-                      PopupMenuItem(value: '', child: Text(l10n.all)),
+                    entries: [
+                      (value: '', label: l10n.all),
                       for (final lang in languages)
-                        PopupMenuItem(
-                          value: lang,
-                          child: Text(lang.capitalized),
-                        ),
+                        (value: lang, label: lang.capitalized),
                     ],
                     onSelected: (lang) => onChanged(
                       lang.isEmpty
@@ -127,10 +124,10 @@ class RadioStationFilterBar extends StatelessWidget {
                   _FilterMenuChip<String>(
                     label: filter.tag?.capitalized ?? l10n.tags,
                     selected: filter.tag != null,
-                    items: [
-                      PopupMenuItem(value: '', child: Text(l10n.all)),
+                    entries: [
+                      (value: '', label: l10n.all),
                       for (final tag in tags)
-                        PopupMenuItem(value: tag, child: Text(tag.capitalized)),
+                        (value: tag, label: tag.capitalized),
                     ],
                     onSelected: (tag) => onChanged(
                       tag.isEmpty
@@ -152,65 +149,53 @@ class _FilterMenuChip<T> extends StatelessWidget {
     this.icon,
     required this.label,
     required this.selected,
-    required this.items,
+    required this.entries,
     required this.onSelected,
   });
 
   final IconData? icon;
   final String label;
   final bool selected;
-  final List<PopupMenuEntry<T>> items;
+  final List<({T value, String label})> entries;
   final void Function(T value) onSelected;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
-    final chipShape =
-        context.theme.chipTheme.shape ??
-        RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(A.buttonRadius),
-        );
 
-    return SizedBox(
-      height: A.titleBarItemHeight,
-      child: Material(
-        type: MaterialType.transparency,
-        shape: chipShape,
-        clipBehavior: Clip.antiAlias,
-        child: PopupMenuButton<T>(
-          onSelected: onSelected,
-          itemBuilder: (_) => items,
-          child: IgnorePointer(
-            child: FilterChip(
-              shape: chipShape,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
-              labelPadding: const EdgeInsets.symmetric(
-                horizontal: A.tinySpacing,
-              ),
-              selected: selected,
-              showCheckmark: false,
-              avatar: icon == null
-                  ? null
-                  : Icon(icon, size: A.tinyButtonIconSize),
-              label: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: A.tinySpacing,
-                children: [
-                  Text(label),
-                  Icon(
-                    Iconz.dropdown,
-                    size: A.iconSize,
-                    color: selected
-                        ? colorScheme.onSecondaryContainer
-                        : colorScheme.onSurfaceVariant,
-                  ),
-                ],
-              ),
-              onSelected: (_) {},
-            ),
+    return MenuAnchor(
+      menuChildren: [
+        for (final entry in entries)
+          MenuItemButton(
+            onPressed: () => onSelected(entry.value),
+            child: Text(entry.label),
           ),
+      ],
+      builder: (context, controller, _) => FilterChip(
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
+        labelPadding: const EdgeInsets.symmetric(horizontal: A.tinySpacing),
+        elevation: 0,
+        pressElevation: 0,
+        selected: selected,
+        showCheckmark: false,
+        avatar: icon == null ? null : Icon(icon, size: A.tinyButtonIconSize),
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: A.tinySpacing,
+          children: [
+            Text(label),
+            Icon(
+              Iconz.dropdown,
+              size: A.iconSize,
+              color: selected
+                  ? colorScheme.onSecondaryContainer
+                  : colorScheme.onSurfaceVariant,
+            ),
+          ],
         ),
+        onSelected: (_) =>
+            controller.isOpen ? controller.close() : controller.open(),
       ),
     );
   }

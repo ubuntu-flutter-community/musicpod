@@ -2429,4 +2429,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get codec => 'Codec';
+
+  @override
+  String get stopPlayback => 'Stop playback';
 }

@@ -25,6 +25,7 @@ class ScrollableHorizontalBar extends StatefulWidget {
     this.scrollStep = 220,
     this.shrinkWrap = false,
     this.chevronSize = A.titleBarSearchHeight,
+    this.showButtons = false,
   }) : assert(
          (child != null ? 1 : 0) +
                  (children != null ? 1 : 0) +
@@ -44,6 +45,7 @@ class ScrollableHorizontalBar extends StatefulWidget {
   final double scrollStep;
   final bool shrinkWrap;
   final double chevronSize;
+  final bool showButtons;
 
   @override
   State<ScrollableHorizontalBar> createState() =>
@@ -186,15 +188,26 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
               end: Alignment.centerRight,
               colors: [
                 if (_canScrollLeft) Colors.transparent else Colors.black,
+                if (_canScrollLeft) Colors.transparent else Colors.black,
                 Colors.black,
                 Colors.black,
                 if (_canScrollRight) Colors.transparent else Colors.black,
+                if (_canScrollRight) Colors.transparent else Colors.black,
               ],
-              stops: const [0.0, 0.06, 0.94, 1.0],
-            ).createShader(bounds),
-            child: scrollView,
+              stops: const [0.0, 0.015, 0.07, 0.93, 0.985, 1.0],
+            ).createShader(Rect.fromLTWH(0, 0, bounds.width, bounds.height)),
+            // Keep scrollView 1px inside ShaderMask's maskRect so fractional
+            // HiDPI widths never leave an unmasked 1px sliver on the right edge.
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 1),
+              child: scrollView,
+            ),
           )
         : scrollView;
+
+    if (!widget.showButtons) {
+      return content;
+    }
 
     final stepMode =
         widget.onSelectedIndexChanged != null &&

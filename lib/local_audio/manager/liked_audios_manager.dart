@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/page_ids.dart';
 import '../../common/data/audio.dart';
+import '../../common/util/action_gate.dart';
 import '../../dependencies.dart';
 import '../../extensions/ref_x.dart';
 import '../data/playlist_action.dart';
@@ -12,7 +13,8 @@ import 'local_audio_manager.dart';
 part 'liked_audios_manager.g.dart';
 
 @riverpod
-class LikedAudiosManager extends _$LikedAudiosManager {
+class LikedAudiosManager extends _$LikedAudiosManager
+    with AsyncActions<List<Audio>?> {
   late final LocalAudioService _service = di<LocalAudioService>();
 
   @override
@@ -22,14 +24,12 @@ class LikedAudiosManager extends _$LikedAudiosManager {
     return _service.findLikedAudios();
   }
 
-  Future<void> createOrChangeLikedAudios(PlaylistChange param) async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(() async {
-      await _service.createOrChangeLikedAudios(param);
-      ref.invalidate(likedAudioPathsManagerProvider);
-      return _service.findLikedAudios();
-    });
-  }
+  Future<void> createOrChangeLikedAudios(PlaylistChange param) =>
+      runAction(() async {
+        await _service.createOrChangeLikedAudios(param);
+        ref.invalidate(likedAudioPathsManagerProvider);
+        return _service.findLikedAudios();
+      }, mode: ActionMode.queue);
 
   Future<void> addLikedAudios(List<Audio> audios) async =>
       createOrChangeLikedAudios(
