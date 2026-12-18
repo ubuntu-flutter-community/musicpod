@@ -81,37 +81,42 @@ class _BottomPlayerImageState extends ConsumerState<BottomPlayerImage> {
     }
 
     return RepaintBoundary(
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _hovered = true),
-        onExit: (_) => setState(() => _hovered = false),
-        child: Stack(
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: child,
-            ),
-            if (_hovered || fullWindowMode)
-              Positioned.fill(
-                child: Container(
-                  color: fullWindowMode
-                      ? Colors.transparent
-                      : const Color.fromARGB(192, 0, 0, 0),
-                  child: Center(
-                    child: IconButton(
-                      onPressed: () => ref
-                          .read(fullWindowModeManagerProvider.notifier)
-                          .toggleFullWindowMode(),
-                      icon: Icon(
-                        fullWindowMode
-                            ? Iconz.fullScreenExit
-                            : Iconz.fullScreen,
-                        color: fullWindowMode ? null : Colors.white,
+      child: GestureDetector(
+        onTap: () => ref
+            .read(fullWindowModeManagerProvider.notifier)
+            .toggleFullWindowMode(),
+        child: MouseRegion(
+          onEnter: (_) => setState(() => _hovered = true),
+          onExit: (_) => setState(() => _hovered = false),
+          child: Stack(
+            children: [
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: child,
+              ),
+              if (_hovered || fullWindowMode)
+                Positioned.fill(
+                  child: Container(
+                    color: fullWindowMode
+                        ? Colors.transparent
+                        : const Color.fromARGB(192, 0, 0, 0),
+                    child: Center(
+                      child: IconButton(
+                        onPressed: () => ref
+                            .read(fullWindowModeManagerProvider.notifier)
+                            .toggleFullWindowMode(),
+                        icon: Icon(
+                          fullWindowMode
+                              ? Iconz.fullScreenExit
+                              : Iconz.fullScreen,
+                          color: fullWindowMode ? null : Colors.white,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

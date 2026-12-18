@@ -2495,10 +2495,10 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get codec => 'Codec';
+  String get codec => 'Koodek';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Lõpeta esitus';
 
   @override
   String get more => 'More';

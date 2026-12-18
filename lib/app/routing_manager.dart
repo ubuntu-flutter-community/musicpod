@@ -63,11 +63,19 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
     }
   }
 
+  void _syncSelectedPageId(String pageId) {
+    Future<void>.microtask(() {
+      if (ref.mounted) {
+        state = pageId;
+      }
+    });
+  }
+
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
     if (_isTopRoute(route.settings.name)) {
       _topRouteName = route.settings.name;
-      unawaited(setSelectedPageId(_topRouteName));
+      _syncSelectedPageId(_topRouteName!);
     }
   }
 
@@ -76,13 +84,12 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
     final prevName = previousRoute?.settings.name;
     if (_isTopRoute(prevName)) {
       _topRouteName = prevName;
-      unawaited(setSelectedPageId(_topRouteName));
+      _syncSelectedPageId(_topRouteName!);
     } else {
       _topRouteName = null;
-      final basePageId = pageIdForLocation(
-        router.routeInformationProvider.value.uri,
+      _syncSelectedPageId(
+        pageIdForLocation(router.routeInformationProvider.value.uri),
       );
-      unawaited(setSelectedPageId(basePageId));
     }
   }
 
@@ -91,7 +98,7 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
     final newName = newRoute?.settings.name;
     if (_isTopRoute(newName)) {
       _topRouteName = newName;
-      unawaited(setSelectedPageId(_topRouteName));
+      _syncSelectedPageId(_topRouteName!);
     }
   }
 
@@ -101,13 +108,12 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
       final prevName = previousRoute?.settings.name;
       if (_isTopRoute(prevName)) {
         _topRouteName = prevName;
-        unawaited(setSelectedPageId(_topRouteName));
+        _syncSelectedPageId(_topRouteName!);
       } else {
         _topRouteName = null;
-        final basePageId = pageIdForLocation(
-          router.routeInformationProvider.value.uri,
+        _syncSelectedPageId(
+          pageIdForLocation(router.routeInformationProvider.value.uri),
         );
-        unawaited(setSelectedPageId(basePageId));
       }
     }
   }

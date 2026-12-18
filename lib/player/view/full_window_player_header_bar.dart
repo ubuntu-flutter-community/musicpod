@@ -17,7 +17,6 @@ class FullWindowPlayerHeaderBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return HeaderBar(
       heroTag: 'fullWindowPlayerHeaderBar',
-      hideOnMobile: true,
       leading: isMobile
           ? Center(
               child: IconButton(

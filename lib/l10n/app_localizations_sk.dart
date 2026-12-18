@@ -2494,10 +2494,10 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get codec => 'Codec';
+  String get codec => 'Kodek';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Zastaviť prehrávanie';
 
   @override
   String get more => 'More';

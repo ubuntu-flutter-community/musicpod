@@ -5,6 +5,7 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
+import '../../common/view/nav_back_button.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
@@ -13,7 +14,9 @@ import 'search_anchor_unified_suggestions.dart';
 import 'search_results_page.dart';
 
 class MusicPodSearchBar extends ConsumerStatefulWidget {
-  const MusicPodSearchBar({super.key});
+  const MusicPodSearchBar({super.key, this.showBackButton = false});
+
+  final bool showBackButton;
 
   @override
   ConsumerState<MusicPodSearchBar> createState() => _MusicPodSearchBarState();
@@ -111,7 +114,12 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: A.compactSpacing,
                   ),
-                  prefixIcon: Icon(Iconz.search, size: A.iconSize),
+                  prefixIcon: widget.showBackButton
+                      ? SizedBox.square(
+                          dimension: barHeight,
+                          child: const NavBackButton(),
+                        )
+                      : Icon(Iconz.search, size: A.iconSize),
                 ),
               );
             },

@@ -238,4 +238,39 @@ void main() {
       expect(freshManager.currentRouteName, equals(PageIDs.discover));
     },
   );
+
+  testWidgets(
+    'imperatively pushed detail routes (e.g. unsubscribed podcast) are not persisted as startup page',
+    (tester) async {
+      final routingManager = container.read(routingManagerProvider.notifier);
+      await routingManager.setSelectedPageId(PageIDs.discover);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            navigatorKey: shellNavigatorKey,
+            navigatorObservers: [routingManager],
+            home: const Scaffold(body: Text('Discover Page')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      const unsubscribedFeedUrl = 'https://example.com/unsubscribed.xml';
+      await routingManager.push(
+        pageId: unsubscribedFeedUrl,
+        builder: (_) => const Scaffold(body: Text('Podcast Page')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(routingManager.currentRouteName, equals(unsubscribedFeedUrl));
+      expect(routingManager.selectedPageId, equals(unsubscribedFeedUrl));
+      // Must NOT overwrite SPKeys.selectedPage
+      expect(
+        settingsService.getString(SPKeys.selectedPage),
+        equals(PageIDs.discover),
+      );
+    },
+  );
 }

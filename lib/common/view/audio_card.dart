@@ -47,10 +47,12 @@ class _AudioCardState extends State<AudioCard> {
     final theme = context.theme;
     final light = theme.isLight;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ColorFiltered(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final hasFiniteHeight = constraints.maxHeight.isFinite;
+        final hasExplicitSize = widget.width != null || widget.height != null;
+
+        final imageArea = ColorFiltered(
           colorFilter: ColorFilter.mode(
             (theme.isLight ? Colors.black : Colors.white).withValues(
               alpha: (_focused || _hovered) ? 0.2 : 0,
@@ -72,6 +74,7 @@ class _AudioCardState extends State<AudioCard> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Stack(
+                fit: StackFit.expand,
                 children: [
                   if (widget.image == null)
                     Shimmer.fromColors(
@@ -102,10 +105,20 @@ class _AudioCardState extends State<AudioCard> {
               ),
             ),
           ),
-        ),
-        if (widget.bottom != null)
-          Align(alignment: Alignment.centerLeft, child: widget.bottom!),
-      ],
+        );
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            if (hasFiniteHeight && !hasExplicitSize)
+              Expanded(child: Center(child: imageArea))
+            else
+              imageArea,
+            if (widget.bottom != null)
+              Align(alignment: Alignment.center, child: widget.bottom!),
+          ],
+        );
+      },
     );
   }
 }
@@ -141,33 +154,45 @@ class _AudioCard extends StatelessWidget {
     final theme = context.theme;
     final light = theme.isLight;
 
+    final card = InkWell(
+      onTap: onTap,
+      onHover: onHover,
+      onFocusChange: onFocusChange,
+      borderRadius: BorderRadius.circular(12),
+      hoverColor: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+      child: Container(
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(12),
+          border: showBorder
+              ? Border.all(
+                  width: 1,
+                  color: light
+                      ? theme.colorScheme.onSurface.withValues(alpha: 0.05)
+                      : Colors.white.withValues(alpha: 0.005),
+                )
+              : null,
+        ),
+        width: double.infinity,
+        height: double.infinity,
+        child: child,
+      ),
+    );
+
+    if (height == null && width == null) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: audioCardDimension,
+          maxWidth: audioCardDimension,
+        ),
+        child: AspectRatio(aspectRatio: 1, child: card),
+      );
+    }
+
     return SizedBox(
       height: height ?? audioCardDimension,
       width: width ?? audioCardDimension,
-      child: InkWell(
-        onTap: onTap,
-        onHover: onHover,
-        onFocusChange: onFocusChange,
-        borderRadius: BorderRadius.circular(12),
-        hoverColor: theme.colorScheme.onSurface.withValues(alpha: 0.1),
-        child: Container(
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(12),
-            border: showBorder
-                ? Border.all(
-                    width: 1,
-                    color: light
-                        ? theme.colorScheme.onSurface.withValues(alpha: 0.05)
-                        : Colors.white.withValues(alpha: 0.005),
-                  )
-                : null,
-          ),
-          width: double.infinity,
-          height: double.infinity,
-          child: child,
-        ),
-      ),
+      child: card,
     );
   }
 }
