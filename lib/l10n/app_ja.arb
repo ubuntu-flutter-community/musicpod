@@ -925,5 +925,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "codec": "コーデック",
+    "stopPlayback": "再生を停止"
 }
