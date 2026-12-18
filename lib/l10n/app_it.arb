@@ -933,5 +933,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "codec": "Codec",
+    "stopPlayback": "Stop riproduzione"
 }
