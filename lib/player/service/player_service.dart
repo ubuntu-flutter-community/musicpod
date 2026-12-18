@@ -845,7 +845,6 @@ class PlayerService {
   }
 
   Future<void> stop() async {
-    _setMediaControlsStop();
     await persistPlayerState();
     await _setAudio(null);
 
@@ -881,6 +880,7 @@ class PlayerService {
     await player.stop();
     _changesController.add(const ResetChange());
     await dispose(disposePlayer: false);
+    _setMediaControlsStop();
   }
 
   Future<void> shutdown() async {

@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_tile_image.dart';
@@ -8,29 +12,38 @@ import '../../common/view/icons.dart';
 import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
+import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../discover/view/discover_genre_tile.dart';
 import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/view/album_page.dart';
+import '../../local_audio/view/artist_image.dart';
 import '../../local_audio/view/artist_page.dart';
 import '../../local_audio/view/genre_page.dart';
 import '../../local_audio/view/playlist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../manager/local_quick_search_manager.dart';
+import 'search_artist_hero_card.dart';
 import 'search_results_chip_strip.dart';
 import 'search_results_sub_header.dart';
+import 'search_section_results_page.dart';
 
 class SliverSearchResultsLocal extends ConsumerWidget {
   const SliverSearchResultsLocal({
     super.key,
     required this.query,
     this.showTrailingDivider = false,
+    this.isPreview = true,
   });
+
+  static const int _previewStripLimit = 10;
+  static const int _previewTitlesLimit = 6;
 
   final String query;
   final bool showTrailingDivider;
+  final bool isPreview;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -65,14 +78,63 @@ class SliverSearchResultsLocal extends ConsumerWidget {
           return const SliverToBoxAdapter(child: SizedBox.shrink());
         }
 
+        final normalizedQuery = query.trim().toLowerCase();
+        final exactArtist = artists.firstWhereOrNull(
+          (a) => a.toLowerCase() == normalizedQuery,
+        );
+        final remainingArtists = exactArtist == null
+            ? artists
+            : artists.where((a) => a != exactArtist).toList();
+
+        final visibleAlbums = isPreview
+            ? albums.take(_previewStripLimit).toList()
+            : albums;
+        final visibleArtists = isPreview
+            ? remainingArtists.take(_previewStripLimit).toList()
+            : remainingArtists;
+        final visibleGenres = isPreview
+            ? genres.take(_previewStripLimit).toList()
+            : genres;
+        final visiblePlaylists = isPreview
+            ? playlists.take(_previewStripLimit).toList()
+            : playlists;
+        final visibleTitlesCount = isPreview
+            ? math.min(titles.length, _previewTitlesLimit)
+            : titles.length;
+
         return SliverPadding(
-          padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+          padding: kGridPadding.copyWith(
+            top: 0,
+            bottom: isPreview ? A.bigSpacing : bottomPlayerPageGap,
+          ),
           sliver: SliverMainAxisGroup(
             slivers: [
-              SliverToBoxAdapter(
-                child: DiscoverSectionHeader(title: l10n.localAudio),
-              ),
-              if (albums.isNotEmpty)
+              if (isPreview)
+                SliverToBoxAdapter(
+                  child: DiscoverSectionHeader(
+                    title: l10n.localAudio,
+                    trailing: TextButton(
+                      onPressed: () => ref
+                          .read(routingManagerProvider.notifier)
+                          .push(
+                            pageId: PageIDs.searchLocal(query),
+                            builder: (_) => SearchSectionResultsPage(
+                              query: query,
+                              section: SearchResultsSection.local,
+                            ),
+                          ),
+                      child: Text(l10n.more),
+                    ),
+                  ),
+                ),
+              if (exactArtist != null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: A.largeSpacing),
+                    child: SearchArtistHeroCard(artist: exactArtist),
+                  ),
+                ),
+              if (visibleAlbums.isNotEmpty)
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: A.largeSpacing),
@@ -88,11 +150,11 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                 ListView.separated(
                                   controller: controller,
                                   scrollDirection: Axis.horizontal,
-                                  itemCount: albums.length,
+                                  itemCount: visibleAlbums.length,
                                   separatorBuilder: (_, _) =>
                                       const SizedBox(width: A.smallSpacing),
                                   itemBuilder: (context, index) {
-                                    final albumId = albums[index];
+                                    final albumId = visibleAlbums[index];
                                     return SizedBox(
                                       width: A.mediaTileCardWidth,
                                       child: MediaTileCard(
@@ -124,34 +186,61 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     ),
                   ),
                 ),
-              if (artists.isNotEmpty)
+              if (visibleArtists.isNotEmpty)
                 SliverToBoxAdapter(
-                  child: SearchResultsChipStrip(
-                    title: l10n.artists,
-                    tiles: [
-                      for (final artist in artists)
-                        DiscoverGenreTile(
-                          label: artist,
-                          trailing: Icon(
-                            Iconz.artist,
-                            size: A.tinyButtonIconSize,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: A.largeSpacing),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SearchResultsSubHeader(title: l10n.artists),
+                        SizedBox(
+                          height: A.mediaTileCardHeight,
+                          child: ScrollableHorizontalBar(
+                            scrollViewBuilder: (context, controller) =>
+                                ListView.separated(
+                                  controller: controller,
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: visibleArtists.length,
+                                  separatorBuilder: (_, _) =>
+                                      const SizedBox(width: A.smallSpacing),
+                                  itemBuilder: (context, index) {
+                                    final artist = visibleArtists[index];
+                                    return SizedBox(
+                                      width: A.mediaTileCardWidth,
+                                      child: MediaTileCard(
+                                        leading: ArtistImage(
+                                          artist: artist,
+                                          dimension: A.audioTrackWidth,
+                                        ),
+                                        title: Text(artist),
+                                        subtitle: Text(l10n.artist),
+                                        onTap: () => ref
+                                            .read(
+                                              routingManagerProvider.notifier,
+                                            )
+                                            .push(
+                                              pageId: artist,
+                                              builder: (_) =>
+                                                  ArtistPage(pageId: artist),
+                                            ),
+                                      ),
+                                    );
+                                  },
+                                ),
                           ),
-                          onTap: () => ref
-                              .read(routingManagerProvider.notifier)
-                              .push(
-                                pageId: artist,
-                                builder: (_) => ArtistPage(pageId: artist),
-                              ),
                         ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              if (genres.isNotEmpty)
+              if (visibleGenres.isNotEmpty)
                 SliverToBoxAdapter(
                   child: SearchResultsChipStrip(
                     title: l10n.genres,
                     tiles: [
-                      for (final genre in genres)
+                      for (final genre in visibleGenres)
                         DiscoverGenreTile(
                           label: genre,
                           trailing: Icon(
@@ -168,12 +257,12 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     ],
                   ),
                 ),
-              if (playlists.isNotEmpty)
+              if (visiblePlaylists.isNotEmpty)
                 SliverToBoxAdapter(
                   child: SearchResultsChipStrip(
                     title: l10n.playlists,
                     tiles: [
-                      for (final playlist in playlists)
+                      for (final playlist in visiblePlaylists)
                         DiscoverGenreTile(
                           label: playlist,
                           trailing: Icon(
@@ -190,12 +279,12 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     ],
                   ),
                 ),
-              if (titles.isNotEmpty) ...[
+              if (visibleTitlesCount > 0) ...[
                 SliverToBoxAdapter(
                   child: SearchResultsSubHeader(title: l10n.titles),
                 ),
                 SliverGrid.builder(
-                  itemCount: titles.length,
+                  itemCount: visibleTitlesCount,
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: A.playerExplorerWidth,
                     mainAxisExtent: A.mediaTileCardHeight,
@@ -229,7 +318,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                           .play(
                             audios: titles,
                             index: index,
-                            listName: 'search:$query',
+                            listName: PageIDs.search(query),
                           ),
                     );
                   },

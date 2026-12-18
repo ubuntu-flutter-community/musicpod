@@ -406,9 +406,14 @@ class MockLocalAudioDao extends _i1.Mock implements _i5.LocalAudioDao {
   _i7.Future<List<_i2.Audio>> loadTitlesOfArtist(
     String? artist, [
     _i9.AudioFilter? audioFilter = _i9.AudioFilter.album,
+    int? limit,
   ]) =>
       (super.noSuchMethod(
-            Invocation.method(#loadTitlesOfArtist, [artist, audioFilter]),
+            Invocation.method(#loadTitlesOfArtist, [
+              artist,
+              audioFilter,
+              limit,
+            ]),
             returnValue: _i7.Future<List<_i2.Audio>>.value(<_i2.Audio>[]),
           )
           as _i7.Future<List<_i2.Audio>>);

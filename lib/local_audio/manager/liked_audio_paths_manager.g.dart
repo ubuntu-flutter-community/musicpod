@@ -34,7 +34,7 @@ final class LikedAudioPathsManagerProvider
 }
 
 String _$likedAudioPathsManagerHash() =>
-    r'f0721fb27258a63dc1d67f0766d6fc8f4b3c8c5e';
+    r'48f982215cc5777eb93398b096f173c4e022c145';
 
 abstract class _$LikedAudioPathsManager extends $AsyncNotifier<Set<String>> {
   FutureOr<Set<String>> build();

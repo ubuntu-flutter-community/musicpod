@@ -48,7 +48,7 @@ final class PlayAnywhereManagerProvider
 }
 
 String _$playAnywhereManagerHash() =>
-    r'fbadf44d0cb4a345e52e7c35f3eb125f8399acae';
+    r'7c5f58478d525d569ccd5f3cc0f533128c7963f7';
 
 abstract class _$PlayAnywhereManager
     extends $Notifier<AsyncValue<PlayAnywhereResult?>> {

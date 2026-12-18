@@ -30,7 +30,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get repeatAll => 'Repetir tudo';
 
   @override
-  String get repeatOff => '';
+  String get repeatOff => 'Repeat Off';
 
   @override
   String get next => 'Próximo';
@@ -454,7 +454,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String downloadRemoved(String name) {
-    return '';
+    return 'Download removed: $name';
   }
 
   @override
@@ -462,13 +462,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Marcar todos os episódios como concluídos';
 
   @override
-  String get markEpisodeAsDone => '';
+  String get markEpisodeAsDone => 'Mark episode as done';
 
   @override
-  String get hideCompletedEpisodes => '';
+  String get hideCompletedEpisodes => 'Hide completed episodes';
 
   @override
-  String get showCompletedEpisodes => '';
+  String get showCompletedEpisodes => 'Show completed episodes';
 
   @override
   String get reset => 'Repor';
@@ -2066,7 +2066,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get localPictureTypeComposer => 'Composer';
 
   @override
-  String get localPictureTypeLyricistTextWriter => '';
+  String get localPictureTypeLyricistTextWriter => 'Lyricist/Text writer';
 
   @override
   String get localPictureTypeRecordingLocation => 'Localização da gravação';
@@ -2078,366 +2078,418 @@ class AppLocalizationsPt extends AppLocalizations {
   String get localPictureTypeDuringPerformance => 'Durante o desempenho';
 
   @override
-  String get localPictureTypeMovieVideoScreenCapture => '';
+  String get localPictureTypeMovieVideoScreenCapture =>
+      'Movie/Video screen capture';
 
   @override
-  String get localPictureTypeBrightColouredFish => '';
+  String get localPictureTypeBrightColouredFish => 'Bright coloured fish';
 
   @override
   String get localPictureTypeIllustration => 'Ilustração';
 
   @override
-  String get localPictureTypebandArtistLogotype => '';
+  String get localPictureTypebandArtistLogotype => 'Band/Artist logotype';
 
   @override
-  String get localPictureTypepublisherStudioLogotype => '';
+  String get localPictureTypepublisherStudioLogotype =>
+      'Publisher/Studio logotype';
 
   @override
-  String get cantPinEmptyAlbum => '';
+  String get cantPinEmptyAlbum =>
+      'You can\'t pin albums without empty album metadata!';
 
   @override
-  String get cantUnpinEmptyAlbum => '';
+  String get cantUnpinEmptyAlbum =>
+      'You can\'t unpin albums without empty album metadata!';
 
   @override
   String get path => 'Caminho';
 
   @override
-  String get albumNotFound => '';
+  String get albumNotFound =>
+      'This album does not exist or you have removed the external playlist (M3U/PLS file) where it has been loaded from.';
 
   @override
-  String get stationNotFound => '';
+  String get stationNotFound =>
+      'This station does not exist or it has been removed from the radiobrowser server.';
 
   @override
-  String get onlyLocalAudioForPlaylists => '';
+  String get onlyLocalAudioForPlaylists =>
+      'Only local audio is supported for playlist imports! Please search for them in the radio feature and add them with the star button to your library!';
 
   @override
-  String get customStationWarning => '';
+  String get customStationWarning =>
+      'The provided URL must exist on the radiobrowser server, otherwise it will not be added to you library! Ideally search for them in the radio feature and add them with the star button to your library!';
 
   @override
   String get disc => 'Disco';
 
   @override
-  String get groupAlbumsOnlyByAlbumName => '';
+  String get groupAlbumsOnlyByAlbumName => 'Group albums only by album name';
 
   @override
-  String get groupAlbumsOnlyByAlbumNameDescription => '';
+  String get groupAlbumsOnlyByAlbumNameDescription =>
+      'This will group albums only by album name and not by artist name + album name, which assumes that the album name is unique inside your library!';
 
   @override
   String get useYaruThemeTitle => 'Usar o tema Yaru';
 
   @override
-  String get useYaruThemeDescription => '';
+  String get useYaruThemeDescription =>
+      'This will use the Yaru theme for the application. This is the default theme for Ubuntu.';
 
   @override
-  String get customThemeColor => '';
+  String get customThemeColor => 'Custom theme color';
 
   @override
-  String get useCustomThemeColorTitle => '';
+  String get useCustomThemeColorTitle => 'Use custom accent color';
 
   @override
-  String get useCustomThemeColorDescription => '';
+  String get useCustomThemeColorDescription =>
+      'This will let you chose a custom accent color for the current theme.';
 
   @override
-  String get usePlayerColorTitle => '';
+  String get usePlayerColorTitle => 'Use player color';
 
   @override
-  String get usePlayerColorDescription => '';
+  String get usePlayerColorDescription =>
+      'This will use the dominant color has been extracted out of the current artwork (if available) for the whole app.';
 
   @override
-  String get selectColor => '';
+  String get selectColor => 'Select color';
 
   @override
-  String get selectColorShade => '';
+  String get selectColorShade => 'Select color shade';
 
   @override
-  String get selectColorAndItsShades => '';
+  String get selectColorAndItsShades => 'Select color and its shades';
 
   @override
-  String get selectIconThemeTitle => '';
+  String get selectIconThemeTitle => 'Select icon theme';
 
   @override
-  String get selectIconThemeDescription => '';
+  String get selectIconThemeDescription =>
+      'Chose an icon theme for the application. The default theme depends on your operating system. This reloads the application!';
 
   @override
   String get saveWindowSizeTitle => 'Gravar tamanho da janela';
 
   @override
-  String get saveWindowSizeDescription => '';
+  String get saveWindowSizeDescription =>
+      'This will save the window size and position of the application.';
 
   @override
   String downloadsOfLatestRelease(String latestRelease) {
-    return '';
+    return 'Downloaded $latestRelease times outside of snapstore and flathub';
   }
 
   @override
-  String get useBlurredPlayerBackgroundTitle => '';
+  String get useBlurredPlayerBackgroundTitle => 'Use blurred player background';
 
   @override
-  String get useBlurredPlayerBackgroundDescription => '';
+  String get useBlurredPlayerBackgroundDescription =>
+      'This will blur the background of the player. This might lead to lower performance on some devices.';
 
   @override
-  String get loadingPleaseWait => '';
+  String get loadingPleaseWait => 'Loading, please wait ...';
 
   @override
-  String get parsingLocalAudioFilesMetadataPleaseWait => '';
+  String get parsingLocalAudioFilesMetadataPleaseWait =>
+      'Parsing local audio files metadata, please wait ...';
 
   @override
-  String get persistingLocalAudioFilesMetadataPleaseWait => '';
+  String get persistingLocalAudioFilesMetadataPleaseWait =>
+      'Persisting local audio files metadata, please wait ...';
 
   @override
-  String get buildingLocalAudioLibraryPleaseWait => '';
+  String get buildingLocalAudioLibraryPleaseWait =>
+      'Building local audio library, please wait ...';
 
   @override
-  String get importingPodcastsPleaseWait => '';
+  String get importingPodcastsPleaseWait =>
+      'Importing your podcasts, please wait ...';
 
   @override
-  String get exportingPodcastsPleaseWait => '';
+  String get exportingPodcastsPleaseWait =>
+      'Exporting your podcasts, please wait ...';
 
   @override
-  String get importingStationsPleaseWait => '';
+  String get importingStationsPleaseWait =>
+      'Importing your stations, please wait ...';
 
   @override
-  String get exportingStationsPleaseWait => '';
+  String get exportingStationsPleaseWait =>
+      'Exporting your stations, please wait ...';
 
   @override
-  String get importingPlaylistsPleaseWait => '';
+  String get importingPlaylistsPleaseWait =>
+      'Importing your playlists, please wait ...';
 
   @override
-  String get exportingPlaylistsPleaseWait => '';
+  String get exportingPlaylistsPleaseWait =>
+      'Exporting your playlists, please wait ...';
 
   @override
   String checkingForUpdatesPleaseWait(int progress) {
-    return '';
+    return 'Checking for updates $progress%';
   }
 
   @override
-  String get author => '';
+  String get author => 'Author';
 
   @override
-  String get rating => '';
+  String get rating => 'Rating';
 
   @override
-  String get keywords => '';
+  String get keywords => 'Keywords';
 
   @override
   String newEpisodesAvailableFor(int length) {
-    return '';
+    return 'New episodes available for $length podcasts';
   }
 
   @override
-  String get lyrics => '';
+  String get lyrics => 'Lyrics';
 
   @override
-  String get noLyricsFound => '';
+  String get noLyricsFound => 'No lyrics found';
 
   @override
-  String get autoScrolling => '';
+  String get autoScrolling => 'Auto scroll';
 
   @override
-  String get genericErrorTitle => '';
+  String get genericErrorTitle => 'An error occurred';
 
   @override
-  String get genericErrorDescription => '';
+  String get genericErrorDescription =>
+      'An unexpected error occurred. Please try again later.';
 
   @override
   String errorDetails(String details) {
-    return '';
+    return 'Error details: $details';
   }
 
   @override
-  String get appendToQueue => '';
+  String get appendToQueue => 'Append to queue';
 
   @override
   String appendedToQueue(String title) {
-    return '';
+    return 'Appended to queue: $title';
   }
 
   @override
   String appendMediaToQueueDescription(String title) {
-    return '';
+    return '$title is already inside the queue. Do you want to append it to the end of the queue?';
   }
 
   @override
-  String get appendMediaToQueueTitle => '';
+  String get appendMediaToQueueTitle => 'Append media to queue';
 
   @override
   String appendMediaToQueue(String title) {
-    return '';
+    return 'Append media to queue: $title';
   }
 
   @override
-  String get explore => '';
+  String get explore => 'Explore';
 
   @override
-  String get favorites => '';
+  String get favorites => 'Favorites';
 
   @override
-  String get autoMovePlayerTitle => '';
+  String get autoMovePlayerTitle => 'Auto move player';
 
   @override
-  String get autoMovePlayerDescription => '';
+  String get autoMovePlayerDescription =>
+      'Move the player to the right if there is enough horizontal space';
 
   @override
-  String get onlineLyricsNotSetup => '';
+  String get onlineLyricsNotSetup =>
+      'If you want to fetch lyrics from Genius, please provide an API key in the settings.';
 
   @override
-  String get settingsGeniusDisclaimer => '';
+  String get settingsGeniusDisclaimer =>
+      'MusicPod, its contributors, and the Genius API are not responsible for any misuse of the API key. By providing your API key, you agree to use it responsibly and in accordance with Genius terms of service.\n\n';
 
   @override
-  String get settingsGeniusDescription => '';
+  String get settingsGeniusDescription =>
+      'To fetch lyrics from Genius, you need to provide a Genius API Key. You can obtain an API key by creating an account on Genius and registering an application to get your access token.';
 
   @override
-  String get settingsDoNotAskForGeniusTitle => '';
+  String get settingsDoNotAskForGeniusTitle =>
+      'Do not use Genius or ask for Genius API Key again';
 
   @override
-  String get settingsDoNotAskForGeniusDescription => '';
+  String get settingsDoNotAskForGeniusDescription =>
+      'This prevents the app from prompting for the Genius API key in the future and makes the lyrics feature fully rely on local LRC files or LRC strings embedded in audio metadata.';
 
   @override
-  String get tosLink => '';
+  String get tosLink => 'https://genius.com/static/terms';
 
   @override
-  String get tosLinkText => '';
+  String get tosLinkText => 'Read Genius\'s Terms of Service';
 
   @override
-  String get oopsSomethingWentWrong => '';
+  String get oopsSomethingWentWrong => 'Oops, something went wrong!';
 
   @override
-  String get retry => '';
+  String get retry => 'Retry';
 
   @override
-  String get reportIssue => '';
+  String get reportIssue => 'Report this issue';
 
   @override
-  String get ignoreThisTitleInHearingHistory => '';
+  String get ignoreThisTitleInHearingHistory =>
+      'Ignore this title in hearing history';
 
   @override
-  String get removeFromIgnoredHearyHistoryTitles => '';
+  String get removeFromIgnoredHearyHistoryTitles =>
+      'Remove from ignored titles';
 
   @override
-  String get ignoredHearyHistoryTitlesTitle => '';
+  String get ignoredHearyHistoryTitlesTitle => 'Ignored titles';
 
   @override
-  String get ignoredHearyHistoryTitlesDescription => '';
+  String get ignoredHearyHistoryTitlesDescription =>
+      'These titles will be ignored in the hearing history and will not be shown in the recently played list.';
 
   @override
-  String get playingMediaTimedOut => '';
+  String get playingMediaTimedOut =>
+      'Playing media timed out. This might be caused by a network error or server issues.';
 
   @override
-  String get playbackWasPausedByTimer => '';
+  String get playbackWasPausedByTimer => 'Playback was paused by timer';
 
   @override
-  String get playbackTimerCancelled => '';
+  String get playbackTimerCancelled => 'Playback timer cancelled';
 
   @override
-  String get podcastDoesNotSendEpisodeDuration => '';
+  String get podcastDoesNotSendEpisodeDuration =>
+      'This podcast does not send episode duration. The mark done feature might not work as expected.';
 
   @override
   String cleanedUpEpisodesOfUnsubscribedPodcast(String podcastName) {
-    return '';
+    return 'Cleaned up episodes of unsubscribed podcast: $podcastName';
   }
 
   @override
   String findEpisodesTimeoutMessage(String podcastName) {
-    return '';
+    return 'Finding episodes takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
   }
 
   @override
-  String get radioBrowserServerUnavailable => '';
+  String get radioBrowserServerUnavailable =>
+      'The radio browser server is currently unavailable. This might be a temporary issue. Please try again later.';
 
   @override
-  String get findStationsTimeoutMessage => '';
+  String get findStationsTimeoutMessage =>
+      'Finding (this) station(s) takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
   String retryInSeconds(String seconds) {
-    return '';
+    return 'Retry in $seconds seconds';
   }
 
   @override
   String retryngInSeconds(String seconds) {
-    return '';
+    return 'Retryng in $seconds seconds';
   }
 
   @override
   String playerCouldNotOpenRemoteMedia(String media) {
-    return '';
+    return 'The player could not open or maintain to play remote media \'$media\'. Are you connected to the internet? If yes, this might be a server issue.';
   }
 
   @override
-  String get searchTimeoutMessage => '';
+  String get searchTimeoutMessage =>
+      'Searching takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get youCanEditTheNameLater => '';
+  String get youCanEditTheNameLater => 'You can edit the name later.';
 
   @override
-  String get geniusAlsoProvidesArt => '';
+  String get geniusAlsoProvidesArt =>
+      'Genius also provides artwork for most songs. If you enable Genius to fetch lyrics, the online art in the player will also use Genius instead of MusicBrainz.';
 
   @override
-  String get enterYourGeniusApiKey => '';
+  String get enterYourGeniusApiKey => 'Enter your Genius API key';
 
   @override
-  String get saveYourApiKey => '';
+  String get saveYourApiKey => 'Save API Key';
 
   @override
-  String get lookUpRadioBrowserHostsFailed => '';
+  String get lookUpRadioBrowserHostsFailed =>
+      'Looking up radio browser hosts failed. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get lookUpRadioBrowserHostsTimouted => '';
+  String get lookUpRadioBrowserHostsTimouted =>
+      'Finding Radio Browser hosts takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get radioBrowserServerNotConnected => '';
+  String get radioBrowserServerNotConnected =>
+      'You are not connected to any radio browser server';
 
   @override
-  String get radioBrowserLoadingTagsFailed => '';
+  String get radioBrowserLoadingTagsFailed =>
+      'An error occurred while loading radio tags, the server might be unavailable.';
 
   @override
-  String get radioBrowserLoadingTagsTimeouted => '';
+  String get radioBrowserLoadingTagsTimeouted =>
+      'Loading tags took longer than expected, are you connected to the internet? If yes, this might be a server issue';
 
   @override
-  String get podcastSearchNotSuccessfull => '';
+  String get podcastSearchNotSuccessfull =>
+      'This podcast search was not successfull, are you connected to the internet? If yes this might be a server issue.';
 
   @override
-  String get podcastFailedHostLookup => '';
+  String get podcastFailedHostLookup =>
+      'Finding episodes was not successfull - could not connect to the server. Are you connected to the internet? If yes this might be a server issue.';
 
   @override
-  String get tryToFetchLyricsOnlineTitle => '';
+  String get tryToFetchLyricsOnlineTitle => 'Try to fetch lyrics online';
 
   @override
-  String get tryToFetchLyricsOnlineDescription => '';
+  String get tryToFetchLyricsOnlineDescription =>
+      'Do you want to try to fetch the lyrics online?';
 
   @override
-  String get fetchingLyricsOnline => '';
+  String get fetchingLyricsOnline => 'Fetching lyrics online, please wait ...';
 
   @override
-  String get fetchingLyricsOnlineTimeoutMessage => '';
+  String get fetchingLyricsOnlineTimeoutMessage =>
+      'Fetching lyrics online takes longer than usual. Are you connected to the internet? If yes, this might be a server issue or the song might not be available';
 
   @override
-  String get fetchingLyricsOnlineFailed => '';
+  String get fetchingLyricsOnlineFailed =>
+      'Fetching lyrics online failed. This might be a server issue or the song might not be available';
 
   @override
-  String get onlineLyricsSourceTitle => '';
+  String get onlineLyricsSourceTitle => 'Online lyrics source';
 
   @override
-  String get onlineLyricsSourceDescription => '';
+  String get onlineLyricsSourceDescription =>
+      'Select the source for online lyrics.';
 
   @override
-  String get onlineLyricsSourceLrcLib => '';
+  String get onlineLyricsSourceLrcLib => 'LrcLib';
 
   @override
   String appCanNotConnectToHost(String appName, String host) {
-    return '';
+    return '$appName can not connect to $host. Are you connected to the internet?';
   }
 
   @override
-  String get podcastEpisodesNotFound => '';
+  String get podcastEpisodesNotFound =>
+      'No episodes found for this podcast. They might have been removed or the podcast might not be available anymore with this feed URL.';
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Play all $length';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Play only $length';
   }
 
   @override
@@ -2445,6 +2497,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -2471,9 +2526,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get repeatAll => 'Repetir tudo';
-
-  @override
-  String get repeatOff => '';
 
   @override
   String get next => 'Próximo';
@@ -2897,22 +2949,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String downloadRemoved(String name) {
-    return '';
-  }
-
-  @override
   String get markAllEpisodesAsDone =>
       'Marcar todos os episódios como concluídos';
-
-  @override
-  String get markEpisodeAsDone => '';
-
-  @override
-  String get hideCompletedEpisodes => '';
-
-  @override
-  String get showCompletedEpisodes => '';
 
   @override
   String get reset => 'Redefinir';
@@ -4499,388 +4537,4 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get localPictureTypeArtistPerformer => 'Artista/Intérprete';
-
-  @override
-  String get localPictureTypeConductor => '';
-
-  @override
-  String get localPictureTypeBandOrchestra => '';
-
-  @override
-  String get localPictureTypeComposer => '';
-
-  @override
-  String get localPictureTypeLyricistTextWriter => '';
-
-  @override
-  String get localPictureTypeRecordingLocation => '';
-
-  @override
-  String get localPictureTypeDuringRecording => '';
-
-  @override
-  String get localPictureTypeDuringPerformance => '';
-
-  @override
-  String get localPictureTypeMovieVideoScreenCapture => '';
-
-  @override
-  String get localPictureTypeBrightColouredFish => '';
-
-  @override
-  String get localPictureTypeIllustration => '';
-
-  @override
-  String get localPictureTypebandArtistLogotype => '';
-
-  @override
-  String get localPictureTypepublisherStudioLogotype => '';
-
-  @override
-  String get cantPinEmptyAlbum => '';
-
-  @override
-  String get cantUnpinEmptyAlbum => '';
-
-  @override
-  String get path => '';
-
-  @override
-  String get albumNotFound => '';
-
-  @override
-  String get stationNotFound => '';
-
-  @override
-  String get onlyLocalAudioForPlaylists => '';
-
-  @override
-  String get customStationWarning => '';
-
-  @override
-  String get disc => '';
-
-  @override
-  String get groupAlbumsOnlyByAlbumName => '';
-
-  @override
-  String get groupAlbumsOnlyByAlbumNameDescription => '';
-
-  @override
-  String get useYaruThemeTitle => '';
-
-  @override
-  String get useYaruThemeDescription => '';
-
-  @override
-  String get customThemeColor => '';
-
-  @override
-  String get useCustomThemeColorTitle => '';
-
-  @override
-  String get useCustomThemeColorDescription => '';
-
-  @override
-  String get usePlayerColorTitle => '';
-
-  @override
-  String get usePlayerColorDescription => '';
-
-  @override
-  String get selectColor => '';
-
-  @override
-  String get selectColorShade => '';
-
-  @override
-  String get selectColorAndItsShades => '';
-
-  @override
-  String get selectIconThemeTitle => '';
-
-  @override
-  String get selectIconThemeDescription => '';
-
-  @override
-  String get saveWindowSizeTitle => '';
-
-  @override
-  String get saveWindowSizeDescription => '';
-
-  @override
-  String downloadsOfLatestRelease(String latestRelease) {
-    return '';
-  }
-
-  @override
-  String get useBlurredPlayerBackgroundTitle => '';
-
-  @override
-  String get useBlurredPlayerBackgroundDescription => '';
-
-  @override
-  String get loadingPleaseWait => '';
-
-  @override
-  String get parsingLocalAudioFilesMetadataPleaseWait => '';
-
-  @override
-  String get persistingLocalAudioFilesMetadataPleaseWait => '';
-
-  @override
-  String get buildingLocalAudioLibraryPleaseWait => '';
-
-  @override
-  String get importingPodcastsPleaseWait => '';
-
-  @override
-  String get exportingPodcastsPleaseWait => '';
-
-  @override
-  String get importingStationsPleaseWait => '';
-
-  @override
-  String get exportingStationsPleaseWait => '';
-
-  @override
-  String get importingPlaylistsPleaseWait => '';
-
-  @override
-  String get exportingPlaylistsPleaseWait => '';
-
-  @override
-  String checkingForUpdatesPleaseWait(int progress) {
-    return '';
-  }
-
-  @override
-  String get author => '';
-
-  @override
-  String get rating => '';
-
-  @override
-  String get keywords => '';
-
-  @override
-  String newEpisodesAvailableFor(int length) {
-    return '';
-  }
-
-  @override
-  String get lyrics => '';
-
-  @override
-  String get noLyricsFound => '';
-
-  @override
-  String get autoScrolling => '';
-
-  @override
-  String get genericErrorTitle => '';
-
-  @override
-  String get genericErrorDescription => '';
-
-  @override
-  String errorDetails(String details) {
-    return '';
-  }
-
-  @override
-  String get appendToQueue => '';
-
-  @override
-  String appendedToQueue(String title) {
-    return '';
-  }
-
-  @override
-  String appendMediaToQueueDescription(String title) {
-    return '';
-  }
-
-  @override
-  String get appendMediaToQueueTitle => '';
-
-  @override
-  String appendMediaToQueue(String title) {
-    return '';
-  }
-
-  @override
-  String get explore => '';
-
-  @override
-  String get favorites => '';
-
-  @override
-  String get autoMovePlayerTitle => '';
-
-  @override
-  String get autoMovePlayerDescription => '';
-
-  @override
-  String get onlineLyricsNotSetup => '';
-
-  @override
-  String get settingsGeniusDisclaimer => '';
-
-  @override
-  String get settingsGeniusDescription => '';
-
-  @override
-  String get settingsDoNotAskForGeniusTitle => '';
-
-  @override
-  String get settingsDoNotAskForGeniusDescription => '';
-
-  @override
-  String get tosLink => '';
-
-  @override
-  String get tosLinkText => '';
-
-  @override
-  String get oopsSomethingWentWrong => '';
-
-  @override
-  String get retry => '';
-
-  @override
-  String get reportIssue => '';
-
-  @override
-  String get ignoreThisTitleInHearingHistory => '';
-
-  @override
-  String get removeFromIgnoredHearyHistoryTitles => '';
-
-  @override
-  String get ignoredHearyHistoryTitlesTitle => '';
-
-  @override
-  String get ignoredHearyHistoryTitlesDescription => '';
-
-  @override
-  String get playingMediaTimedOut => '';
-
-  @override
-  String get playbackWasPausedByTimer => '';
-
-  @override
-  String get playbackTimerCancelled => '';
-
-  @override
-  String get podcastDoesNotSendEpisodeDuration => '';
-
-  @override
-  String cleanedUpEpisodesOfUnsubscribedPodcast(String podcastName) {
-    return '';
-  }
-
-  @override
-  String findEpisodesTimeoutMessage(String podcastName) {
-    return '';
-  }
-
-  @override
-  String get radioBrowserServerUnavailable => '';
-
-  @override
-  String get findStationsTimeoutMessage => '';
-
-  @override
-  String retryInSeconds(String seconds) {
-    return '';
-  }
-
-  @override
-  String retryngInSeconds(String seconds) {
-    return '';
-  }
-
-  @override
-  String playerCouldNotOpenRemoteMedia(String media) {
-    return '';
-  }
-
-  @override
-  String get searchTimeoutMessage => '';
-
-  @override
-  String get youCanEditTheNameLater => '';
-
-  @override
-  String get geniusAlsoProvidesArt => '';
-
-  @override
-  String get enterYourGeniusApiKey => '';
-
-  @override
-  String get saveYourApiKey => '';
-
-  @override
-  String get lookUpRadioBrowserHostsFailed => '';
-
-  @override
-  String get lookUpRadioBrowserHostsTimouted => '';
-
-  @override
-  String get radioBrowserServerNotConnected => '';
-
-  @override
-  String get radioBrowserLoadingTagsFailed => '';
-
-  @override
-  String get radioBrowserLoadingTagsTimeouted => '';
-
-  @override
-  String get podcastSearchNotSuccessfull => '';
-
-  @override
-  String get podcastFailedHostLookup => '';
-
-  @override
-  String get tryToFetchLyricsOnlineTitle => '';
-
-  @override
-  String get tryToFetchLyricsOnlineDescription => '';
-
-  @override
-  String get fetchingLyricsOnline => '';
-
-  @override
-  String get fetchingLyricsOnlineTimeoutMessage => '';
-
-  @override
-  String get fetchingLyricsOnlineFailed => '';
-
-  @override
-  String get onlineLyricsSourceTitle => '';
-
-  @override
-  String get onlineLyricsSourceDescription => '';
-
-  @override
-  String get onlineLyricsSourceLrcLib => '';
-
-  @override
-  String appCanNotConnectToHost(String appName, String host) {
-    return '';
-  }
-
-  @override
-  String get podcastEpisodesNotFound => '';
-
-  @override
-  String playAllEpisodes(String length) {
-    return '';
-  }
-
-  @override
-  String playOnlyLoadedEpisodes(String length) {
-    return '';
-  }
 }

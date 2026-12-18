@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
@@ -19,36 +20,21 @@ import '../../radio/view/sliver_radio_station_grid.dart';
 import '../manager/radio_quick_search_manager.dart';
 import 'search_results_chip_strip.dart';
 import 'search_results_sub_header.dart';
+import 'search_section_results_page.dart';
 
-class SliverSearchResultsRadio extends ConsumerStatefulWidget {
+class SliverSearchResultsRadio extends ConsumerWidget {
   const SliverSearchResultsRadio({super.key, required this.query});
+
+  static const int _previewTagLimit = 8;
+  static const int _previewStationLimit = 6;
 
   final String query;
 
   @override
-  ConsumerState<SliverSearchResultsRadio> createState() =>
-      _SliverSearchResultsRadioState();
-}
-
-class _SliverSearchResultsRadioState
-    extends ConsumerState<SliverSearchResultsRadio> {
-  int _limit = RadioQuickSearchManager.pageDefaultLimit;
-
-  @override
-  void didUpdateWidget(covariant SliverSearchResultsRadio oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.query != widget.query) {
-      _limit = RadioQuickSearchManager.pageDefaultLimit;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final normalized = widget.query.trim().toLowerCase();
-    final stationsAsync = ref.watch(
-      radioQuickSearchManagerProvider(widget.query, limit: _limit),
-    );
+    final normalized = query.trim().toLowerCase();
+    final stationsAsync = ref.watch(radioQuickSearchManagerProvider(query));
     final allTags =
         ref.watch(radioLoadTagsManagerProvider).value ?? const <Tag>[];
     final favTags = ref.watch(radioFavTagManagerProvider).value ?? const {};
@@ -64,11 +50,32 @@ class _SliverSearchResultsRadioState
             !favTags.contains(t.name) &&
             t.name.toLowerCase().contains(normalized),
       ),
-    ].take(12).toList();
+    ].take(_previewTagLimit).toList();
+
+    final hasResults =
+        matchingTags.isNotEmpty || (stationsAsync.value?.isNotEmpty == true);
 
     return SliverMainAxisGroup(
       slivers: [
-        SliverToBoxAdapter(child: DiscoverSectionHeader(title: l10n.radio)),
+        SliverToBoxAdapter(
+          child: DiscoverSectionHeader(
+            title: l10n.radio,
+            trailing: hasResults
+                ? TextButton(
+                    onPressed: () => ref
+                        .read(routingManagerProvider.notifier)
+                        .push(
+                          pageId: PageIDs.searchRadio(query),
+                          builder: (_) => SearchSectionResultsPage(
+                            query: query,
+                            section: SearchResultsSection.radio,
+                          ),
+                        ),
+                    child: Text(l10n.more),
+                  )
+                : null,
+          ),
+        ),
         if (matchingTags.isNotEmpty)
           SliverToBoxAdapter(
             child: SearchResultsChipStrip(
@@ -83,7 +90,7 @@ class _SliverSearchResultsRadioState
                     onTap: () => ref
                         .read(routingManagerProvider.notifier)
                         .push(
-                          pageId: 'radio-tag:${tag.name}',
+                          pageId: PageIDs.radioTag(tag.name),
                           builder: (_) => RadioTagPage(tag: tag.name),
                         ),
                   ),
@@ -115,12 +122,7 @@ class _SliverSearchResultsRadioState
                   OutlinedButton.icon(
                     onPressed: () {
                       ref.read(radioManagerProvider.notifier).reconnect();
-                      ref.invalidate(
-                        radioQuickSearchManagerProvider(
-                          widget.query,
-                          limit: _limit,
-                        ),
-                      );
+                      ref.invalidate(radioQuickSearchManagerProvider(query));
                     },
                     icon: Icon(Iconz.refresh, size: A.iconSize),
                     label: Text(l10n.retry),
@@ -144,18 +146,16 @@ class _SliverSearchResultsRadioState
               );
             }
 
-            final canLoadMore = stations.length >= _limit;
-
             return SliverMainAxisGroup(
               slivers: [
-                SliverToBoxAdapter(
-                  child: SearchResultsSubHeader(title: l10n.stations),
-                ),
+                if (matchingTags.isNotEmpty)
+                  SliverToBoxAdapter(
+                    child: SearchResultsSubHeader(title: l10n.stations),
+                  ),
                 SliverRadioStationGrid(
-                  key: ValueKey(widget.query),
-                  stations: stations,
-                  canLoadMore: canLoadMore,
-                  onLoadMore: () => setState(() => _limit += 32),
+                  key: ValueKey(query),
+                  stations: stations.take(_previewStationLimit).toList(),
+                  showFilterBar: false,
                 ),
               ],
             );

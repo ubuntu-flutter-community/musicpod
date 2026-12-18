@@ -44,7 +44,10 @@ class _RadioTagPageState extends ConsumerState<RadioTagPage>
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: A.smallSpacing),
+            padding: kGridPadding.copyWith(
+              top: A.smallSpacing,
+              bottom: A.compactSpacing,
+            ),
             sliver: SliverToBoxAdapter(
               child: Row(
                 spacing: A.smallSpacing,

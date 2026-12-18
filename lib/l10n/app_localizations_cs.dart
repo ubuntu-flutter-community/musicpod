@@ -2441,45 +2441,50 @@ class AppLocalizationsCs extends AppLocalizations {
       'Hledání epizod nebylo úspěšné - nepodařilo se připojit k serveru. Jste připojeni k internetu? Pokud ano, může jít o problém se serverem.';
 
   @override
-  String get tryToFetchLyricsOnlineTitle => '';
+  String get tryToFetchLyricsOnlineTitle => 'Try to fetch lyrics online';
 
   @override
-  String get tryToFetchLyricsOnlineDescription => '';
+  String get tryToFetchLyricsOnlineDescription =>
+      'Do you want to try to fetch the lyrics online?';
 
   @override
-  String get fetchingLyricsOnline => '';
+  String get fetchingLyricsOnline => 'Fetching lyrics online, please wait ...';
 
   @override
-  String get fetchingLyricsOnlineTimeoutMessage => '';
+  String get fetchingLyricsOnlineTimeoutMessage =>
+      'Fetching lyrics online takes longer than usual. Are you connected to the internet? If yes, this might be a server issue or the song might not be available';
 
   @override
-  String get fetchingLyricsOnlineFailed => '';
+  String get fetchingLyricsOnlineFailed =>
+      'Fetching lyrics online failed. This might be a server issue or the song might not be available';
 
   @override
-  String get onlineLyricsSourceTitle => '';
+  String get onlineLyricsSourceTitle => 'Online lyrics source';
 
   @override
-  String get onlineLyricsSourceDescription => '';
+  String get onlineLyricsSourceDescription =>
+      'Select the source for online lyrics.';
 
   @override
-  String get onlineLyricsSourceLrcLib => '';
+  String get onlineLyricsSourceLrcLib => 'LrcLib';
 
   @override
   String appCanNotConnectToHost(String appName, String host) {
-    return '';
+    return '$appName can not connect to $host. Are you connected to the internet?';
   }
 
   @override
-  String get podcastEpisodesNotFound => '';
+  String get podcastEpisodesNotFound =>
+      'No episodes found for this podcast. They might have been removed or the podcast might not be available anymore with this feed URL.';
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Play all $length';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Play only $length';
   }
 
   @override
@@ -2487,4 +2492,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }

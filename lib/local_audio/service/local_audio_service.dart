@@ -65,7 +65,8 @@ class LocalAudioService {
   Future<List<Audio>?> findTitlesOfArtist(
     String artist, [
     AudioFilter audioFilter = AudioFilter.album,
-  ]) => _dao.loadTitlesOfArtist(artist, audioFilter);
+    int? limit,
+  ]) => _dao.loadTitlesOfArtist(artist, audioFilter, limit);
 
   Future<List<int>?> findAlbumIDsOfGenre(String genre) =>
       _dao.findAlbumIDsOfGenre(genre);

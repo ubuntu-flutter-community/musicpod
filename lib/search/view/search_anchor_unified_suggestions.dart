@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
@@ -45,7 +46,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
               ref
                   .read(routingManagerProvider.notifier)
                   .push(
-                    pageId: 'podcast-charts:${PodcastGenre.all.id}',
+                    pageId: PageIDs.podcastCharts(PodcastGenre.all.id),
                     builder: (_) =>
                         const PodcastGenreChartsPage(genre: PodcastGenre.all),
                   );
@@ -61,7 +62,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
               ref
                   .read(routingManagerProvider.notifier)
                   .push(
-                    pageId: 'radio-discover',
+                    pageId: PageIDs.radioDiscover,
                     builder: (_) => const RadioDiscoverStationsPage(),
                   );
             },
@@ -95,7 +96,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
             ref
                 .read(routingManagerProvider.notifier)
                 .push(
-                  pageId: 'search:${trimmed.toLowerCase()}',
+                  pageId: PageIDs.search(trimmed),
                   builder: (_) => SearchResultsPage(query: trimmed),
                 );
           },

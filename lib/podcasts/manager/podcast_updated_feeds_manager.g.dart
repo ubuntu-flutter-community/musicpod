@@ -35,7 +35,7 @@ final class PodcastUpdatedFeedsManagerProvider
 }
 
 String _$podcastUpdatedFeedsManagerHash() =>
-    r'8dba4b4def8b46944be6375ee6cefd387066cf7a';
+    r'139bbca7655ff47afd1807c3f693a2d2bc7cb49a';
 
 abstract class _$PodcastUpdatedFeedsManager
     extends $AsyncNotifier<Set<String>> {

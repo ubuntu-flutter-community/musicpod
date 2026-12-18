@@ -34,7 +34,7 @@ final class PlaylistIDsManagerProvider
 }
 
 String _$playlistIDsManagerHash() =>
-    r'3abbfcc8c5dd16db3277b4d641b48fa2f4748d41';
+    r'53a26a3115b2f57bca6c5ca0dfcd8ac4a3384624';
 
 abstract class _$PlaylistIDsManager extends $AsyncNotifier<List<String>> {
   FutureOr<List<String>> build();

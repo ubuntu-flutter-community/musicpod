@@ -12,23 +12,28 @@ class ArtistImage extends ConsumerWidget {
   final double dimension;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => RoundImageContainer(
-    dimension: dimension,
-    backgroundColor: context.theme.cardColor,
-    images:
-        ref
-            .watch(albumIDsOfArtistManagerProvider(artist))
-            .value
-            ?.map(
-              (e) => LocalCover(
-                albumId: e,
-                fallback: ColoredBox(color: context.theme.cardColor),
-                fit: BoxFit.fill,
-                dimension: dimension,
-              ),
-            )
-            .toList() ??
-        [],
-    fallBackText: artist,
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final albumIds =
+        ref.watch(albumIDsOfArtistManagerProvider(artist)).value ??
+        const <int>[];
+    final tileDimension = albumIds.length >= 4 && dimension.isFinite
+        ? dimension / 2
+        : dimension;
+
+    return RoundImageContainer(
+      dimension: dimension,
+      backgroundColor: context.theme.cardColor,
+      images: albumIds
+          .map(
+            (e) => LocalCover(
+              albumId: e,
+              fallback: ColoredBox(color: context.theme.cardColor),
+              fit: BoxFit.cover,
+              dimension: tileDimension,
+            ),
+          )
+          .toList(),
+      fallBackText: artist,
+    );
+  }
 }

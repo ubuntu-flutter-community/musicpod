@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
@@ -58,7 +59,7 @@ class SliverDiscoverPodcastGenres extends ConsumerWidget {
                     onTap: () => ref
                         .read(routingManagerProvider.notifier)
                         .push(
-                          pageId: 'podcast-charts:${genre.id}',
+                          pageId: PageIDs.podcastCharts(genre.id),
                           builder: (_) => PodcastGenreChartsPage(genre: genre),
                         ),
                   );

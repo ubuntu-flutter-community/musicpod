@@ -2,6 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_header_html_description.dart';
@@ -75,7 +76,7 @@ class PodcastPageHeader extends ConsumerWidget {
       await ref
           .read(routingManagerProvider.notifier)
           .push(
-            pageId: 'podcast-charts:${genreOrNull.id}',
+            pageId: PageIDs.podcastCharts(genreOrNull.id),
             builder: (_) => PodcastGenreChartsPage(genre: genreOrNull),
           );
     } else {

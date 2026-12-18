@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/tapable_text.dart';
@@ -84,7 +85,7 @@ class RadioPageTagBar extends ConsumerWidget {
                 onTap: () => ref
                     .read(routingManagerProvider.notifier)
                     .push(
-                      pageId: 'radio-tag:${e.toLowerCase()}',
+                      pageId: PageIDs.radioTag(e),
                       builder: (_) => RadioTagPage(tag: e),
                     ),
                 text: e.length > 20 ? e.substring(0, 19) : e,

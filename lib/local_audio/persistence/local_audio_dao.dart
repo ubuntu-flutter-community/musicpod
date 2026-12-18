@@ -627,6 +627,7 @@ class LocalAudioDao {
   Future<List<Audio>> loadTitlesOfArtist(
     String artist, [
     AudioFilter audioFilter = AudioFilter.album,
+    int? limit,
   ]) async {
     final query = _db.select(_db.trackTable).join([
       leftOuterJoin(
@@ -666,6 +667,10 @@ class LocalAudioDao {
           OrderingTerm.asc(_db.trackTable.discNumber),
           OrderingTerm.asc(_db.trackTable.trackNumber),
         ]);
+    }
+
+    if (limit != null) {
+      query.limit(limit);
     }
 
     final rows = await query.get();

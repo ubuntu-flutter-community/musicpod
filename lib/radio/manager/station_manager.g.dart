@@ -50,7 +50,7 @@ final class StationManagerProvider
   }
 }
 
-String _$stationManagerHash() => r'10f23f0c0d36744570b4649954397518f7a9a5d9';
+String _$stationManagerHash() => r'fed52a236b3770bfe4578c94ca74f417291ac940';
 
 final class StationManagerFamily extends $Family
     with
@@ -140,7 +140,7 @@ final class StationNameManagerProvider
 }
 
 String _$stationNameManagerHash() =>
-    r'705ca676bec4800a21d1178ace0ec01337e94bd0';
+    r'ea8af4baca3d5d9d4603f9b18b550ed49abb1c6a';
 
 final class StationNameManagerFamily extends $Family
     with
@@ -230,7 +230,7 @@ final class StationImageManagerProvider
 }
 
 String _$stationImageManagerHash() =>
-    r'78a129b88feb0a0761ceefd3cd16407957000765';
+    r'2405791dc9c046d1529a12bddddd50267a16edfd';
 
 final class StationImageManagerFamily extends $Family
     with

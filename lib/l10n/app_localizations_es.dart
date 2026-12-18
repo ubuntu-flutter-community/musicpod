@@ -2497,12 +2497,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Play all $length';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Play only $length';
   }
 
   @override
@@ -2510,4 +2510,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }

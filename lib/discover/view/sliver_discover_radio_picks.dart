@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
@@ -47,7 +48,7 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
               onPressed: () => ref
                   .read(routingManagerProvider.notifier)
                   .push(
-                    pageId: 'radio-discover',
+                    pageId: PageIDs.radioDiscover,
                     builder: (_) => const RadioDiscoverStationsPage(),
                   ),
               child: Text(l10n.all),

@@ -28,7 +28,7 @@ class SearchResultsPage extends ConsumerWidget with RadioConnectMixin {
         slivers: [
           SliverPadding(
             padding: kGridPadding.copyWith(
-              top: A.defaultSpacing,
+              top: A.smallSpacing,
               bottom: A.defaultSpacing,
             ),
             sliver: SliverToBoxAdapter(

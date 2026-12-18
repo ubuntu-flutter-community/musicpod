@@ -953,5 +953,6 @@
         }
     },
     "codec": "Codec",
-    "stopPlayback": "Stop playback"
+    "stopPlayback": "Stop playback",
+    "more": "More"
 }

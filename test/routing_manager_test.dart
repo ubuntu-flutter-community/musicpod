@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:musicpod/app/app_router.dart';
 import 'package:musicpod/app/page_ids.dart';
 import 'package:musicpod/app/routing_manager.dart';
+import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -211,6 +212,30 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(routingManager.currentRouteName, equals(feedUrl));
+    },
+  );
+
+  test(
+    'transient search and discover detail routes are not persisted and reset to discover on startup',
+    () async {
+      final routingManager = container.read(routingManagerProvider.notifier);
+
+      final searchPageId = PageIDs.search('the warning');
+      await routingManager.setSelectedPageId(PageIDs.localAudio);
+      await routingManager.setSelectedPageId(searchPageId);
+      expect(
+        settingsService.getString(SPKeys.selectedPage),
+        equals(PageIDs.localAudio),
+      );
+      expect(routingManager.selectedPageId, equals(searchPageId));
+
+      // Simulate restarting with a legacy persisted transient search pageId
+      await settingsService.setValue(SPKeys.selectedPage, searchPageId);
+      final freshContainer = ProviderContainer();
+      addTearDown(freshContainer.dispose);
+      final freshManager = freshContainer.read(routingManagerProvider.notifier);
+      expect(freshManager.selectedPageId, equals(PageIDs.discover));
+      expect(freshManager.currentRouteName, equals(PageIDs.discover));
     },
   );
 }

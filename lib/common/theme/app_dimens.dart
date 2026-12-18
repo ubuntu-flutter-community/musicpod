@@ -11,6 +11,8 @@ abstract final class A {
   static const double searchResultChipWidth = 200.0;
   static const double mediaTileCardHeight = 60.0;
   static const double mediaTileCardWidth = 240.0;
+  static const double artistHeroAvatarSize = 96.0;
+  static const double artistHeroTwoColumnBreakPoint = 620.0;
   static const double radioPickCardWidth = 310.0;
   static const double radioSearchCardHeight = 76.0;
   static const double filterInputWidth = 300.0;

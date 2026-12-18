@@ -20,7 +20,7 @@ String locationForPageId(String pageId) => switch (pageId) {
   PageIDs.likedAudios => '/likedAudios',
   PageIDs.settings => '/settings',
   PageIDs.customContent => '/customContent',
-  'searchPageId' => '/discover',
+  PageIDs.legacySearch => '/discover',
   _ => '/page?id=${Uri.encodeQueryComponent(pageId)}',
 };
 

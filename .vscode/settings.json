@@ -1,4 +1,7 @@
 {
   "yaml.schemaStore.enable": false,
-  "dart.flutterSdkPath": ".fvm/versions/3.44.6"
+  "dart.flutterSdkPath": ".fvm/versions/3.44.6",
+  "arb-editor.suppressedWarnings": [
+    "missing_metadata_for_key"
+  ]
 }

@@ -43,6 +43,7 @@ class RoundImageContainer extends StatelessWidget {
     return Container(
       width: dimension,
       height: dimension,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: linearGradient,
         boxShadow: [boxShadow],

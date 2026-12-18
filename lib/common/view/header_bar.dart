@@ -41,23 +41,22 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final useSidebarButton = isMobile ? false : includeSidebarButton;
-    final useBackButton = isMobile ? true : includeBackButton;
+    final showMasterPanel = context.showMasterPanel;
+    final showSidebarButton =
+        !isMobile &&
+        includeSidebarButton &&
+        !showMasterPanel &&
+        masterScaffoldKey.currentState?.isDrawerOpen == false;
+    final canPop = ModalRoute.of(context)?.canPop == true;
+    final showBackButton = (isMobile || includeBackButton) && canPop;
 
-    Widget? defaultLeading;
-
-    if (useSidebarButton &&
-        !context.showMasterPanel &&
-        masterScaffoldKey.currentState?.isDrawerOpen == false) {
-      defaultLeading = const SidebarButton();
-    } else {
-      final canPop = ModalRoute.of(context)?.canPop == true;
-      if (useBackButton && canPop) {
-        defaultLeading = const NavBackButton();
-      } else {
-        defaultLeading = isMobile ? const SizedBox(width: 60) : null;
-      }
-    }
+    final Widget? defaultLeading = showSidebarButton
+        ? const SidebarButton()
+        : showBackButton
+        ? const NavBackButton()
+        : isMobile
+        ? const SizedBox(width: 60)
+        : null;
 
     final effectiveTitle =
         title ?? (showSearchBar ? const MusicPodSearchBar() : const Text(''));
@@ -78,17 +77,30 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
       );
     }
 
-    final needsMacOSTrafficLightsInset =
-        isMacOS && !context.showMasterPanel && leading == null;
-    final desktopTitle = needsMacOSTrafficLightsInset
-        ? Padding(
-            padding: const EdgeInsets.only(
-              left: A.macOSTrafficLightsWidth,
-              right: A.smallSpacing,
-            ),
-            child: effectiveTitle,
-          )
-        : effectiveTitle;
+    // On macOS without a visible sidebar, the native traffic-light buttons sit
+    // on the left edge, so defaultLeading moves to the right actions slot.
+    final isNarrowMacOS = isMacOS && !showMasterPanel;
+    final desktopLeading = leading ?? (isNarrowMacOS ? null : defaultLeading);
+    final desktopActions = <Widget>[
+      if (isNarrowMacOS && defaultLeading != null)
+        Padding(
+          padding: const EdgeInsets.only(
+            left: A.mediumSpacing,
+            right: A.smallSpacing,
+          ),
+          child: defaultLeading,
+        ),
+      ...?actions,
+    ];
+
+    final titlePadding = EdgeInsets.only(
+      left: isNarrowMacOS && leading == null
+          ? A.macOSTrafficLightsWidth
+          : desktopLeading == null
+          ? A.compactSpacing
+          : A.tinySpacing,
+      right: desktopActions.isEmpty ? A.compactSpacing : A.smallSpacing,
+    );
 
     return Theme(
       data: context.theme.copyWith(
@@ -99,21 +111,9 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
       child: YaruWindowTitleBar(
         heroTag: heroTag,
         titleSpacing: titleSpacing,
-        actions: [
-          if ((!context.showMasterPanel && isMacOS) && defaultLeading != null)
-            Padding(
-              padding: const EdgeInsets.only(
-                left: A.mediumSpacing,
-                right: A.smallSpacing,
-              ),
-              child: defaultLeading,
-            ),
-          ...?actions,
-        ],
-        leading:
-            leading ??
-            (!context.showMasterPanel && isMacOS ? null : defaultLeading),
-        title: desktopTitle,
+        actions: desktopActions,
+        leading: desktopLeading,
+        title: Padding(padding: titlePadding, child: effectiveTitle),
         border: BorderSide.none,
         backgroundColor:
             backgroundColor ?? context.theme.scaffoldBackgroundColor,

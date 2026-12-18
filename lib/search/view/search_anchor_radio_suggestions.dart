@@ -4,6 +4,7 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
@@ -70,7 +71,7 @@ class SearchAnchorRadioSuggestions extends ConsumerWidget {
               ref
                   .read(routingManagerProvider.notifier)
                   .push(
-                    pageId: 'radio-tag:${tag.name}',
+                    pageId: PageIDs.radioTag(tag.name),
                     builder: (_) => RadioTagPage(tag: tag.name),
                   );
             },
