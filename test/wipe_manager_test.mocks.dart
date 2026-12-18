@@ -844,9 +844,14 @@ class MockLocalAudioService extends _i1.Mock implements _i15.LocalAudioService {
   _i5.Future<List<_i10.Audio>?> findTitlesOfArtist(
     String? artist, [
     _i11.AudioFilter? audioFilter = _i11.AudioFilter.album,
+    int? limit,
   ]) =>
       (super.noSuchMethod(
-            Invocation.method(#findTitlesOfArtist, [artist, audioFilter]),
+            Invocation.method(#findTitlesOfArtist, [
+              artist,
+              audioFilter,
+              limit,
+            ]),
             returnValue: _i5.Future<List<_i10.Audio>?>.value(),
           )
           as _i5.Future<List<_i10.Audio>?>);

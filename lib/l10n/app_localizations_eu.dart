@@ -2508,4 +2508,7 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }

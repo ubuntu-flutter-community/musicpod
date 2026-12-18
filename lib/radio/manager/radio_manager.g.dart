@@ -33,7 +33,7 @@ final class RadioManagerProvider
   RadioManager create() => RadioManager();
 }
 
-String _$radioManagerHash() => r'a67f35f144352bf622cc8f0949cd46f90cddd663';
+String _$radioManagerHash() => r'61ddf5efcf3e6f41e3ebf3fa09869a666f5ba9b5';
 
 abstract class _$RadioManager extends $AsyncNotifier<String?> {
   FutureOr<String?> build();
@@ -78,7 +78,7 @@ final class SimilarStationManagerProvider
 }
 
 String _$similarStationManagerHash() =>
-    r'9269bdfceded311c5c12c72011aff9a3e28985e6';
+    r'0d3a203f300b62938dd27ae0bf68b8012719f89d';
 
 abstract class _$SimilarStationManager extends $AsyncNotifier<Audio?> {
   FutureOr<Audio?> build();

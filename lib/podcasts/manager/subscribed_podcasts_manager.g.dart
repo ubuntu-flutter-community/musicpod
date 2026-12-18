@@ -34,7 +34,7 @@ final class SubscribedPodcastsManagerProvider
 }
 
 String _$subscribedPodcastsManagerHash() =>
-    r'b655d745640e931fe03e79fd9266b3c3e1c0af9b';
+    r'b2c8ce1c993c76aa9ff97e21ba37237304dda466';
 
 abstract class _$SubscribedPodcastsManager extends $AsyncNotifier<Set<String>> {
   FutureOr<Set<String>> build();

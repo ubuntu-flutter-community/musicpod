@@ -42,7 +42,7 @@ final class PodcastCleanManagerProvider
 }
 
 String _$podcastCleanManagerHash() =>
-    r'58959e885790c75fa814abefdf146f0333de81e0';
+    r'4723952bc44b7de144a531b9ccafd6c8de248ce7';
 
 abstract class _$PodcastCleanManager
     extends $Notifier<AsyncValue<Set<String>?>> {

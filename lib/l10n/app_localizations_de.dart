@@ -2490,17 +2490,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Alle $length abspielen';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Nur geladene $length abspielen';
   }
 
   @override
   String get codec => 'Codec';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Wiedergabe stoppen';
+
+  @override
+  String get more => 'Mehr';
 }

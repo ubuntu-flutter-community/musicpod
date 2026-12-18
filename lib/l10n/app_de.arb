@@ -920,7 +920,15 @@
         }
     },
     "podcastEpisodesNotFound": "Es wurden keine Episodes für diesen Podcast gefunden. Vielleicht sind sie aus der Quelle entfernt worden oder sie sind nicht länger unter dieser Adresse verfügbar.",
-    "playOnlyLoadedEpisodes": "",
+    "playAllEpisodes": "Alle {length} abspielen",
+    "@playAllEpisodes": {
+        "placeholders": {
+            "length": {
+                "type": "String"
+            }
+        }
+    },
+    "playOnlyLoadedEpisodes": "Nur geladene {length} abspielen",
     "@playOnlyLoadedEpisodes": {
         "placeholders": {
             "length": {
@@ -928,12 +936,7 @@
             }
         }
     },
-    "playAllEpisodes": "",
-    "@playAllEpisodes": {
-        "placeholders": {
-            "length": {
-                "type": "String"
-            }
-        }
-    }
+    "more": "Mehr",
+    "codec": "Codec",
+    "stopPlayback": "Wiedergabe stoppen"
 }

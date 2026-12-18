@@ -2452,10 +2452,12 @@ class AppLocalizationsDa extends AppLocalizations {
       'Henter sangtekster online, vent venligst ...';
 
   @override
-  String get fetchingLyricsOnlineTimeoutMessage => '';
+  String get fetchingLyricsOnlineTimeoutMessage =>
+      'Fetching lyrics online takes longer than usual. Are you connected to the internet? If yes, this might be a server issue or the song might not be available';
 
   @override
-  String get fetchingLyricsOnlineFailed => '';
+  String get fetchingLyricsOnlineFailed =>
+      'Fetching lyrics online failed. This might be a server issue or the song might not be available';
 
   @override
   String get onlineLyricsSourceTitle => 'Online kilde til sangtekster';
@@ -2478,12 +2480,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Play all $length';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Play only $length';
   }
 
   @override
@@ -2491,4 +2493,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }

@@ -52,7 +52,7 @@ final class PodcastShortInfoManagerProvider
 }
 
 String _$podcastShortInfoManagerHash() =>
-    r'0f98250d3bd679f6278d81edd1543676a5cb22c0';
+    r'09e0411dd63c18201bafd785ac37893516fe6b88';
 
 final class PodcastShortInfoManagerFamily extends $Family
     with

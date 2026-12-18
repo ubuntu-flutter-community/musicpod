@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
@@ -39,7 +40,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
     ref
         .read(routingManagerProvider.notifier)
         .push(
-          pageId: 'search:${trimmed.toLowerCase()}',
+          pageId: PageIDs.search(trimmed),
           builder: (_) => SearchResultsPage(query: trimmed),
         );
   }

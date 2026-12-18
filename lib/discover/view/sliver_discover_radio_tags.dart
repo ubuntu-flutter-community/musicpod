@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
@@ -79,7 +80,7 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
               onPressed: () => ref
                   .read(routingManagerProvider.notifier)
                   .push(
-                    pageId: 'radio-all-tags',
+                    pageId: PageIDs.radioAllTags,
                     builder: (_) => const RadioAllTagsPage(),
                   ),
               child: Text(l10n.all),
@@ -111,7 +112,7 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
                     onTap: () => ref
                         .read(routingManagerProvider.notifier)
                         .push(
-                          pageId: 'radio-tag:${tagName.toLowerCase()}',
+                          pageId: PageIDs.radioTag(tagName),
                           builder: (_) => RadioTagPage(tag: tagName),
                         ),
                   );

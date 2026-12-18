@@ -34,7 +34,7 @@ final class TracksSyncedManagerProvider
 }
 
 String _$tracksSyncedManagerHash() =>
-    r'faaecae7c2f3242f3928c138a8d7f308bd2054ae';
+    r'aa15e429b8259b5c8471925d6f72c3530e3ede17';
 
 abstract class _$TracksSyncedManager extends $AsyncNotifier<bool> {
   FutureOr<bool> build();

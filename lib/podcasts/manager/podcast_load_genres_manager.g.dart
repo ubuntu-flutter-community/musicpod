@@ -35,7 +35,7 @@ final class PodcastLoadGenresManagerProvider
 }
 
 String _$podcastLoadGenresManagerHash() =>
-    r'fd11439f2aac88bf0427bf85eadc82faa2a06077';
+    r'f5e0cccf11ad18a72c6f9d7ae801572e647695cd';
 
 abstract class _$PodcastLoadGenresManager
     extends $AsyncNotifier<List<PodcastGenre>> {

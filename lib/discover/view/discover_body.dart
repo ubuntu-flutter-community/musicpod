@@ -21,7 +21,7 @@ class DiscoverBody extends ConsumerWidget with RadioConnectMixin {
       slivers: [
         SliverPadding(
           padding: kGridPadding.copyWith(
-            top: A.defaultSpacing,
+            top: A.smallSpacing,
             bottom: A.bigSpacing,
           ),
           sliver: const SliverDiscoverPodcastChartsCarousel(),

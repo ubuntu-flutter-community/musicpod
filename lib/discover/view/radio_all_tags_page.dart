@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/header_bar.dart';
@@ -53,7 +54,10 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: A.smallSpacing),
+            padding: kGridPadding.copyWith(
+              top: A.smallSpacing,
+              bottom: A.compactSpacing,
+            ),
             sliver: SliverToBoxAdapter(
               child: Wrap(
                 spacing: A.mediumSpacing,
@@ -158,7 +162,7 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                       onTap: () => ref
                           .read(routingManagerProvider.notifier)
                           .push(
-                            pageId: 'radio-tag:${tag.name.toLowerCase()}',
+                            pageId: PageIDs.radioTag(tag.name),
                             builder: (_) => RadioTagPage(tag: tag.name),
                           ),
                     );

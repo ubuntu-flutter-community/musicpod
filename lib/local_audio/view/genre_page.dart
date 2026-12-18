@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/header_bar.dart';
@@ -33,7 +34,7 @@ class GenrePage extends ConsumerWidget {
                   onPressed: () => ref
                       .read(routingManagerProvider.notifier)
                       .push(
-                        pageId: 'radio-tag:${genre.toLowerCase()}',
+                        pageId: PageIDs.radioTag(genre),
                         builder: (_) => RadioTagPage(tag: genre),
                       ),
                   icon: Icon(Iconz.radio),

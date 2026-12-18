@@ -179,4 +179,18 @@ class AudioServiceHandler extends BaseAudioHandler with SeekHandler {
 
   @override
   Future<void> seek(Duration position) => onSeek(position);
+
+  @override
+  Future<void> stop() async {
+    mediaItem.add(null);
+    playbackState.add(
+      playbackState.value.copyWith(
+        playing: false,
+        processingState: AudioProcessingState.idle,
+        controls: const [],
+        updatePosition: Duration.zero,
+      ),
+    );
+    await super.stop();
+  }
 }

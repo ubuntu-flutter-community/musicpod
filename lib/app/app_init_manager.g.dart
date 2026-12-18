@@ -33,7 +33,7 @@ final class AppInitManagerProvider
   AppInitManager create() => AppInitManager();
 }
 
-String _$appInitManagerHash() => r'c442f29c1960eedf6c84498584542a0225be6c75';
+String _$appInitManagerHash() => r'78bc6ea8860da8696e9100e0adca0e0ee4bccd3f';
 
 abstract class _$AppInitManager extends $AsyncNotifier<void> {
   FutureOr<void> build();

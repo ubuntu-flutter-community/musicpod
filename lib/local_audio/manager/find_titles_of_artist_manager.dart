@@ -12,10 +12,11 @@ part 'find_titles_of_artist_manager.g.dart';
 class FindTitlesOfArtistManager extends _$FindTitlesOfArtistManager {
   @override
   Future<List<Audio>?> build(
-    String artist, [
+    String artist, {
     AudioFilter filter = AudioFilter.album,
-  ]) async {
+    int? limit,
+  }) async {
     await ref.watch(localAudioManagerProvider.future);
-    return di<LocalAudioService>().findTitlesOfArtist(artist, filter);
+    return di<LocalAudioService>().findTitlesOfArtist(artist, filter, limit);
   }
 }

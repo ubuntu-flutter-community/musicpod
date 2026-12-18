@@ -34,7 +34,7 @@ final class LikedAudiosManagerProvider
 }
 
 String _$likedAudiosManagerHash() =>
-    r'827ae508db0d29712abc1c4512fc088a1a1ae41b';
+    r'db9d107f3840cb3d76855b1ca9bfbfecfdb1c539';
 
 abstract class _$LikedAudiosManager extends $AsyncNotifier<List<Audio>?> {
   FutureOr<List<Audio>?> build();

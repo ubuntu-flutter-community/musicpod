@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../discover/view/radio_discover_stations_page.dart';
 import '../../extensions/build_context_x.dart';
@@ -22,7 +23,7 @@ class OpenRadioSearchButton extends ConsumerWidget {
       ref
           .read(routingManagerProvider.notifier)
           .push(
-            pageId: 'radio-discover',
+            pageId: PageIDs.radioDiscover,
             builder: (_) => const RadioDiscoverStationsPage(),
           );
     },

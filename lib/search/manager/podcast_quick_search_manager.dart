@@ -17,7 +17,7 @@ part 'podcast_quick_search_manager.g.dart';
 @riverpod
 class PodcastQuickSearchManager extends _$PodcastQuickSearchManager {
   static const int quickLimit = 8;
-  static const int pageDefaultLimit = 8;
+  static const int pageDefaultLimit = 24;
 
   @override
   Future<SearchResult?> build(String query, {int limit = quickLimit}) async {

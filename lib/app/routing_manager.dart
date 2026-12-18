@@ -41,7 +41,7 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
   @override
   String build() {
     final saved = _settingsService.getString(SPKeys.selectedPage);
-    if (saved == null || saved == 'searchPageId') {
+    if (saved == null || !PageIDs.isRestorable(saved)) {
       return PageIDs.discover;
     }
     return saved;
@@ -51,11 +51,13 @@ class RoutingManager extends _$RoutingManager implements NavigatorObserver {
 
   Future<void> setSelectedPageId(String? pageId) async {
     if (pageId != null) {
-      await _settingsService.setValue(SPKeys.selectedPage, pageId);
+      if (PageIDs.isRestorable(pageId)) {
+        await _settingsService.setValue(SPKeys.selectedPage, pageId);
+      }
       state = pageId;
     } else {
       final saved = _settingsService.getString(SPKeys.selectedPage);
-      state = (saved == null || saved == 'searchPageId')
+      state = (saved == null || !PageIDs.isRestorable(saved))
           ? PageIDs.discover
           : saved;
     }

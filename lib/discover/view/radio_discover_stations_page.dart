@@ -22,7 +22,10 @@ class RadioDiscoverStationsPage extends ConsumerWidget with RadioConnectMixin {
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: A.smallSpacing),
+            padding: kGridPadding.copyWith(
+              top: A.smallSpacing,
+              bottom: A.compactSpacing,
+            ),
             sliver: SliverToBoxAdapter(
               child: Wrap(
                 spacing: A.mediumSpacing,

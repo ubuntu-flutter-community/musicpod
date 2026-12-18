@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart'
     hide YaruColorExtension, YaruColorSchemeExtension;
 
+import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
@@ -47,7 +48,7 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
           onTap: () => ref
               .read(routingManagerProvider.notifier)
               .push(
-                pageId: 'radio-tag:${tag.toLowerCase()}',
+                pageId: PageIDs.radioTag(tag),
                 builder: (_) => RadioTagPage(tag: tag),
               ),
           borderRadius: BorderRadius.circular(300),

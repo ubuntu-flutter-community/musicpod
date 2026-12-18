@@ -30,7 +30,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get repeatAll => 'அனைத்தையும் மீண்டும் செய்யவும்';
 
   @override
-  String get repeatOff => '';
+  String get repeatOff => 'Repeat Off';
 
   @override
   String get next => 'அடுத்தது';
@@ -458,7 +458,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String downloadRemoved(String name) {
-    return '';
+    return 'Download removed: $name';
   }
 
   @override
@@ -2209,13 +2209,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get loadingPleaseWait => 'ஏற்றுகிறது, காத்திருக்கவும்...';
 
   @override
-  String get parsingLocalAudioFilesMetadataPleaseWait => '';
+  String get parsingLocalAudioFilesMetadataPleaseWait =>
+      'Parsing local audio files metadata, please wait ...';
 
   @override
-  String get persistingLocalAudioFilesMetadataPleaseWait => '';
+  String get persistingLocalAudioFilesMetadataPleaseWait =>
+      'Persisting local audio files metadata, please wait ...';
 
   @override
-  String get buildingLocalAudioLibraryPleaseWait => '';
+  String get buildingLocalAudioLibraryPleaseWait =>
+      'Building local audio library, please wait ...';
 
   @override
   String get importingPodcastsPleaseWait =>
@@ -2243,7 +2246,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String checkingForUpdatesPleaseWait(int progress) {
-    return '';
+    return 'Checking for updates $progress%';
   }
 
   @override
@@ -2342,145 +2345,166 @@ class AppLocalizationsTa extends AppLocalizations {
   String get tosLinkText => 'சீனியசின் பணி விதிமுறைகளைப் படிக்கவும்';
 
   @override
-  String get oopsSomethingWentWrong => '';
+  String get oopsSomethingWentWrong => 'Oops, something went wrong!';
 
   @override
-  String get retry => '';
+  String get retry => 'Retry';
 
   @override
-  String get reportIssue => '';
+  String get reportIssue => 'Report this issue';
 
   @override
-  String get ignoreThisTitleInHearingHistory => '';
+  String get ignoreThisTitleInHearingHistory =>
+      'Ignore this title in hearing history';
 
   @override
-  String get removeFromIgnoredHearyHistoryTitles => '';
+  String get removeFromIgnoredHearyHistoryTitles =>
+      'Remove from ignored titles';
 
   @override
-  String get ignoredHearyHistoryTitlesTitle => '';
+  String get ignoredHearyHistoryTitlesTitle => 'Ignored titles';
 
   @override
-  String get ignoredHearyHistoryTitlesDescription => '';
+  String get ignoredHearyHistoryTitlesDescription =>
+      'These titles will be ignored in the hearing history and will not be shown in the recently played list.';
 
   @override
-  String get playingMediaTimedOut => '';
+  String get playingMediaTimedOut =>
+      'Playing media timed out. This might be caused by a network error or server issues.';
 
   @override
-  String get playbackWasPausedByTimer => '';
+  String get playbackWasPausedByTimer => 'Playback was paused by timer';
 
   @override
-  String get playbackTimerCancelled => '';
+  String get playbackTimerCancelled => 'Playback timer cancelled';
 
   @override
-  String get podcastDoesNotSendEpisodeDuration => '';
+  String get podcastDoesNotSendEpisodeDuration =>
+      'This podcast does not send episode duration. The mark done feature might not work as expected.';
 
   @override
   String cleanedUpEpisodesOfUnsubscribedPodcast(String podcastName) {
-    return '';
+    return 'Cleaned up episodes of unsubscribed podcast: $podcastName';
   }
 
   @override
   String findEpisodesTimeoutMessage(String podcastName) {
-    return '';
+    return 'Finding episodes takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
   }
 
   @override
-  String get radioBrowserServerUnavailable => '';
+  String get radioBrowserServerUnavailable =>
+      'The radio browser server is currently unavailable. This might be a temporary issue. Please try again later.';
 
   @override
-  String get findStationsTimeoutMessage => '';
+  String get findStationsTimeoutMessage =>
+      'Finding (this) station(s) takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
   String retryInSeconds(String seconds) {
-    return '';
+    return 'Retry in $seconds seconds';
   }
 
   @override
   String retryngInSeconds(String seconds) {
-    return '';
+    return 'Retryng in $seconds seconds';
   }
 
   @override
   String playerCouldNotOpenRemoteMedia(String media) {
-    return '';
+    return 'The player could not open or maintain to play remote media \'$media\'. Are you connected to the internet? If yes, this might be a server issue.';
   }
 
   @override
-  String get searchTimeoutMessage => '';
+  String get searchTimeoutMessage =>
+      'Searching takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get youCanEditTheNameLater => '';
+  String get youCanEditTheNameLater => 'You can edit the name later.';
 
   @override
-  String get geniusAlsoProvidesArt => '';
+  String get geniusAlsoProvidesArt =>
+      'Genius also provides artwork for most songs. If you enable Genius to fetch lyrics, the online art in the player will also use Genius instead of MusicBrainz.';
 
   @override
-  String get enterYourGeniusApiKey => '';
+  String get enterYourGeniusApiKey => 'Enter your Genius API key';
 
   @override
-  String get saveYourApiKey => '';
+  String get saveYourApiKey => 'Save API Key';
 
   @override
-  String get lookUpRadioBrowserHostsFailed => '';
+  String get lookUpRadioBrowserHostsFailed =>
+      'Looking up radio browser hosts failed. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get lookUpRadioBrowserHostsTimouted => '';
+  String get lookUpRadioBrowserHostsTimouted =>
+      'Finding Radio Browser hosts takes longer than usual. Are you connected to the internet? If yes, this might be a server issue.';
 
   @override
-  String get radioBrowserServerNotConnected => '';
+  String get radioBrowserServerNotConnected =>
+      'You are not connected to any radio browser server';
 
   @override
-  String get radioBrowserLoadingTagsFailed => '';
+  String get radioBrowserLoadingTagsFailed =>
+      'An error occurred while loading radio tags, the server might be unavailable.';
 
   @override
-  String get radioBrowserLoadingTagsTimeouted => '';
+  String get radioBrowserLoadingTagsTimeouted =>
+      'Loading tags took longer than expected, are you connected to the internet? If yes, this might be a server issue';
 
   @override
-  String get podcastSearchNotSuccessfull => '';
+  String get podcastSearchNotSuccessfull =>
+      'This podcast search was not successfull, are you connected to the internet? If yes this might be a server issue.';
 
   @override
-  String get podcastFailedHostLookup => '';
+  String get podcastFailedHostLookup =>
+      'Finding episodes was not successfull - could not connect to the server. Are you connected to the internet? If yes this might be a server issue.';
 
   @override
-  String get tryToFetchLyricsOnlineTitle => '';
+  String get tryToFetchLyricsOnlineTitle => 'Try to fetch lyrics online';
 
   @override
-  String get tryToFetchLyricsOnlineDescription => '';
+  String get tryToFetchLyricsOnlineDescription =>
+      'Do you want to try to fetch the lyrics online?';
 
   @override
-  String get fetchingLyricsOnline => '';
+  String get fetchingLyricsOnline => 'Fetching lyrics online, please wait ...';
 
   @override
-  String get fetchingLyricsOnlineTimeoutMessage => '';
+  String get fetchingLyricsOnlineTimeoutMessage =>
+      'Fetching lyrics online takes longer than usual. Are you connected to the internet? If yes, this might be a server issue or the song might not be available';
 
   @override
-  String get fetchingLyricsOnlineFailed => '';
+  String get fetchingLyricsOnlineFailed =>
+      'Fetching lyrics online failed. This might be a server issue or the song might not be available';
 
   @override
-  String get onlineLyricsSourceTitle => '';
+  String get onlineLyricsSourceTitle => 'Online lyrics source';
 
   @override
-  String get onlineLyricsSourceDescription => '';
+  String get onlineLyricsSourceDescription =>
+      'Select the source for online lyrics.';
 
   @override
-  String get onlineLyricsSourceLrcLib => '';
+  String get onlineLyricsSourceLrcLib => 'LrcLib';
 
   @override
   String appCanNotConnectToHost(String appName, String host) {
-    return '';
+    return '$appName can not connect to $host. Are you connected to the internet?';
   }
 
   @override
-  String get podcastEpisodesNotFound => '';
+  String get podcastEpisodesNotFound =>
+      'No episodes found for this podcast. They might have been removed or the podcast might not be available anymore with this feed URL.';
 
   @override
   String playAllEpisodes(String length) {
-    return '';
+    return 'Play all $length';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return '';
+    return 'Play only $length';
   }
 
   @override
@@ -2488,4 +2512,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get stopPlayback => 'Stop playback';
+
+  @override
+  String get more => 'More';
 }

@@ -103,7 +103,7 @@ final class PodcastEpisodeDownloadManagerProvider
 }
 
 String _$podcastEpisodeDownloadManagerHash() =>
-    r'cfb497d7e8ea94627441e5be29ba4f2eaa4f8a03';
+    r'611f0d62054bedb00d4cfda4c27eb621d3c7ace8';
 
 final class PodcastEpisodeDownloadManagerFamily extends $Family
     with

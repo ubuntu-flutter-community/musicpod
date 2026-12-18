@@ -16,7 +16,7 @@ final class FindTitlesOfArtistManagerProvider
     extends $AsyncNotifierProvider<FindTitlesOfArtistManager, List<Audio>?> {
   FindTitlesOfArtistManagerProvider._({
     required FindTitlesOfArtistManagerFamily super.from,
-    required (String, AudioFilter) super.argument,
+    required (String, {AudioFilter filter, int? limit}) super.argument,
   }) : super(
          retry: null,
          name: r'findTitlesOfArtistManagerProvider',
@@ -52,7 +52,7 @@ final class FindTitlesOfArtistManagerProvider
 }
 
 String _$findTitlesOfArtistManagerHash() =>
-    r'206977b4663f5f09c98fee19aa0c1aa453b92bdd';
+    r'556e481797776a7bd20fe873c1bf8ebb7e84fc65';
 
 final class FindTitlesOfArtistManagerFamily extends $Family
     with
@@ -61,7 +61,7 @@ final class FindTitlesOfArtistManagerFamily extends $Family
           AsyncValue<List<Audio>?>,
           List<Audio>?,
           FutureOr<List<Audio>?>,
-          (String, AudioFilter)
+          (String, {AudioFilter filter, int? limit})
         > {
   FindTitlesOfArtistManagerFamily._()
     : super(
@@ -73,10 +73,11 @@ final class FindTitlesOfArtistManagerFamily extends $Family
       );
 
   FindTitlesOfArtistManagerProvider call(
-    String artist, [
+    String artist, {
     AudioFilter filter = AudioFilter.album,
-  ]) => FindTitlesOfArtistManagerProvider._(
-    argument: (artist, filter),
+    int? limit,
+  }) => FindTitlesOfArtistManagerProvider._(
+    argument: (artist, filter: filter, limit: limit),
     from: this,
   );
 
@@ -86,14 +87,16 @@ final class FindTitlesOfArtistManagerFamily extends $Family
 
 abstract class _$FindTitlesOfArtistManager
     extends $AsyncNotifier<List<Audio>?> {
-  late final _$args = ref.$arg as (String, AudioFilter);
+  late final _$args = ref.$arg as (String, {AudioFilter filter, int? limit});
   String get artist => _$args.$1;
-  AudioFilter get filter => _$args.$2;
+  AudioFilter get filter => _$args.filter;
+  int? get limit => _$args.limit;
 
   FutureOr<List<Audio>?> build(
-    String artist, [
+    String artist, {
     AudioFilter filter = AudioFilter.album,
-  ]);
+    int? limit,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -106,6 +109,9 @@ abstract class _$FindTitlesOfArtistManager
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
+    return element.handleCreate(
+      ref,
+      () => build(_$args.$1, filter: _$args.filter, limit: _$args.limit),
+    );
   }
 }
