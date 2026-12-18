@@ -7,6 +7,8 @@ import '../../local_audio/manager/pinned_album_ids_manager.dart';
 import '../../local_audio/manager/playlist_ids_manager.dart';
 import '../../podcasts/manager/subscribed_podcasts_manager.dart';
 import '../../radio/manager/radio_star_station_manager.dart';
+import '../page_ids.dart';
+import '../routing_manager.dart';
 import 'create_master_items.dart';
 
 class MasterItemPage extends ConsumerWidget {
@@ -44,6 +46,15 @@ class MasterItemPage extends ConsumerWidget {
         loadingStations ||
         loadingPodcasts) {
       return const Scaffold(body: Center(child: Progress()));
+    }
+
+    if (pageId != PageIDs.discover) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) return;
+        ref
+            .read(routingManagerProvider.notifier)
+            .push(pageId: PageIDs.discover);
+      });
     }
 
     return masterItems.first.pageBuilder(context);

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/full_window_mode_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/share_button.dart';
 import '../../common/view/theme.dart';
@@ -16,6 +17,7 @@ import '../manager/current_audio_manager.dart';
 import '../manager/is_video_manager.dart';
 import 'bottom_player_image.dart';
 import 'bottom_player_like_and_star_button.dart';
+import 'play_button.dart';
 import 'playback_rate_button.dart';
 import 'player_main_controls.dart';
 import 'player_pause_timer_button.dart';
@@ -102,6 +104,7 @@ class _BottomPlayerRow extends StatefulWidget {
 
 class _BottomPlayerRowState extends State<_BottomPlayerRow> {
   bool? _lastCompact;
+  bool? _lastVeryNarrow;
   ThemeData? _lastTheme;
   Widget? _cachedChild;
 
@@ -111,14 +114,17 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth <= kMasterDetailBreakPoint + 110;
+        final veryNarrow = constraints.maxWidth < A.playerExplorerWidth;
         if (_cachedChild != null &&
             _lastCompact == compact &&
+            _lastVeryNarrow == veryNarrow &&
             _lastTheme == theme) {
           return _cachedChild!;
         }
         _lastCompact = compact;
+        _lastVeryNarrow = veryNarrow;
         _lastTheme = theme;
-        _cachedChild = _buildContent(context, compact);
+        _cachedChild = _buildContent(context, compact, veryNarrow);
         return _cachedChild!;
       },
     );
@@ -136,7 +142,11 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     }
   }
 
-  Widget _buildContent(BuildContext context, bool compactBottomPlayer) {
+  Widget _buildContent(
+    BuildContext context,
+    bool compactBottomPlayer,
+    bool veryNarrow,
+  ) {
     final audio = widget.audio;
     final isVideo = widget.isVideo;
     final active = widget.active;
@@ -144,17 +154,24 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     final l10n = widget.l10n;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(
+        vertical: isMobile ? A.smallSpacing : A.mediumSpacing,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Padding(
-            padding: const EdgeInsets.only(left: 10, right: kLargestSpace),
+            padding: EdgeInsets.only(
+              left: A.mediumSpacing,
+              right: isMobile ? A.compactSpacing : A.largeSpacing,
+            ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(A.tinySpacing),
               child: BottomPlayerImage(
                 audio: audio,
-                size: bottomPlayerDefaultHeight - 24,
+                size: isMobile
+                    ? bottomPlayerDefaultHeight - A.defaultSpacing
+                    : bottomPlayerDefaultHeight - A.bigSpacing,
                 isVideo: isVideo,
               ),
             ),
@@ -169,8 +186,10 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
                     playerPosition: PlayerPosition.bottom,
                   ),
                 ),
-                const SizedBox(width: 10),
-                if (!compactBottomPlayer) const BottomPlayerLikeAndStarButton(),
+                if (!compactBottomPlayer) ...[
+                  const SizedBox(width: A.mediumSpacing),
+                  const BottomPlayerLikeAndStarButton(),
+                ],
               ],
             ),
           ),
@@ -211,16 +230,22 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
                 ],
               ),
             )
-          else ...[
+          else if (veryNarrow) ...[
             StopButton(active: active),
-            const SizedBox(width: 10),
+            PlayButton(
+              active: active,
+              iconColor: context.colorScheme.onSurface,
+            ),
+          ] else ...[
+            StopButton(active: active),
             PlayerMainControls(
               active: active,
+              mainAxisSize: MainAxisSize.min,
               avatarPlayButton: false,
               iconColor: context.colorScheme.onSurface,
             ),
           ],
-          const SizedBox(width: 10),
+          const SizedBox(width: A.smallSpacing),
         ],
       ),
     );

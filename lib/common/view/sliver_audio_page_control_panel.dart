@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../theme/app_dimens.dart';
 import 'sliver_app_bar_bottom_space.dart';
-import 'ui_constants.dart';
 
 class SliverAudioPageControlPanel extends StatelessWidget {
   const SliverAudioPageControlPanel({
@@ -28,7 +28,7 @@ class SliverAudioPageControlPanel extends StatelessWidget {
       titleSpacing: 0,
       toolbarHeight: 70,
       title: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+        padding: const EdgeInsets.symmetric(horizontal: A.compactSpacing),
         child: controlPanel,
       ),
       bottom: const SliverAppBarBottomSpace(),

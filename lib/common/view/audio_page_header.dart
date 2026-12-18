@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
+import '../theme/app_dimens.dart';
 import 'ui_constants.dart';
 
 class AudioPageHeader extends StatelessWidget {
@@ -37,11 +38,14 @@ class AudioPageHeader extends StatelessWidget {
     final radius = imageRadius ?? BorderRadius.circular(10);
 
     return Padding(
-      padding: const EdgeInsets.only(
-        bottom: kLargestSpace,
-        left: kLargestSpace,
-        right: kLargestSpace,
-      ),
+      padding:
+          padding ??
+          const EdgeInsets.fromLTRB(
+            A.largeSpacing,
+            A.defaultSpacing,
+            A.largeSpacing,
+            A.largeSpacing,
+          ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [

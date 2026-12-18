@@ -48,34 +48,54 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         !showMasterPanel &&
         masterScaffoldKey.currentState?.isDrawerOpen == false;
     final canPop = ModalRoute.of(context)?.canPop == true;
-    final showBackButton = (isMobile || includeBackButton) && canPop;
+    final showBackButton = includeBackButton && canPop;
 
-    final Widget? defaultLeading = showSidebarButton
-        ? const SidebarButton()
-        : showBackButton
-        ? const NavBackButton()
-        : isMobile
-        ? const SizedBox(width: 60)
-        : null;
-
+    final embedMobileBackInSearchBar =
+        isMobile &&
+        showBackButton &&
+        leading == null &&
+        title == null &&
+        showSearchBar;
     final effectiveTitle =
-        title ?? (showSearchBar ? const MusicPodSearchBar() : const Text(''));
+        title ??
+        (showSearchBar
+            ? MusicPodSearchBar(showBackButton: embedMobileBackInSearchBar)
+            : const Text(''));
 
     if (isMobile) {
       if (hideOnMobile) {
         return SizedBox(height: context.isPortrait ? 60 : 10);
       }
+      final mobileLeading =
+          leading ??
+          (showBackButton && !embedMobileBackInSearchBar
+              ? const NavBackButton()
+              : null);
+      final hasActions = actions != null && actions!.isNotEmpty;
+      final mobileTitlePadding = EdgeInsets.only(
+        left: mobileLeading == null ? A.defaultSpacing : A.tinySpacing,
+        right: hasActions ? A.smallSpacing : A.defaultSpacing,
+      );
       return AppBar(
-        backgroundColor: backgroundColor,
+        backgroundColor:
+            backgroundColor ?? context.theme.scaffoldBackgroundColor,
+        scrolledUnderElevation: 0,
+        toolbarHeight: kToolbarHeight,
         titleSpacing: titleSpacing,
         centerTitle: true,
-        title: effectiveTitle,
+        automaticallyImplyLeading: false,
+        leading: mobileLeading,
+        title: Padding(padding: mobileTitlePadding, child: effectiveTitle),
         actions: actions,
         foregroundColor: foregroundColor,
-        automaticallyImplyLeading: includeBackButton,
-        leading: leading ?? defaultLeading,
       );
     }
+
+    final Widget? defaultLeading = showSidebarButton
+        ? const SidebarButton()
+        : showBackButton
+        ? const NavBackButton()
+        : null;
 
     // On macOS without a visible sidebar, the native traffic-light buttons sit
     // on the left edge, so defaultLeading moves to the right actions slot.
@@ -124,12 +144,8 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size(
-    0,
-    isMobile
-        ? (style == YaruTitleBarStyle.hidden ? 0 : kYaruTitleBarHeight)
-        : kToolbarHeight,
-  );
+  Size get preferredSize =>
+      Size(0, style == YaruTitleBarStyle.hidden ? 0 : kToolbarHeight);
 }
 
 class SidebarButton extends StatelessWidget {

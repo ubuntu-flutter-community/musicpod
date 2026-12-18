@@ -352,9 +352,9 @@ double getInputHeight() => isMobile ? 40 : 36;
 double get audioCardDimension =>
     isMobile ? kMobileAudioCardDimension : kAudioCardDimension;
 
-double get bottomPlayerDefaultHeight => isMobile ? 90.0 : 90.0;
+double get bottomPlayerDefaultHeight => isMobile ? 72.0 : 90.0;
 
-double get navigationBarHeight => bottomPlayerDefaultHeight;
+double get navigationBarHeight => isMobile ? 68.0 : bottomPlayerDefaultHeight;
 
 double? get bottomPlayerPageGap => isMobile
     ? bottomPlayerDefaultHeight + navigationBarHeight + kLargestSpace

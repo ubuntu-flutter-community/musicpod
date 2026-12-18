@@ -2488,7 +2488,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get codec => 'Codec';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Stop riproduzione';
 
   @override
   String get more => 'More';

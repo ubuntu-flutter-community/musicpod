@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../common/theme/app_dimens.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
-import '../../common/view/adaptive_modal.dart';
 import '../../common/view/icons.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
@@ -82,9 +82,12 @@ class PodcastPageControlPanel extends ConsumerWidget {
     final artist = shortInfo?.artist ?? '';
     final title = shortInfo?.name ?? '';
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: space(
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: A.smallSpacing,
         children: [
           PodcastReplayButton(feedUrl: feedUrl),
           PodcastMarkDoneButton(feedUrl: feedUrl),

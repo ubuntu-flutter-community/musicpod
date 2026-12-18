@@ -81,91 +81,92 @@ class DiscoverRadioFilterControls extends ConsumerWidget {
             ),
           ),
         ),
-        SizedBox(
-          width: A.filterInputWidth,
-          child: switch (filter.mode) {
-            RadioDiscoverMode.country => CountryAutoComplete(
-              value: filter.country,
-              width: A.filterInputWidth,
-              border: inputBorder,
-              countries: sortedCountries,
-              favs: favCountryCodes.toSet(),
-              addFav: (v) {
-                if (v == null) return;
-                ref
-                    .read(
-                      settingsStringListManagerProvider(
-                        SPKeys.favCountryCodes,
-                      ).notifier,
-                    )
-                    .add(v.code);
-              },
-              removeFav: (v) {
-                if (v == null) return;
-                ref
-                    .read(
-                      settingsStringListManagerProvider(
-                        SPKeys.favCountryCodes,
-                      ).notifier,
-                    )
-                    .remove(v.code);
-              },
-              onSelected: (v) {
-                ref
-                    .read(radioDiscoverFilterManagerProvider.notifier)
-                    .setCountry(v);
-                ref
-                    .read(
-                      settingsStringManagerProvider(
-                        SPKeys.lastCountryCode,
-                      ).notifier,
-                    )
-                    .set(v?.code);
-              },
-            ),
-            RadioDiscoverMode.tag => RadioDiscoverTagPicker(
-              width: A.filterInputWidth,
-              border: inputBorder,
-            ),
-            RadioDiscoverMode.language => LanguageAutoComplete(
-              value: filter.language,
-              width: A.filterInputWidth,
-              border: inputBorder,
-              favs: favLanguageCodes.toSet(),
-              addFav: (v) {
-                if (v == null) return;
-                ref
-                    .read(
-                      settingsStringListManagerProvider(
-                        SPKeys.favLanguageCodes,
-                      ).notifier,
-                    )
-                    .add(v.isoCode);
-              },
-              removeFav: (v) {
-                if (v == null) return;
-                ref
-                    .read(
-                      settingsStringListManagerProvider(
-                        SPKeys.favLanguageCodes,
-                      ).notifier,
-                    )
-                    .remove(v.isoCode);
-              },
-              onSelected: (v) {
-                ref
-                    .read(radioDiscoverFilterManagerProvider.notifier)
-                    .setLanguage(v);
-                ref
-                    .read(
-                      settingsStringManagerProvider(
-                        SPKeys.lastLanguageCode,
-                      ).notifier,
-                    )
-                    .set(v?.isoCode);
-              },
-            ),
-          },
+        Flexible(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: A.filterInputWidth),
+            child: switch (filter.mode) {
+              RadioDiscoverMode.country => CountryAutoComplete(
+                value: filter.country,
+                border: inputBorder,
+                countries: sortedCountries,
+                favs: favCountryCodes.toSet(),
+                addFav: (v) {
+                  if (v == null) return;
+                  ref
+                      .read(
+                        settingsStringListManagerProvider(
+                          SPKeys.favCountryCodes,
+                        ).notifier,
+                      )
+                      .add(v.code);
+                },
+                removeFav: (v) {
+                  if (v == null) return;
+                  ref
+                      .read(
+                        settingsStringListManagerProvider(
+                          SPKeys.favCountryCodes,
+                        ).notifier,
+                      )
+                      .remove(v.code);
+                },
+                onSelected: (v) {
+                  ref
+                      .read(radioDiscoverFilterManagerProvider.notifier)
+                      .setCountry(v);
+                  ref
+                      .read(
+                        settingsStringManagerProvider(
+                          SPKeys.lastCountryCode,
+                        ).notifier,
+                      )
+                      .set(v?.code);
+                },
+              ),
+              RadioDiscoverMode.tag => RadioDiscoverTagPicker(
+                width: A.filterInputWidth,
+                border: inputBorder,
+              ),
+              RadioDiscoverMode.language => LanguageAutoComplete(
+                value: filter.language,
+                width: A.filterInputWidth,
+                border: inputBorder,
+                favs: favLanguageCodes.toSet(),
+                addFav: (v) {
+                  if (v == null) return;
+                  ref
+                      .read(
+                        settingsStringListManagerProvider(
+                          SPKeys.favLanguageCodes,
+                        ).notifier,
+                      )
+                      .add(v.isoCode);
+                },
+                removeFav: (v) {
+                  if (v == null) return;
+                  ref
+                      .read(
+                        settingsStringListManagerProvider(
+                          SPKeys.favLanguageCodes,
+                        ).notifier,
+                      )
+                      .remove(v.isoCode);
+                },
+                onSelected: (v) {
+                  ref
+                      .read(radioDiscoverFilterManagerProvider.notifier)
+                      .setLanguage(v);
+                  ref
+                      .read(
+                        settingsStringManagerProvider(
+                          SPKeys.lastLanguageCode,
+                        ).notifier,
+                      )
+                      .set(v?.isoCode);
+                },
+              ),
+            },
+          ),
         ),
       ],
     );

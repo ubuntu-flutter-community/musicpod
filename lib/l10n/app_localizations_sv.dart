@@ -2487,10 +2487,10 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get codec => 'Codec';
+  String get codec => 'Kodek';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Stoppa uppspelning';
 
   @override
   String get more => 'More';

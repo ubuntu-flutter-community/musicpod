@@ -25,6 +25,7 @@ class LocalAudioManager extends _$LocalAudioManager
     bool forceInit = false,
     String? directory,
   }) async {
+    final isExplicitScan = directory != null || forceInit;
     final result = await runAction(
       () async {
         final result = await _localAudioService.init(
@@ -34,8 +35,8 @@ class LocalAudioManager extends _$LocalAudioManager
         );
         return LocalAudioState(failedImports: result.failedImports);
       },
-      mode: ActionMode.drop,
-      dropWhileBuilding: true,
+      mode: isExplicitScan ? ActionMode.queue : ActionMode.drop,
+      dropWhileBuilding: !isExplicitScan,
       initialProgress: 0.0,
     );
     return result.valueOrNull ?? state.value ?? const LocalAudioState();

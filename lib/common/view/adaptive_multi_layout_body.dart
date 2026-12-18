@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../extensions/platform_x.dart';
+import '../theme/app_dimens.dart';
 import 'sliver_audio_page_control_panel.dart';
 import 'ui_constants.dart';
 
@@ -36,9 +36,13 @@ class AdaptiveMultiLayoutBody extends StatelessWidget {
             header: header,
             sliverBody: SliverPadding(
               padding: EdgeInsets.only(
-                left: isMobile ? 0 : kLargestSpace,
-                right: isMobile ? 0 : kLargestSpace,
-                bottom: kLargestSpace,
+                left: constraints.maxWidth < A.masterDetailBreakPoint
+                    ? 0
+                    : A.largeSpacing,
+                right: constraints.maxWidth < A.masterDetailBreakPoint
+                    ? 0
+                    : A.largeSpacing,
+                bottom: A.largeSpacing,
               ),
               sliver: sliverBody(constraints),
             ),

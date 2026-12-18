@@ -187,6 +187,46 @@ void main() {
         expect(doneState.hasValue, isTrue);
       },
     );
+
+    test(
+      'initAudios(forceInit: true, directory: ...) is queued rather than dropped while build() is in progress',
+      () async {
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        final subscription = container.listen(
+          localAudioManagerProvider,
+          (_, __) {},
+        );
+        addTearDown(subscription.close);
+
+        // build() is currently running (not yet completed).
+        // Calling initAudios with a new directory (like right after wipe/invalidate)
+        // must NOT be dropped.
+        final scanFuture = container
+            .read(localAudioManagerProvider.notifier)
+            .initAudios(
+              forceInit: true,
+              directory: '/storage/emulated/0/Music',
+            );
+
+        // Finish initial build()
+        completeInit();
+        await pumpEventQueue();
+
+        // Finish the queued directory scan
+        completeInit();
+        await scanFuture;
+
+        verify(
+          mockAudioService.init(
+            forceInit: true,
+            newDirectory: '/storage/emulated/0/Music',
+            updateProgress: anyNamed('updateProgress'),
+          ),
+        ).called(1);
+      },
+    );
   });
 
   group('LocalAudioPage UI progress updates', () {

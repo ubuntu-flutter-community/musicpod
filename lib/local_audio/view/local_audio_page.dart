@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/view/default_page_body.dart';
 import '../../common/view/header_bar.dart';
@@ -76,20 +77,26 @@ class LocalAudioPage extends StatelessWidget {
           appBar: const HeaderBar(titleSpacing: 0, title: MusicPodSearchBar()),
           body: isRunning
               ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: kLargestSpace,
-                    children: [
-                      Progress(value: progress, adaptive: false),
-                      Text(
-                        '${'${(progress * 100).toStringAsFixed(0)}%'} ... ${switch (progress) {
-                          0.25 => l10n.parsingLocalAudioFilesMetadataPleaseWait,
-                          0.5 => l10n.persistingLocalAudioFilesMetadataPleaseWait,
-                          0.75 => l10n.buildingLocalAudioLibraryPleaseWait,
-                          _ => l10n.loadingPleaseWait,
-                        }}',
-                      ),
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: A.bigSpacing,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: A.largeSpacing,
+                      children: [
+                        Progress(value: progress, adaptive: false),
+                        Text(
+                          '${'${(progress * 100).toStringAsFixed(0)}%'} ... ${switch (progress) {
+                            0.25 => l10n.parsingLocalAudioFilesMetadataPleaseWait,
+                            0.5 => l10n.persistingLocalAudioFilesMetadataPleaseWait,
+                            0.75 => l10n.buildingLocalAudioLibraryPleaseWait,
+                            _ => l10n.loadingPleaseWait,
+                          }}',
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
                   ),
                 )
               : DefaultPageBody(

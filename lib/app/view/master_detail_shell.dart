@@ -10,8 +10,8 @@ import '../../player/view/player_view.dart';
 import '../full_window_mode_manager.dart';
 import 'common_handlers_and_commands.dart';
 import 'master_panel.dart';
+import 'master_rail.dart';
 import 'mobile_bottom_bar.dart';
-import 'mobile_page.dart';
 
 class MasterDetailShell extends ConsumerWidget {
   const MasterDetailShell({super.key, required this.child});
@@ -95,7 +95,18 @@ class _MasterDetailShellContentState
                 Expanded(child: widget.child),
               ],
             ),
-            if (widget.isInFullWindowMode) const PlayerView.fullWindow(),
+            if (widget.isInFullWindowMode)
+              isMobile
+                  ? GestureDetector(
+                      onVerticalDragEnd: (details) {
+                        if (details.primaryVelocity != null &&
+                            details.primaryVelocity! > 150) {
+                          widget.onDismissFullWindowMode();
+                        }
+                      },
+                      child: const PlayerView.fullWindow(),
+                    )
+                  : const PlayerView.fullWindow(),
           ],
         ),
         bottomNavigationBar: isMobile
