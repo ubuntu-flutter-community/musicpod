@@ -932,5 +932,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "codec": "Kodek",
+    "stopPlayback": "Stoppa uppspelning"
 }

@@ -925,5 +925,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "codec": "Koodek",
+    "stopPlayback": "Lõpeta esitus"
 }
