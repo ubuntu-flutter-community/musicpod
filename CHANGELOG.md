@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.2.0](https://github.com/ubuntu-flutter-community/musicpod/compare/v3.1.1...v3.2.0) (2026-12-18)
+
+
+### Features
+
+* polish search results, header spacing, routing, audio stop, and l10n ([#1760](https://github.com/ubuntu-flutter-community/musicpod/issues/1760)) ([7973686](https://github.com/ubuntu-flutter-community/musicpod/commit/79736865c10650f66b92e58a32cdefbe98b8f803))
+* reworked search ux and cover caching ([#1758](https://github.com/ubuntu-flutter-community/musicpod/issues/1758)) ([0523fa2](https://github.com/ubuntu-flutter-community/musicpod/commit/0523fa2cf25f3202f74343f6a9522a290abd96b5))
+* Translated using Weblate (Basque) ([#1742](https://github.com/ubuntu-flutter-community/musicpod/issues/1742)) ([d54fc32](https://github.com/ubuntu-flutter-community/musicpod/commit/d54fc32a0a544b288619cf2a11737ab1bb469019))
+* Translated using Weblate (Slovak) ([#1748](https://github.com/ubuntu-flutter-community/musicpod/issues/1748)) ([7d04157](https://github.com/ubuntu-flutter-community/musicpod/commit/7d041570dc009f98a44260069bdcdc28d7a5d6dd))
+* Translations update from Hosted Weblate ([#1761](https://github.com/ubuntu-flutter-community/musicpod/issues/1761)) ([395e20a](https://github.com/ubuntu-flutter-community/musicpod/commit/395e20a631715f07f0397d68e0aab27fb805b36c))
+
+
+### Bug Fixes
+
+* media tile cards and radio offline fixes ([#1759](https://github.com/ubuntu-flutter-community/musicpod/issues/1759)) ([bfb4a4d](https://github.com/ubuntu-flutter-community/musicpod/commit/bfb4a4dea2ebe2f68a68f3c8bf30ab3b86ccaa2e))
+* mobile layout, AudioCard 1:1 ratio, routing persistence, and local audio scan ([#1762](https://github.com/ubuntu-flutter-community/musicpod/issues/1762)) ([2c04e8d](https://github.com/ubuntu-flutter-community/musicpod/commit/2c04e8df17ca0a5ed5fc0e7183b3ea523a387c4d))
+* podcast image errors ([#1753](https://github.com/ubuntu-flutter-community/musicpod/issues/1753)) ([234604f](https://github.com/ubuntu-flutter-community/musicpod/commit/234604f6a1912e54271ba4087dab35bb8abaf696))
+
 ## [3.1.1](https://github.com/ubuntu-flutter-community/musicpod/compare/v3.1.0...v3.1.1) (2026-10-17)
 
 
