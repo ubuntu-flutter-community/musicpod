@@ -934,5 +934,6 @@
         }
     },
     "codec": "Kodek",
-    "stopPlayback": "Stoppa uppspelning"
+    "stopPlayback": "Stoppa uppspelning",
+    "more": "Mer"
 }
