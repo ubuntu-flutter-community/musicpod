@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/theme/app_dimens.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
@@ -18,32 +17,16 @@ class RadioDiscoverStationsPage extends ConsumerWidget with RadioConnectMixin {
     registerRadioConnectHandler(context, ref);
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(
+          '${context.l10n.radio} · ${context.l10n.discover}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: const [DiscoverRadioFilterControls()],
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverPadding(
-            padding: kGridPadding.copyWith(
-              top: A.smallSpacing,
-              bottom: A.compactSpacing,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: Wrap(
-                spacing: A.mediumSpacing,
-                runSpacing: A.smallSpacing,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    '${context.l10n.radio} · ${context.l10n.discover}',
-                    style: context.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const DiscoverRadioFilterControls(),
-                ],
-              ),
-            ),
-          ),
           SliverPadding(
             padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
             sliver: const SliverDiscoverRadio(),

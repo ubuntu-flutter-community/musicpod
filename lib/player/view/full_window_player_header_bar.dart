@@ -20,6 +20,7 @@ class FullWindowPlayerHeaderBar extends StatelessWidget {
       heroTag: 'fullWindowPlayerHeaderBar',
       includeBackButton: false,
       includeSidebarButton: false,
+      showSearchBar: false,
       title: const Text('', maxLines: 1, overflow: TextOverflow.ellipsis),
       foregroundColor: isVideo ? Colors.white : null,
       backgroundColor: isVideo && !transparentBackground

@@ -15,9 +15,18 @@ import 'search_anchor_unified_suggestions.dart';
 import 'search_results_page.dart';
 
 class MusicPodSearchBar extends ConsumerStatefulWidget {
-  const MusicPodSearchBar({super.key, this.showBackButton = false});
+  const MusicPodSearchBar({
+    super.key,
+    this.showBackButton = false,
+    this.compact = false,
+  });
+
+  const MusicPodSearchBar.icon({super.key})
+    : showBackButton = false,
+      compact = true;
 
   final bool showBackButton;
+  final bool compact;
 
   @override
   ConsumerState<MusicPodSearchBar> createState() => _MusicPodSearchBarState();
@@ -121,65 +130,81 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
       }
     });
 
+    final searchAnchor = SearchAnchor(
+      isFullScreen: isMobile || context.isPortrait,
+      viewHintText: hintText,
+      viewBackgroundColor: theme.dialogTheme.backgroundColor,
+      viewSurfaceTintColor: Colors.transparent,
+      dividerColor: theme.dividerColor,
+      viewShape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(A.containerRadius),
+        side: BorderSide(color: theme.dividerColor),
+      ),
+      viewConstraints: const BoxConstraints(
+        minWidth: A.mobileSearchBarWidth,
+        maxWidth: A.desktopSearchBarWidth,
+        minHeight: 240,
+        maxHeight: 560,
+      ),
+      viewOnSubmitted: _submitQuery,
+      builder: (context, controller) {
+        _attachedController = controller;
+        if (widget.compact) {
+          return IconButton(
+            tooltip: hintText,
+            icon: Icon(Iconz.search),
+            onPressed: () {
+              controller.clear();
+              controller.openView();
+            },
+          );
+        }
+        return TextField(
+          controller: controller,
+          focusNode: _focusNode,
+          readOnly: true,
+          style: theme.textTheme.bodyMedium,
+          textAlignVertical: TextAlignVertical.center,
+          onTap: () {
+            controller.clear();
+            controller.openView();
+          },
+          decoration: createInputDecoration(
+            theme: theme,
+            hintText: hintText,
+            fillColor: fillColor,
+            border: border,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: A.compactSpacing,
+            ),
+            prefixIcon: widget.showBackButton
+                ? SizedBox.square(
+                    dimension: barHeight,
+                    child: const NavBackButton(),
+                  )
+                : Icon(Iconz.search, size: A.iconSize),
+          ),
+        );
+      },
+      suggestionsBuilder: (context, controller) => [
+        SearchAnchorUnifiedSuggestions(
+          query: controller.text,
+          onDismiss: () => _closeViewIfOpen(controller),
+        ),
+      ],
+    );
+
+    if (widget.compact) {
+      return searchAnchor;
+    }
+
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: A.desktopSearchBarWidth),
       child: ClipRRect(
         child: SizedBox(
           width: double.infinity,
           height: barHeight,
-          child: SearchAnchor(
-            isFullScreen: context.isPortrait,
-            viewHintText: hintText,
-            viewBackgroundColor: theme.dialogTheme.backgroundColor,
-            viewSurfaceTintColor: Colors.transparent,
-            dividerColor: theme.dividerColor,
-            viewShape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(A.containerRadius),
-              side: BorderSide(color: theme.dividerColor),
-            ),
-            viewConstraints: const BoxConstraints(
-              minWidth: A.mobileSearchBarWidth,
-              maxWidth: A.desktopSearchBarWidth,
-              minHeight: 240,
-              maxHeight: 560,
-            ),
-            viewOnSubmitted: _submitQuery,
-            builder: (context, controller) {
-              _attachedController = controller;
-              return TextField(
-                controller: controller,
-                focusNode: _focusNode,
-                readOnly: true,
-                style: theme.textTheme.bodyMedium,
-                textAlignVertical: TextAlignVertical.center,
-                onTap: () {
-                  controller.clear();
-                  controller.openView();
-                },
-                decoration: createInputDecoration(
-                  theme: theme,
-                  hintText: hintText,
-                  fillColor: fillColor,
-                  border: border,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: A.compactSpacing,
-                  ),
-                  prefixIcon: widget.showBackButton
-                      ? SizedBox.square(
-                          dimension: barHeight,
-                          child: const NavBackButton(),
-                        )
-                      : Icon(Iconz.search, size: A.iconSize),
-                ),
-              );
-            },
-            suggestionsBuilder: (context, controller) => [
-              SearchAnchorUnifiedSuggestions(
-                query: controller.text,
-                onDismiss: () => _closeViewIfOpen(controller),
-              ),
-            ],
-          ),
+          child: searchAnchor,
         ),
       ),
     );

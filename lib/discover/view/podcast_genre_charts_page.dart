@@ -16,7 +16,6 @@ import '../../podcasts/manager/podcast_charts_manager.dart';
 import '../../podcasts/service/podcast_service.dart';
 import '../../podcasts/view/podcast_charts_region_button.dart';
 import 'discover_podcast_card.dart';
-import 'discover_section_header.dart';
 
 class PodcastGenreChartsPage extends ConsumerStatefulWidget {
   const PodcastGenreChartsPage({super.key, required this.genre});
@@ -43,18 +42,12 @@ class _PodcastGenreChartsPageState
         : widget.genre.localize(l10n);
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: const [PodcastChartsRegionButton.icon()],
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverPadding(
-            padding: kGridPadding.copyWith(top: A.smallSpacing, bottom: 0),
-            sliver: SliverToBoxAdapter(
-              child: DiscoverSectionHeader(
-                title: title,
-                trailing: const PodcastChartsRegionButton(),
-              ),
-            ),
-          ),
           SliverPadding(
             padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
             sliver: chartsAsync.when(

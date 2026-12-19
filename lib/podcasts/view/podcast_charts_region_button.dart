@@ -14,7 +14,11 @@ import '../../settings/manager/settings_manager.dart';
 import '../manager/podcast_charts_manager.dart';
 
 class PodcastChartsRegionButton extends ConsumerWidget {
-  const PodcastChartsRegionButton({super.key});
+  const PodcastChartsRegionButton({super.key, this.iconOnly = false});
+
+  const PodcastChartsRegionButton.icon({super.key}) : iconOnly = true;
+
+  final bool iconOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,18 +39,28 @@ class PodcastChartsRegionButton extends ConsumerWidget {
         ? '${l10n.language}: $label'
         : '${l10n.country}: $label';
 
+    void openPicker() => AdaptiveModal.show(
+      context: context,
+      showConfirm: false,
+      headerIcon: const SizedBox.shrink(),
+      title: Text(usePodcastIndex ? l10n.language : l10n.country),
+      content: const _PodcastChartsRegionPicker(),
+    );
+
+    if (iconOnly) {
+      return IconButton(
+        tooltip: tooltip,
+        icon: Icon(Iconz.globe),
+        onPressed: openPicker,
+      );
+    }
+
     return Tooltip(
       message: tooltip,
       child: TextButton.icon(
         icon: Icon(Iconz.globe, size: A.iconSize),
         label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-        onPressed: () => AdaptiveModal.show(
-          context: context,
-          showConfirm: false,
-          headerIcon: const SizedBox.shrink(),
-          title: Text(usePodcastIndex ? l10n.language : l10n.country),
-          content: const _PodcastChartsRegionPicker(),
-        ),
+        onPressed: openPicker,
       ),
     );
   }

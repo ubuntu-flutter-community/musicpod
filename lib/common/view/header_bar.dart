@@ -50,28 +50,19 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
     final canPop = ModalRoute.of(context)?.canPop == true;
     final showBackButton = includeBackButton && canPop;
 
-    final embedMobileBackInSearchBar =
-        isMobile &&
-        showBackButton &&
-        leading == null &&
-        title == null &&
-        showSearchBar;
-    final effectiveTitle =
-        title ??
-        (showSearchBar
-            ? MusicPodSearchBar(showBackButton: embedMobileBackInSearchBar)
-            : const Text(''));
+    final showSearchIcon = showSearchBar;
 
     if (isMobile) {
       if (hideOnMobile) {
         return SizedBox(height: context.isPortrait ? 60 : 10);
       }
       final mobileLeading =
-          leading ??
-          (showBackButton && !embedMobileBackInSearchBar
-              ? const NavBackButton()
-              : null);
-      final hasActions = actions != null && actions!.isNotEmpty;
+          leading ?? (showBackButton ? const NavBackButton() : null);
+      final mobileActions = [
+        ...?actions,
+        if (showSearchIcon) const MusicPodSearchBar.icon(),
+      ];
+      final hasActions = mobileActions.isNotEmpty;
       final mobileTitlePadding = EdgeInsets.only(
         left: mobileLeading == null ? A.defaultSpacing : A.tinySpacing,
         right: hasActions ? A.smallSpacing : A.defaultSpacing,
@@ -85,11 +76,15 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         centerTitle: true,
         automaticallyImplyLeading: false,
         leading: mobileLeading,
-        title: Padding(padding: mobileTitlePadding, child: effectiveTitle),
-        actions: actions,
+        title: title != null
+            ? Padding(padding: mobileTitlePadding, child: title)
+            : null,
+        actions: mobileActions,
         foregroundColor: foregroundColor,
       );
     }
+
+    final effectiveTitle = title ?? const SizedBox.shrink();
 
     final Widget? defaultLeading = showSidebarButton
         ? const SidebarButton()
@@ -105,7 +100,14 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
     final desktopLeading = inlineMacOSLeading
         ? null
         : (leading ?? defaultLeading);
-    final desktopActions = actions ?? const <Widget>[];
+    final desktopActions = [
+      ...?actions,
+      if (showSearchIcon)
+        const Padding(
+          padding: EdgeInsets.only(right: A.smallSpacing),
+          child: MusicPodSearchBar.icon(),
+        ),
+    ];
 
     final desktopTitle = inlineMacOSLeading
         ? Padding(

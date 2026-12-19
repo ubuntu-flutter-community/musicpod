@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/theme/app_dimens.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
-import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'sliver_search_results_local.dart';
@@ -39,15 +37,15 @@ class SearchSectionResultsPage extends ConsumerWidget with RadioConnectMixin {
     };
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(
+          '$sectionTitle · $trimmed',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverPadding(
-            padding: kGridPadding.copyWith(top: A.smallSpacing, bottom: 0),
-            sliver: SliverToBoxAdapter(
-              child: DiscoverSectionHeader(title: '$sectionTitle · $trimmed'),
-            ),
-          ),
           switch (section) {
             SearchResultsSection.local => SliverSearchResultsLocal(
               query: trimmed,
