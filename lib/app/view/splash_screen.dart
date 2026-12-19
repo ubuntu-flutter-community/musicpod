@@ -11,10 +11,12 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const YaruWindowTitleBar(
-        border: BorderSide.none,
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: isMobile
+          ? null
+          : const YaruWindowTitleBar(
+              border: BorderSide.none,
+              backgroundColor: Colors.transparent,
+            ),
       body:
           body ??
           Center(
