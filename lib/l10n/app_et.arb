@@ -927,5 +927,6 @@
         }
     },
     "codec": "Koodek",
-    "stopPlayback": "Lõpeta esitus"
+    "stopPlayback": "Lõpeta esitus",
+    "more": "Näita veel"
 }
