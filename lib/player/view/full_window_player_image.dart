@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:yaru/constants.dart';
 
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/ui_constants.dart';
 import '../../local_audio/view/local_cover.dart';
 import '../manager/current_audio_manager.dart';
@@ -52,7 +52,7 @@ class FullWindowPlayerImage extends ConsumerWidget {
       );
     }
 
-    final bR = borderRadius ?? BorderRadius.circular(kYaruContainerRadius);
+    final bR = borderRadius ?? BorderRadius.circular(A.containerRadius);
     return Card(
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: bR),

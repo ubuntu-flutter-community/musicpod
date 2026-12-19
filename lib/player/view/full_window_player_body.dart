@@ -57,7 +57,6 @@ class FullWindowPlayerBody extends StatelessWidget {
         : Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (isMobile) const SizedBox(height: 1 * kLargestSpace),
               Expanded(
                 child: PlayerExplorer(
                   selectedColor: context.colorScheme.onSurface,
