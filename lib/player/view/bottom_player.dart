@@ -238,6 +238,7 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
             ),
           ] else ...[
             StopButton(active: active),
+            const SizedBox(width: A.mediumSpacing),
             PlayerMainControls(
               active: active,
               mainAxisSize: MainAxisSize.min,

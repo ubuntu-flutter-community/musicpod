@@ -16,7 +16,6 @@ class ResetSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = context.theme;
     return SettingsSection(
       heading: l10n.resetAllSettings,
       children: [
@@ -28,12 +27,9 @@ class ResetSection extends ConsumerWidget {
             width: 300,
             child: Text(l10n.exportYourDataDescription),
           ),
-          trailing: ElevatedButton(
-            onPressed: () => context.dialog(
-              (context) => const BackupDialog(breakingChange: false),
-              barrierDismissible: false,
-            ),
-            child: Text(l10n.export),
+          onTap: () => context.dialog(
+            (context) => const BackupDialog(breakingChange: false),
+            barrierDismissible: false,
           ),
         ),
         SettingsListTile(
@@ -41,25 +37,16 @@ class ResetSection extends ConsumerWidget {
           leading: Icon(Iconz.remove),
           title: Text(l10n.resetAllSettings),
           subtitle: Text(l10n.resetAllSettings),
-          trailing: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: theme.colorScheme.error,
+          onTap: () => AdaptiveModal.show(
+            context: context,
+            modalLevel: ModalLevel.error,
+            barrierDismissible: false,
+            title: Text(l10n.confirm),
+            content: Padding(
+              padding: const EdgeInsets.all(kMediumPlusSpace),
+              child: Text(l10n.resetAllSettingsConfirm),
             ),
-            onPressed: () => AdaptiveModal.show(
-              context: context,
-              modalLevel: ModalLevel.error,
-              barrierDismissible: false,
-              title: Text(l10n.confirm),
-              content: Padding(
-                padding: const EdgeInsets.all(kMediumPlusSpace),
-                child: Text(l10n.resetAllSettingsConfirm),
-              ),
-              onConfirm: () => ref.read(wipeManagerProvider.notifier).wipe(),
-            ),
-            child: Text(
-              l10n.reset,
-              style: TextStyle(color: theme.colorScheme.onError),
-            ),
+            onConfirm: () => ref.read(wipeManagerProvider.notifier).wipe(),
           ),
         ),
       ],

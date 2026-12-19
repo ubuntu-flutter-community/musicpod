@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/page_ids.dart';
@@ -26,6 +27,51 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
   // Owned and disposed safely by SearchAnchor (and its closing _SearchViewRoute)
   // so navigating away while the search view closes never disposes it early.
   SearchController? _attachedController;
+  late final FocusNode _focusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = FocusNode(onKeyEvent: _handleKeyEvent);
+  }
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final controller = _attachedController;
+    if (controller == null || !controller.isAttached || controller.isOpen) {
+      return KeyEventResult.ignored;
+    }
+
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.numpadEnter ||
+        key == LogicalKeyboardKey.space) {
+      controller.clear();
+      controller.openView();
+      return KeyEventResult.handled;
+    }
+
+    final keyboard = HardwareKeyboard.instance;
+    final hasModifier =
+        keyboard.isControlPressed ||
+        keyboard.isMetaPressed ||
+        keyboard.isAltPressed;
+    final char = event.character;
+    if (!hasModifier && char != null && char.trim().isNotEmpty) {
+      controller.text = char;
+      controller.selection = TextSelection.collapsed(offset: char.length);
+      controller.openView();
+      return KeyEventResult.handled;
+    }
+
+    return KeyEventResult.ignored;
+  }
 
   void _closeViewIfOpen(SearchController controller) {
     if (controller.isAttached && controller.isOpen) {
@@ -54,11 +100,14 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
     final hintText = context.l10n.search;
     final barRadius = getSearchBarBorderRadius(context.isYaruTheme);
     final barHeight = isMobile ? getInputHeight() : A.titleBarSearchHeight;
-    final borderless = OutlineInputBorder(
+    final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(barRadius),
-      borderSide: BorderSide.none,
+      borderSide: BorderSide(
+        color: theme.colorScheme.onSurface.withValues(alpha: 0.12),
+        width: 0.8,
+      ),
     );
-    final fillColor = theme.colorScheme.surfaceContainerHigh;
+    final fillColor = theme.colorScheme.onSurface.withValues(alpha: 0.03);
 
     ref.listen(searchTriggerManagerProvider, (previous, next) {
       if (previous?.nonce == next.nonce) return;
@@ -99,6 +148,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
               _attachedController = controller;
               return TextField(
                 controller: controller,
+                focusNode: _focusNode,
                 readOnly: true,
                 style: theme.textTheme.bodyMedium,
                 textAlignVertical: TextAlignVertical.center,
@@ -110,7 +160,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
                   theme: theme,
                   hintText: hintText,
                   fillColor: fillColor,
-                  border: borderless,
+                  border: border,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: A.compactSpacing,
                   ),

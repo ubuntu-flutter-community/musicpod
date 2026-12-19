@@ -43,37 +43,30 @@ class LocalAudioSection extends ConsumerWidget {
           position: ListTilePosition.first,
           title: Text(l10n.musicCollectionLocation),
           subtitle: Text(directory),
-          trailing: ElevatedButton(
-            onPressed: () async {
-              final directoryPath = await di<ExternalPathService>()
-                  .getPathOfDirectory();
-              Logger.i('Selected directory: $directoryPath');
-              if (directoryPath != null) {
-                await di<SecureBookmarkService>().saveBookmarkFor(
-                  spKey: SPKeys.directoryBookmark,
-                  path: directoryPath,
-                );
-                await ref.read(wipeManagerProvider.notifier).wipe({
-                  WipeType.localAudio,
-                });
-                await ref
-                    .read(
-                      settingsStringManagerProvider(SPKeys.directory).notifier,
-                    )
-                    .set(directoryPath);
-                unawaited(
-                  ref
-                      .read(localAudioManagerProvider.notifier)
-                      .initAudios(forceInit: true, directory: directoryPath),
-                );
-              }
-            },
-            child: Text(
-              l10n.select,
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
+          onTap: () async {
+            final directoryPath = await di<ExternalPathService>()
+                .getPathOfDirectory();
+            Logger.i('Selected directory: $directoryPath');
+            if (directoryPath != null) {
+              await di<SecureBookmarkService>().saveBookmarkFor(
+                spKey: SPKeys.directoryBookmark,
+                path: directoryPath,
+              );
+              await ref.read(wipeManagerProvider.notifier).wipe({
+                WipeType.localAudio,
+              });
+              await ref
+                  .read(
+                    settingsStringManagerProvider(SPKeys.directory).notifier,
+                  )
+                  .set(directoryPath);
+              unawaited(
+                ref
+                    .read(localAudioManagerProvider.notifier)
+                    .initAudios(forceInit: true, directory: directoryPath),
+              );
+            }
+          },
         ),
         SettingsListTile(
           position: ListTilePosition.middle,
