@@ -9,7 +9,6 @@ import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../search/view/musicpod_search_bar.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 import '../../settings/view/settings_action.dart';
@@ -74,7 +73,7 @@ class LocalAudioPage extends StatelessWidget {
         final progress = (audioAsync.progress as double?) ?? 0.0;
 
         return Scaffold(
-          appBar: const HeaderBar(titleSpacing: 0, title: MusicPodSearchBar()),
+          appBar: HeaderBar(title: Text(l10n.localAudio)),
           body: isRunning
               ? Center(
                   child: Padding(

@@ -79,10 +79,7 @@ class _AboutTile extends ConsumerWidget {
                 }
               },
             ),
-      trailing: OutlinedButton(
-        onPressed: () => context.dialog((context) => const AboutDialog()),
-        child: Text(context.l10n.contributors),
-      ),
+      onTap: () => context.dialog((context) => const AboutDialog()),
     );
   }
 }
@@ -93,12 +90,10 @@ class _LicenseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingsListTile(
-      title: TapAbleText(text: '${context.l10n.license}: GPL3'),
-      trailing: OutlinedButton(
-        onPressed: () => context.dialog((context) => const LicensesDialog()),
-        child: Text(context.l10n.dependencies),
-      ),
       position: ListTilePosition.last,
+      title: Text('${context.l10n.license}: GPL3'),
+      subtitle: Text(context.l10n.dependencies),
+      onTap: () => context.dialog((context) => const LicensesDialog()),
     );
   }
 }

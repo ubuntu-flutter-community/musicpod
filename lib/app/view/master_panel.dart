@@ -34,6 +34,7 @@ class MasterPanel extends StatelessWidget {
           ],
           includeBackButton: false,
           includeSidebarButton: false,
+          showSearchBar: false,
           backgroundColor: Colors.transparent,
           style: YaruTitleBarStyle.undecorated,
           title: Text(AppConfig.appTitle),

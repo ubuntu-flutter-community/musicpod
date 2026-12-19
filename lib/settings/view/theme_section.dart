@@ -51,7 +51,6 @@ class ThemeSection extends ConsumerWidget {
       children: [
         SettingsListTile(
           position: ListTilePosition.first,
-          includeChevron: false,
           title: Wrap(
             alignment: WrapAlignment.start,
             spacing: kLargestSpace,
@@ -163,68 +162,64 @@ class ThemeSection extends ConsumerWidget {
         if (useCustomThemeColor)
           SettingsListTile(
             position: ListTilePosition.middle,
-            title: const Text(''),
-            subtitle: const Text(''),
-            trailing: ElevatedButton.icon(
-              icon: Icon(Iconz.color),
-              label: Text(l10n.selectColor),
-              onPressed: () =>
-                  ColorPicker(
-                    color: color,
-                    onColorChanged: (Color color) => ref
-                        .read(
-                          settingsIntManagerProvider(
-                            SPKeys.customThemeColor,
-                          ).notifier,
-                        )
-                        .set(color.toARGB32()),
-                    width: 40,
-                    height: 40,
-                    borderRadius: 4,
-                    spacing: 5,
-                    runSpacing: 5,
-                    wheelDiameter: 155,
-                    heading: Text(
-                      l10n.selectColor,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    subheading: Text(
-                      l10n.selectColorShade,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    wheelSubheading: Text(
-                      l10n.selectColorAndItsShades,
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    showMaterialName: true,
-                    showColorName: true,
-                    showColorCode: true,
-                    copyPasteBehavior: const ColorPickerCopyPasteBehavior(
-                      longPressMenu: true,
-                    ),
-                    materialNameTextStyle: theme.textTheme.bodySmall,
-                    colorNameTextStyle: theme.textTheme.bodySmall,
-                    colorCodeTextStyle: theme.textTheme.bodyMedium,
-                    colorCodePrefixStyle: theme.textTheme.bodySmall,
-                    selectedPickerTypeColor: theme.colorScheme.primary,
-                    pickersEnabled: const <ColorPickerType, bool>{
-                      ColorPickerType.both: false,
-                      ColorPickerType.primary: true,
-                      ColorPickerType.accent: true,
-                      ColorPickerType.bw: false,
-                      ColorPickerType.custom: true,
-                      ColorPickerType.wheel: true,
-                    },
-                  ).showPickerDialog(
-                    context,
-                    actionsPadding: const EdgeInsets.all(16),
-                    constraints: const BoxConstraints(
-                      minHeight: 480,
-                      minWidth: 300,
-                      maxWidth: 320,
-                    ),
+            leading: Icon(Iconz.color, color: color),
+            title: Text(l10n.selectColor),
+            onTap: () =>
+                ColorPicker(
+                  color: color,
+                  onColorChanged: (Color color) => ref
+                      .read(
+                        settingsIntManagerProvider(
+                          SPKeys.customThemeColor,
+                        ).notifier,
+                      )
+                      .set(color.toARGB32()),
+                  width: 40,
+                  height: 40,
+                  borderRadius: 4,
+                  spacing: 5,
+                  runSpacing: 5,
+                  wheelDiameter: 155,
+                  heading: Text(
+                    l10n.selectColor,
+                    style: theme.textTheme.titleMedium,
                   ),
-            ),
+                  subheading: Text(
+                    l10n.selectColorShade,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  wheelSubheading: Text(
+                    l10n.selectColorAndItsShades,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  showMaterialName: true,
+                  showColorName: true,
+                  showColorCode: true,
+                  copyPasteBehavior: const ColorPickerCopyPasteBehavior(
+                    longPressMenu: true,
+                  ),
+                  materialNameTextStyle: theme.textTheme.bodySmall,
+                  colorNameTextStyle: theme.textTheme.bodySmall,
+                  colorCodeTextStyle: theme.textTheme.bodyMedium,
+                  colorCodePrefixStyle: theme.textTheme.bodySmall,
+                  selectedPickerTypeColor: theme.colorScheme.primary,
+                  pickersEnabled: const <ColorPickerType, bool>{
+                    ColorPickerType.both: false,
+                    ColorPickerType.primary: true,
+                    ColorPickerType.accent: true,
+                    ColorPickerType.bw: false,
+                    ColorPickerType.custom: true,
+                    ColorPickerType.wheel: true,
+                  },
+                ).showPickerDialog(
+                  context,
+                  actionsPadding: const EdgeInsets.all(16),
+                  constraints: const BoxConstraints(
+                    minHeight: 480,
+                    minWidth: 300,
+                    maxWidth: 320,
+                  ),
+                ),
           ),
         SettingsListTile(
           position: ListTilePosition.last,

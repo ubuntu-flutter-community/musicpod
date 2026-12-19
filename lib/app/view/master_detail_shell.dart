@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/global_keys.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
@@ -70,12 +71,10 @@ class _MasterDetailShellContentState
         }
       },
       child: Scaffold(
+        drawerEnableOpenDragGesture: !isMobile,
         resizeToAvoidBottomInset: isMobile ? false : null,
-        extendBody: isMobile,
-        extendBodyBehindAppBar: isMobile,
         key: masterScaffoldKey,
-        endDrawer: isMacOS ? const _Drawer() : null,
-        drawer: isMacOS ? null : const _Drawer(),
+        drawer: const _Drawer(),
         body: Stack(
           children: [
             Row(
@@ -124,19 +123,17 @@ class _Drawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topPadding = MediaQuery.paddingOf(context).top;
     return Drawer(
       width: kMasterDetailSideBarWidth,
       child: Stack(
         children: [
-          const MasterPanel(),
+          const SafeArea(top: false, child: MasterPanel()),
           Positioned(
-            left: isMacOS ? 5 : null,
-            top: 5,
-            right: isMacOS ? null : 5,
+            top: topPadding + A.smallestSpacing,
+            right: A.smallestSpacing,
             child: IconButton(
-              onPressed: isMacOS
-                  ? masterScaffoldKey.currentState?.closeEndDrawer
-                  : masterScaffoldKey.currentState?.closeDrawer,
+              onPressed: masterScaffoldKey.currentState?.closeDrawer,
               icon: Icon(Iconz.close),
             ),
           ),

@@ -9,6 +9,7 @@ import '../manager/is_video_manager.dart';
 import 'full_window_player_body.dart';
 import 'full_window_player_header_bar.dart';
 import 'full_window_video_player.dart';
+import 'mobile_landscape_player.dart';
 import 'player_view.dart';
 
 class FullWindowPlayer extends ConsumerWidget {
@@ -18,19 +19,20 @@ class FullWindowPlayer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = context.theme;
-
     final audio = ref.watch(currentAudioManagerProvider);
     final isVideo = ref.watch(isVideoManagerProvider);
     final active = audio != null;
-    final iconColor = isVideo ? Colors.white : theme.colorScheme.onSurface;
+
+    if (!isVideo && isMobile && !context.isPortrait) {
+      return MobileLandscapePlayer(active: active);
+    }
 
     final Widget body;
-    if (isVideo || isMobile && !context.isPortrait) {
+    if (isVideo) {
       body = isLinux
           // Note: for some reason the video widget crashes if we use the built in controls, so we replicate this with a stack
           ? LinuxFullWindowVideoPlayer(
-              iconColor: iconColor,
+              iconColor: Colors.white,
               active: active,
               playerPosition: playerPosition,
             )
@@ -44,11 +46,9 @@ class FullWindowPlayer extends ConsumerWidget {
     }
 
     return Column(
-      spacing: isVideo || (isMobile && !context.isPortrait) ? 0 : kMediumSpace,
+      spacing: isVideo || isMobile ? 0 : kMediumSpace,
       children: [
-        FullWindowPlayerHeaderBar(
-          isVideo: isVideo || (isMobile && !context.isPortrait),
-        ),
+        FullWindowPlayerHeaderBar(isVideo: isVideo),
         Expanded(child: body),
       ],
     );

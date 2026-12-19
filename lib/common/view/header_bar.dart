@@ -43,24 +43,13 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final showMasterPanel = context.showMasterPanel;
     final showSidebarButton =
-        !isMobile &&
         includeSidebarButton &&
         !showMasterPanel &&
         masterScaffoldKey.currentState?.isDrawerOpen == false;
     final canPop = ModalRoute.of(context)?.canPop == true;
     final showBackButton = includeBackButton && canPop;
 
-    final embedMobileBackInSearchBar =
-        isMobile &&
-        showBackButton &&
-        leading == null &&
-        title == null &&
-        showSearchBar;
-    final effectiveTitle =
-        title ??
-        (showSearchBar
-            ? MusicPodSearchBar(showBackButton: embedMobileBackInSearchBar)
-            : const Text(''));
+    final showSearchIcon = showSearchBar;
 
     if (isMobile) {
       if (hideOnMobile) {
@@ -68,10 +57,16 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
       }
       final mobileLeading =
           leading ??
-          (showBackButton && !embedMobileBackInSearchBar
+          (showBackButton
               ? const NavBackButton()
+              : showSidebarButton
+              ? const SidebarButton()
               : null);
-      final hasActions = actions != null && actions!.isNotEmpty;
+      final mobileActions = [
+        ...?actions,
+        if (showSearchIcon) const MusicPodSearchBar.icon(),
+      ];
+      final hasActions = mobileActions.isNotEmpty;
       final mobileTitlePadding = EdgeInsets.only(
         left: mobileLeading == null ? A.defaultSpacing : A.tinySpacing,
         right: hasActions ? A.smallSpacing : A.defaultSpacing,
@@ -85,42 +80,62 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         centerTitle: true,
         automaticallyImplyLeading: false,
         leading: mobileLeading,
-        title: Padding(padding: mobileTitlePadding, child: effectiveTitle),
-        actions: actions,
+        title: title != null
+            ? Padding(padding: mobileTitlePadding, child: title)
+            : null,
+        actions: mobileActions,
         foregroundColor: foregroundColor,
       );
     }
 
-    final Widget? defaultLeading = showSidebarButton
-        ? const SidebarButton()
-        : showBackButton
+    final effectiveTitle = title ?? const SizedBox.shrink();
+
+    final Widget? defaultLeading = showBackButton
         ? const NavBackButton()
+        : showSidebarButton
+        ? const SidebarButton()
         : null;
 
     // On macOS without a visible sidebar, the native traffic-light buttons sit
-    // on the left edge, so defaultLeading moves to the right actions slot.
+    // on the left edge (76 px), wider than AppBar's 56 px leading slot, so
+    // defaultLeading is placed inline right after the traffic-lights inset.
     final isNarrowMacOS = isMacOS && !showMasterPanel;
-    final desktopLeading = leading ?? (isNarrowMacOS ? null : defaultLeading);
-    final desktopActions = <Widget>[
-      if (isNarrowMacOS && defaultLeading != null)
-        Padding(
-          padding: const EdgeInsets.only(
-            left: A.mediumSpacing,
-            right: A.smallSpacing,
-          ),
-          child: defaultLeading,
-        ),
+    final inlineMacOSLeading = isNarrowMacOS && leading == null;
+    final desktopLeading = inlineMacOSLeading
+        ? null
+        : (leading ?? defaultLeading);
+    final desktopActions = [
       ...?actions,
+      if (showSearchIcon)
+        const Padding(
+          padding: EdgeInsets.only(right: A.smallSpacing),
+          child: MusicPodSearchBar.icon(),
+        ),
     ];
 
-    final titlePadding = EdgeInsets.only(
-      left: isNarrowMacOS && leading == null
-          ? A.macOSTrafficLightsWidth
-          : desktopLeading == null
-          ? A.compactSpacing
-          : A.tinySpacing,
-      right: desktopActions.isEmpty ? A.compactSpacing : A.smallSpacing,
-    );
+    final desktopTitle = inlineMacOSLeading
+        ? Padding(
+            padding: EdgeInsets.only(
+              left: A.macOSTrafficLightsWidth,
+              right: desktopActions.isEmpty ? A.compactSpacing : A.smallSpacing,
+            ),
+            child: Row(
+              children: [
+                if (defaultLeading != null) ...[
+                  defaultLeading,
+                  const SizedBox(width: A.tinySpacing),
+                ],
+                Expanded(child: Center(child: effectiveTitle)),
+              ],
+            ),
+          )
+        : Padding(
+            padding: EdgeInsets.only(
+              left: desktopLeading == null ? A.compactSpacing : A.tinySpacing,
+              right: desktopActions.isEmpty ? A.compactSpacing : A.smallSpacing,
+            ),
+            child: effectiveTitle,
+          );
 
     return Theme(
       data: context.theme.copyWith(
@@ -133,7 +148,7 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         titleSpacing: titleSpacing,
         actions: desktopActions,
         leading: desktopLeading,
-        title: Padding(padding: titlePadding, child: effectiveTitle),
+        title: desktopTitle,
         border: BorderSide.none,
         backgroundColor:
             backgroundColor ?? context.theme.scaffoldBackgroundColor,
@@ -156,13 +171,7 @@ class SidebarButton extends StatelessWidget {
     final iconSize = context.theme.iconTheme.size ?? 24.0;
     return Center(
       child: IconButton(
-        onPressed: () {
-          if (isMacOS) {
-            masterScaffoldKey.currentState?.openEndDrawer();
-          } else {
-            masterScaffoldKey.currentState?.openDrawer();
-          }
-        },
+        onPressed: () => masterScaffoldKey.currentState?.openDrawer(),
         icon: Iconz.sidebar == Iconz.materialSidebar
             ? Transform.flip(flipX: true, child: Icon(Iconz.materialSidebar))
             : Icon(Iconz.sidebar, size: iconSize),

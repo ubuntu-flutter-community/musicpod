@@ -9,6 +9,7 @@ import '../../app/app_config.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/object_x.dart';
+import '../../extensions/platform_x.dart';
 import '../logging.dart';
 
 class ErrorPage extends StatelessWidget {
@@ -30,11 +31,16 @@ class ErrorPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: YaruWindowTitleBar(
-        title: Text(context.l10n.oopsSomethingWentWrong),
-        border: BorderSide.none,
-        backgroundColor: Colors.transparent,
-      ),
+      appBar: isMobile
+          ? AppBar(
+              title: Text(context.l10n.oopsSomethingWentWrong),
+              backgroundColor: Colors.transparent,
+            )
+          : YaruWindowTitleBar(
+              title: Text(context.l10n.oopsSomethingWentWrong),
+              border: BorderSide.none,
+              backgroundColor: Colors.transparent,
+            ),
       body: ErrorBody(
         error: error,
         stackTrace: stackTrace,

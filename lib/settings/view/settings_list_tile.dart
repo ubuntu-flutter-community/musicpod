@@ -15,7 +15,6 @@ class SettingsListTile extends StatelessWidget {
     this.subtitle,
     this.selected,
     this.trailing,
-    this.includeChevron = false,
     this.tileColor,
     this.leading,
   });
@@ -29,7 +28,6 @@ class SettingsListTile extends StatelessWidget {
   final ListTilePosition position;
   final bool? selected;
   final Widget? trailing;
-  final bool includeChevron;
   final Color? tileColor;
 
   @override
@@ -70,7 +68,7 @@ class SettingsListTile extends StatelessWidget {
                 ),
               ),
           subtitle: subtitle,
-          trailing: trailing ?? (includeChevron ? Icon(Iconz.chevron) : null),
+          trailing: onTap != null ? Icon(Iconz.chevron) : trailing,
         ),
       ),
     );
