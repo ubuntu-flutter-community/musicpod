@@ -927,5 +927,6 @@
         }
     },
     "codec": "コーデック",
-    "stopPlayback": "再生を停止"
+    "stopPlayback": "再生を停止",
+    "more": "詳細"
 }
