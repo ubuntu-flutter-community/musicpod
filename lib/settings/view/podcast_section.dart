@@ -66,6 +66,34 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
       settingsStringManagerProvider(SPKeys.podcastIndexApiSecret),
     );
 
+    void onUsePodcastIndexChanged(bool v) {
+      if (!v) {
+        AdaptiveModal.show(
+          modalLevel: ModalLevel.warning,
+          context: context,
+          title: Text(l10n.iTunes + '?'),
+          onConfirm: () async {
+            di<PodcastService>().initSearchProvider(const ITunesProvider());
+            await di<PodcastService>().loadGenres(force: true);
+
+            await ref
+                .read(
+                  settingsBoolManagerProvider(SPKeys.usePodcastIndex).notifier,
+                )
+                .set(v);
+
+            await ref
+                .read(podcastLoadGenresManagerProvider.notifier)
+                .loadGenres(force: true);
+          },
+        );
+      } else {
+        ref
+            .read(settingsBoolManagerProvider(SPKeys.usePodcastIndex).notifier)
+            .set(v);
+      }
+    }
+
     return SettingsSection(
       heading: l10n.podcasts,
       children: [
@@ -78,41 +106,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
           title: Text(l10n.usePodcastIndex),
           trailing: CommonSwitch(
             value: usePodcastIndex,
-            onChanged: (v) {
-              if (!v) {
-                AdaptiveModal.show(
-                  modalLevel: ModalLevel.warning,
-                  context: context,
-                  title: Text(l10n.iTunes + '?'),
-                  onConfirm: () async {
-                    di<PodcastService>().initSearchProvider(
-                      const ITunesProvider(),
-                    );
-                    await di<PodcastService>().loadGenres(force: true);
-
-                    await ref
-                        .read(
-                          settingsBoolManagerProvider(
-                            SPKeys.usePodcastIndex,
-                          ).notifier,
-                        )
-                        .set(v);
-
-                    await ref
-                        .read(podcastLoadGenresManagerProvider.notifier)
-                        .loadGenres(force: true);
-                  },
-                );
-              } else {
-                ref
-                    .read(
-                      settingsBoolManagerProvider(
-                        SPKeys.usePodcastIndex,
-                      ).notifier,
-                    )
-                    .set(v);
-              }
-            },
+            onChanged: onUsePodcastIndexChanged,
           ),
         ),
         if (usePodcastIndex) ...[
@@ -185,24 +179,22 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
             builder: (context, value, child) {
               return SettingsListTile(
                 position: ListTilePosition.last,
-                trailing: ElevatedButton(
-                  onPressed: value.text.isEmpty
-                      ? null
-                      : () => AdaptiveModal.show(
-                          context: context,
-                          title: Text(l10n.usePodcastIndex + '?'),
-                          onConfirm: () async {
-                            di<PodcastService>().initSearchProvider(
-                              PodcastIndexProvider(
-                                key: podcastIndexApiKey!,
-                                secret: podcastIndexApiSecret!,
-                              ),
-                            );
-                            await di<PodcastService>().loadGenres(force: true);
-                          },
-                        ),
-                  child: Text(context.l10n.confirm),
-                ),
+                title: Text(context.l10n.confirm),
+                onTap: value.text.isEmpty
+                    ? null
+                    : () => AdaptiveModal.show(
+                        context: context,
+                        title: Text(l10n.usePodcastIndex + '?'),
+                        onConfirm: () async {
+                          di<PodcastService>().initSearchProvider(
+                            PodcastIndexProvider(
+                              key: podcastIndexApiKey!,
+                              secret: podcastIndexApiSecret!,
+                            ),
+                          );
+                          await di<PodcastService>().loadGenres(force: true);
+                        },
+                      ),
               );
             },
           ),
@@ -289,29 +281,22 @@ class _DownloadsTile extends ConsumerWidget {
       position: ListTilePosition.first,
       title: Text(l10n.downloadsDirectory),
       subtitle: Text(downloadsDir ?? ''),
-      trailing: ElevatedButton(
-        onPressed: () {
-          context.dialog(
-            (context) => AdaptiveModal(
-              content: SizedBox(
-                width: 300,
-                child: Text(
-                  l10n.downloadsChangeWarning,
-                  style: context.textTheme.bodyLarge,
-                ),
+      onTap: () {
+        context.dialog(
+          (context) => AdaptiveModal(
+            content: SizedBox(
+              width: 300,
+              child: Text(
+                l10n.downloadsChangeWarning,
+                style: context.textTheme.bodyLarge,
               ),
-              onConfirm: () async => ref
-                  .read(downloadManagerProvider.notifier)
-                  .setDownloadsDirectory(getDefault: false),
             ),
-          );
-        },
-        child: Text(
-          l10n.select,
-          textAlign: TextAlign.center,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+            onConfirm: () async => ref
+                .read(downloadManagerProvider.notifier)
+                .setDownloadsDirectory(getDefault: false),
+          ),
+        );
+      },
     );
   }
 }

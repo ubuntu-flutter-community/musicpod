@@ -38,8 +38,11 @@ class MediaTileCard extends StatelessWidget {
 
     return Material(
       color: selected
-          ? colorScheme.surfaceContainerHighest
-          : colorScheme.surfaceContainerLow,
+          ? Color.alphaBlend(
+              colorScheme.onSurface.withValues(alpha: 0.08),
+              theme.cardColor,
+            )
+          : theme.cardColor,
       borderRadius: BorderRadius.circular(A.buttonRadius),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

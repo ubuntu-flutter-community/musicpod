@@ -20,7 +20,7 @@ class DiscoverGenreTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accentColor = getAlphabetColor(label).scale(saturation: -0.15);
-    final surfaceColor = context.colorScheme.surfaceContainerHigh;
+    final surfaceColor = context.theme.cardColor;
 
     return Material(
       color: surfaceColor,

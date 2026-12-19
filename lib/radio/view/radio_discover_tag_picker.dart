@@ -11,10 +11,16 @@ import '../manager/radio_fav_tag_manager.dart';
 import '../manager/radio_load_tags_manager.dart';
 
 class RadioDiscoverTagPicker extends ConsumerWidget {
-  const RadioDiscoverTagPicker({super.key, this.width, this.border});
+  const RadioDiscoverTagPicker({
+    super.key,
+    this.width,
+    this.border,
+    this.onDone,
+  });
 
   final double? width;
   final OutlineInputBorder? border;
+  final void Function()? onDone;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,8 +52,10 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
                 .where((t) => t.name.toLowerCase().contains(query))
                 .take(50);
           },
-          onSelected: (tag) =>
-              ref.read(radioDiscoverFilterManagerProvider.notifier).setTag(tag),
+          onSelected: (tag) {
+            ref.read(radioDiscoverFilterManagerProvider.notifier).setTag(tag);
+            onDone?.call();
+          },
           fieldViewBuilder:
               (context, textEditingController, focusNode, onFieldSubmitted) {
                 final hintText = '${context.l10n.search}: ${context.l10n.tags}';
@@ -66,6 +74,7 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
                       ref
                           .read(radioDiscoverFilterManagerProvider.notifier)
                           .setTag(Tag(name: trimmed, stationCount: 0));
+                      onDone?.call();
                     } else {
                       onFieldSubmitted();
                     }

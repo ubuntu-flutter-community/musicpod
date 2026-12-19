@@ -151,26 +151,6 @@ class _LinuxFullWindowVideoPlayerState
             avatarColor: Colors.black.withAlpha(150),
           ),
         ),
-        if (isFullscreen(context))
-          Positioned(
-            bottom: 0,
-            child: AnimatedOpacity(
-              duration: const Duration(milliseconds: 200),
-              opacity: _hovered ? 1 : 0,
-              child: const Padding(
-                padding: EdgeInsets.only(
-                  bottom: kLargestSpace,
-                  left: kLargestSpace,
-                  right: kLargestSpace,
-                ),
-                child: SizedBox(
-                  height: kLargestSpace,
-                  width: 600,
-                  child: PlayerTrack(),
-                ),
-              ),
-            ),
-          ),
         Positioned(
           bottom: 0,
           child: AnimatedOpacity(

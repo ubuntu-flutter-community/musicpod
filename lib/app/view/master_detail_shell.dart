@@ -71,11 +71,8 @@ class _MasterDetailShellContentState
       },
       child: Scaffold(
         resizeToAvoidBottomInset: isMobile ? false : null,
-        extendBody: isMobile,
-        extendBodyBehindAppBar: isMobile,
         key: masterScaffoldKey,
-        endDrawer: isMacOS ? const _Drawer() : null,
-        drawer: isMacOS ? null : const _Drawer(),
+        drawer: const _Drawer(),
         body: Stack(
           children: [
             Row(
@@ -130,13 +127,10 @@ class _Drawer extends StatelessWidget {
         children: [
           const MasterPanel(),
           Positioned(
-            left: isMacOS ? 5 : null,
             top: 5,
-            right: isMacOS ? null : 5,
+            right: 5,
             child: IconButton(
-              onPressed: isMacOS
-                  ? masterScaffoldKey.currentState?.closeEndDrawer
-                  : masterScaffoldKey.currentState?.closeDrawer,
+              onPressed: masterScaffoldKey.currentState?.closeDrawer,
               icon: Icon(Iconz.close),
             ),
           ),

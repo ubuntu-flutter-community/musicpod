@@ -23,31 +23,15 @@ class SearchResultsPage extends ConsumerWidget with RadioConnectMixin {
     final trimmed = query.trim();
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(
+          '${context.l10n.search}: $trimmed',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverPadding(
-            padding: kGridPadding.copyWith(
-              top: A.smallSpacing,
-              bottom: A.defaultSpacing,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: Text(
-                '${context.l10n.search}: $trimmed',
-                style: context.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w300,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ),
-          SliverPadding(
-            padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
-            sliver: const SliverToBoxAdapter(
-              child: Divider(height: 0.1, thickness: 0.0),
-            ),
-          ),
           SliverSearchResultsLocal(
             query: trimmed,
             showTrailingDivider: trimmed.length >= 2,

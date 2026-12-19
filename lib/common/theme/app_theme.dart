@@ -458,6 +458,7 @@ IconButtonThemeData _iconButtonTheme({
     style:
         IconButton.styleFrom(
           minimumSize: buttonSize,
+          maximumSize: buttonSize,
           padding: buttonSize.height < A.mobileButtonHeight
               ? EdgeInsets.zero
               : null,

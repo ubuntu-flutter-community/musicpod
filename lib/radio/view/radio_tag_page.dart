@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/theme/app_dimens.dart';
 import '../../common/view/error_page.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/icons.dart';
@@ -40,36 +39,20 @@ class _RadioTagPageState extends ConsumerState<RadioTagPage>
     final isFav = favTags.contains(normalizedTag);
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(widget.tag, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: context.l10n.tags,
+            onPressed: () => ref
+                .read(radioFavTagManagerProvider.notifier)
+                .toggleFavRadioTag(normalizedTag),
+            icon: Icon(isFav ? Iconz.starFilled : Iconz.star),
+          ),
+        ],
+      ),
       body: CustomScrollView(
         slivers: [
-          SliverPadding(
-            padding: kGridPadding.copyWith(
-              top: A.smallSpacing,
-              bottom: A.compactSpacing,
-            ),
-            sliver: SliverToBoxAdapter(
-              child: Row(
-                spacing: A.smallSpacing,
-                children: [
-                  IconButton(
-                    tooltip: context.l10n.tags,
-                    onPressed: () => ref
-                        .read(radioFavTagManagerProvider.notifier)
-                        .toggleFavRadioTag(normalizedTag),
-                    icon: Icon(isFav ? Iconz.starFilled : Iconz.star),
-                  ),
-                  Expanded(
-                    child: Text(
-                      widget.tag,
-                      style: context.textTheme.titleLarge,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
           SliverPadding(
             padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
             sliver: stationsAsync.when(

@@ -50,7 +50,13 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
     );
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(
+        title: Text(
+          '${l10n.radio} · ${l10n.tags}',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
       body: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -59,46 +65,35 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
               bottom: A.compactSpacing,
             ),
             sliver: SliverToBoxAdapter(
-              child: Wrap(
-                spacing: A.mediumSpacing,
-                runSpacing: A.smallSpacing,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Text(
-                    '${l10n.radio} · ${l10n.tags}',
-                    style: context.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  width: A.filterInputWidth,
+                  height: getInputHeight(),
+                  child: TextField(
+                    controller: _filterController,
+                    style: useYaruTheme ? theme.textTheme.bodyMedium : null,
+                    textAlignVertical: TextAlignVertical.center,
+                    onChanged: (value) => setState(() => _query = value),
+                    decoration: createInputDecoration(
+                      theme: theme,
+                      hintText: '${l10n.search}: ${l10n.tags}',
+                      border: inputBorder,
+                      prefixIcon: Icon(Iconz.search, size: A.iconSize),
+                      suffixIcon: _query.isEmpty
+                          ? null
+                          : IconButton(
+                              padding: EdgeInsets.zero,
+                              visualDensity: VisualDensity.compact,
+                              icon: Icon(Iconz.close),
+                              onPressed: () {
+                                _filterController.clear();
+                                setState(() => _query = '');
+                              },
+                            ),
                     ),
                   ),
-                  SizedBox(
-                    width: A.filterInputWidth,
-                    height: getInputHeight(),
-                    child: TextField(
-                      controller: _filterController,
-                      style: useYaruTheme ? theme.textTheme.bodyMedium : null,
-                      textAlignVertical: TextAlignVertical.center,
-                      onChanged: (value) => setState(() => _query = value),
-                      decoration: createInputDecoration(
-                        theme: theme,
-                        hintText: '${l10n.search}: ${l10n.tags}',
-                        border: inputBorder,
-                        prefixIcon: Icon(Iconz.search, size: A.iconSize),
-                        suffixIcon: _query.isEmpty
-                            ? null
-                            : IconButton(
-                                padding: EdgeInsets.zero,
-                                visualDensity: VisualDensity.compact,
-                                icon: Icon(Iconz.close),
-                                onPressed: () {
-                                  _filterController.clear();
-                                  setState(() => _query = '');
-                                },
-                              ),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

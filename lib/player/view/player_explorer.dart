@@ -30,7 +30,8 @@ class _PlayerExplorerState extends ConsumerState<PlayerExplorer>
   @override
   void didUpdateWidget(covariant PlayerExplorer oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.firstChild != widget.firstChild) {
+    if ((oldWidget.firstChild != null) != (widget.firstChild != null)) {
+      _controller.dispose();
       _controller = _createController();
     }
   }
@@ -45,7 +46,7 @@ class _PlayerExplorerState extends ConsumerState<PlayerExplorer>
     final length = widget.firstChild != null ? 3 : 2;
     final savedIndex =
         di<SettingsService>().getInt(SPKeys.playerExplorerTabIndex) ?? 0;
-    final initialIndex = savedIndex < length ? savedIndex : savedIndex - 1;
+    final initialIndex = savedIndex.clamp(0, length - 1);
     return TabController(
       vsync: this,
       length: length,
@@ -67,13 +68,7 @@ class _PlayerExplorerState extends ConsumerState<PlayerExplorer>
                   SPKeys.playerExplorerTabIndex,
                 ).notifier,
               )
-              .set(
-                widget.firstChild != null
-                    ? index
-                    : index > 2
-                    ? 2
-                    : index,
-              ),
+              .set(index),
           controller: _controller,
           tabs: [
             if (widget.firstChild != null) Tab(text: context.l10n.arts),

@@ -105,6 +105,7 @@ class _BottomPlayerRow extends StatefulWidget {
 class _BottomPlayerRowState extends State<_BottomPlayerRow> {
   bool? _lastCompact;
   bool? _lastVeryNarrow;
+  double? _lastImageSize;
   ThemeData? _lastTheme;
   Widget? _cachedChild;
 
@@ -115,16 +116,34 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
       builder: (context, constraints) {
         final compact = constraints.maxWidth <= kMasterDetailBreakPoint + 110;
         final veryNarrow = constraints.maxWidth < A.playerExplorerWidth;
+        final verticalPadding = isMobile ? A.smallSpacing : A.mediumSpacing;
+        final maxImageSize = isMobile
+            ? bottomPlayerDefaultHeight - A.defaultSpacing
+            : bottomPlayerDefaultHeight - A.bigSpacing;
+        final imageSize = constraints.hasBoundedHeight
+            ? (constraints.maxHeight - 2 * verticalPadding).clamp(
+                0.0,
+                maxImageSize,
+              )
+            : maxImageSize;
         if (_cachedChild != null &&
             _lastCompact == compact &&
             _lastVeryNarrow == veryNarrow &&
+            _lastImageSize == imageSize &&
             _lastTheme == theme) {
           return _cachedChild!;
         }
         _lastCompact = compact;
         _lastVeryNarrow = veryNarrow;
+        _lastImageSize = imageSize;
         _lastTheme = theme;
-        _cachedChild = _buildContent(context, compact, veryNarrow);
+        _cachedChild = _buildContent(
+          context,
+          compact,
+          veryNarrow,
+          verticalPadding,
+          imageSize,
+        );
         return _cachedChild!;
       },
     );
@@ -146,6 +165,8 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     BuildContext context,
     bool compactBottomPlayer,
     bool veryNarrow,
+    double verticalPadding,
+    double imageSize,
   ) {
     final audio = widget.audio;
     final isVideo = widget.isVideo;
@@ -154,9 +175,7 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     final l10n = widget.l10n;
 
     return Padding(
-      padding: EdgeInsets.symmetric(
-        vertical: isMobile ? A.smallSpacing : A.mediumSpacing,
-      ),
+      padding: EdgeInsets.symmetric(vertical: verticalPadding),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -169,9 +188,7 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
               borderRadius: BorderRadius.circular(A.tinySpacing),
               child: BottomPlayerImage(
                 audio: audio,
-                size: isMobile
-                    ? bottomPlayerDefaultHeight - A.defaultSpacing
-                    : bottomPlayerDefaultHeight - A.bigSpacing,
+                size: imageSize,
                 isVideo: isVideo,
               ),
             ),
@@ -238,6 +255,7 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
             ),
           ] else ...[
             StopButton(active: active),
+            const SizedBox(width: A.mediumSpacing),
             PlayerMainControls(
               active: active,
               mainAxisSize: MainAxisSize.min,

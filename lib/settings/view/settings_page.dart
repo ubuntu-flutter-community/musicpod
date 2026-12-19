@@ -5,6 +5,7 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../common/view/header_bar.dart';
 import '../../common/view/ui_constants.dart';
+import '../../extensions/build_context_x.dart';
 
 import '../manager/settings_manager.dart';
 import 'about_section.dart';
@@ -52,7 +53,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ? (width - maxListViewWidth) / 2
         : 0;
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: HeaderBar(title: Text(context.l10n.settings)),
       body: Center(
         child: ListView(
           padding: EdgeInsets.symmetric(

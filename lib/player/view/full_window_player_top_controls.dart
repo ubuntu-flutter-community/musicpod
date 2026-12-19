@@ -41,7 +41,7 @@ class FullWindowPlayerTopControls extends ConsumerWidget {
             PlaybackRateButton(color: iconColor),
           if (video && !isMobile) VolumeSliderPopup(color: iconColor),
           if (video) PlayerPauseTimerButton(iconColor: iconColor),
-          if (!isMobile && !isFullScreen)
+          if (!isFullScreen)
             IconButton(
               tooltip: context.l10n.leaveFullWindow,
               icon: Icon(Iconz.fullWindowExit, color: iconColor),
