@@ -5,7 +5,6 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../common/view/header_bar.dart';
 import '../../common/view/ui_constants.dart';
-import '../../extensions/platform_x.dart';
 
 import '../manager/settings_manager.dart';
 import 'about_section.dart';
@@ -53,47 +52,41 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
         ? (width - maxListViewWidth) / 2
         : 0;
     return Scaffold(
-      appBar: isMobile ? null : const HeaderBar(),
-      body: SafeArea(
-        top: isMobile,
-        bottom: false,
-        left: false,
-        right: false,
-        child: Center(
-          child: ListView(
-            padding: EdgeInsets.symmetric(
-              horizontal: horizontalPaddinValue.toDouble(),
-            ),
-            controller: _scrollController,
-            children:
-                const [
-                      ThemeSection(),
-                      PodcastSection(),
-                      LocalAudioSection(),
-                      RadioSection(),
-                      ExposeOnlineSection(),
-                      ResourceSection(),
-                      ResetSection(),
-                      LyricsSection(),
-                      AboutSection(),
-                    ]
-                    .mapIndexed(
-                      (i, e) => AutoScrollTag(
-                        key: ValueKey(i),
-                        controller: _scrollController,
-                        index: i,
-                        child: Padding(
-                          padding: const EdgeInsets.only(
-                            bottom: kLargestSpace,
-                            left: kLargestSpace,
-                            right: kLargestSpace,
-                          ),
-                          child: e,
-                        ),
-                      ),
-                    )
-                    .toList(),
+      appBar: const HeaderBar(),
+      body: Center(
+        child: ListView(
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalPaddinValue.toDouble(),
           ),
+          controller: _scrollController,
+          children:
+              const [
+                    ThemeSection(),
+                    PodcastSection(),
+                    LocalAudioSection(),
+                    RadioSection(),
+                    ExposeOnlineSection(),
+                    ResourceSection(),
+                    ResetSection(),
+                    LyricsSection(),
+                    AboutSection(),
+                  ]
+                  .mapIndexed(
+                    (i, e) => AutoScrollTag(
+                      key: ValueKey(i),
+                      controller: _scrollController,
+                      index: i,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                          bottom: kLargestSpace,
+                          left: kLargestSpace,
+                          right: kLargestSpace,
+                        ),
+                        child: e,
+                      ),
+                    ),
+                  )
+                  .toList(),
         ),
       ),
     );

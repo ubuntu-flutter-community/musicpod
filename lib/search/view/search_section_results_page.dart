@@ -39,7 +39,7 @@ class SearchSectionResultsPage extends ConsumerWidget with RadioConnectMixin {
     };
 
     return Scaffold(
-      appBar: const HeaderBar(showSearchBarOnMobile: true),
+      appBar: const HeaderBar(),
       body: CustomScrollView(
         slivers: [
           SliverPadding(

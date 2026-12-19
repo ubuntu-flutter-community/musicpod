@@ -24,7 +24,6 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
     this.heroTag,
     this.hideOnMobile = false,
     this.showSearchBar = true,
-    this.showSearchBarOnMobile,
   });
 
   final Widget? title;
@@ -39,7 +38,6 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   final Object? heroTag;
   final bool hideOnMobile;
   final bool showSearchBar;
-  final bool? showSearchBarOnMobile;
 
   @override
   Widget build(BuildContext context) {
@@ -51,21 +49,18 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         masterScaffoldKey.currentState?.isDrawerOpen == false;
     final canPop = ModalRoute.of(context)?.canPop == true;
     final showBackButton = includeBackButton && canPop;
-    final effectiveShowSearchBar = isMobile
-        ? showSearchBar && (showSearchBarOnMobile ?? !canPop)
-        : showSearchBar;
 
     final embedMobileBackInSearchBar =
         isMobile &&
         showBackButton &&
         leading == null &&
         title == null &&
-        effectiveShowSearchBar;
+        showSearchBar;
     final effectiveTitle =
         title ??
-        (effectiveShowSearchBar
+        (showSearchBar
             ? MusicPodSearchBar(showBackButton: embedMobileBackInSearchBar)
-            : const SizedBox.shrink());
+            : const Text(''));
 
     if (isMobile) {
       if (hideOnMobile) {

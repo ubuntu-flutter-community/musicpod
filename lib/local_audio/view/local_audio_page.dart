@@ -9,7 +9,6 @@ import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../extensions/platform_x.dart';
 import '../../search/view/musicpod_search_bar.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
@@ -75,47 +74,39 @@ class LocalAudioPage extends StatelessWidget {
         final progress = (audioAsync.progress as double?) ?? 0.0;
 
         return Scaffold(
-          appBar: isMobile
-              ? null
-              : const HeaderBar(titleSpacing: 0, title: MusicPodSearchBar()),
-          body: SafeArea(
-            top: isMobile,
-            bottom: false,
-            left: false,
-            right: false,
-            child: isRunning
-                ? Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: A.bigSpacing,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: A.largeSpacing,
-                        children: [
-                          Progress(value: progress, adaptive: false),
-                          Text(
-                            '${'${(progress * 100).toStringAsFixed(0)}%'} ... ${switch (progress) {
-                              0.25 => l10n.parsingLocalAudioFilesMetadataPleaseWait,
-                              0.5 => l10n.persistingLocalAudioFilesMetadataPleaseWait,
-                              0.75 => l10n.buildingLocalAudioLibraryPleaseWait,
-                              _ => l10n.loadingPleaseWait,
-                            }}',
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
-                      ),
+          appBar: const HeaderBar(titleSpacing: 0, title: MusicPodSearchBar()),
+          body: isRunning
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: A.bigSpacing,
                     ),
-                  )
-                : DefaultPageBody(
-                    controlPanel: const LocalAudioControlPanel(),
-                    sliverContentBuilder: (context, constraints) =>
-                        LocalAudioPageBody(
-                          constraints: constraints,
-                          localAudioView: localAudioView,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: A.largeSpacing,
+                      children: [
+                        Progress(value: progress, adaptive: false),
+                        Text(
+                          '${'${(progress * 100).toStringAsFixed(0)}%'} ... ${switch (progress) {
+                            0.25 => l10n.parsingLocalAudioFilesMetadataPleaseWait,
+                            0.5 => l10n.persistingLocalAudioFilesMetadataPleaseWait,
+                            0.75 => l10n.buildingLocalAudioLibraryPleaseWait,
+                            _ => l10n.loadingPleaseWait,
+                          }}',
+                          textAlign: TextAlign.center,
                         ),
+                      ],
+                    ),
                   ),
-          ),
+                )
+              : DefaultPageBody(
+                  controlPanel: const LocalAudioControlPanel(),
+                  sliverContentBuilder: (context, constraints) =>
+                      LocalAudioPageBody(
+                        constraints: constraints,
+                        localAudioView: localAudioView,
+                      ),
+                ),
         );
       },
     );
