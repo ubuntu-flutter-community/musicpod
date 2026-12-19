@@ -73,11 +73,7 @@ class _BottomPlayerContent extends ConsumerWidget {
       duration: const Duration(milliseconds: 100),
       secondChild: SizedBox(
         height: bottomPlayerDefaultHeight,
-        child: Column(
-          children: isMobile
-              ? trackAndPlayer.reversed.toList()
-              : trackAndPlayer,
-        ),
+        child: Column(children: trackAndPlayer),
       ),
     );
   }

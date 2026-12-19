@@ -43,7 +43,6 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     final showMasterPanel = context.showMasterPanel;
     final showSidebarButton =
-        !isMobile &&
         includeSidebarButton &&
         !showMasterPanel &&
         masterScaffoldKey.currentState?.isDrawerOpen == false;
@@ -57,7 +56,12 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         return SizedBox(height: context.isPortrait ? 60 : 10);
       }
       final mobileLeading =
-          leading ?? (showBackButton ? const NavBackButton() : null);
+          leading ??
+          (showBackButton
+              ? const NavBackButton()
+              : showSidebarButton
+              ? const SidebarButton()
+              : null);
       final mobileActions = [
         ...?actions,
         if (showSearchIcon) const MusicPodSearchBar.icon(),
@@ -86,10 +90,10 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
 
     final effectiveTitle = title ?? const SizedBox.shrink();
 
-    final Widget? defaultLeading = showSidebarButton
-        ? const SidebarButton()
-        : showBackButton
+    final Widget? defaultLeading = showBackButton
         ? const NavBackButton()
+        : showSidebarButton
+        ? const SidebarButton()
         : null;
 
     // On macOS without a visible sidebar, the native traffic-light buttons sit
