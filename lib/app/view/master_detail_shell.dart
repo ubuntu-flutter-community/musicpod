@@ -71,8 +71,6 @@ class _MasterDetailShellContentState
       },
       child: Scaffold(
         resizeToAvoidBottomInset: isMobile ? false : null,
-        extendBody: isMobile,
-        extendBodyBehindAppBar: isMobile,
         key: masterScaffoldKey,
         drawer: const _Drawer(),
         body: Stack(

@@ -356,9 +356,7 @@ double get bottomPlayerDefaultHeight => isMobile ? 72.0 : 90.0;
 
 double get navigationBarHeight => isMobile ? 68.0 : bottomPlayerDefaultHeight;
 
-double? get bottomPlayerPageGap => isMobile
-    ? bottomPlayerDefaultHeight + navigationBarHeight + kLargestSpace
-    : null;
+double? get bottomPlayerPageGap => null;
 
 EdgeInsets get playerTopControlsPadding =>
     EdgeInsets.only(right: isMacOS ? kSmallestSpace : kMediumSpace);
