@@ -927,5 +927,6 @@
         }
     },
     "codec": "Kodek",
-    "stopPlayback": "Zastaviť prehrávanie"
+    "stopPlayback": "Zastaviť prehrávanie",
+    "more": "Viac"
 }
