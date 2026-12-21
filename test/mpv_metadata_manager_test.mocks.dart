@@ -5,7 +5,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'dart:async' as _i7;
-import 'dart:typed_data' as _i15;
+import 'dart:typed_data' as _i16;
 
 import 'package:flutter/material.dart' as _i10;
 import 'package:media_kit/media_kit.dart' as _i3;
@@ -18,6 +18,7 @@ import 'package:musicpod/player/data/player_change.dart' as _i8;
 import 'package:musicpod/player/data/queue.dart' as _i4;
 import 'package:musicpod/player/service/player_service.dart' as _i6;
 import 'package:musicpod/radio/service/online_art_service.dart' as _i13;
+import 'package:musicpod/settings/data/settings_change.dart' as _i15;
 import 'package:musicpod/settings/service/settings_service.dart' as _i14;
 import 'package:safe_change_notifier/safe_change_notifier.dart' as _i5;
 
@@ -608,12 +609,26 @@ class MockSettingsService extends _i1.Mock implements _i14.SettingsService {
   }
 
   @override
+  _i7.Stream<_i15.SettingsChange> get changes =>
+      (super.noSuchMethod(
+            Invocation.getter(#changes),
+            returnValue: _i7.Stream<_i15.SettingsChange>.empty(),
+          )
+          as _i7.Stream<_i15.SettingsChange>);
+
+  @override
   _i7.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
             returnValue: _i7.Future<String?>.value(),
           )
           as _i7.Future<String?>);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   String? getString(String? key) =>
@@ -907,7 +922,7 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
           as _i7.Future<void>);
 
   @override
-  _i7.Future<_i15.Uint8List?> screenshot({
+  _i7.Future<_i16.Uint8List?> screenshot({
     String? format = 'image/jpeg',
     bool? includeLibassSubtitles = false,
   }) =>
@@ -916,12 +931,12 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
               #format: format,
               #includeLibassSubtitles: includeLibassSubtitles,
             }),
-            returnValue: _i7.Future<_i15.Uint8List?>.value(),
+            returnValue: _i7.Future<_i16.Uint8List?>.value(),
           )
-          as _i7.Future<_i15.Uint8List?>);
+          as _i7.Future<_i16.Uint8List?>);
 
   @override
-  _i7.Future<_i15.Uint8List?> safeScreenshot({
+  _i7.Future<_i16.Uint8List?> safeScreenshot({
     String? format = 'image/jpeg',
     bool? includeLibassSubtitles = false,
   }) =>
@@ -930,9 +945,9 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
               #format: format,
               #includeLibassSubtitles: includeLibassSubtitles,
             }),
-            returnValue: _i7.Future<_i15.Uint8List?>.value(),
+            returnValue: _i7.Future<_i16.Uint8List?>.value(),
           )
-          as _i7.Future<_i15.Uint8List?>);
+          as _i7.Future<_i16.Uint8List?>);
 }
 
 /// A class which mocks [PlayerStream].

@@ -10,6 +10,7 @@ void main() {
 
   late ProviderContainer container;
   late SharedPreferences prefs;
+  late SettingsService settingsService;
 
   setUp(() async {
     await GetIt.I.reset();
@@ -21,14 +22,14 @@ void main() {
       'test_list': ['a', 'b'],
     });
     prefs = await SharedPreferences.getInstance();
-    di.registerSingleton<SettingsService>(
-      SettingsService(sharedPreferences: prefs),
-    );
+    settingsService = SettingsService(sharedPreferences: prefs);
+    di.registerSingleton<SettingsService>(settingsService);
     container = ProviderContainer();
   });
 
   tearDown(() {
     container.dispose();
+    settingsService.dispose();
   });
 
   group('SettingsScrollIndex', () {
@@ -231,6 +232,121 @@ void main() {
       expect(
         container.read(settingsStringListManagerProvider('new_list')),
         isEmpty,
+      );
+    });
+  });
+
+  group('Reactive SettingsService change stream', () {
+    test(
+      'updates managers when SettingsService.setValue is called directly',
+      () async {
+        expect(
+          container.read(settingsBoolManagerProvider('test_bool')),
+          isTrue,
+        );
+        expect(
+          container.read(settingsIntManagerProvider('test_int')),
+          equals(42),
+        );
+        expect(
+          container.read(settingsDoubleManagerProvider('test_double')),
+          equals(3.14),
+        );
+        expect(
+          container.read(settingsStringManagerProvider('test_string')),
+          equals('hello'),
+        );
+        expect(
+          container.read(settingsStringListManagerProvider('test_list')),
+          equals(['a', 'b']),
+        );
+
+        await settingsService.setValue('test_bool', false);
+        await settingsService.setValue('test_int', 99);
+        await settingsService.setValue('test_double', 1.5);
+        await settingsService.setValue('test_string', 'updated');
+        await settingsService.setValue('test_list', ['c', 'd']);
+
+        expect(
+          container.read(settingsBoolManagerProvider('test_bool')),
+          isFalse,
+        );
+        expect(
+          container.read(settingsIntManagerProvider('test_int')),
+          equals(99),
+        );
+        expect(
+          container.read(settingsDoubleManagerProvider('test_double')),
+          equals(1.5),
+        );
+        expect(
+          container.read(settingsStringManagerProvider('test_string')),
+          equals('updated'),
+        );
+        expect(
+          container.read(settingsStringListManagerProvider('test_list')),
+          equals(['c', 'd']),
+        );
+      },
+    );
+
+    test('sets manager state to null when key is removed directly', () async {
+      expect(
+        container.read(settingsStringManagerProvider('test_string')),
+        equals('hello'),
+      );
+      expect(
+        container.read(settingsIntManagerProvider('test_int')),
+        equals(42),
+      );
+
+      await settingsService.setValue('test_string', null);
+
+      expect(
+        container.read(settingsStringManagerProvider('test_string')),
+        isNull,
+      );
+      // Unrelated keys remain unchanged.
+      expect(
+        container.read(settingsIntManagerProvider('test_int')),
+        equals(42),
+      );
+    });
+
+    test('resets all active managers to null on wipeAllSettings', () async {
+      expect(container.read(settingsBoolManagerProvider('test_bool')), isTrue);
+      expect(
+        container.read(settingsIntManagerProvider('test_int')),
+        equals(42),
+      );
+      expect(
+        container.read(settingsDoubleManagerProvider('test_double')),
+        equals(3.14),
+      );
+      expect(
+        container.read(settingsStringManagerProvider('test_string')),
+        equals('hello'),
+      );
+      expect(
+        container.read(settingsStringListManagerProvider('test_list')),
+        equals(['a', 'b']),
+      );
+
+      await settingsService.wipeAllSettings();
+
+      expect(container.read(settingsBoolManagerProvider('test_bool')), isNull);
+      expect(container.read(settingsIntManagerProvider('test_int')), isNull);
+      expect(
+        container.read(settingsDoubleManagerProvider('test_double')),
+        isNull,
+      );
+      expect(
+        container.read(settingsStringManagerProvider('test_string')),
+        isNull,
+      );
+      expect(
+        container.read(settingsStringListManagerProvider('test_list')),
+        isNull,
       );
     });
   });

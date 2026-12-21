@@ -55,11 +55,6 @@ class LocalAudioSection extends ConsumerWidget {
               await ref.read(wipeManagerProvider.notifier).wipe({
                 WipeType.localAudio,
               });
-              await ref
-                  .read(
-                    settingsStringManagerProvider(SPKeys.directory).notifier,
-                  )
-                  .set(directoryPath);
               unawaited(
                 ref
                     .read(localAudioManagerProvider.notifier)

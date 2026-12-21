@@ -74,11 +74,6 @@ class WipeManager extends _$WipeManager with AsyncActions<void> {
       await di<SettingsService>().wipeAllSettings();
       ref.invalidate(localAudioManagerProvider);
       ref.invalidate(pinnedAlbumIDsManagerProvider);
-      ref.invalidate(settingsBoolManagerProvider);
-      ref.invalidate(settingsIntManagerProvider);
-      ref.invalidate(settingsDoubleManagerProvider);
-      ref.invalidate(settingsStringManagerProvider);
-      ref.invalidate(settingsStringListManagerProvider);
       ref.invalidate(settingsScrollIndexProvider);
     }
 

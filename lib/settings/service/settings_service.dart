@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../common/logging.dart';
 import '../../extensions/platform_x.dart';
+import '../data/settings_change.dart';
 import '../data/shared_preferences_keys.dart';
 
 @lazySingleton
@@ -13,6 +14,22 @@ class SettingsService {
     : _sharedPreferences = sharedPreferences;
 
   final SharedPreferences _sharedPreferences;
+
+  final StreamController<SettingsChange> _changesController =
+      StreamController<SettingsChange>.broadcast(sync: true);
+
+  Stream<SettingsChange> get changes => _changesController.stream;
+
+  void _emit(SettingsChange change) {
+    if (!_changesController.isClosed) {
+      _changesController.add(change);
+    }
+  }
+
+  @disposeMethod
+  void dispose() {
+    _changesController.close();
+  }
 
   String? getString(String key) {
     try {
@@ -69,23 +86,55 @@ class SettingsService {
   }) async {
     try {
       if (value == null) {
-        return await _sharedPreferences.remove(key);
+        final removed = await _sharedPreferences.remove(key);
+        if (removed) {
+          _emit(SettingsRemoveChange(key));
+        }
+        return removed;
       }
-      return await switch (value) {
-        (bool _) => _sharedPreferences.setBool(key, value),
-        (String _) => _sharedPreferences.setString(key, value),
-        (int _) => _sharedPreferences.setInt(key, value),
-        (double _) => _sharedPreferences.setDouble(key, value),
-        (List<String> _) => _sharedPreferences.setStringList(key, value),
-        _ => Future.error('Unsupported value type: ${value.runtimeType}'),
+      final (success, change) = await switch (value) {
+        (final bool v) =>
+          _sharedPreferences
+              .setBool(key, v)
+              .then((ok) => (ok, SettingsBoolChange(key, v))),
+        (final String v) =>
+          _sharedPreferences
+              .setString(key, v)
+              .then((ok) => (ok, SettingsStringChange(key, v))),
+        (final int v) =>
+          _sharedPreferences
+              .setInt(key, v)
+              .then((ok) => (ok, SettingsIntChange(key, v))),
+        (final double v) =>
+          _sharedPreferences
+              .setDouble(key, v)
+              .then((ok) => (ok, SettingsDoubleChange(key, v))),
+        (final List<String> v) =>
+          _sharedPreferences
+              .setStringList(key, v)
+              .then(
+                (ok) => (ok, SettingsStringListChange(key, List<String>.of(v))),
+              ),
+        _ => Future<(bool, SettingsChange)>.error(
+          'Unsupported value type: ${value.runtimeType}',
+        ),
       };
+      if (success) {
+        _emit(change);
+      }
+      return success;
     } on Exception catch (e, s) {
       Logger.e(e, trace: s, tag: '$SettingsService');
       return throwOnError ? Future.error(e) : false;
     }
   }
 
-  Future<void> wipeAllSettings() => _sharedPreferences.clear();
+  Future<void> wipeAllSettings() async {
+    final cleared = await _sharedPreferences.clear();
+    if (cleared) {
+      _emit(const SettingsClearChange());
+    }
+  }
 
   Future<String?> get downloadsDirOrDefault async =>
       getString(SPKeys.downloads) ?? await PlatformX.downloadsDefaultDir;

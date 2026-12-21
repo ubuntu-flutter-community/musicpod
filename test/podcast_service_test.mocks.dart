@@ -7,6 +7,7 @@
 import 'dart:async' as _i3;
 
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:musicpod/settings/data/settings_change.dart' as _i4;
 import 'package:musicpod/settings/service/settings_service.dart' as _i2;
 
 // ignore_for_file: type=lint
@@ -33,12 +34,26 @@ class MockSettingsService extends _i1.Mock implements _i2.SettingsService {
   }
 
   @override
+  _i3.Stream<_i4.SettingsChange> get changes =>
+      (super.noSuchMethod(
+            Invocation.getter(#changes),
+            returnValue: _i3.Stream<_i4.SettingsChange>.empty(),
+          )
+          as _i3.Stream<_i4.SettingsChange>);
+
+  @override
   _i3.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
             returnValue: _i3.Future<String?>.value(),
           )
           as _i3.Future<String?>);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   String? getString(String? key) =>

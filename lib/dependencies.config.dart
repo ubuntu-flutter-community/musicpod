@@ -114,6 +114,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i862.SettingsService(
         sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
+      dispose: (i) => i.dispose(),
     );
     gh.lazySingleton<_i57.NotificationsService>(
       () => _i57.NotificationsService(localNotifier: gh<_i527.LocalNotifier>()),

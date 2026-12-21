@@ -17,6 +17,7 @@ import 'package:musicpod/common/view/languages.dart' as _i8;
 import 'package:musicpod/podcasts/data/podcast_genre.dart' as _i7;
 import 'package:musicpod/podcasts/data/podcast_short_info.dart' as _i11;
 import 'package:musicpod/podcasts/service/podcast_service.dart' as _i4;
+import 'package:musicpod/settings/data/settings_change.dart' as _i17;
 import 'package:musicpod/settings/service/settings_service.dart' as _i16;
 import 'package:podcast_search/podcast_search.dart' as _i6;
 import 'package:riverpod/src/framework.dart' as _i15;
@@ -548,12 +549,26 @@ class MockSettingsService extends _i1.Mock implements _i16.SettingsService {
   }
 
   @override
+  _i5.Stream<_i17.SettingsChange> get changes =>
+      (super.noSuchMethod(
+            Invocation.getter(#changes),
+            returnValue: _i5.Stream<_i17.SettingsChange>.empty(),
+          )
+          as _i5.Stream<_i17.SettingsChange>);
+
+  @override
   _i5.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
             returnValue: _i5.Future<String?>.value(),
           )
           as _i5.Future<String?>);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   String? getString(String? key) =>

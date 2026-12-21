@@ -42,7 +42,7 @@ final class PodcastUpdatesManagerProvider
 }
 
 String _$podcastUpdatesManagerHash() =>
-    r'2cf9ad3c1dc46c225db194217751fa345ba983f0';
+    r'6a4f871ef226a34086f7537aaab2fa5835dbdfb9';
 
 abstract class _$PodcastUpdatesManager extends $Notifier<PodcastUpdatesState> {
   PodcastUpdatesState build();

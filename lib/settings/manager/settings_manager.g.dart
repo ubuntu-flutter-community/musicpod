@@ -112,7 +112,7 @@ final class SettingsBoolManagerProvider
 }
 
 String _$settingsBoolManagerHash() =>
-    r'421b402f8e26b291d48da68a7e00cfca927404d7';
+    r'301c793602903e3f4053ab3b1ce000a1dbe22ef4';
 
 final class SettingsBoolManagerFamily extends $Family
     with
@@ -204,7 +204,7 @@ final class SettingsIntManagerProvider
 }
 
 String _$settingsIntManagerHash() =>
-    r'3d8cf73a75a4a70db6c7c1738ead253379d0e5fb';
+    r'05145d4ec9cbebfd5394ad06835b0fc5cb656815';
 
 final class SettingsIntManagerFamily extends $Family
     with $ClassFamilyOverride<SettingsIntManager, int?, int?, int?, String> {
@@ -295,7 +295,7 @@ final class SettingsDoubleManagerProvider
 }
 
 String _$settingsDoubleManagerHash() =>
-    r'cb3e08df1a6a00b15992fc0aa08ab442bc27854b';
+    r'c0a4545bb728774666ecedd056f00ec26f559956';
 
 final class SettingsDoubleManagerFamily extends $Family
     with
@@ -393,7 +393,7 @@ final class SettingsStringManagerProvider
 }
 
 String _$settingsStringManagerHash() =>
-    r'f318a2b4dee61f883d84c28d7ba56f03fb227acf';
+    r'4578f5b1b64974a8aaaaf95a990de760295cb534';
 
 final class SettingsStringManagerFamily extends $Family
     with
@@ -492,7 +492,7 @@ final class SettingsStringListManagerProvider
 }
 
 String _$settingsStringListManagerHash() =>
-    r'f4828916222784aa9094ac6db7161714ef2701ab';
+    r'9b5e273a15853653da4824bb05d6599661b72593';
 
 final class SettingsStringListManagerFamily extends $Family
     with

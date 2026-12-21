@@ -53,6 +53,7 @@ void main() {
   }
 
   void setupMockSettingsService() {
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
     when(mockSettingsService.getInt(any)).thenReturn(0);
     when(mockSettingsService.getBool(any)).thenReturn(false);
     when(mockSettingsService.getString(any)).thenReturn(null);

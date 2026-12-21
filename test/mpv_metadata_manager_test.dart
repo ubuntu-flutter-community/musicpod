@@ -78,6 +78,7 @@ void main() {
       mockPlayerService.newAudioStream,
     ).thenAnswer((_) => newAudioController.stream);
 
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
     when(
       mockSettingsService.getStringList(SPKeys.blockedIcyTitles),
     ).thenReturn(null);
