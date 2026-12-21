@@ -2434,5 +2434,5 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stopPlayback => '再生を停止';
 
   @override
-  String get more => 'More';
+  String get more => '詳細';
 }
