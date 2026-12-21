@@ -6,8 +6,6 @@ import '../../dependencies.dart';
 import '../data/podcast_update_capsule.dart';
 import '../data/podcast_updates_state.dart';
 import '../service/podcast_service.dart';
-import 'episodes_manager.dart';
-import 'podcast_updated_feeds_manager.dart';
 
 part 'podcast_updates_manager.g.dart';
 
@@ -36,8 +34,6 @@ class PodcastUpdatesManager extends _$PodcastUpdatesManager {
           },
         );
 
-        ref.invalidate(podcastUpdatedFeedsManagerProvider);
-
         final updatedFeeds = await _podcastService.getPodcastUpdates();
         final result = <String, Set<Audio>>{
           for (final feedUrl in updatedFeeds) feedUrl: {},
@@ -59,11 +55,6 @@ class PodcastUpdatesManager extends _$PodcastUpdatesManager {
         },
       );
 
-      ref.invalidate(podcastUpdatedFeedsManagerProvider);
-      for (final feedUrl in updates.keys) {
-        ref.invalidate(episodesManagerProvider(feedUrl));
-      }
-
       if (!ref.mounted) return;
       state = state.copyWith(isRunning: false, progress: 1.0, updates: updates);
     },
@@ -82,7 +73,5 @@ class PodcastUpdatesManager extends _$PodcastUpdatesManager {
     },
   );
 
-  void clear() {
-    state = const PodcastUpdatesState();
-  }
+  void clear() => state = const PodcastUpdatesState();
 }

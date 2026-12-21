@@ -33,7 +33,7 @@ final class LocalAudioManagerProvider
   LocalAudioManager create() => LocalAudioManager();
 }
 
-String _$localAudioManagerHash() => r'2d448912d70962cab330b05dc2a62dd10ea1361f';
+String _$localAudioManagerHash() => r'dd01100a059d396204c9af9120e50a3d89cdea3e';
 
 abstract class _$LocalAudioManager extends $AsyncNotifier<LocalAudioState> {
   FutureOr<LocalAudioState> build();

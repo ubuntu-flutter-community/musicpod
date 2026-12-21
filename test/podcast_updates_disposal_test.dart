@@ -244,6 +244,25 @@ void main() {
         when(
           mockPodcastService.getPodcastUpdates(),
         ).thenAnswer((_) async => Set.from(updatedFeeds));
+        when(
+          mockPodcastService.checkForUpdates(
+            feedUrls: anyNamed('feedUrls'),
+            updateProgress: anyNamed('updateProgress'),
+          ),
+        ).thenAnswer((_) async {
+          updatedFeeds.add(feedUrl);
+          return {
+            feedUrl: {episode1},
+          };
+        });
+        when(
+          mockPodcastService.removePodcastUpdates(
+            feedUrls: anyNamed('feedUrls'),
+            updateProgress: anyNamed('updateProgress'),
+          ),
+        ).thenAnswer((_) async {
+          updatedFeeds.remove(feedUrl);
+        });
         when(mockPodcastService.getPodcastShortInfo(feedUrl)).thenAnswer(
           (_) async => const PodcastShortInfo(
             name: 'Test Podcast',
@@ -270,23 +289,28 @@ void main() {
         Badge badge = tester.widget(find.byType(Badge));
         expect(badge.isLabelVisible, isFalse);
 
-        // Add feed to updated feeds
-        container.read(podcastUpdatedFeedsManagerProvider.notifier).updateFeeds(
-          {feedUrl},
-        );
+        // Trigger update -> badge becomes visible
+        await container
+            .read(podcastUpdatesManagerProvider.notifier)
+            .run(const PodcastUpdateCapsule.updateAll());
+        await container.read(podcastUpdatedFeedsManagerProvider.future);
         await tester.pump();
 
-        // Badge is visible
         badge = tester.widget(find.byType(Badge));
         expect(badge.isLabelVisible, isTrue);
 
-        // Remove from updated feeds
-        container
-            .read(podcastUpdatedFeedsManagerProvider.notifier)
-            .updateFeeds({});
+        // Remove update -> badge is hidden again
+        await container
+            .read(podcastUpdatesManagerProvider.notifier)
+            .run(
+              const PodcastUpdateCapsule(
+                feedUrls: [feedUrl],
+                type: PodcastUpdateType.remove,
+              ),
+            );
+        await container.read(podcastUpdatedFeedsManagerProvider.future);
         await tester.pump();
 
-        // Badge is hidden again
         badge = tester.widget(find.byType(Badge));
         expect(badge.isLabelVisible, isFalse);
       },

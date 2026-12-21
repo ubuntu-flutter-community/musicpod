@@ -50,7 +50,7 @@ final class EpisodesManagerProvider
   }
 }
 
-String _$episodesManagerHash() => r'f8b06f0cc85edea99beb4d489e0cf4937d9e8783';
+String _$episodesManagerHash() => r'8825160cd08efe8ade9341023e4692650248a8f9';
 
 final class EpisodesManagerFamily extends $Family
     with
