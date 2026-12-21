@@ -2501,5 +2501,5 @@ class AppLocalizationsEt extends AppLocalizations {
   String get stopPlayback => 'Lõpeta esitus';
 
   @override
-  String get more => 'More';
+  String get more => 'Näita veel';
 }

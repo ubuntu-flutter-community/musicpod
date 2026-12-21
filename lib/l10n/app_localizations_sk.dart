@@ -2500,5 +2500,5 @@ class AppLocalizationsSk extends AppLocalizations {
   String get stopPlayback => 'Zastaviť prehrávanie';
 
   @override
-  String get more => 'More';
+  String get more => 'Viac';
 }

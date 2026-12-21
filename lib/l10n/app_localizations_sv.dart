@@ -2493,5 +2493,5 @@ class AppLocalizationsSv extends AppLocalizations {
   String get stopPlayback => 'Stoppa uppspelning';
 
   @override
-  String get more => 'More';
+  String get more => 'Mer';
 }
