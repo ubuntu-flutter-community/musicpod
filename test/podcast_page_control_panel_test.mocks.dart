@@ -7,14 +7,15 @@
 import 'dart:async' as _i3;
 
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:musicpod/common/data/audio.dart' as _i8;
-import 'package:musicpod/common/view/audio_filter.dart' as _i9;
-import 'package:musicpod/common/view/languages.dart' as _i7;
-import 'package:musicpod/podcasts/data/podcast_genre.dart' as _i6;
-import 'package:musicpod/podcasts/data/podcast_short_info.dart' as _i10;
-import 'package:musicpod/podcasts/service/podcast_service.dart' as _i4;
+import 'package:musicpod/common/data/audio.dart' as _i9;
+import 'package:musicpod/common/view/audio_filter.dart' as _i10;
+import 'package:musicpod/common/view/languages.dart' as _i8;
+import 'package:musicpod/podcasts/data/podcast_genre.dart' as _i7;
+import 'package:musicpod/podcasts/data/podcast_short_info.dart' as _i11;
+import 'package:musicpod/podcasts/service/podcast_service.dart' as _i5;
+import 'package:musicpod/settings/data/settings_change.dart' as _i4;
 import 'package:musicpod/settings/service/settings_service.dart' as _i2;
-import 'package:podcast_search/podcast_search.dart' as _i5;
+import 'package:podcast_search/podcast_search.dart' as _i6;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -40,12 +41,26 @@ class MockSettingsService extends _i1.Mock implements _i2.SettingsService {
   }
 
   @override
+  _i3.Stream<_i4.SettingsChange> get changes =>
+      (super.noSuchMethod(
+            Invocation.getter(#changes),
+            returnValue: _i3.Stream<_i4.SettingsChange>.empty(),
+          )
+          as _i3.Stream<_i4.SettingsChange>);
+
+  @override
   _i3.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
             returnValue: _i3.Future<String?>.value(),
           )
           as _i3.Future<String?>);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   String? getString(String? key) =>
@@ -97,7 +112,7 @@ class MockSettingsService extends _i1.Mock implements _i2.SettingsService {
 /// A class which mocks [PodcastService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
+class MockPodcastService extends _i1.Mock implements _i5.PodcastService {
   MockPodcastService() {
     _i1.throwOnMissingStub(this);
   }
@@ -125,30 +140,30 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
   );
 
   @override
-  void initSearchProvider(_i5.SearchProvider? searchProvider) =>
+  void initSearchProvider(_i6.SearchProvider? searchProvider) =>
       super.noSuchMethod(
         Invocation.method(#initSearchProvider, [searchProvider]),
         returnValueForMissingStub: null,
       );
 
   @override
-  _i3.Future<List<_i6.PodcastGenre>> loadGenres({bool? force = false}) =>
+  _i3.Future<List<_i7.PodcastGenre>> loadGenres({bool? force = false}) =>
       (super.noSuchMethod(
             Invocation.method(#loadGenres, [], {#force: force}),
-            returnValue: _i3.Future<List<_i6.PodcastGenre>>.value(
-              <_i6.PodcastGenre>[],
+            returnValue: _i3.Future<List<_i7.PodcastGenre>>.value(
+              <_i7.PodcastGenre>[],
             ),
           )
-          as _i3.Future<List<_i6.PodcastGenre>>);
+          as _i3.Future<List<_i7.PodcastGenre>>);
 
   @override
-  _i3.Future<_i5.SearchResult?> search({
+  _i3.Future<_i6.SearchResult?> search({
     String? searchQuery,
-    _i6.PodcastGenre? podcastGenre = _i6.PodcastGenre.all,
-    _i5.Country? country,
-    _i7.SimpleLanguage? language,
+    _i7.PodcastGenre? podcastGenre = _i7.PodcastGenre.all,
+    _i6.Country? country,
+    _i8.SimpleLanguage? language,
     int? limit = 10,
-    _i5.Attribute? attribute = _i5.Attribute.none,
+    _i6.Attribute? attribute = _i6.Attribute.none,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#search, [], {
@@ -159,12 +174,12 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
               #limit: limit,
               #attribute: attribute,
             }),
-            returnValue: _i3.Future<_i5.SearchResult?>.value(),
+            returnValue: _i3.Future<_i6.SearchResult?>.value(),
           )
-          as _i3.Future<_i5.SearchResult?>);
+          as _i3.Future<_i6.SearchResult?>);
 
   @override
-  _i3.Future<Map<String, Set<_i8.Audio>>> checkForUpdates({
+  _i3.Future<Map<String, Set<_i9.Audio>>> checkForUpdates({
     required Iterable<String>? feedUrls,
     void Function(double)? updateProgress,
   }) =>
@@ -173,17 +188,17 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
               #feedUrls: feedUrls,
               #updateProgress: updateProgress,
             }),
-            returnValue: _i3.Future<Map<String, Set<_i8.Audio>>>.value(
-              <String, Set<_i8.Audio>>{},
+            returnValue: _i3.Future<Map<String, Set<_i9.Audio>>>.value(
+              <String, Set<_i9.Audio>>{},
             ),
           )
-          as _i3.Future<Map<String, Set<_i8.Audio>>>);
+          as _i3.Future<Map<String, Set<_i9.Audio>>>);
 
   @override
-  _i3.Future<List<_i8.Audio>> findEpisodes({
+  _i3.Future<List<_i9.Audio>> findEpisodes({
     required String? feedUrl,
     required bool? tryFromDbOnly,
-    _i9.AudioSortOrder? order,
+    _i10.AudioSortOrder? order,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#findEpisodes, [], {
@@ -191,9 +206,9 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
               #tryFromDbOnly: tryFromDbOnly,
               #order: order,
             }),
-            returnValue: _i3.Future<List<_i8.Audio>>.value(<_i8.Audio>[]),
+            returnValue: _i3.Future<List<_i9.Audio>>.value(<_i9.Audio>[]),
           )
-          as _i3.Future<List<_i8.Audio>>);
+          as _i3.Future<List<_i9.Audio>>);
 
   @override
   _i3.Future<void> loadDownloads() =>
@@ -262,12 +277,12 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
           as _i3.Future<Set<String>>);
 
   @override
-  _i3.Future<_i10.PodcastShortInfo?> getPodcastShortInfo(String? feedUrl) =>
+  _i3.Future<_i11.PodcastShortInfo?> getPodcastShortInfo(String? feedUrl) =>
       (super.noSuchMethod(
             Invocation.method(#getPodcastShortInfo, [feedUrl]),
-            returnValue: _i3.Future<_i10.PodcastShortInfo?>.value(),
+            returnValue: _i3.Future<_i11.PodcastShortInfo?>.value(),
           )
-          as _i3.Future<_i10.PodcastShortInfo?>);
+          as _i3.Future<_i11.PodcastShortInfo?>);
 
   @override
   _i3.Future<void> togglePodcastSubscription({required String? feedUrl}) =>
@@ -295,7 +310,7 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
   @override
   _i3.Future<void> reorderPodcast({
     required String? feedUrl,
-    required _i9.AudioSortOrder? order,
+    required _i10.AudioSortOrder? order,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#reorderPodcast, [], {
@@ -331,7 +346,7 @@ class MockPodcastService extends _i1.Mock implements _i4.PodcastService {
           as _i3.Future<void>);
 
   @override
-  _i3.Future<void> updateAudioDuration(_i8.Audio? audio) =>
+  _i3.Future<void> updateAudioDuration(_i9.Audio? audio) =>
       (super.noSuchMethod(
             Invocation.method(#updateAudioDuration, [audio]),
             returnValue: _i3.Future<void>.value(),

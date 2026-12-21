@@ -9,17 +9,18 @@ import 'dart:async' as _i5;
 import 'package:flutter/material.dart' as _i3;
 import 'package:go_router/go_router.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i13;
-import 'package:musicpod/app/routing_manager.dart' as _i12;
+import 'package:mockito/src/dummies.dart' as _i14;
+import 'package:musicpod/app/routing_manager.dart' as _i13;
 import 'package:musicpod/common/data/audio.dart' as _i6;
 import 'package:musicpod/common/view/audio_filter.dart' as _i7;
 import 'package:musicpod/local_audio/data/change_metadata_capsule.dart' as _i10;
 import 'package:musicpod/local_audio/data/local_search_result.dart' as _i8;
 import 'package:musicpod/local_audio/data/playlist_action.dart' as _i9;
 import 'package:musicpod/local_audio/service/local_audio_service.dart' as _i4;
+import 'package:musicpod/settings/data/settings_change.dart' as _i12;
 import 'package:musicpod/settings/service/settings_service.dart' as _i11;
-import 'package:riverpod/src/framework.dart' as _i15;
-import 'package:riverpod_annotation/riverpod_annotation.dart' as _i14;
+import 'package:riverpod/src/framework.dart' as _i16;
+import 'package:riverpod_annotation/riverpod_annotation.dart' as _i15;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -359,12 +360,26 @@ class MockSettingsService extends _i1.Mock implements _i11.SettingsService {
   }
 
   @override
+  _i5.Stream<_i12.SettingsChange> get changes =>
+      (super.noSuchMethod(
+            Invocation.getter(#changes),
+            returnValue: _i5.Stream<_i12.SettingsChange>.empty(),
+          )
+          as _i5.Stream<_i12.SettingsChange>);
+
+  @override
   _i5.Future<String?> get downloadsDirOrDefault =>
       (super.noSuchMethod(
             Invocation.getter(#downloadsDirOrDefault),
             returnValue: _i5.Future<String?>.value(),
           )
           as _i5.Future<String?>);
+
+  @override
+  void dispose() => super.noSuchMethod(
+    Invocation.method(#dispose, []),
+    returnValueForMissingStub: null,
+  );
 
   @override
   String? getString(String? key) =>
@@ -416,7 +431,7 @@ class MockSettingsService extends _i1.Mock implements _i11.SettingsService {
 /// A class which mocks [RoutingManager].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
+class MockRoutingManager extends _i1.Mock implements _i13.RoutingManager {
   MockRoutingManager() {
     _i1.throwOnMissingStub(this);
   }
@@ -444,7 +459,7 @@ class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
   String get selectedPageId =>
       (super.noSuchMethod(
             Invocation.getter(#selectedPageId),
-            returnValue: _i13.dummyValue<String>(
+            returnValue: _i14.dummyValue<String>(
               this,
               Invocation.getter(#selectedPageId),
             ),
@@ -457,21 +472,21 @@ class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
           as bool);
 
   @override
-  _i14.Ref get ref =>
+  _i15.Ref get ref =>
       (super.noSuchMethod(
             Invocation.getter(#ref),
-            returnValue: _i13.dummyValue<_i14.Ref>(
+            returnValue: _i14.dummyValue<_i15.Ref>(
               this,
               Invocation.getter(#ref),
             ),
           )
-          as _i14.Ref);
+          as _i15.Ref);
 
   @override
   String get state =>
       (super.noSuchMethod(
             Invocation.getter(#state),
-            returnValue: _i13.dummyValue<String>(
+            returnValue: _i14.dummyValue<String>(
               this,
               Invocation.getter(#state),
             ),
@@ -488,7 +503,7 @@ class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
   String build() =>
       (super.noSuchMethod(
             Invocation.method(#build, []),
-            returnValue: _i13.dummyValue<String>(
+            returnValue: _i14.dummyValue<String>(
               this,
               Invocation.method(#build, []),
             ),
@@ -589,7 +604,7 @@ class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
   );
 
   @override
-  _i15.RemoveListener listenSelf(
+  _i16.RemoveListener listenSelf(
     void Function(String?, String)? listener, {
     void Function(Object, StackTrace)? onError,
   }) =>
@@ -597,7 +612,7 @@ class MockRoutingManager extends _i1.Mock implements _i12.RoutingManager {
             Invocation.method(#listenSelf, [listener], {#onError: onError}),
             returnValue: () {},
           )
-          as _i15.RemoveListener);
+          as _i16.RemoveListener);
 
   @override
   bool updateShouldNotify(String? previous, String? next) =>

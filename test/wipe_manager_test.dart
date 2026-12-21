@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get_it/get_it.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +15,7 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/radio/manager/radio_fav_tag_manager.dart';
 import 'package:musicpod/radio/manager/radio_star_station_manager.dart';
 import 'package:musicpod/radio/service/radio_service.dart';
+import 'package:musicpod/settings/data/settings_change.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:musicpod/settings/manager/settings_manager.dart';
 import 'package:musicpod/settings/manager/wipe_manager.dart';
@@ -66,6 +69,7 @@ void main() {
     when(mockPlayerService.clearAllLastPositions()).thenAnswer((_) async {});
     when(mockPlayerService.resetPlayerState()).thenAnswer((_) async {});
 
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
     when(mockSettingsService.wipeAllSettings()).thenAnswer((_) async => true);
 
     GetIt.I.registerSingleton<PodcastService>(mockPodcastService);
@@ -175,20 +179,23 @@ void main() {
   );
 
   test(
-    'wipe({WipeType.settings}) wipes settings and invalidates settings providers',
+    'wipe({WipeType.settings}) wipes settings and resets settings providers',
     () async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
-      var hasWiped = false;
+      final settingsChanges = StreamController<SettingsChange>.broadcast(
+        sync: true,
+      );
+      addTearDown(settingsChanges.close);
+
       when(
-        mockSettingsService.getBool('test_bool'),
-      ).thenAnswer((_) => hasWiped ? null : true);
-      when(
-        mockSettingsService.getInt('test_int'),
-      ).thenAnswer((_) => hasWiped ? null : 42);
+        mockSettingsService.changes,
+      ).thenAnswer((_) => settingsChanges.stream);
+      when(mockSettingsService.getBool('test_bool')).thenReturn(true);
+      when(mockSettingsService.getInt('test_int')).thenReturn(42);
       when(mockSettingsService.wipeAllSettings()).thenAnswer((_) async {
-        hasWiped = true;
+        settingsChanges.add(const SettingsClearChange());
       });
 
       container.read(settingsScrollIndexProvider.notifier).set(5);
@@ -197,15 +204,15 @@ void main() {
       container.read(settingsIntManagerProvider('test_int'));
       container.read(settingsScrollIndexProvider);
 
-      var boolInvalidated = false;
-      var intInvalidated = false;
+      var boolReset = false;
+      var intReset = false;
       var scrollInvalidated = false;
 
-      container.listen(settingsBoolManagerProvider('test_bool'), (_, __) {
-        boolInvalidated = true;
+      container.listen(settingsBoolManagerProvider('test_bool'), (_, next) {
+        if (next == null) boolReset = true;
       });
-      container.listen(settingsIntManagerProvider('test_int'), (_, __) {
-        intInvalidated = true;
+      container.listen(settingsIntManagerProvider('test_int'), (_, next) {
+        if (next == null) intReset = true;
       });
       container.listen(settingsScrollIndexProvider, (_, __) {
         scrollInvalidated = true;
@@ -217,8 +224,8 @@ void main() {
       await pumpEventQueue();
 
       verify(mockSettingsService.wipeAllSettings()).called(1);
-      expect(boolInvalidated, isTrue);
-      expect(intInvalidated, isTrue);
+      expect(boolReset, isTrue);
+      expect(intReset, isTrue);
       expect(scrollInvalidated, isTrue);
     },
   );

@@ -33,6 +33,7 @@ void main() {
     mockSettingsService = MockSettingsService();
     mockOnlineArtService = MockOnlineArtService();
 
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
     when(mockSettingsService.getInt(any)).thenReturn(0);
     when(mockSettingsService.getBool(any)).thenReturn(false);
     when(mockSettingsService.getBool(SPKeys.useYaruTheme)).thenReturn(true);
