@@ -30,5 +30,7 @@
 	<string>NSApplication</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.music</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>MusicPod needs access to your local network to discover and cast media to UPnP/DLNA devices.</string>
 </dict>
 </plist>

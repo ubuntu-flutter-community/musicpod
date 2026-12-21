@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
 import '../../app/full_window_mode_manager.dart';
+import '../../cast/view/cast_button.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
@@ -41,6 +42,7 @@ class FullWindowPlayerTopControls extends ConsumerWidget {
             PlaybackRateButton(color: iconColor),
           if (video && !isMobile) VolumeSliderPopup(color: iconColor),
           if (video) PlayerPauseTimerButton(iconColor: iconColor),
+          CastButton(color: iconColor),
           if (!isFullScreen)
             IconButton(
               tooltip: context.l10n.leaveFullWindow,

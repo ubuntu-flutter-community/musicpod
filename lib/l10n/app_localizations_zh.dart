@@ -2411,6 +2411,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get more => 'More';
+
+  @override
+  String get castToDevice => 'Cast to device';
+
+  @override
+  String castingTo(String device) {
+    return 'Casting to $device';
+  }
+
+  @override
+  String get disconnectCast => 'Disconnect';
+
+  @override
+  String get searchingForDevices => 'Searching for devices...';
+
+  @override
+  String get noCastDevicesFound =>
+      'No UPnP/DLNA devices found on your local network.';
+
+  @override
+  String get refreshDevices => 'Refresh';
 }
 
 /// The translations for Chinese, as used in Hong Kong (`zh_HK`).

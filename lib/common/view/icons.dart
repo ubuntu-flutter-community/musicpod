@@ -579,6 +579,8 @@ class Iconz {
       : cupertino
       ? CupertinoIcons.clock
       : Icons.history_rounded;
+  static IconData get cast => Icons.cast_rounded;
+  static IconData get castConnected => Icons.cast_connected_rounded;
 }
 
 enum IconSet {

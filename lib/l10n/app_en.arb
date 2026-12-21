@@ -954,5 +954,18 @@
     },
     "codec": "Codec",
     "stopPlayback": "Stop playback",
-    "more": "More"
+    "more": "More",
+    "castToDevice": "Cast to device",
+    "castingTo": "Casting to {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Disconnect",
+    "searchingForDevices": "Searching for devices...",
+    "noCastDevicesFound": "No UPnP/DLNA devices found on your local network.",
+    "refreshDevices": "Refresh"
 }

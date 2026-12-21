@@ -9,6 +9,8 @@ import 'package:injectable/injectable.dart';
 import 'package:media_kit/media_kit.dart' hide PlayerState;
 import 'package:media_kit_video/media_kit_video.dart';
 
+import '../../cast/data/cast_device.dart';
+import '../../cast/service/upnp_cast_backend.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/logging.dart';
@@ -18,10 +20,11 @@ import '../../extensions/media_file_x.dart';
 import '../../extensions/string_x.dart';
 import '../../local_audio/service/local_cover_service.dart';
 import '../../podcasts/service/podcast_service.dart';
-import '../data/play_timeout_exception.dart';
 import '../data/player_change.dart';
 import '../data/queue.dart';
 import '../persistence/player_dao.dart';
+import 'media_kit_backend.dart';
+import 'playback_backend.dart';
 
 @singleton
 // Note: to detach the player service from the actual library to play media
@@ -32,27 +35,33 @@ import '../persistence/player_dao.dart';
 // but this also means that we need our own [Queue] type instead of the library's [Playlist] type
 class PlayerService {
   PlayerService({
-    required VideoController controller,
+    required MediaKitBackend localBackend,
+    required UpnpCastBackend castBackend,
     required ExposeService exposeService,
     required LocalCoverService localCoverService,
     required PodcastService podcastService,
     required PlayerDao dao,
-  }) : _controller = controller,
+  }) : _localBackend = localBackend,
+       _castBackend = castBackend,
+       _backend = localBackend,
        _exposeService = exposeService,
        _localCoverService = localCoverService,
        _podcastService = podcastService,
        _dao = dao;
 
   // External dependencies
+  final MediaKitBackend _localBackend;
+  final UpnpCastBackend _castBackend;
   final ExposeService _exposeService;
   final LocalCoverService _localCoverService;
-  final VideoController _controller;
   final PodcastService _podcastService;
   final PlayerDao _dao;
 
-  // MediaKit getters
-  VideoController get controller => _controller;
-  Player get player => _controller.player;
+  PlaybackBackend _backend;
+
+  // MediaKit getters (used by video view & mpv metadata listener)
+  VideoController get controller => _localBackend.controller;
+  Player get player => _localBackend.player;
 
   // Helper stream subscriptions
   StreamSubscription<bool>? _isPlayingSub;
@@ -61,7 +70,7 @@ class PlayerService {
   StreamSubscription<Duration>? _bufferSub;
   StreamSubscription<bool>? _isCompletedSub;
   StreamSubscription<double>? _volumeSub;
-  StreamSubscription<Tracks>? _tracksSub;
+  StreamSubscription<bool>? _isVideoSub;
   StreamSubscription<double>? _rateSub;
   StreamSubscription<String>? _errorSub;
   Timer? _errorDebounceTimer;
@@ -74,71 +83,7 @@ class PlayerService {
   /// All stream subscriptions and the initial [PlayerState] are set here
   @PostConstruct(preResolve: true)
   Future<void> init() async {
-    _isPlayingSub ??= player.stream.playing.listen((value) {
-      setIsPlaying(value);
-    });
-
-    _errorSub ??= player.stream.error.listen((event) {
-      Logger.w('mpv error: $event', tag: '$PlayerService');
-      _errorDebounceTimer?.cancel();
-      _errorDebounceTimer = Timer(const Duration(seconds: 2), () {
-        if (!_isPlaying) {
-          _messageController.addError(event);
-        }
-      });
-    });
-
-    _durationSub ??= player.stream.duration.listen((newDuration) {
-      if (newDuration.inSeconds != 0) {
-        setDuration(newDuration);
-      }
-    });
-
-    _positionSub ??= player.stream.position.listen((newPosition) {
-      setPosition(newPosition);
-    });
-
-    _bufferSub ??= player.stream.buffer.listen((event) {
-      setBuffer(event);
-    });
-
-    _isCompletedSub ??= player.stream.completed.listen((value) async {
-      if (value) {
-        if (_playlistMode == PlaylistMode.single) {
-          await _setAudio(_audio);
-          await _play();
-        } else if (_playlistMode == PlaylistMode.loop ||
-            _audio != null &&
-                queue.audios.contains(_audio) &&
-                queue.audios.indexOf(_audio!) < queue.audios.length - 1) {
-          await playNext();
-        }
-      }
-    });
-
-    try {
-      _volume = player.state.volume;
-    } catch (_) {}
-
-    _volumeSub ??= player.stream.volume.listen((value) {
-      _volume = value;
-      _changesController.add(VolumeChange(_volume));
-    });
-
-    _rateSub ??= player.stream.rate.listen((value) {
-      _rate = value;
-      _changesController.add(RateChange(_rate));
-    });
-
-    _tracksSub ??= player.stream.tracks.listen((tracks) {
-      _setIsVideo(false);
-      for (var track in tracks.video) {
-        if (track.fps != null && track.fps! > 1) {
-          _setIsVideo(true);
-          break;
-        }
-      }
-    });
+    await _bindBackend(_backend);
 
     if (_audio == null && _firstPlay) {
       await _loadPlayerState();
@@ -147,8 +92,56 @@ class PlayerService {
     }
   }
 
-  /// All subscriptions, native media trays and the pause timer need to be closed and disposed
-  Future<void> dispose({required bool disposePlayer}) async {
+  Future<void> _bindBackend(PlaybackBackend backend) async {
+    await _unbindBackend();
+    _backend = backend;
+
+    _isPlayingSub = backend.playingStream.listen(setIsPlaying);
+
+    _errorSub = backend.errorStream.listen((event) {
+      Logger.w('playback error: $event', tag: '$PlayerService');
+      _errorDebounceTimer?.cancel();
+      _errorDebounceTimer = Timer(const Duration(seconds: 2), () {
+        if (!_isPlaying) {
+          _messageController.addError(event);
+        }
+      });
+    });
+
+    _durationSub = backend.durationStream.listen((newDuration) {
+      if (newDuration.inSeconds != 0) {
+        setDuration(newDuration);
+      }
+    });
+
+    _positionSub = backend.positionStream.listen(setPosition);
+    _bufferSub = backend.bufferStream.listen(setBuffer);
+
+    _isCompletedSub = backend.completedStream.listen((value) async {
+      if (value) {
+        await _handleTrackCompleted();
+      }
+    });
+
+    final initialVol = backend.currentVolume;
+    if (initialVol != null) {
+      _volume = initialVol;
+    }
+
+    _volumeSub = backend.volumeStream.listen((value) {
+      _volume = value;
+      _changesController.add(VolumeChange(_volume));
+    });
+
+    _rateSub = backend.rateStream.listen((value) {
+      _rate = value;
+      _changesController.add(RateChange(_rate));
+    });
+
+    _isVideoSub = backend.isVideoStream.listen(_setIsVideo);
+  }
+
+  Future<void> _unbindBackend() async {
     await _isPlayingSub?.cancel();
     _isPlayingSub = null;
     await _positionSub?.cancel();
@@ -159,20 +152,25 @@ class PlayerService {
     _isCompletedSub = null;
     await _volumeSub?.cancel();
     _volumeSub = null;
-    await _tracksSub?.cancel();
-    _tracksSub = null;
+    await _isVideoSub?.cancel();
+    _isVideoSub = null;
     await _rateSub?.cancel();
     _rateSub = null;
     await _bufferSub?.cancel();
     _bufferSub = null;
     await _errorSub?.cancel();
     _errorSub = null;
+  }
+
+  /// All subscriptions, native media trays and the pause timer need to be closed and disposed
+  Future<void> dispose({required bool disposePlayer}) async {
+    await _unbindBackend();
     _errorDebounceTimer?.cancel();
     _errorDebounceTimer = null;
     _timer?.cancel();
     _timer = null;
     if (disposePlayer) {
-      await player.dispose();
+      await _localBackend.dispose();
     }
   }
 
@@ -332,19 +330,66 @@ class PlayerService {
     _changesController.add(ShuffleChange(_shuffle));
   }
 
+  Future<void> _handleTrackCompleted() async {
+    if (_playlistMode == PlaylistMode.single) {
+      await _setAudio(_audio);
+      await _play();
+    } else if (_playlistMode == PlaylistMode.loop ||
+        _audio != null &&
+            queue.audios.contains(_audio) &&
+            queue.audios.indexOf(_audio!) < queue.audios.length - 1) {
+      await playNext();
+    }
+  }
+
+  double? _localVolumeBeforeCast;
+
+  Future<void> connectCastDevice(CastDevice device) async {
+    final wasPlaying = _isPlaying;
+    final currentPos = _position;
+    _localVolumeBeforeCast ??= _volume;
+    await _localBackend.stop();
+    await _castBackend.connect(device);
+    await _bindBackend(_castBackend);
+    if (_audio != null && wasPlaying) {
+      await _play(newPosition: currentPos);
+    }
+  }
+
+  Future<void> disconnectCastDevice({bool resumeLocally = false}) async {
+    final wasPlaying = _isPlaying;
+    final currentPos = _position;
+    await _castBackend.disconnect(stopRenderer: true);
+    await _bindBackend(_localBackend);
+    final restoredVolume = _localVolumeBeforeCast ?? _volume ?? 100.0;
+    _localVolumeBeforeCast = null;
+    _volume = restoredVolume;
+    await _localBackend.setVolume(restoredVolume);
+    _changesController.add(VolumeChange(_volume));
+    _firstPlay = true;
+    if (resumeLocally && _audio != null && wasPlaying) {
+      final resumePos = (currentPos != null && currentPos > Duration.zero)
+          ? currentPos
+          : null;
+      unawaited(_play(newPosition: resumePos));
+    } else {
+      setIsPlaying(false);
+    }
+  }
+
   double? _volume = 100.0;
   double? get volume => _volume;
   Future<void> setVolume(double value) async {
     if (value == _volume) return;
     _volume = value;
-    await player.setVolume(value);
+    await _backend.setVolume(value);
   }
 
   double _rate = 1.0;
   double get rate => _rate;
   Future<void> setRate(double value) async {
     if (value == _rate) return;
-    await player.setRate(value);
+    await _backend.setRate(value);
   }
 
   final _messageController = StreamController<String>.broadcast();
@@ -361,34 +406,7 @@ class PlayerService {
         _audio = audio?.copyWith(path: _podcastService.getDownloadPath(_audio));
       }
 
-      final Media? media = _audio!.path != null
-          ? Media('file://${_audio!.path!}')
-          : (_audio!.url != null)
-          ? Media(_audio!.url!)
-          : null;
-
-      if (media == null)
-        throw Exception(
-          'No valid media source found for audio: ${_audio!.title}',
-        );
-
-      await player
-          .open(media)
-          .timeout(
-            PlayTimeoutException.timeoutDuration,
-            onTimeout: () {
-              throw PlayTimeoutException();
-            },
-          );
-      player.state.tracks; // trigger tracks stream to check if it's a video
-
-      if (newPosition != null && _audio!.audioType != AudioType.radio) {
-        final tempVol = _volume;
-        await player.setVolume(0);
-        await Future.delayed(const Duration(seconds: 3));
-        await player.seek(newPosition);
-        await player.setVolume(tempVol ?? 100.0);
-      }
+      await _backend.open(_audio!, startPosition: newPosition, volume: _volume);
       setRemoteImageUrl(_audio?.imageUrl ?? _audio?.albumArtUrl);
 
       if (_audio != null) {
@@ -409,12 +427,10 @@ class PlayerService {
   }
 
   Future<void> playOrPause() async {
-    return _firstPlay ? _play(newPosition: _position) : player.playOrPause();
+    return _firstPlay ? _play(newPosition: _position) : _backend.playOrPause();
   }
 
-  Future<void> pause() async {
-    await player.pause();
-  }
+  Future<void> pause() => _backend.pause();
 
   Timer? _timer;
   Timer? get timer => _timer;
@@ -436,7 +452,7 @@ class PlayerService {
     _changesController.add(TimerChange(_timer != null));
   }
 
-  Future<void> seek(Duration position) => player.seek(position);
+  Future<void> seek(Duration position) => _backend.seek(position);
 
   Future<void> resume() async {
     if (audio == null) return;
@@ -877,7 +893,7 @@ class PlayerService {
     }
     setRemoteImageUrl(null);
     _setColor(null);
-    await player.stop();
+    await _backend.stop();
     _changesController.add(const ResetChange());
     await dispose(disposePlayer: false);
     _setMediaControlsStop();
@@ -908,7 +924,10 @@ class PlayerService {
     } catch (_) {}
 
     try {
-      await player.stop();
+      if (_castBackend.isCasting) {
+        await _castBackend.disconnect(stopRenderer: true);
+      }
+      await _localBackend.stop();
     } catch (e, s) {
       Logger.e(e, trace: s, tag: '$PlayerService');
     }

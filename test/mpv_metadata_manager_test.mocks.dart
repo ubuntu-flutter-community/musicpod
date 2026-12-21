@@ -5,21 +5,22 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'dart:async' as _i7;
-import 'dart:typed_data' as _i16;
+import 'dart:typed_data' as _i17;
 
-import 'package:flutter/material.dart' as _i10;
+import 'package:flutter/material.dart' as _i11;
 import 'package:media_kit/media_kit.dart' as _i3;
 import 'package:media_kit_video/media_kit_video.dart' as _i2;
 import 'package:mockito/mockito.dart' as _i1;
+import 'package:musicpod/cast/data/cast_device.dart' as _i10;
 import 'package:musicpod/common/data/audio.dart' as _i9;
-import 'package:musicpod/common/data/audio_type.dart' as _i11;
-import 'package:musicpod/expose/service/expose_service.dart' as _i12;
+import 'package:musicpod/common/data/audio_type.dart' as _i12;
+import 'package:musicpod/expose/service/expose_service.dart' as _i13;
 import 'package:musicpod/player/data/player_change.dart' as _i8;
 import 'package:musicpod/player/data/queue.dart' as _i4;
 import 'package:musicpod/player/service/player_service.dart' as _i6;
-import 'package:musicpod/radio/service/online_art_service.dart' as _i13;
-import 'package:musicpod/settings/data/settings_change.dart' as _i15;
-import 'package:musicpod/settings/service/settings_service.dart' as _i14;
+import 'package:musicpod/radio/service/online_art_service.dart' as _i14;
+import 'package:musicpod/settings/data/settings_change.dart' as _i16;
+import 'package:musicpod/settings/service/settings_service.dart' as _i15;
 import 'package:safe_change_notifier/safe_change_notifier.dart' as _i5;
 
 // ignore_for_file: type=lint
@@ -262,6 +263,26 @@ class MockPlayerService extends _i1.Mock implements _i6.PlayerService {
           as _i7.Future<void>);
 
   @override
+  _i7.Future<void> connectCastDevice(_i10.CastDevice? device) =>
+      (super.noSuchMethod(
+            Invocation.method(#connectCastDevice, [device]),
+            returnValue: _i7.Future<void>.value(),
+            returnValueForMissingStub: _i7.Future<void>.value(),
+          )
+          as _i7.Future<void>);
+
+  @override
+  _i7.Future<void> disconnectCastDevice({bool? resumeLocally = false}) =>
+      (super.noSuchMethod(
+            Invocation.method(#disconnectCastDevice, [], {
+              #resumeLocally: resumeLocally,
+            }),
+            returnValue: _i7.Future<void>.value(),
+            returnValueForMissingStub: _i7.Future<void>.value(),
+          )
+          as _i7.Future<void>);
+
+  @override
   _i7.Future<void> setVolume(double? value) =>
       (super.noSuchMethod(
             Invocation.method(#setVolume, [value]),
@@ -392,7 +413,7 @@ class MockPlayerService extends _i1.Mock implements _i6.PlayerService {
 
   @override
   _i7.Future<void> setRemoteColorFromImageProvider(
-    _i10.ImageProvider<Object>? provider,
+    _i11.ImageProvider<Object>? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setRemoteColorFromImageProvider, [provider]),
@@ -447,7 +468,7 @@ class MockPlayerService extends _i1.Mock implements _i6.PlayerService {
   @override
   void registerMediaControlsCallBacks({
     required _i7.Future<void> Function({
-      required _i11.AudioType? audioType,
+      required _i12.AudioType? audioType,
       required bool isPlaying,
       required bool queueNotEmpty,
     })?
@@ -523,7 +544,7 @@ class MockPlayerService extends _i1.Mock implements _i6.PlayerService {
 /// A class which mocks [ExposeService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockExposeService extends _i1.Mock implements _i12.ExposeService {
+class MockExposeService extends _i1.Mock implements _i13.ExposeService {
   MockExposeService() {
     _i1.throwOnMissingStub(this);
   }
@@ -586,7 +607,7 @@ class MockExposeService extends _i1.Mock implements _i12.ExposeService {
 /// A class which mocks [OnlineArtService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockOnlineArtService extends _i1.Mock implements _i13.OnlineArtService {
+class MockOnlineArtService extends _i1.Mock implements _i14.OnlineArtService {
   MockOnlineArtService() {
     _i1.throwOnMissingStub(this);
   }
@@ -603,18 +624,18 @@ class MockOnlineArtService extends _i1.Mock implements _i13.OnlineArtService {
 /// A class which mocks [SettingsService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockSettingsService extends _i1.Mock implements _i14.SettingsService {
+class MockSettingsService extends _i1.Mock implements _i15.SettingsService {
   MockSettingsService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i7.Stream<_i15.SettingsChange> get changes =>
+  _i7.Stream<_i16.SettingsChange> get changes =>
       (super.noSuchMethod(
             Invocation.getter(#changes),
-            returnValue: _i7.Stream<_i15.SettingsChange>.empty(),
+            returnValue: _i7.Stream<_i16.SettingsChange>.empty(),
           )
-          as _i7.Stream<_i15.SettingsChange>);
+          as _i7.Stream<_i16.SettingsChange>);
 
   @override
   _i7.Future<String?> get downloadsDirOrDefault =>
@@ -922,7 +943,7 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
           as _i7.Future<void>);
 
   @override
-  _i7.Future<_i16.Uint8List?> screenshot({
+  _i7.Future<_i17.Uint8List?> screenshot({
     String? format = 'image/jpeg',
     bool? includeLibassSubtitles = false,
   }) =>
@@ -931,12 +952,12 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
               #format: format,
               #includeLibassSubtitles: includeLibassSubtitles,
             }),
-            returnValue: _i7.Future<_i16.Uint8List?>.value(),
+            returnValue: _i7.Future<_i17.Uint8List?>.value(),
           )
-          as _i7.Future<_i16.Uint8List?>);
+          as _i7.Future<_i17.Uint8List?>);
 
   @override
-  _i7.Future<_i16.Uint8List?> safeScreenshot({
+  _i7.Future<_i17.Uint8List?> safeScreenshot({
     String? format = 'image/jpeg',
     bool? includeLibassSubtitles = false,
   }) =>
@@ -945,9 +966,9 @@ class MockPlayer extends _i1.Mock implements _i3.Player {
               #format: format,
               #includeLibassSubtitles: includeLibassSubtitles,
             }),
-            returnValue: _i7.Future<_i16.Uint8List?>.value(),
+            returnValue: _i7.Future<_i17.Uint8List?>.value(),
           )
-          as _i7.Future<_i16.Uint8List?>);
+          as _i7.Future<_i17.Uint8List?>);
 }
 
 /// A class which mocks [PlayerStream].
