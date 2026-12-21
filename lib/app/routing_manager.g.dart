@@ -41,7 +41,7 @@ final class RoutingManagerProvider
   }
 }
 
-String _$routingManagerHash() => r'38730b8e7a2440e88b9938dbb134f24e178d81ff';
+String _$routingManagerHash() => r'085012d649b02809aa621d71fb06ae2a906090d1';
 
 abstract class _$RoutingManager extends $Notifier<String> {
   String build();

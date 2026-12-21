@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../common/data/audio.dart';
@@ -9,10 +10,12 @@ import '../../dependencies.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../data/episodes_state.dart';
 import '../data/podcast_episode_filter.dart';
+import '../data/podcast_update_capsule.dart';
 import '../service/podcast_service.dart';
 import 'download_manager.dart';
 import 'podcast_collection_filter_manager.dart';
 import 'podcast_short_info_manager.dart';
+import 'podcast_updates_manager.dart';
 
 part 'episodes_manager.g.dart';
 
@@ -32,6 +35,19 @@ class EpisodesManager extends _$EpisodesManager
 
   @override
   Future<EpisodesState> build(String feedUrl) async {
+    final isUpdating = ref.watch(
+      podcastUpdatesManagerProvider.select(
+        (s) =>
+            s.isRunning &&
+            s.lastCapsule?.type == PodcastUpdateType.update &&
+            (s.lastCapsule!.feedUrls.isEmpty ||
+                s.lastCapsule!.feedUrls.contains(feedUrl)),
+      ),
+    );
+    if (isUpdating) {
+      return Completer<EpisodesState>().future;
+    }
+
     final hideCompleted = ref.watch(podcastUpdatesOnlyManagerProvider);
     final showDownloadsOnly = ref.watch(podcastDownloadsOnlyManagerProvider);
     ref.watch(audioProgressManagerProvider);

@@ -66,20 +66,6 @@ class _PodcastPageState extends ConsumerState<PodcastPage> {
       },
     );
 
-    final episodesAsync = ref.watch(episodesManagerProvider(widget.feedUrl));
-
-    final page = episodesAsync.when(
-      data: (_) => _PodcastPage(feedUrl: widget.feedUrl),
-      loading: () => episodesAsync.hasValue
-          ? _PodcastPage(feedUrl: widget.feedUrl)
-          : PodcastLoadingPage(feedUrl: widget.feedUrl),
-      error: (error, stackTrace) => PodcastErrorPage(
-        error: error,
-        feedUrl: widget.feedUrl,
-        stackTrace: stackTrace,
-      ),
-    );
-
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, _) {
@@ -89,7 +75,17 @@ class _PodcastPageState extends ConsumerState<PodcastPage> {
               .clean(reclaimDiskSpace: false);
         }
       },
-      child: page,
+      child: ref
+          .watch(episodesManagerProvider(widget.feedUrl))
+          .when(
+            data: (_) => _PodcastPage(feedUrl: widget.feedUrl),
+            loading: () => PodcastLoadingPage(feedUrl: widget.feedUrl),
+            error: (error, stackTrace) => PodcastErrorPage(
+              error: error,
+              feedUrl: widget.feedUrl,
+              stackTrace: stackTrace,
+            ),
+          ),
     );
   }
 }
