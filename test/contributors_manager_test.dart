@@ -2,14 +2,12 @@ import 'package:musicpod/dependencies.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:github/github.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/app/app_config.dart';
 import 'package:musicpod/settings/manager/contributors_manager.dart';
 
-import 'contributors_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([GitHub, RepositoriesService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

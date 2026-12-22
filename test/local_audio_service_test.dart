@@ -3,17 +3,14 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
 import 'package:musicpod/common/persistence/database.dart';
-import 'package:musicpod/local_audio/service/local_cover_service.dart';
 import 'package:musicpod/local_audio/service/local_audio_service.dart';
 import 'package:musicpod/local_audio/persistence/local_audio_dao.dart';
-import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'local_audio_service_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 const Audio testMp3 = Audio(
   audioType: AudioType.local,
@@ -31,7 +28,6 @@ const Audio testOgg = Audio(
   genre: 'Rock',
 );
 
-@GenerateMocks([LocalCoverService, SettingsService])
 Future<void> main() async {
   LocalAudioService? service;
   final localCoverService = MockLocalCoverService();

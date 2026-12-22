@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -22,10 +21,8 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/podcasts/view/podcast_page_control_panel.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
-import 'podcast_page_control_panel_test.mocks.dart' hide MockSettingsService;
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SettingsService, PodcastService])
 class FakeEpisodesManager extends EpisodesManager {
   FakeEpisodesManager(this.episodesState);
   final EpisodesState episodesState;

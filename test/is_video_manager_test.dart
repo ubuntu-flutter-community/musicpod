@@ -9,7 +9,7 @@ import 'package:musicpod/player/manager/is_video_manager.dart';
 
 import 'package:musicpod/player/service/player_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 void main() {
   group('IsVideoManager', () {

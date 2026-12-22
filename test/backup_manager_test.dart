@@ -2,16 +2,14 @@ import 'package:musicpod/custom_content/data/backup_state.dart';
 import 'package:musicpod/dependencies.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/custom_content/manager/backup_manager.dart';
 import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'backup_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SettingsService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

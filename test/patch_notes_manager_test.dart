@@ -1,7 +1,6 @@
 import 'package:musicpod/dependencies.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/patch_notes/manager/recent_patch_notes_disposed_manager.dart';
 import 'package:musicpod/patch_notes/manager/special_notes_disposed_manager.dart';
@@ -9,9 +8,8 @@ import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-import 'patch_notes_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SettingsService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

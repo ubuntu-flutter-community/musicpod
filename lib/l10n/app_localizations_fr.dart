@@ -2498,22 +2498,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String playAllEpisodes(String length) {
-    return 'Play all $length';
+    return 'Tout lire ($length)';
   }
 
   @override
   String playOnlyLoadedEpisodes(String length) {
-    return 'Play only $length';
+    return 'Lire seulement ($length)';
   }
 
   @override
   String get codec => 'Codec';
 
   @override
-  String get stopPlayback => 'Stop playback';
+  String get stopPlayback => 'Arrêter la lecture';
 
   @override
-  String get more => 'More';
+  String get more => 'Plus';
 
   @override
   String get castToDevice => 'Cast to device';

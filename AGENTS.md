@@ -68,6 +68,9 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
 - **Artwork Caching & Media Controls**:
   - Use the shared `appImageCacheManager` (`lib/common/util/image_cache_manager.dart`, rooted in `getWorkingDir()` so `file://` URIs work across Linux/Snap MPRIS, Windows SMTC, and macOS Now Playing).
   - Resolve remote and local artwork to cached `file://` URIs (or `null` on failure) before passing `MediaItem.artUri` to `audio_service`, avoiding `audio_service`'s hardcoded 404 console prints.
+- **Reactive Service Streams (`StreamController`)**:
+  - Prefer keeping services stateless or synchronously readable (no `ValueNotifier`/`ChangeNotifier` in services) when the owning Riverpod manager can update `state` directly after calling a service method (e.g. `LastfmService` / `ExposeManager`).
+  - Try to avoid unnecessary `StreamController`s, but don't shy away from a broadcast `StreamController` with a sealed change-event type (`PlayerChange`, `SettingsChange`, `CastChange`) when a service genuinely needs to push asynchronous or cross-caller updates to multiple managers. Filter via typed `.whereType<...>()` extensions and close controllers in `@disposeMethod`.
 - **Error Logging**:
   - Use `e.logError(context, tag: ..., trace: s)` from `lib/extensions/object_x.dart` in service `catch` blocks so transient HTTP/network failures (`404`, `429`, `502`/`503`/`504`, timeouts, offline) log compact warnings while unexpected errors keep full stack traces.
 
@@ -82,13 +85,16 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
 
 ### 5. Code Generation & Testing
 - Never hand-edit generated files (`*.g.dart`, `*.mocks.dart`, `lib/dependencies.config.dart`).
-- After modifying `@riverpod`, `@injectable`, Drift tables, or `@GenerateMocks` annotations, regenerate with:
+- After modifying `@riverpod`, `@injectable`, Drift tables, or `test/test_mocks/test_mocks.dart`, regenerate with:
   ```bash
   fvm dart run build_runner build
   ```
-  (Use `--build-filter="<path>"` when regenerating a single target; `.gitattributes` enforces LF line endings for Dart/config files across Windows/Linux/macOS.)
-- Use `@GenerateMocks` / `mockito` for service mocks in tests.
+  (Use `--build-filter="<path>"` when regenerating a single target, e.g. `--build-filter="test/test_mocks/test_mocks.mocks.dart"`; `.gitattributes` enforces LF line endings for Dart/config files across Windows/Linux/macOS.)
+- **Centralized Mocks & Test Scopes**:
+  - Register all Mockito service mocks centrally in `test/test_mocks/test_mocks.dart` (`@GenerateNiceMocks` → single `test/test_mocks/test_mocks.mocks.dart`) — do **not** add per-test `@GenerateMocks` / `*_test.mocks.dart` files.
+  - Prefer `test/test_scope_helper.dart` (`pushTestScope`, `popTestScope`, `testMock<T>()`) for GetIt test scoping and mock registration in new or refactored tests.
 - **Zero Hallucination**: Never guess route IDs, design tokens, l10n keys, or Drift/service APIs — always verify them in the codebase first.
+- **Pull Requests**: Always follow `.github/pull_request_template.md` and preserve the `### CI Build Options` checkboxes (`- [ ] Build Windows`, `- [ ] Build macOS`) when creating or editing PR descriptions.
 - All tests must pass 100% green before finishing any task.
 
 ---

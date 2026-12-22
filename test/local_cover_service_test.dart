@@ -4,18 +4,15 @@ import 'dart:typed_data';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:file/memory.dart';
 import 'package:flutter_test/flutter_test.dart' hide isWindows;
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
 import 'package:musicpod/common/util/failed_image_urls.dart';
 import 'package:musicpod/extensions/platform_x.dart';
-import 'package:musicpod/local_audio/persistence/local_audio_dao.dart';
 import 'package:musicpod/local_audio/service/local_cover_service.dart';
 
-import 'local_cover_service_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([LocalAudioDao, BaseCacheManager])
 void main() {
   late MockLocalAudioDao mockDao;
   late MockBaseCacheManager mockCacheManager;

@@ -9,23 +9,19 @@ part 'expose_manager.g.dart';
 @Riverpod(keepAlive: true)
 class ExposeManager extends _$ExposeManager {
   @override
-  bool build() {
-    final exposeService = di<ExposeService>();
-    final notifier = exposeService.isLastFmAuthorized;
-    void listener() => state = notifier.value;
-    notifier.addListener(listener);
-    ref.onDispose(() => notifier.removeListener(listener));
-    return notifier.value;
-  }
+  bool build() => di<ExposeService>().isLastFmAuthorized;
 
   bool get isLastFmAuthorized => state;
 
   Future<void> initListenBrains(String apiKey) =>
       di<ExposeService>().initListenBrains(apiKey);
 
-  Future<void> authorizeLastFm(LastFmCredentials credentials) =>
-      di<ExposeService>().authorizeLastFm(
-        apiKey: credentials.apiKey,
-        apiSecret: credentials.apiSecret,
-      );
+  Future<void> authorizeLastFm(LastFmCredentials credentials) async {
+    final exposeService = di<ExposeService>();
+    await exposeService.authorizeLastFm(
+      apiKey: credentials.apiKey,
+      apiSecret: credentials.apiSecret,
+    );
+    state = exposeService.isLastFmAuthorized;
+  }
 }

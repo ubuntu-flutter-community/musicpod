@@ -1,20 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
-import 'package:musicpod/common/persistence/database.dart';
 import 'package:musicpod/radio/data/radio_exceptions.dart';
 import 'package:musicpod/radio/persistence/radio_dao.dart';
 import 'package:musicpod/radio/service/radio_service.dart';
 
-import 'radio_service_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 const Audio sixFortyStation = Audio(
   url: 'http://radio.6forty.com:8000/6forty',
   audioType: AudioType.radio,
 );
 
-@GenerateMocks([Database])
 Future<void> main() async {
   late RadioService service;
   String? host;

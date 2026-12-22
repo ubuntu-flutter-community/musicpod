@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:musicpod/app/routing_manager.dart';
 import 'package:musicpod/common/theme/app_theme.dart';
 import 'package:musicpod/common/view/progress.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
@@ -17,9 +15,8 @@ import 'package:musicpod/local_audio/view/local_audio_page.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:yaru/yaru.dart';
 
-import 'local_audio_progress_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([LocalAudioService, SettingsService, RoutingManager])
 void main() {
   late MockLocalAudioService mockAudioService;
   late MockSettingsService mockSettingsService;

@@ -8,7 +8,7 @@ import 'package:musicpod/player/data/player_change.dart';
 import 'package:musicpod/player/manager/buffer_manager.dart';
 import 'package:musicpod/player/service/player_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 void main() {
   group('BufferManager', () {

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:get_it/get_it.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/persistence/database.dart';
 import 'package:musicpod/local_audio/manager/local_audio_manager.dart';
@@ -20,16 +19,8 @@ import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:musicpod/settings/manager/settings_manager.dart';
 import 'package:musicpod/settings/manager/wipe_manager.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
-import 'wipe_manager_test.mocks.dart' hide MockSettingsService;
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([
-  PodcastService,
-  RadioService,
-  LocalAudioService,
-  Database,
-  SettingsService,
-])
 void main() {
   late MockPodcastService mockPodcastService;
   late MockRadioService mockRadioService;

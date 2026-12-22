@@ -1,7 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -19,10 +18,8 @@ import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
-import 'podcast_riverpod_managers_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([PodcastService, DownloadService])
 void main() {
   late MockPodcastService mockPodcastService;
   late MockDownloadService mockDownloadService;

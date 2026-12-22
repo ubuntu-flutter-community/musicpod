@@ -1,16 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/podcasts/data/podcast_toggle_capsule.dart';
 import 'package:musicpod/podcasts/manager/subscribed_podcasts_manager.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 
-import 'subscribed_podcasts_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 import 'test_audios.dart';
 
-@GenerateMocks([PodcastService])
 void main() {
   late MockPodcastService mockPodcastService;
 

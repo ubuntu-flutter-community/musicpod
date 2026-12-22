@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lrc/lrc.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -10,9 +9,8 @@ import 'package:musicpod/lyrics/data/lyrics_and_art_result_and_param.dart';
 import 'package:musicpod/lyrics/lyrics_manager.dart';
 import 'package:musicpod/lyrics/lyrics_service.dart';
 
-import 'lyrics_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([LocalLyricsService, OnlineLyricsService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

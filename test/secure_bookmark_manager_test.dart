@@ -1,14 +1,12 @@
 import 'package:musicpod/dependencies.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/external_path/manager/secure_bookmark_manager.dart';
 import 'package:musicpod/external_path/service/secure_bookmark_service.dart';
 
-import 'secure_bookmark_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SecureBookmarkService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

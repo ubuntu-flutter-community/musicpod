@@ -799,7 +799,7 @@ packages:
     source: hosted
     version: "3.0.0"
   injectable_generator:
-    dependency: "direct main"
+    dependency: "direct dev"
     description:
       name: injectable_generator
       sha256: "24d525c60ed9abf345c8749c3291ca1b3f1d21fd53344c0c644da820a92049df"
@@ -1112,7 +1112,7 @@ packages:
     source: hosted
     version: "2.1.0"
   mockito:
-    dependency: "direct main"
+    dependency: "direct dev"
     description:
       name: mockito
       sha256: c8d040d754367108fbe482dcb79dd72b8fe60ac6727abd15b4783c5560297ee6
@@ -1447,14 +1447,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.28.0"
-  safe_change_notifier:
-    dependency: "direct main"
-    description:
-      name: safe_change_notifier
-      sha256: de542ff5b3dc2bff1b4ae3349992c22c7162e2c87c6c0e52db7ae9402a2e15d0
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.0+1"
   safe_local_storage:
     dependency: transitive
     description:
