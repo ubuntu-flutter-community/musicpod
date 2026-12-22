@@ -321,10 +321,6 @@ class PlayerService {
         albumArt ?? _audio?.imageUrl ?? _audio?.albumArtUrl;
     setRemoteImageUrl(resolvedImageUrl);
 
-    if (resolvedImageUrl != null) {
-      await setRemoteColorFromImageProvider(NetworkImage(resolvedImageUrl));
-    }
-
     await _exposeService.exposeTitleOnline(
       title: songInfo.songName ?? '',
       artist: songInfo.artist ?? '',
@@ -699,18 +695,30 @@ class PlayerService {
     _changesController.add(ColorChange(_color));
   }
 
+  ImageProvider? _lastRemoteColorProvider;
   Future<void> setRemoteColorFromImageProvider(ImageProvider provider) async {
+    final key = provider is ResizeImage ? provider.imageProvider : provider;
+    if (key == _lastRemoteColorProvider) return;
+    _lastRemoteColorProvider = key;
     try {
       final colorScheme = await ColorScheme.fromImageProvider(
         provider: provider,
       );
-      _setColor(colorScheme.primary.scale(saturation: 1));
+      if (_lastRemoteColorProvider == key) {
+        _setColor(colorScheme.primary.scale(saturation: 1));
+      }
     } on TimeoutException catch (e) {
+      if (_lastRemoteColorProvider == key) {
+        _lastRemoteColorProvider = null;
+      }
       Logger.w(
         'Timed out extracting remote cover color: $e',
         tag: '$PlayerService',
       );
     } on Exception catch (e, s) {
+      if (_lastRemoteColorProvider == key) {
+        _lastRemoteColorProvider = null;
+      }
       Logger.e(e, trace: s, tag: '$PlayerService');
     }
   }
@@ -718,6 +726,9 @@ class PlayerService {
   Color? _color;
   Color? get color => _color;
   void _setColor(Color? value) {
+    if (value == null) {
+      _lastRemoteColorProvider = null;
+    }
     if (value == _color) return;
     _color = value;
     _changesController.add(ColorChange(_color));

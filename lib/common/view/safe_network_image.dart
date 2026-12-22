@@ -102,7 +102,11 @@ class SafeNetworkImage extends StatelessWidget {
       filterQuality: filterQuality,
       httpHeaders: httpHeaders,
       imageBuilder: (context, imageProvider) {
-        onImageLoaded?.call(imageProvider);
+        if (onImageLoaded != null) {
+          WidgetsBinding.instance.addPostFrameCallback(
+            (_) => onImageLoaded?.call(imageProvider),
+          );
+        }
         return Image(
           image: imageProvider,
           height: height,
