@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -17,10 +16,8 @@ import 'package:musicpod/podcasts/view/podcasts_collection_body.dart';
 import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
-import 'podcast_updates_disposal_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([PodcastService, SettingsService])
 void main() {
   const feedUrl = 'https://example.com/podcast.xml';
 

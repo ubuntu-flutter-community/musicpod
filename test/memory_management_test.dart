@@ -1,7 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -18,10 +17,8 @@ import 'package:musicpod/podcasts/manager/episodes_manager.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 
-import 'memory_management_test.mocks.dart';
-import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([LocalAudioService, DownloadService, PodcastService])
 class FakeLocalAudioManager extends LocalAudioManager {
   @override
   Future<LocalAudioState> build() async => const LocalAudioState();

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -21,9 +20,8 @@ import 'package:musicpod/radio/view/radio_history_tile_image.dart';
 import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'player_remote_source_image_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SettingsService, OnlineArtService])
 void main() {
   late MockSettingsService mockSettingsService;
   late MockOnlineArtService mockOnlineArtService;

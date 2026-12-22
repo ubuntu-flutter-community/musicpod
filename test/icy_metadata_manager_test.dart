@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/dependencies.dart';
 import 'package:musicpod/expose/service/expose_service.dart';
@@ -16,7 +15,7 @@ import 'package:musicpod/radio/service/online_art_service.dart';
 import 'package:musicpod/settings/data/shared_preferences_keys.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 IcyMetaData createMeta({
   String icyTitle = '',
@@ -33,12 +32,6 @@ IcyMetaData createMeta({
   icyTitle: icyTitle,
 );
 
-@GenerateMocks([
-  PlayerService,
-  ExposeService,
-  OnlineArtService,
-  SettingsService,
-])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

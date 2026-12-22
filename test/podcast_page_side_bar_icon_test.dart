@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/view/safe_network_image.dart';
 import 'package:musicpod/common/view/side_bar_fall_back_image.dart';
@@ -11,9 +10,8 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/podcasts/view/podcast_page_side_bar_icon.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'podcast_page_side_bar_icon_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([SettingsService, PodcastService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

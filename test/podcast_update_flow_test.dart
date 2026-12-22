@@ -16,9 +16,7 @@ import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
-import 'podcast_riverpod_managers_test.mocks.dart' show MockDownloadService;
-import 'podcast_updates_disposal_test.mocks.dart' show MockSettingsService;
+import 'test_mocks/test_mocks.mocks.dart';
 
 String _buildRssFeed(List<({String title, String url, String pubDate})> items) {
   final itemXml = items

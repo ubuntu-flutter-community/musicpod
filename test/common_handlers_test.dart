@@ -16,8 +16,7 @@ import 'package:musicpod/podcasts/manager/podcast_updates_manager.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
-import 'podcast_updates_disposal_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 class FakeNotificationsService implements NotificationsService {
   int notifyCount = 0;

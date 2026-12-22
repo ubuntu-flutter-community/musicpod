@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:injectable/injectable.dart';
 import 'package:lastfm/lastfm.dart';
-import 'package:safe_change_notifier/safe_change_notifier.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../common/logging.dart';
@@ -12,23 +11,41 @@ import '../../settings/service/settings_service.dart';
 @lazySingleton
 class LastfmService {
   LastfmService({required SettingsService settingsService})
-    : _settingsService = settingsService;
+    : _settingsService = settingsService {
+    _restoreFromSettings();
+  }
 
   final SettingsService _settingsService;
 
   LastFM? _lastFm;
-  final isAuthorized = SafeValueNotifier<bool>(false);
-  void _setLastFm(LastFM lastFm) {
-    _lastFm = lastFm;
-    isAuthorized.value = lastFm is LastFMAuthorized;
+  bool get isAuthorized => _lastFm is LastFMAuthorized;
+
+  void _restoreFromSettings() {
+    final apiKey = _settingsService.getString(SPKeys.lastFmApiKey);
+    final apiSecret = _settingsService.getString(SPKeys.lastFmSecret);
+    final sessionKey = _settingsService.getString(SPKeys.lastFmSessionKey);
+    final username = _settingsService.getString(SPKeys.lastFmUsername);
+
+    if (sessionKey != null &&
+        username != null &&
+        apiKey != null &&
+        apiSecret != null) {
+      _lastFm = LastFMAuthorized(
+        apiKey,
+        secret: apiSecret,
+        sessionKey: sessionKey,
+        username: username,
+      );
+    } else if (apiKey != null) {
+      _lastFm = LastFMUnauthorized(apiKey, apiSecret);
+    }
   }
 
   Future<void> exposeTitleToLastfm({
     required String title,
     required String artist,
   }) async {
-    if (isAuthorized.value &&
-        _settingsService.getBool(SPKeys.enableLastFm) == true) {
+    if (isAuthorized && _settingsService.getBool(SPKeys.enableLastFm) == true) {
       try {
         await (_lastFm as LastFMAuthorized).scrobble(
           track: title,
@@ -43,7 +60,7 @@ class LastfmService {
 
   Future<void> init({LastFMAuthorized? lastFmAuthorized}) async {
     if (lastFmAuthorized != null) {
-      _setLastFm(lastFmAuthorized);
+      _lastFm = lastFmAuthorized;
       await _settingsService.setValue(
         SPKeys.lastFmSessionKey,
         lastFmAuthorized.sessionKey,
@@ -53,26 +70,7 @@ class LastfmService {
         lastFmAuthorized.username,
       );
     } else {
-      final apiKey = _settingsService.getString(SPKeys.lastFmApiKey);
-      final apiSecret = _settingsService.getString(SPKeys.lastFmSecret);
-      final sessionKey = _settingsService.getString(SPKeys.lastFmSessionKey);
-      final username = _settingsService.getString(SPKeys.lastFmUsername);
-
-      if (sessionKey != null &&
-          username != null &&
-          apiKey != null &&
-          apiSecret != null) {
-        _setLastFm(
-          LastFMAuthorized(
-            apiKey,
-            secret: apiSecret,
-            sessionKey: sessionKey,
-            username: username,
-          ),
-        );
-      } else if (apiKey != null) {
-        _setLastFm(LastFMUnauthorized(apiKey, apiSecret));
-      }
+      _restoreFromSettings();
     }
   }
 
@@ -98,7 +96,7 @@ class LastfmService {
         await Future.delayed(const Duration(seconds: 10));
       }
 
-      if (isAuthorized.value) break;
+      if (isAuthorized) break;
     }
   }
 }

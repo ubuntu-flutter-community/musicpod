@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:musicpod/app/routing_manager.dart';
 import 'package:musicpod/common/view/safe_network_image.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/podcasts/data/podcast_short_info.dart';
@@ -12,9 +10,8 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/podcasts/view/podcast_page_header.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'podcast_page_header_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([PodcastService, RoutingManager, SettingsService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

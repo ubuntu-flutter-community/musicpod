@@ -1,20 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
-import 'package:musicpod/cast/service/cast_service.dart';
-import 'package:musicpod/expose/service/expose_service.dart';
-import 'package:musicpod/local_audio/service/local_cover_service.dart';
 import 'package:musicpod/player/data/icy_meta_data.dart';
 import 'package:musicpod/player/data/player_change.dart';
-import 'package:musicpod/player/persistence/player_dao.dart';
-import 'package:musicpod/player/service/media_kit_service.dart';
 import 'package:musicpod/player/service/player_service.dart';
-import 'package:musicpod/podcasts/service/podcast_service.dart';
-import 'package:musicpod/radio/service/online_art_service.dart';
 import 'package:musicpod/settings/data/shared_preferences_keys.dart';
-import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'player_service_metadata_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 IcyMetaData _createMeta({
   String icyTitle = '',
@@ -31,16 +22,6 @@ IcyMetaData _createMeta({
   icyTitle: icyTitle,
 );
 
-@GenerateMocks([
-  MediaKitService,
-  CastService,
-  LocalCoverService,
-  PodcastService,
-  PlayerDao,
-  ExposeService,
-  OnlineArtService,
-  SettingsService,
-])
 void main() {
   late PlayerService playerService;
   late MockMediaKitService mockMediaKitService;

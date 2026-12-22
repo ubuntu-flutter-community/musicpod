@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
-import 'package:safe_change_notifier/safe_change_notifier.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../common/view/icons.dart';
@@ -69,7 +68,7 @@ class _LicensesDialogState extends State<LicensesDialog> {
 }
 
 @lazySingleton
-class LicenseStore extends SafeChangeNotifier {
+class LicenseStore extends ChangeNotifier {
   final _licenses = <String, List<LicenseEntry>>{};
 
   List<String> get packages => _licenses.keys.toList();

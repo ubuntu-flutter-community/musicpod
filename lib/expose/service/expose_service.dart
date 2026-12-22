@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:injectable/injectable.dart';
-import 'package:safe_change_notifier/safe_change_notifier.dart';
 
 import 'lastfm_service.dart';
 import 'listenbrainz_service.dart';
@@ -26,7 +25,7 @@ class ExposeService {
     if (!_listenBrainzService.isInitialized) {
       await _listenBrainzService.init();
     }
-    if (!_lastFmService.isAuthorized.value) {
+    if (!_lastFmService.isAuthorized) {
       await _lastFmService.init();
     }
 
@@ -41,7 +40,7 @@ class ExposeService {
   Future<void> initListenBrains(String apiKey) =>
       _listenBrainzService.init(newKey: apiKey, rethrowError: true);
 
-  SafeValueNotifier<bool> get isLastFmAuthorized => _lastFmService.isAuthorized;
+  bool get isLastFmAuthorized => _lastFmService.isAuthorized;
   Future<void> authorizeLastFm({
     required String apiKey,
     required String apiSecret,

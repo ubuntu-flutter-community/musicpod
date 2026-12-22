@@ -41,7 +41,7 @@ final class ExposeManagerProvider
   }
 }
 
-String _$exposeManagerHash() => r'b2f960727cb15c6901b7bbd16affc6a1f35ce059';
+String _$exposeManagerHash() => r'4eaa4300de4a91bee87e21e4602f7cb6efb3a8fd';
 
 abstract class _$ExposeManager extends $Notifier<bool> {
   bool build();

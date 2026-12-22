@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -15,9 +14,8 @@ import 'package:musicpod/radio/service/radio_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:podcast_search/podcast_search.dart';
 
-import 'discover_managers_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([PodcastService, RadioService, SettingsService])
 void main() {
   late MockPodcastService mockPodcastService;
   late MockRadioService mockRadioService;

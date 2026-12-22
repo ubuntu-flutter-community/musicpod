@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
@@ -19,14 +18,13 @@ import 'package:musicpod/radio/service/online_art_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'standalone_riverpod_managers_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 class FakeLocalAudioManager extends LocalAudioManager {
   @override
   Future<LocalAudioState> build() async => const LocalAudioState();
 }
 
-@GenerateMocks([LocalAudioService, OnlineArtService])
 void main() {
   late FakeLocalAudioManager fakeLocalAudio;
   late MockLocalAudioService mockLocalAudioService;

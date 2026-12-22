@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/app/data/play_anywhere_bad_audios_exception.dart';
 import 'package:musicpod/app/data/play_anywhere_param.dart';
@@ -17,8 +16,7 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/radio/manager/station_manager.dart';
 import 'package:musicpod/radio/service/radio_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
-import 'play_anywhere_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 class FakeStationManager extends StationManager {
   FakeStationManager(this.audio);
@@ -28,7 +26,6 @@ class FakeStationManager extends StationManager {
   Future<Audio?> build(String uuid) async => audio;
 }
 
-@GenerateMocks([LocalAudioService, PodcastService, RadioService])
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 

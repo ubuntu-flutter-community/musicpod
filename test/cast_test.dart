@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/cast/data/cast_change.dart';
 import 'package:musicpod/cast/data/cast_device.dart';
@@ -15,9 +14,8 @@ import 'package:musicpod/cast/service/local_media_server.dart';
 import 'package:musicpod/dependencies.dart';
 import 'package:musicpod/player/service/player_service.dart';
 
-import 'cast_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
-@GenerateMocks([CastService, PlayerService])
 void main() {
   group('UPnP duration helpers', () {
     test('formatUpnpDuration formats durations as HH:MM:SS', () {

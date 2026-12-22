@@ -15,7 +15,7 @@ import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/player/view/queue/queue_body.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'icy_metadata_manager_test.mocks.dart';
+import 'test_mocks/test_mocks.mocks.dart';
 
 void main() {
   group('QueueBody widget', () {
