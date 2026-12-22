@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../../player/manager/current_audio_manager.dart';
@@ -34,7 +33,7 @@ class PodcastMarkDoneButton extends ConsumerWidget {
                       audios: podcast ?? [],
                       markComplete: true,
                     ),
-          icon: Icon(Iconz.markAllRead),
+          icon: Icon(context.icons.markAllRead),
         ),
         if (isToggling) const PodcastIconButtonProgress(),
       ],
@@ -82,7 +81,7 @@ class EpisodeMarkDownButton extends ConsumerWidget {
                       markComplete: true,
                     ),
           icon: Icon(
-            Iconz.markAllRead,
+            context.icons.markAllRead,
             color: isCompleted && !isPlaying ? Colors.green : null,
           ),
         ),

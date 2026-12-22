@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
@@ -114,7 +113,7 @@ class _LicenseViewState extends State<LicenseView> {
           visible: context.canPop(),
           child: YaruBackButton(
             style: YaruBackButtonStyle.rounded,
-            icon: Icon(Iconz.goBack),
+            icon: Icon(context.icons.goBack),
           ),
         ),
         title: Text(widget.licenses.first.packages.first),
@@ -199,7 +198,7 @@ class NaviBar extends StatelessWidget {
             padding: const EdgeInsets.all(kNaviBarPadding),
             child: NaviButton(
               onPressed: _hasPreviousPage ? _previousPage : null,
-              icon: Icon(Iconz.goBack),
+              icon: Icon(context.icons.goBack),
             ),
           ),
           Expanded(
@@ -213,7 +212,7 @@ class NaviBar extends StatelessWidget {
             padding: const EdgeInsets.all(kNaviBarPadding),
             child: NaviButton(
               onPressed: _hasNextPage ? _nextPage : null,
-              icon: Icon(Iconz.goNext),
+              icon: Icon(context.icons.goNext),
             ),
           ),
         ],

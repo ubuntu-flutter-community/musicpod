@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
@@ -54,7 +53,7 @@ class RadioStationFilterBar extends StatelessWidget {
                 shape: const CircleBorder(),
               ),
               iconSize: A.iconSize,
-              icon: Icon(Iconz.close),
+              icon: Icon(context.icons.close),
               onPressed: () => onChanged(RadioStationFilter(sort: filter.sort)),
             ),
           Expanded(
@@ -64,7 +63,7 @@ class RadioStationFilterBar extends StatelessWidget {
               chevronSize: itemHeight,
               children: [
                 _FilterMenuChip<RadioStationSort>(
-                  icon: Iconz.descending,
+                  icon: context.icons.descending,
                   label: sortLabel(filter.sort),
                   selected: filter.sort != RadioStationSort.clicks,
                   entries: [
@@ -106,7 +105,7 @@ class RadioStationFilterBar extends StatelessWidget {
                   ),
                 if (languages.length > 1)
                   _FilterMenuChip<String>(
-                    icon: Iconz.globe,
+                    icon: context.icons.globe,
                     label: filter.language?.capitalized ?? l10n.language,
                     selected: filter.language != null,
                     entries: [
@@ -186,7 +185,7 @@ class _FilterMenuChip<T> extends StatelessWidget {
           children: [
             Text(label),
             Icon(
-              Iconz.dropdown,
+              context.icons.dropdown,
               size: A.iconSize,
               color: selected
                   ? colorScheme.onSecondaryContainer

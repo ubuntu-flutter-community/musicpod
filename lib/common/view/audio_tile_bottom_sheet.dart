@@ -19,7 +19,6 @@ import '../../player/manager/queue_manager.dart';
 import '../data/audio.dart';
 import '../data/audio_type.dart';
 import 'audio_tile_image.dart';
-import 'icons.dart';
 import 'like_all_icon_button.dart';
 import 'meta_data_dialog.dart';
 import 'spaced_divider.dart';
@@ -100,7 +99,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                           Column(
                             children: [
                               _Button(
-                                icon: Icon(Iconz.plus),
+                                icon: Icon(context.icons.plus),
                                 onPressed: () {
                                   context.pop();
                                   context.dialog(
@@ -128,7 +127,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                                       ),
                                     );
                                 },
-                                icon: Icon(Iconz.insertIntoQueue),
+                                icon: Icon(context.icons.insertIntoQueue),
                               ),
                               _ButtonLabel(label: l10n.playNext),
                             ],
@@ -166,7 +165,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                                             );
                                   context.pop();
                                 },
-                                icon: Icon(Iconz.remove),
+                                icon: Icon(context.icons.remove),
                               ),
                               _ButtonLabel(
                                 label:
@@ -188,7 +187,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                                       ),
                                     );
                                 },
-                                icon: Icon(Iconz.info),
+                                icon: Icon(context.icons.info),
                               ),
                               _ButtonLabel(label: l10n.showMetaData),
                             ],
@@ -210,7 +209,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                             vertical: kSmallestSpace,
                             horizontal: kLargestSpace,
                           ),
-                          leading: Icon(Iconz.artist),
+                          leading: Icon(context.icons.artist),
                           minLeadingWidth: 2 * kLargestSpace,
                           title: Text(l10n.showArtistPage),
                           onTap: () {
@@ -228,7 +227,7 @@ class AudioTileBottomSheet extends ConsumerWidget {
                             horizontal: kLargestSpace,
                             vertical: kSmallestSpace,
                           ),
-                          leading: Icon(Iconz.album),
+                          leading: Icon(context.icons.album),
                           minLeadingWidth: 2 * kLargestSpace,
                           title: Text(l10n.showAlbumPage),
                           onTap: () async {

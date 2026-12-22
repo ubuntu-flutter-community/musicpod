@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:media_kit/media_kit.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../manager/playlist_mode_manager.dart';
@@ -28,9 +27,9 @@ class PlaylistModeButton extends ConsumerWidget {
         PlaylistMode.loop => context.l10n.repeatAll,
       },
       icon: switch (playlistMode) {
-        PlaylistMode.none => Icon(Iconz.repeatAll, color: color),
-        PlaylistMode.single => Icon(Iconz.repeatSingle, color: color),
-        PlaylistMode.loop => Icon(Iconz.repeatAll, color: color),
+        PlaylistMode.none => Icon(context.icons.repeatAll, color: color),
+        PlaylistMode.single => Icon(context.icons.repeatSingle, color: color),
+        PlaylistMode.loop => Icon(context.icons.repeatAll, color: color),
       },
       onPressed: !active
           ? null

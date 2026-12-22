@@ -6,7 +6,6 @@ import '../../common/view/adaptive_modal.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
@@ -49,7 +48,7 @@ class PodcastPageControlPanel extends ConsumerWidget {
     AdaptiveModal.show(
       dialogWidth: DialogWidth.medium,
       modalLevel: ModalLevel.success,
-      headerIconData: Iconz.playFilled,
+      headerIconData: context.icons.playFilled,
       showCancel: false,
       context: context,
       title: Text(context.l10n.playAll + '?'),

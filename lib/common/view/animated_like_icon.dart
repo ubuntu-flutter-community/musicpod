@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
-import 'icons.dart';
 
 class AnimatedStar extends StatelessWidget {
   const AnimatedStar({super.key, required this.isStarred, this.color});
@@ -13,7 +12,7 @@ class AnimatedStar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final iconSize = context.theme.iconTheme.size ?? 24.0;
-    if (Iconz.yaru) {
+    if (context.icons.isYaru) {
       return YaruAnimatedVectorIcon(
         isStarred ? YaruAnimatedIcons.star_filled : YaruAnimatedIcons.star,
         initialProgress: 1.0,
@@ -22,7 +21,7 @@ class AnimatedStar extends StatelessWidget {
       );
     }
     return Icon(
-      isStarred ? Iconz.starFilled : Iconz.star,
+      isStarred ? context.icons.starFilled : context.icons.star,
       size: iconSize,
       color: color,
     );
@@ -39,7 +38,7 @@ class AnimatedHeart extends StatelessWidget {
   Widget build(BuildContext context) {
     final iconSize = context.theme.iconTheme.size ?? 24.0;
 
-    if (Iconz.yaru) {
+    if (context.icons.isYaru) {
       return YaruAnimatedVectorIcon(
         liked ? YaruAnimatedIcons.heart_filled : YaruAnimatedIcons.heart,
         initialProgress: 1.0,
@@ -48,7 +47,7 @@ class AnimatedHeart extends StatelessWidget {
       );
     }
     return Icon(
-      liked ? Iconz.heartFilled : Iconz.heart,
+      liked ? context.icons.heartFilled : context.icons.heart,
       color: color,
       size: iconSize,
     );

@@ -7,13 +7,13 @@ import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../manager/station_manager.dart';
 import 'station_page_icon.dart';
 import 'station_title.dart';
+import '../../extensions/build_context_x.dart';
 
 class StationCard extends ConsumerWidget {
   const StationCard({super.key, required this.uuid});
@@ -31,7 +31,7 @@ class StationCard extends ConsumerWidget {
 
     if (stationResult.hasError) {
       return AudioCard(
-        image: Center(child: Icon(Iconz.imageMissing, size: 70)),
+        image: Center(child: Icon(context.icons.imageMissing, size: 70)),
       );
     }
 
@@ -39,8 +39,8 @@ class StationCard extends ConsumerWidget {
     if (station == null) return const AudioCard();
 
     final iconData = isSelected && isPlayerPlaying
-        ? Iconz.pause
-        : Iconz.playFilled;
+        ? context.icons.pause
+        : context.icons.playFilled;
 
     return AudioCard(
       bottom: AudioCardBottom(child: StationTitle(uuid: uuid)),

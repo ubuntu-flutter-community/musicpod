@@ -7,7 +7,6 @@ import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -30,7 +29,12 @@ class PodcastCollectionCard extends ConsumerWidget {
     final trimmedUrl = shortInfo?.imageUrl?.trim();
     return AudioCard(
       image: trimmedUrl == null || trimmedUrl.isEmpty
-          ? Center(child: Icon(Iconz.podcast, size: audioCardDimension * 0.7))
+          ? Center(
+              child: Icon(
+                context.icons.podcast,
+                size: audioCardDimension * 0.7,
+              ),
+            )
           : SafeNetworkImage(
               url: trimmedUrl,
               fit: BoxFit.cover,
@@ -40,7 +44,10 @@ class PodcastCollectionCard extends ConsumerWidget {
               cacheWidth: (audioCardDimension * 2).toInt(),
               loadingWidget: const Center(),
               errorWidget: Center(
-                child: Icon(Iconz.podcast, size: audioCardDimension * 0.7),
+                child: Icon(
+                  context.icons.podcast,
+                  size: audioCardDimension * 0.7,
+                ),
               ),
             ),
       bottom: AudioCardBottom(

@@ -10,8 +10,8 @@ import '../../extensions/theme_data_x.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_dimens.dart';
 import '../theme/app_theme.dart';
-import 'icons.dart';
 import 'ui_constants.dart';
+import '../../extensions/build_context_x.dart';
 
 ThemeData? yaruDarkWithTweaks(ThemeData? darkTheme) {
   if (darkTheme == null) return null;
@@ -33,7 +33,7 @@ ThemeData? yaruDarkWithTweaks(ThemeData? darkTheme) {
       visualDensity: darkTheme.listTileTheme.visualDensity,
     ),
     actionIconTheme: ActionIconThemeData(
-      backButtonIconBuilder: (context) => Icon(Iconz.goBack),
+      backButtonIconBuilder: (context) => Icon(context.icons.goBack),
     ),
     scaffoldBackgroundColor: darkTheme.scaffoldBackgroundColor.scale(
       lightness: -0.35,
@@ -71,7 +71,7 @@ ThemeData? yaruLightWithTweaks(ThemeData? theme) {
       visualDensity: theme.listTileTheme.visualDensity,
     ),
     actionIconTheme: ActionIconThemeData(
-      backButtonIconBuilder: (context) => Icon(Iconz.goBack),
+      backButtonIconBuilder: (context) => Icon(context.icons.goBack),
     ),
     iconButtonTheme: iconButtonTheme(theme),
   );

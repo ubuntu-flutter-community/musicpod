@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/custom_track_shape.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -19,13 +18,13 @@ class VolumeSliderPopup extends ConsumerWidget {
     final volume = ref.watch(volumeManagerProvider);
     IconData iconData;
     if (volume != null && volume <= 0) {
-      iconData = Iconz.speakerMutedFilled;
+      iconData = context.icons.speakerMutedFilled;
     } else if (volume != null && volume <= 20) {
-      iconData = Iconz.speakerLowFilled;
+      iconData = context.icons.speakerLowFilled;
     } else if (volume != null && volume <= 50 && volume > 20) {
-      iconData = Iconz.speakerMediumFilled;
+      iconData = context.icons.speakerMediumFilled;
     } else {
-      iconData = Iconz.speakerHighFilled;
+      iconData = context.icons.speakerHighFilled;
     }
     return PopupMenuButton(
       color: theme.isLight

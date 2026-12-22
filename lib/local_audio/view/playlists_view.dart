@@ -5,7 +5,6 @@ import 'package:yaru/yaru.dart'
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_playlists_section.dart';
@@ -78,7 +77,7 @@ class PlaylistsView extends ConsumerWidget {
                           ),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Iconz.plus),
+                        child: Icon(context.icons.plus),
                       )
                     : id == PageIDs.likedAudios
                     ? Container(
@@ -88,7 +87,7 @@ class PlaylistsView extends ConsumerWidget {
                           ),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(Iconz.heart),
+                        child: Icon(context.icons.heart),
                       )
                     : RoundImageContainer(images: [], fallBackText: id),
               ),

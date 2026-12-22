@@ -6,7 +6,6 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/theme.dart';
@@ -79,13 +78,13 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                       theme: theme,
                       hintText: '${l10n.search}: ${l10n.tags}',
                       border: inputBorder,
-                      prefixIcon: Icon(Iconz.search, size: A.iconSize),
+                      prefixIcon: Icon(context.icons.search, size: A.iconSize),
                       suffixIcon: _query.isEmpty
                           ? null
                           : IconButton(
                               padding: EdgeInsets.zero,
                               visualDensity: VisualDensity.compact,
-                              icon: Icon(Iconz.close),
+                              icon: Icon(context.icons.close),
                               onPressed: () {
                                 _filterController.clear();
                                 setState(() => _query = '');
@@ -147,7 +146,7 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                         visualDensity: VisualDensity.compact,
                         constraints: const BoxConstraints(),
                         icon: Icon(
-                          isFav ? Iconz.starFilled : Iconz.star,
+                          isFav ? context.icons.starFilled : context.icons.star,
                           size: A.tinyButtonIconSize,
                         ),
                         onPressed: () => ref

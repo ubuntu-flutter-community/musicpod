@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
 import '../../common/view/copy_clipboard_content.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
 import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/stream_provider_share_button.dart';
@@ -64,7 +63,7 @@ class RadioHistoryTile extends ConsumerWidget {
           spacing: kSmallestSpace,
           children: [
             PopupMenuButton<RadioHistoryTileOption>(
-              icon: Icon(Iconz.viewMore),
+              icon: Icon(context.icons.viewMore),
               onSelected: (v) {
                 switch (v) {
                   case RadioHistoryTileOption.streamprovider:
@@ -104,7 +103,7 @@ class RadioHistoryTile extends ConsumerWidget {
                     child: Row(
                       spacing: kMediumSpace,
                       children: [
-                        Icon(Iconz.info),
+                        Icon(context.icons.info),
                         Expanded(child: Text(context.l10n.metadata)),
                       ],
                     ),
@@ -117,7 +116,7 @@ class RadioHistoryTile extends ConsumerWidget {
                     child: Row(
                       spacing: kMediumSpace,
                       children: [
-                        Icon(Iconz.remove),
+                        Icon(context.icons.remove),
                         Expanded(
                           child: Text(
                             context.l10n.ignoreThisTitleInHearingHistory,

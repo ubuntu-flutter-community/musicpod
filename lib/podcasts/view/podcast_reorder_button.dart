@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/audio_filter.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/episodes_manager.dart';
 import '../manager/subscribed_podcasts_manager.dart';
@@ -34,15 +33,19 @@ class PodcastReorderButton extends ConsumerWidget {
                       : AudioSortOrder.ascending,
                 )
           : null,
-      icon: Iconz.ascending == Iconz.materialAscending && ascending
+      icon:
+          context.icons.ascending == context.icons.materialAscending &&
+              ascending
           ? Transform.flip(
               flipX: true,
               child: Transform.rotate(
                 angle: pi,
-                child: Icon(Iconz.materialAscending),
+                child: Icon(context.icons.materialAscending),
               ),
             )
-          : Icon(ascending ? Iconz.ascending : Iconz.descending),
+          : Icon(
+              ascending ? context.icons.ascending : context.icons.descending,
+            ),
     );
   }
 }

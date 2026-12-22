@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../manager/radio_manager.dart';
@@ -40,7 +39,7 @@ class NextStationButton extends ConsumerWidget {
                 }
               }
             },
-      icon: Icon(Iconz.explore, color: iconColor),
+      icon: Icon(context.icons.explore, color: iconColor),
     );
   }
 }

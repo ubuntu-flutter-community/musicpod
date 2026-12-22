@@ -3,7 +3,6 @@ import 'package:flutter/scheduler.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
-import 'icons.dart';
 import 'languages.dart';
 import 'theme.dart';
 
@@ -214,7 +213,9 @@ class _LanguageTile extends StatelessWidget {
           favs?.contains(t.isoCode) == false ? addFav(t) : removeFav(t);
         },
         icon: Icon(
-          favs?.contains(t.isoCode) == true ? Iconz.starFilled : Iconz.star,
+          favs?.contains(t.isoCode) == true
+              ? context.icons.starFilled
+              : context.icons.star,
         ),
       ),
     );

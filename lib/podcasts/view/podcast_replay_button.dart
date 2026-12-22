@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../manager/episodes_manager.dart';
@@ -33,7 +32,7 @@ class PodcastReplayButton extends ConsumerWidget {
                       audios: podcast?.episodes ?? [],
                       markComplete: false,
                     ),
-          icon: Icon(Iconz.replay),
+          icon: Icon(context.icons.replay),
         ),
         if (isRunning) const PodcastIconButtonProgress(),
       ],
@@ -62,7 +61,7 @@ class PodcastEpisodeResetProgressButton extends ConsumerWidget {
               : () => ref
                     .read(audioProgressManagerProvider.notifier)
                     .toggleAudiosProgress(audios: [audio], markComplete: false),
-          icon: Icon(Iconz.replay),
+          icon: Icon(context.icons.replay),
         ),
         if (isRunning) const PodcastIconButtonProgress(),
       ],

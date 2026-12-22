@@ -3,7 +3,6 @@ import 'package:media_kit_video/media_kit_video.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../dependencies.dart';
@@ -61,7 +60,7 @@ class FullWindowVideoPlayer extends StatelessWidget {
       topButtonBar: _buildTopButtonBar(
         baseColor: baseColor,
         context: context,
-        icon: Iconz.fullScreenExit,
+        icon: context.icons.fullScreenExit,
       ),
       bottomButtonBarMargin: const EdgeInsets.all(20),
       bottomButtonBar: [
@@ -87,7 +86,7 @@ class FullWindowVideoPlayer extends StatelessWidget {
         topButtonBar: _buildTopButtonBar(
           baseColor: baseColor,
           context: context,
-          icon: Iconz.fullScreen,
+          icon: context.icons.fullScreen,
         ),
       ),
       child: SimpleFullHeightVideoPlayer(

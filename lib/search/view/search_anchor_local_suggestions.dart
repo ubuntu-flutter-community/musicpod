@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_tile_image.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/view/album_page.dart';
@@ -112,7 +111,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
             for (final artist in artists)
               ListTile(
                 dense: true,
-                leading: Icon(Iconz.artist),
+                leading: Icon(context.icons.artist),
                 title: Text(
                   artist,
                   maxLines: 1,
@@ -132,7 +131,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
             for (final genre in genres)
               ListTile(
                 dense: true,
-                leading: Icon(Iconz.explore),
+                leading: Icon(context.icons.explore),
                 title: Text(
                   genre,
                   maxLines: 1,
@@ -152,7 +151,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
             for (final playlist in playlists)
               ListTile(
                 dense: true,
-                leading: Icon(Iconz.playlist),
+                leading: Icon(context.icons.playlist),
                 title: Text(
                   playlist,
                   maxLines: 1,

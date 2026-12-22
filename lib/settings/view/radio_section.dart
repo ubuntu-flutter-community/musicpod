@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
@@ -30,7 +29,7 @@ class RadioSection extends StatelessWidget {
               IconButton(
                 tooltip: l10n.exportStarredStationsToOpmlFile,
                 icon: Icon(
-                  Iconz.export,
+                  context.icons.export,
                   semanticLabel: l10n.exportStarredStationsToOpmlFile,
                 ),
                 onPressed: () => AdaptiveModal.show(
@@ -44,7 +43,7 @@ class RadioSection extends StatelessWidget {
               Consumer(
                 builder: (context, ref, _) => IconButton(
                   tooltip: l10n.importStarredStationsFromOpmlFile,
-                  icon: Icon(Iconz.import),
+                  icon: Icon(context.icons.import),
                   onPressed: () => AdaptiveModal.show(
                     context: context,
                     initialFuture: () => di<CustomContentService>()
@@ -63,14 +62,14 @@ class RadioSection extends StatelessWidget {
               Consumer(
                 builder: (context, ref, _) => IconButton(
                   icon: Icon(
-                    Iconz.remove,
+                    context.icons.remove,
                     semanticLabel: l10n.removeAllStarredStations,
                   ),
                   tooltip: context.l10n.removeAllStarredStations,
                   onPressed: () => AdaptiveModal.show(
                     context: context,
                     modalLevel: ModalLevel.error,
-                    headerIconData: Iconz.remove,
+                    headerIconData: context.icons.remove,
                     barrierDismissible: false,
                     title: Text(l10n.removeAllStarredStationsConfirm),
                     content: SizedBox(

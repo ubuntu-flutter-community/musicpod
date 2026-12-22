@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../common/theme/app_dimens.dart';
+import '../common/theme/app_icons.dart';
 import '../common/view/ui_constants.dart';
 import '../l10n/app_localizations.dart';
 import 'navigator_state_x.dart';
@@ -13,6 +14,7 @@ extension BuildContextX on BuildContext {
 
   ThemeData get theme => Theme.of(this);
   bool get isYaruTheme => theme.isYaru;
+  AppIcons get icons => theme.icons;
   ColorScheme get colorScheme => theme.colorScheme;
   TextTheme get textTheme => theme.textTheme;
   double get buttonRadius => A.buttonRadius;

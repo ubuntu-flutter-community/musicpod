@@ -5,7 +5,6 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
@@ -107,7 +106,10 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
                   return DiscoverGenreTile(
                     label: tagName.capitalized,
                     trailing: isFav
-                        ? Icon(Iconz.starFilled, size: A.tinyButtonIconSize)
+                        ? Icon(
+                            context.icons.starFilled,
+                            size: A.tinyButtonIconSize,
+                          )
                         : null,
                     onTap: () => ref
                         .read(routingManagerProvider.notifier)

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/view/backup_dialog.dart';
 import '../../extensions/build_context_x.dart';
@@ -21,7 +20,7 @@ class ResetSection extends ConsumerWidget {
       children: [
         SettingsListTile(
           position: ListTilePosition.first,
-          leading: Icon(Iconz.download),
+          leading: Icon(context.icons.download),
           title: Text(l10n.exportYourData),
           subtitle: SizedBox(
             width: 300,
@@ -34,7 +33,7 @@ class ResetSection extends ConsumerWidget {
         ),
         SettingsListTile(
           position: ListTilePosition.last,
-          leading: Icon(Iconz.remove),
+          leading: Icon(context.icons.remove),
           title: Text(l10n.resetAllSettings),
           subtitle: Text(l10n.resetAllSettings),
           onTap: () => AdaptiveModal.show(

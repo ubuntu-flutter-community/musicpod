@@ -6,7 +6,6 @@ import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/html_text.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/share_button.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
@@ -138,7 +137,7 @@ class PodcastAudioTile extends ConsumerWidget {
                                 Text(context.l10n.insertedIntoQueue(text)),
                               );
                             },
-                            icon: Icon(Iconz.insertIntoQueue),
+                            icon: Icon(context.icons.insertIntoQueue),
                           ),
                           PodcastEpisodeResetProgressButton(audio: audio),
                           EpisodeMarkDownButton(episode: audio),

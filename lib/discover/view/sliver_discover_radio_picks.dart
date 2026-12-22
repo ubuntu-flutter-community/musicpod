@@ -9,7 +9,6 @@ import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
@@ -80,7 +79,7 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
                             .read(radioDiscoverManagerProvider.notifier)
                             .refresh();
                       },
-                      icon: Icon(Iconz.refresh, size: A.iconSize),
+                      icon: Icon(context.icons.refresh, size: A.iconSize),
                       label: Text(l10n.retry),
                     ),
                   ],

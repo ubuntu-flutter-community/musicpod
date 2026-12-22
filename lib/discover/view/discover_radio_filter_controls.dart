@@ -5,7 +5,6 @@ import 'package:podcast_search/podcast_search.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/view/country_auto_complete.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/language_autocomplete.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/country_x.dart';
@@ -34,7 +33,7 @@ class DiscoverRadioFilterControls extends ConsumerWidget {
       children: [
         PopupMenuButton<RadioDiscoverMode>(
           tooltip: filter.mode.localize(l10n),
-          icon: Icon(Iconz.list),
+          icon: Icon(context.icons.list),
           initialValue: filter.mode,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(A.menuRadius),
@@ -53,7 +52,7 @@ class DiscoverRadioFilterControls extends ConsumerWidget {
         ),
         IconButton(
           tooltip: '${filter.mode.localize(l10n)}: $valueLabel',
-          icon: Icon(Iconz.globe),
+          icon: Icon(context.icons.globe),
           onPressed: () => AdaptiveModal.show(
             context: context,
             showConfirm: false,

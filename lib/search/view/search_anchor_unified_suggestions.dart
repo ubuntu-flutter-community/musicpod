@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../discover/view/radio_discover_stations_page.dart';
 import '../../extensions/build_context_x.dart';
@@ -38,7 +37,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
           SearchAnchorSectionHeader(title: l10n.discover),
           ListTile(
             dense: true,
-            leading: Icon(Iconz.podcast),
+            leading: Icon(context.icons.podcast),
             title: Text(l10n.charts),
             subtitle: Text(l10n.podcasts),
             onTap: () {
@@ -54,7 +53,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
           ),
           ListTile(
             dense: true,
-            leading: Icon(Iconz.radio),
+            leading: Icon(context.icons.radio),
             title: Text(l10n.discover),
             subtitle: Text(l10n.radio),
             onTap: () {
@@ -89,7 +88,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
         ListTile(
           contentPadding: const EdgeInsets.all(A.mediumPlusSpacing),
           dense: true,
-          leading: Icon(Iconz.search),
+          leading: Icon(context.icons.search),
           title: Text('${l10n.all}: "$trimmed"'),
           onTap: () {
             onDismiss();

@@ -5,7 +5,6 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../discover/view/discover_genre_tile.dart';
 import '../../discover/view/discover_section_header.dart';
@@ -85,7 +84,10 @@ class SliverSearchResultsRadio extends ConsumerWidget {
                   DiscoverGenreTile(
                     label: tag.name.capitalized,
                     trailing: favTags.contains(tag.name)
-                        ? Icon(Iconz.starFilled, size: A.tinyButtonIconSize)
+                        ? Icon(
+                            context.icons.starFilled,
+                            size: A.tinyButtonIconSize,
+                          )
                         : null,
                     onTap: () => ref
                         .read(routingManagerProvider.notifier)
@@ -124,7 +126,7 @@ class SliverSearchResultsRadio extends ConsumerWidget {
                       ref.read(radioManagerProvider.notifier).reconnect();
                       ref.invalidate(radioQuickSearchManagerProvider(query));
                     },
-                    icon: Icon(Iconz.refresh, size: A.iconSize),
+                    icon: Icon(context.icons.refresh, size: A.iconSize),
                     label: Text(l10n.retry),
                   ),
                 ],

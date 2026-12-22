@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/episodes_manager.dart';
 
@@ -24,7 +23,7 @@ class PodcastPageSearchButton extends ConsumerWidget {
           : () => ref
                 .read(episodesManagerProvider(feedUrl).notifier)
                 .toggleShowSearch(),
-      icon: Icon(Iconz.search, semanticLabel: search),
+      icon: Icon(context.icons.search, semanticLabel: search),
     );
   }
 }

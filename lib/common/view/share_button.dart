@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../extensions/build_context_x.dart';
 import '../data/audio.dart';
 import 'copy_clipboard_content.dart';
-import 'icons.dart';
 
 class ShareButton extends StatelessWidget {
   const ShareButton({
@@ -42,7 +41,7 @@ class ShareButton extends StatelessWidget {
                 ),
               );
             },
-      icon: Icon(Iconz.share, color: color, size: iconSize),
+      icon: Icon(context.icons.share, color: color, size: iconSize),
     );
   }
 }

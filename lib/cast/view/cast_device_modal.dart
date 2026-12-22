@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -35,7 +34,9 @@ class _CastDeviceModalBody extends ConsumerWidget {
 
     return AdaptiveModal<void>(
       presentAsBottomSheet: presentAsBottomSheet,
-      headerIconData: activeDevice != null ? Iconz.castConnected : Iconz.cast,
+      headerIconData: activeDevice != null
+          ? context.icons.castConnected
+          : context.icons.cast,
       title: Text(l10n.castToDevice),
       subtitle: activeDevice != null
           ? Text(l10n.castingTo(activeDevice.name))
@@ -107,7 +108,7 @@ class _CastDeviceListContent extends StatelessWidget {
             IconButton(
               tooltip: l10n.refreshDevices,
               onPressed: isDiscovering ? null : onRefresh,
-              icon: Icon(Iconz.refresh),
+              icon: Icon(context.icons.refresh),
             ),
           ],
         ),
@@ -175,7 +176,7 @@ class _CastDeviceTile extends StatelessWidget {
       ),
       selected: isSelected,
       leading: Icon(
-        isSelected ? Iconz.castConnected : Iconz.cast,
+        isSelected ? context.icons.castConnected : context.icons.cast,
         color: isSelected ? context.theme.contrastyPrimary : null,
       ),
       title: Text(device.name, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -187,7 +188,7 @@ class _CastDeviceTile extends StatelessWidget {
             )
           : null,
       trailing: isSelected
-          ? Icon(Iconz.check, color: context.theme.contrastyPrimary)
+          ? Icon(context.icons.check, color: context.theme.contrastyPrimary)
           : null,
       onTap: onTap,
     );

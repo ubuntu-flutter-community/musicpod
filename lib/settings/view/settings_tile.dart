@@ -8,7 +8,6 @@ import '../../app/latest_release_manager.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/global_keys.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
@@ -27,7 +26,7 @@ class SettingsTile extends ConsumerWidget {
         padding: const EdgeInsetsGeometry.all(kMediumSpace),
         child: ListTile(
           selected: selectedPageId == PageIDs.settings,
-          leading: Icon(Iconz.settings),
+          leading: Icon(context.icons.settings),
           title: Text(context.l10n.settings),
           onTap: () {
             masterScaffoldKey.currentState
@@ -63,7 +62,7 @@ class _UpdateButton extends ConsumerWidget {
         tooltip: error.toString(),
         onPressed: () =>
             ref.read(latestReleaseManagerProvider.notifier).refresh(),
-        icon: Icon(Iconz.warning),
+        icon: Icon(context.icons.warning),
       ),
       data: (state) => switch (state.updateAvailable) {
         true => IconButton(
@@ -74,7 +73,7 @@ class _UpdateButton extends ConsumerWidget {
             ),
           ),
           icon: Icon(
-            Iconz.updateAvailable,
+            context.icons.updateAvailable,
             color: context.theme.colorScheme.success,
           ),
         ),

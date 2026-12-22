@@ -5,7 +5,6 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../../app/full_window_mode_manager.dart';
 import '../../cast/view/cast_button.dart';
 import '../../common/data/audio_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
@@ -46,7 +45,7 @@ class FullWindowPlayerTopControls extends ConsumerWidget {
           if (!isFullScreen)
             IconButton(
               tooltip: context.l10n.leaveFullWindow,
-              icon: Icon(Iconz.fullWindowExit, color: iconColor),
+              icon: Icon(context.icons.fullWindowExit, color: iconColor),
               onPressed: () => ref
                   .read(fullWindowModeManagerProvider.notifier)
                   .setFullWindowMode(false),

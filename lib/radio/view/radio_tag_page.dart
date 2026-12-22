@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/error_page.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/theme.dart';
@@ -47,7 +46,7 @@ class _RadioTagPageState extends ConsumerState<RadioTagPage>
             onPressed: () => ref
                 .read(radioFavTagManagerProvider.notifier)
                 .toggleFavRadioTag(normalizedTag),
-            icon: Icon(isFav ? Iconz.starFilled : Iconz.star),
+            icon: Icon(isFav ? context.icons.starFilled : context.icons.star),
           ),
         ],
       ),

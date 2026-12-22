@@ -11,7 +11,6 @@ import '../data/audio_type.dart';
 import 'audio_page_type.dart';
 import 'audio_tile_image.dart';
 import 'audio_tile_option_button.dart';
-import 'icons.dart';
 import 'like_icon_button.dart';
 import 'tapable_text.dart';
 import 'theme.dart';
@@ -294,8 +293,8 @@ class _AudioTileLeading extends StatelessWidget {
           )
         : dontKnowImage
         ? Icon(switch (audio.audioType) {
-            AudioType.radio => Iconz.radio,
-            _ => Iconz.musicNote,
+            AudioType.radio => context.icons.radio,
+            _ => context.icons.musicNote,
           }, color: color)
         : switch (audioPageType) {
             AudioPageType.album => _AlbumTileLead(

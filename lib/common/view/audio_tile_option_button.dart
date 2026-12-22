@@ -29,7 +29,6 @@ import '../../settings/manager/settings_manager.dart';
 import '../data/audio.dart';
 import '../data/audio_type.dart';
 import 'audio_tile_bottom_sheet.dart';
-import 'icons.dart';
 import 'meta_data_dialog.dart';
 import 'modals.dart';
 import 'stream_provider_share_button.dart';
@@ -121,7 +120,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                 }
               },
               child: ListTile(
-                leading: Icon(Iconz.insertIntoQueue),
+                leading: Icon(context.icons.insertIntoQueue),
                 title: Text(
                   currentlyLocalPlaying ? l10n.playNext : l10n.playAll,
                 ),
@@ -143,7 +142,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                           ),
                         ),
               child: ListTile(
-                leading: Icon(Iconz.remove),
+                leading: Icon(context.icons.remove),
                 title: Text(
                   '${l10n.removeFrom} ${playlistId == PageIDs.likedAudios ? l10n.likedSongs : playlistId}',
                 ),
@@ -157,7 +156,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                 (context) => AddToPlaylistDialog(audios: audios),
               ),
               child: ListTile(
-                leading: Icon(Iconz.plus),
+                leading: Icon(context.icons.plus),
                 title: Text('${l10n.addToPlaylist} ...'),
               ),
             ),
@@ -176,7 +175,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                 }
               },
               child: ListTile(
-                leading: Icon(Iconz.artist),
+                leading: Icon(context.icons.artist),
                 title: Text(l10n.showArtistPage),
               ),
             ),
@@ -200,7 +199,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                 }
               },
               child: ListTile(
-                leading: Icon(Iconz.album),
+                leading: Icon(context.icons.album),
                 title: Text(l10n.showAlbumPage),
               ),
             ),
@@ -215,7 +214,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                 ),
               ),
               child: ListTile(
-                leading: Icon(Iconz.info),
+                leading: Icon(context.icons.info),
                 title: Text('${l10n.showMetaData} ...'),
               ),
             ),
@@ -254,7 +253,9 @@ class AudioTileOptionButton extends ConsumerWidget {
                   selected: hideCompletedEpisodes,
                   contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                   leading: Icon(
-                    !hideCompletedEpisodes ? Iconz.show : Iconz.hide,
+                    !hideCompletedEpisodes
+                        ? context.icons.show
+                        : context.icons.hide,
                   ),
                   title: Text(
                     !hideCompletedEpisodes
@@ -279,7 +280,7 @@ class AudioTileOptionButton extends ConsumerWidget {
                   child: ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     title: Text(context.l10n.checkForUpdates),
-                    leading: Icon(Iconz.refresh),
+                    leading: Icon(context.icons.refresh),
                   ),
                 ),
               ),
@@ -295,7 +296,9 @@ class AudioTileOptionButton extends ConsumerWidget {
                   contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                   title: Text(context.l10n.downloadsOnly),
                   leading: Icon(
-                    showDownloadsOnly ? Iconz.downloadFilled : Iconz.download,
+                    showDownloadsOnly
+                        ? context.icons.downloadFilled
+                        : context.icons.download,
                   ),
                 ),
               ),
@@ -303,7 +306,7 @@ class AudioTileOptionButton extends ConsumerWidget {
           ],
         ];
       },
-      icon: icon ?? Icon(Iconz.viewMore),
+      icon: icon ?? Icon(context.icons.viewMore),
     );
   }
 }
@@ -346,6 +349,6 @@ class AudioTileBottomSheetButton extends StatelessWidget {
               playlistId: playlistId,
             ),
           ),
-    icon: icon ?? Icon(Iconz.viewMore),
+    icon: icon ?? Icon(context.icons.viewMore),
   );
 }

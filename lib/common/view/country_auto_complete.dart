@@ -4,7 +4,6 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/country_x.dart';
-import 'icons.dart';
 import 'theme.dart';
 
 class CountryAutoComplete extends StatelessWidget {
@@ -234,7 +233,9 @@ class _CountryTile extends StatelessWidget {
           favs?.contains(t.code) == false ? addFav(t) : removeFav(t);
         },
         icon: Icon(
-          favs?.contains(t.code) == true ? Iconz.starFilled : Iconz.star,
+          favs?.contains(t.code) == true
+              ? context.icons.starFilled
+              : context.icons.star,
         ),
       ),
     );

@@ -6,7 +6,6 @@ import '../../extensions/platform_x.dart';
 import '../../search/view/musicpod_search_bar.dart';
 import '../theme/app_dimens.dart';
 import 'global_keys.dart';
-import 'icons.dart';
 import 'nav_back_button.dart';
 
 class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
@@ -172,9 +171,12 @@ class SidebarButton extends StatelessWidget {
     return Center(
       child: IconButton(
         onPressed: () => masterScaffoldKey.currentState?.openDrawer(),
-        icon: Iconz.sidebar == Iconz.materialSidebar
-            ? Transform.flip(flipX: true, child: Icon(Iconz.materialSidebar))
-            : Icon(Iconz.sidebar, size: iconSize),
+        icon: context.icons.sidebar == context.icons.materialSidebar
+            ? Transform.flip(
+                flipX: true,
+                child: Icon(context.icons.materialSidebar),
+              )
+            : Icon(context.icons.sidebar, size: iconSize),
       ),
     );
   }

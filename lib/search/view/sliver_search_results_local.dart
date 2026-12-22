@@ -8,7 +8,6 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_tile_image.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
@@ -244,7 +243,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                         DiscoverGenreTile(
                           label: genre,
                           trailing: Icon(
-                            Iconz.explore,
+                            context.icons.explore,
                             size: A.tinyButtonIconSize,
                           ),
                           onTap: () => ref
@@ -266,7 +265,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                         DiscoverGenreTile(
                           label: playlist,
                           trailing: Icon(
-                            Iconz.playlist,
+                            context.icons.playlist,
                             size: A.tinyButtonIconSize,
                           ),
                           onTap: () => ref

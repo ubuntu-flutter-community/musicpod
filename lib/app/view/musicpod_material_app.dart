@@ -5,16 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:yaru/yaru.dart';
 
+import '../../common/theme/app_icons.dart';
 import '../../common/view/error_page.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../l10n/app_localizations.dart';
-import '../../settings/data/shared_preferences_keys.dart';
-import '../../settings/manager/settings_manager.dart';
 import '../app_config.dart';
 import '../app_init_manager.dart';
+import '../app_theme_manager.dart';
 import '../routing_manager.dart';
 import 'mouse_and_keyboard_command_wrapper.dart';
 import 'splash_screen.dart';
@@ -55,30 +55,34 @@ class _MusicPodMaterialAppState extends ConsumerState<MusicPodMaterialApp> {
   Widget build(BuildContext context) {
     final initState = ref.watch(appInitManagerProvider);
     final isInitialized = initState.hasValue;
-
-    final themeIndex = isInitialized
-        ? (ref.watch(settingsIntManagerProvider(SPKeys.themeIndex)) ?? 0)
-        : 0;
-    final useYaruTheme = isInitialized
-        ? (ref.watch(settingsBoolManagerProvider(SPKeys.useYaruTheme)) ??
-              isLinux)
-        : isLinux;
+    final themeConfig = ref.watch(appThemeManagerProvider);
+    final useYaruTheme = themeConfig.useYaruTheme;
+    final appIcons = themeConfig.appIcons;
     final color = widget.accent ?? kMusicPodDefaultColor;
 
-    final theTheme =
-        (useYaruTheme ? widget.yaruLightTheme : null) ??
-        (useYaruTheme
-            ? yaruLightWithTweaks(createYaruLightTheme(primaryColor: color))
-            : isLinux
-            ? lightBaseTheme(color)
-            : applyChineseFontToTheme(theme: lightBaseTheme(color)));
-    final theDarkTheme =
-        (useYaruTheme ? widget.yaruDarkTheme : null) ??
-        (useYaruTheme
-            ? yaruDarkWithTweaks(createYaruDarkTheme(primaryColor: color))
-            : isLinux
-            ? lightDarkTheme(color)
-            : applyChineseFontToTheme(theme: lightDarkTheme(color)));
+    ThemeData? withAppIcons(ThemeData? base) => base?.copyWith(
+      extensions: [
+        ...base.extensions.values.where((e) => e is! AppIcons),
+        appIcons,
+      ],
+    );
+
+    final theTheme = withAppIcons(
+      (useYaruTheme ? widget.yaruLightTheme : null) ??
+          (useYaruTheme
+              ? yaruLightWithTweaks(createYaruLightTheme(primaryColor: color))
+              : isLinux
+              ? lightBaseTheme(color)
+              : applyChineseFontToTheme(theme: lightBaseTheme(color))),
+    );
+    final theDarkTheme = withAppIcons(
+      (useYaruTheme ? widget.yaruDarkTheme : null) ??
+          (useYaruTheme
+              ? yaruDarkWithTweaks(createYaruDarkTheme(primaryColor: color))
+              : isLinux
+              ? lightDarkTheme(color)
+              : applyChineseFontToTheme(theme: lightDarkTheme(color))),
+    );
 
     final routerConfig = isInitialized
         ? ref.watch(routingManagerProvider.notifier).router
@@ -87,9 +91,9 @@ class _MusicPodMaterialAppState extends ConsumerState<MusicPodMaterialApp> {
     return MaterialApp.router(
       routerConfig: routerConfig,
       debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.values[themeIndex],
-      highContrastTheme: widget.highContrastTheme,
-      highContrastDarkTheme: widget.highContrastDarkTheme,
+      themeMode: themeConfig.themeMode,
+      highContrastTheme: withAppIcons(widget.highContrastTheme),
+      highContrastDarkTheme: withAppIcons(widget.highContrastDarkTheme),
       // TODO: pin down why we need to apply the emoji font on Linux, and if we can do it in a cleaner way
       // because this causes heavy lags if used on Windows and MacOS
       // In Windows this trick does not work unless we include a 20 MB Special windows font...

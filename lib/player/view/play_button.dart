@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/play_pause_manager.dart';
 
@@ -35,7 +34,7 @@ class PlayButton extends ConsumerWidget {
               }
             },
       icon: Icon(
-        isPlaying ? Iconz.pause : Iconz.playFilled,
+        isPlaying ? context.icons.pause : context.icons.playFilled,
         color: iconColor ?? context.theme.colorScheme.onSurface,
         semanticLabel: tooltip,
       ),
