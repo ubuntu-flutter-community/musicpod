@@ -94,6 +94,7 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
   - Register all Mockito service mocks centrally in `test/test_mocks/test_mocks.dart` (`@GenerateNiceMocks` → single `test/test_mocks/test_mocks.mocks.dart`) — do **not** add per-test `@GenerateMocks` / `*_test.mocks.dart` files.
   - Prefer `test/test_scope_helper.dart` (`pushTestScope`, `popTestScope`, `testMock<T>()`) for GetIt test scoping and mock registration in new or refactored tests.
 - **Zero Hallucination**: Never guess route IDs, design tokens, l10n keys, or Drift/service APIs — always verify them in the codebase first.
+- **Pull Requests**: Always follow `.github/pull_request_template.md` and preserve the `### CI Build Options` checkboxes (`- [ ] Build Windows`, `- [ ] Build macOS`) when creating or editing PR descriptions.
 - All tests must pass 100% green before finishing any task.
 
 ---
