@@ -4,7 +4,6 @@ import 'package:gtk/gtk.dart';
 import 'package:system_theme/system_theme.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../common/logging.dart';
 import '../../common/view/theme.dart';
 import '../../dependencies.dart';
 import '../../extensions/platform_x.dart';
@@ -58,39 +57,6 @@ class MusicPod extends ConsumerWidget {
     return SystemThemeBuilder(
       builder: (context, systemAccent) =>
           MusicPodMaterialApp(accent: accentOverride ?? systemAccent.accent),
-    );
-  }
-}
-
-final class MusicPodRiverpodObserver extends ProviderObserver {
-  const MusicPodRiverpodObserver();
-
-  @override
-  void didAddProvider(ProviderObserverContext context, Object? value) {
-    Logger.o(
-      tag: context.provider.name ?? '${context.provider.runtimeType}',
-      created: true,
-    );
-  }
-
-  @override
-  void didDisposeProvider(ProviderObserverContext context) {
-    Logger.o(
-      tag: context.provider.name ?? '${context.provider.runtimeType}',
-      created: false,
-    );
-  }
-
-  @override
-  void providerDidFail(
-    ProviderObserverContext context,
-    Object error,
-    StackTrace stackTrace,
-  ) {
-    Logger.e(
-      error,
-      trace: stackTrace,
-      tag: context.provider.name ?? '${context.provider.runtimeType}',
     );
   }
 }
