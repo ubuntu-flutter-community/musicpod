@@ -73,13 +73,22 @@ extension ObjectX on Object? {
   void logError(String context, {required String tag, StackTrace? trace}) {
     if (this case final DioException e) {
       final status = e.response?.statusCode;
-      final detail = status != null ? 'HTTP $status' : e.type.name;
+      final isTransientNetworkError =
+          e.error is SocketException ||
+          e.error is HttpException ||
+          e.error is TlsException;
+      final detail = status != null
+          ? 'HTTP $status'
+          : (e.type == DioExceptionType.unknown && e.error != null)
+          ? '${e.error.runtimeType}'
+          : e.type.name;
       final isTransient =
           status == 404 ||
           status == 429 ||
           status == 502 ||
           status == 503 ||
           status == 504 ||
+          isTransientNetworkError ||
           switch (e.type) {
             DioExceptionType.connectionTimeout ||
             DioExceptionType.sendTimeout ||
@@ -92,8 +101,9 @@ extension ObjectX on Object? {
       if (isTransient) {
         Logger.w('$context ($detail)', tag: tag);
       } else {
+        final extra = e.message ?? e.error?.toString();
         Logger.e(
-          '$context ($detail)${e.message != null ? ': ${e.message}' : ''}',
+          '$context ($detail)${extra != null ? ': $extra' : ''}',
           trace: trace,
           tag: tag,
         );

@@ -14,7 +14,7 @@ final appImageCacheManager = DefaultCacheManager(
   maxNrOfCacheObjects: 100,
   cacheDirectoryProvider: () async => Directory(await getWorkingDir()),
   connectionParameters: ConnectionParameters(
-    connectionTimeout: const Duration(seconds: 10),
-    requestTimeout: const Duration(seconds: 30),
+    connectionTimeout: const Duration(seconds: 25),
+    requestTimeout: const Duration(seconds: 45),
   ),
 );

@@ -705,6 +705,11 @@ class PlayerService {
         provider: provider,
       );
       _setColor(colorScheme.primary.scale(saturation: 1));
+    } on TimeoutException catch (e) {
+      Logger.w(
+        'Timed out extracting remote cover color: $e',
+        tag: '$PlayerService',
+      );
     } on Exception catch (e, s) {
       Logger.e(e, trace: s, tag: '$PlayerService');
     }
