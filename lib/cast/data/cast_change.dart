@@ -1,3 +1,4 @@
+import '../../player/data/icy_meta_data.dart';
 import 'cast_device.dart';
 
 sealed class CastChange {
@@ -46,4 +47,14 @@ final class CastErrorChange extends CastChange {
   const CastErrorChange(this.message);
 
   final String message;
+}
+
+final class CastIcyMetadataChange extends CastChange {
+  const CastIcyMetadataChange(this.metadata);
+
+  final IcyMetaData metadata;
+}
+
+extension CastChangeStreamX on Stream<CastChange> {
+  Stream<T> whereType<T extends CastChange>() => where((e) => e is T).cast<T>();
 }

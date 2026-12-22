@@ -42,7 +42,7 @@ final class BlockedIcyTitlesManagerProvider
 }
 
 String _$blockedIcyTitlesManagerHash() =>
-    r'04224dbd42347b195971af6202aaeffd7e080639';
+    r'd78766bd680d0997d36b79a553401366765d0d9c';
 
 abstract class _$BlockedIcyTitlesManager extends $Notifier<Set<String>> {
   Set<String> build();

@@ -9,7 +9,7 @@ import 'package:musicpod/player/manager/position_manager.dart';
 
 import 'package:musicpod/player/service/player_service.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart';
+import 'icy_metadata_manager_test.mocks.dart';
 
 void main() {
   group('PositionManager', () {

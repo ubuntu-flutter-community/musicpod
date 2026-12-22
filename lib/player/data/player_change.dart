@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 
 import '../../common/data/audio.dart';
+import 'icy_meta_data.dart';
 import 'queue.dart';
 
 sealed class PlayerChange {
@@ -41,6 +42,11 @@ class IsVideoChange extends PlayerChange {
 class LastPositionsChange extends PlayerChange {
   final Map<String, Duration> lastPositions;
   const LastPositionsChange(this.lastPositions);
+}
+
+class MetadataChange extends PlayerChange {
+  final IcyMetaData? metadata;
+  const MetadataChange(this.metadata);
 }
 
 class NextAudioChange extends PlayerChange {

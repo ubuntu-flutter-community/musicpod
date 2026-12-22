@@ -17,7 +17,7 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../player/manager/current_audio_manager.dart';
-import '../../player/manager/mpv_metadata_manager.dart';
+import '../../player/manager/icy_metadata_manager.dart';
 import '../../player/manager/position_manager.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
@@ -31,7 +31,7 @@ class LyricsViewer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final audio = ref.watch(currentAudioManagerProvider);
     final splitByDash = ref
-        .watch(mpvMetadataManagerProvider)
+        .watch(icyMetadataManagerProvider)
         ?.icyTitle
         .splitByDash;
     final title = audio?.audioType != AudioType.radio

@@ -9,7 +9,7 @@ import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../radio/manager/online_art_manager.dart';
 import '../manager/current_audio_manager.dart';
-import '../manager/mpv_metadata_manager.dart';
+import '../manager/icy_metadata_manager.dart';
 import '../manager/player_color_manager.dart';
 
 class PlayerRemoteSourceImage extends ConsumerWidget {
@@ -35,7 +35,7 @@ class PlayerRemoteSourceImage extends ConsumerWidget {
     final audio = ref.watch(currentAudioManagerProvider);
     final isRadio = audio?.audioType == AudioType.radio;
     final icyTitle = isRadio
-        ? ref.watch(mpvMetadataManagerProvider.select((m) => m?.icyTitle))
+        ? ref.watch(icyMetadataManagerProvider.select((m) => m?.icyTitle))
         : null;
 
     final artAsync = (isRadio && icyTitle != null && icyTitle.isNotEmpty)

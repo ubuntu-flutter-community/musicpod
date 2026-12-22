@@ -17,7 +17,7 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/radio/manager/station_manager.dart';
 import 'package:musicpod/radio/service/radio_service.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart';
+import 'icy_metadata_manager_test.mocks.dart';
 import 'play_anywhere_manager_test.mocks.dart';
 
 class FakeStationManager extends StationManager {

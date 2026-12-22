@@ -6,11 +6,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
-import 'package:media_kit/media_kit.dart' hide PlayerState;
-import 'package:media_kit_video/media_kit_video.dart';
+import 'package:media_kit/media_kit.dart' show PlaylistMode;
 
 import '../../cast/data/cast_device.dart';
-import '../../cast/service/upnp_cast_backend.dart';
+import '../../cast/service/cast_service.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/logging.dart';
@@ -20,10 +19,15 @@ import '../../extensions/media_file_x.dart';
 import '../../extensions/string_x.dart';
 import '../../local_audio/service/local_cover_service.dart';
 import '../../podcasts/service/podcast_service.dart';
+import '../../radio/service/online_art_service.dart';
+import '../../settings/data/shared_preferences_keys.dart';
+import '../../settings/service/settings_service.dart';
+import '../data/audio_playback_source_x.dart';
+import '../data/icy_meta_data.dart';
 import '../data/player_change.dart';
 import '../data/queue.dart';
 import '../persistence/player_dao.dart';
-import 'media_kit_backend.dart';
+import 'media_kit_service.dart';
 import 'playback_backend.dart';
 
 @singleton
@@ -35,33 +39,35 @@ import 'playback_backend.dart';
 // but this also means that we need our own [Queue] type instead of the library's [Playlist] type
 class PlayerService {
   PlayerService({
-    required MediaKitBackend localBackend,
-    required UpnpCastBackend castBackend,
+    required MediaKitService mediaKitService,
+    required CastService castService,
     required ExposeService exposeService,
     required LocalCoverService localCoverService,
     required PodcastService podcastService,
     required PlayerDao dao,
-  }) : _localBackend = localBackend,
-       _castBackend = castBackend,
-       _backend = localBackend,
+    required SettingsService settingsService,
+    required OnlineArtService onlineArtService,
+  }) : _localBackend = mediaKitService,
+       _castBackend = castService,
+       _backend = mediaKitService,
        _exposeService = exposeService,
        _localCoverService = localCoverService,
        _podcastService = podcastService,
-       _dao = dao;
+       _dao = dao,
+       _settingsService = settingsService,
+       _onlineArtService = onlineArtService;
 
   // External dependencies
-  final MediaKitBackend _localBackend;
-  final UpnpCastBackend _castBackend;
+  final MediaKitService _localBackend;
+  final CastService _castBackend;
   final ExposeService _exposeService;
   final LocalCoverService _localCoverService;
   final PodcastService _podcastService;
   final PlayerDao _dao;
+  final SettingsService _settingsService;
+  final OnlineArtService _onlineArtService;
 
   PlaybackBackend _backend;
-
-  // MediaKit getters (used by video view & mpv metadata listener)
-  VideoController get controller => _localBackend.controller;
-  Player get player => _localBackend.player;
 
   // Helper stream subscriptions
   StreamSubscription<bool>? _isPlayingSub;
@@ -73,12 +79,12 @@ class PlayerService {
   StreamSubscription<bool>? _isVideoSub;
   StreamSubscription<double>? _rateSub;
   StreamSubscription<String>? _errorSub;
+  StreamSubscription<IcyMetaData>? _metadataSub;
   Timer? _errorDebounceTimer;
 
   // Used to notify whoever is listening
   final _changesController = StreamController<PlayerChange>.broadcast();
   Stream<PlayerChange> get changes => _changesController.stream;
-  Stream<PlayerChange> get propertiesChanged => _changesController.stream;
 
   /// All stream subscriptions and the initial [PlayerState] are set here
   @PostConstruct(preResolve: true)
@@ -139,6 +145,9 @@ class PlayerService {
     });
 
     _isVideoSub = backend.isVideoStream.listen(_setIsVideo);
+    _metadataSub = backend.metadataStream.listen((meta) {
+      unawaited(digestIcyMetaData(meta));
+    });
   }
 
   Future<void> _unbindBackend() async {
@@ -160,6 +169,8 @@ class PlayerService {
     _bufferSub = null;
     await _errorSub?.cancel();
     _errorSub = null;
+    await _metadataSub?.cancel();
+    _metadataSub = null;
   }
 
   /// All subscriptions, native media trays and the pause timer need to be closed and disposed
@@ -202,11 +213,14 @@ class PlayerService {
     _changesController.add(QueueChange(_queue));
   }
 
-  StreamController<Audio?> _newAudioControllerStream =
-      StreamController<Audio?>.broadcast();
-  Stream<Audio?> get newAudioStream => _newAudioControllerStream.stream;
   Audio? _audio;
   Audio? get audio => _audio;
+
+  /// Updates the active track and its derived state (metadata, shuffle/loop
+  /// defaults, media controls) without starting transport playback.
+  ///
+  /// Kept separate from [_play] so callers can restore state on startup or
+  /// clear the track on [stop] without auto-playing.
   Future<void> _setAudio(Audio? value) async {
     if (value == _audio) return;
     if (_color != null && value?.audioType != AudioType.local) {
@@ -232,9 +246,91 @@ class PlayerService {
       await setRate(1);
     }
     _audio = value;
+    if (_icyMetaData != null) {
+      _icyMetaData = null;
+      _changesController.add(const MetadataChange(null));
+    }
     _changesController.add(AudioChange(_audio));
-    _newAudioControllerStream.add(_audio);
     await _setLocalColor(_audio);
+  }
+
+  IcyMetaData? _icyMetaData;
+  IcyMetaData? get icyMetaData => _icyMetaData;
+
+  final Map<String, IcyMetaData> _icyMetaDataHistory = {};
+  Map<String, IcyMetaData> get icyMetaDataHistory =>
+      Map.unmodifiable(_icyMetaDataHistory);
+
+  void removeIcyMetaDataHistory(String icyTitle) {
+    _icyMetaDataHistory.remove(icyTitle);
+  }
+
+  Future<void> digestIcyMetaData(IcyMetaData value) async {
+    final parsedIcyTitle = value.icyTitle.unEscapeHtml?.trim();
+    if (parsedIcyTitle == null ||
+        parsedIcyTitle.isEmpty ||
+        parsedIcyTitle == _icyMetaData?.icyTitle) {
+      return;
+    }
+
+    final cleaned = value.copyWith(icyTitle: parsedIcyTitle);
+    final blocked =
+        _settingsService.getStringList(SPKeys.blockedIcyTitles) ?? const [];
+    if (!cleaned.isValid(blockedTitles: blocked)) {
+      return;
+    }
+
+    final finalData = cleaned.copyWith(
+      icyName: _audio?.title?.trim() ?? cleaned.icyName,
+    );
+    _icyMetaData = finalData;
+    _icyMetaDataHistory.putIfAbsent(finalData.icyTitle, () => finalData);
+    if (!_changesController.isClosed) {
+      _changesController.add(MetadataChange(finalData));
+    }
+
+    await _processParsedIcyTitle(finalData.icyTitle);
+  }
+
+  Future<void> _processParsedIcyTitle(String parsedIcyTitle) async {
+    final songInfo = parsedIcyTitle.splitByDash;
+    final songTitle = songInfo.songName ?? songInfo.artist ?? parsedIcyTitle;
+    final artist = songInfo.songName != null ? songInfo.artist : null;
+
+    final baseAudio = _audio ?? const Audio(audioType: AudioType.radio);
+    var mergedAudio = baseAudio.copyWith(title: songTitle, artist: artist);
+    await setMediaControlsMetaData(audio: mergedAudio);
+
+    final isDataSafeMode =
+        _settingsService.getBool(SPKeys.dataSafeMode) ?? false;
+    String? albumArt;
+    if (!isDataSafeMode) {
+      albumArt = await _onlineArtService.fetchAlbumArt(
+        icyTitle: parsedIcyTitle,
+      );
+    }
+
+    if (_audio?.audioType != AudioType.radio) return;
+
+    if (albumArt != null) {
+      mergedAudio = mergedAudio.copyWith(imageUrl: albumArt);
+      await setMediaControlsMetaData(audio: mergedAudio);
+    }
+
+    final resolvedImageUrl =
+        albumArt ?? _audio?.imageUrl ?? _audio?.albumArtUrl;
+    setRemoteImageUrl(resolvedImageUrl);
+
+    if (resolvedImageUrl != null) {
+      await setRemoteColorFromImageProvider(NetworkImage(resolvedImageUrl));
+    }
+
+    await _exposeService.exposeTitleOnline(
+      title: songInfo.songName ?? '',
+      artist: songInfo.artist ?? '',
+      additionalInfo: _audio?.title ?? 'Internet Radio',
+      imageUrl: albumArt,
+    );
   }
 
   bool _isVideo = false;
@@ -395,9 +491,15 @@ class PlayerService {
   final _messageController = StreamController<String>.broadcast();
   Stream<String> get messageStream => _messageController.stream.map((e) => e);
 
-  /// To not mess up with the queue, this method is private
-  /// Use [play] instead
   bool _firstPlay = true;
+
+  /// Starts playback of the currently selected [_audio] on the active
+  /// [_backend] (optionally seeking to [newPosition]).
+  ///
+  /// Private to avoid bypassing queue management; external callers should use
+  /// [play]. Kept separate from [_setAudio] so initial resume after startup
+  /// and cast backend switches can start transport without resetting track
+  /// state.
   Future<void> _play({Duration? newPosition}) async {
     try {
       if (_audio == null) return;
@@ -406,7 +508,11 @@ class PlayerService {
         _audio = audio?.copyWith(path: _podcastService.getDownloadPath(_audio));
       }
 
-      await _backend.open(_audio!, startPosition: newPosition, volume: _volume);
+      await _backend.open(
+        _audio!.toPlaybackSource(),
+        startPosition: newPosition,
+        volume: _volume,
+      );
       setRemoteImageUrl(_audio?.imageUrl ?? _audio?.albumArtUrl);
 
       if (_audio != null) {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../player/data/mpv_meta_data.dart';
+import '../../player/data/icy_meta_data.dart';
 import '../theme/app_dimens.dart';
 import 'icons.dart';
 import 'modals.dart';
@@ -9,28 +9,28 @@ import 'safe_network_image.dart';
 import 'stream_provider_share_button.dart';
 import 'ui_constants.dart';
 
-class MpvMetadataDialog extends StatelessWidget {
-  const MpvMetadataDialog({
+class IcyMetadataDialog extends StatelessWidget {
+  const IcyMetadataDialog({
     super.key,
     this.image,
-    required this.mpvMetaData,
+    required this.icyMetaData,
     required ModalMode mode,
   }) : _mode = mode;
 
-  const MpvMetadataDialog.dialog({
+  const IcyMetadataDialog.dialog({
     super.key,
     this.image,
-    required this.mpvMetaData,
+    required this.icyMetaData,
   }) : _mode = ModalMode.dialog;
 
-  const MpvMetadataDialog.bottomSheet({
+  const IcyMetadataDialog.bottomSheet({
     super.key,
     this.image,
-    required this.mpvMetaData,
+    required this.icyMetaData,
   }) : _mode = ModalMode.bottomSheet;
 
   final String? image;
-  final MpvMetaData mpvMetaData;
+  final IcyMetaData icyMetaData;
   final ModalMode _mode;
 
   @override
@@ -54,8 +54,8 @@ class MpvMetadataDialog extends StatelessWidget {
           )
         else
           ListTile(
-            title: Text(mpvMetaData.icyTitle),
-            subtitle: Text(mpvMetaData.icyName),
+            title: Text(icyMetaData.icyTitle),
+            subtitle: Text(icyMetaData.icyName),
             leading: ClipRRect(
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(kAudioTrackWidth / 10),
@@ -70,9 +70,9 @@ class MpvMetadataDialog extends StatelessWidget {
           right: 8,
           top: _mode == ModalMode.dialog ? 8 : 4,
         ),
-        child: StreamProviderRow(text: mpvMetaData.icyTitle),
+        child: StreamProviderRow(text: icyMetaData.icyTitle),
       ),
-      ...mpvMetaData
+      ...icyMetaData
           .toMap()
           .entries
           .map(

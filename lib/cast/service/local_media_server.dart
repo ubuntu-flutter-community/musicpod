@@ -9,11 +9,42 @@ import 'package:path/path.dart' as p;
 
 import '../../common/logging.dart';
 import '../../extensions/object_x.dart';
+import '../../player/data/icy_meta_data.dart';
+import '../data/dlna_constants.dart';
+import 'icy_stream_transformer.dart';
 
-/// Lightweight local HTTP server for streaming local audio files and artwork
-/// to UPnP/DLNA MediaRenderers on the local network with HTTP Range support.
+/// Lightweight local HTTP server for UPnP/DLNA casting.
+///
+/// UPnP/DLNA MediaRenderers cannot access the host's local filesystem and
+/// often fail on HTTPS, redirects, or quirky radio servers — they expect a
+/// plain HTTP URL on the LAN. This server bridges that gap:
+///
+/// - `/media/...`: Serves the active local audio file with HTTP `Range` support.
+/// - `/proxy/...`: Proxies remote podcast/radio streams over plain HTTP
+///   (handling HTTPS, redirects, and Icecast `HEAD` quirks) and extracts
+///   inline ICY metadata for live radio.
+/// - `/art/...`: Serves artwork bytes for renderers with a display.
+///
+/// Each active item is exposed under a random one-time token so only the
+/// currently playing track is accessible.
 @lazySingleton
 class LocalMediaServer {
+  static const _httpScheme = 'http';
+  static const _mediaSegment = 'media';
+  static const _proxySegment = 'proxy';
+  static const _artSegment = 'art';
+  static const _defaultAudioMime = 'audio/mpeg';
+  static const _defaultArtworkMime = 'image/jpeg';
+  static const _defaultAudioFileName = 'audio';
+  static const _defaultStreamFileName = 'stream';
+  static const _headMethod = 'HEAD';
+  static const _rangeUnitBytes = 'bytes';
+  static const _rangeBytesPrefix = 'bytes=';
+
+  static final _invalidFileNameChars = RegExp(r'[/\\?%*:|"<>#]');
+  static final _whitespaceRegex = RegExp(r'\s+');
+  static final _repeatedUnderscoresRegex = RegExp(r'_+');
+
   HttpServer? _server;
   String? _mediaToken;
   String? _mediaPath;
@@ -22,16 +53,19 @@ class LocalMediaServer {
   String? _proxyToken;
   Uri? _proxyTargetUri;
   String? _proxyMimeType;
+  bool _proxyExtractIcy = false;
   HttpClient? _proxyClient;
+
+  final StreamController<IcyMetaData> _icyMetadataController =
+      StreamController<IcyMetaData>.broadcast();
+
+  Stream<IcyMetaData> get icyMetadataStream => _icyMetadataController.stream;
 
   String? _artToken;
   Uint8List? _artBytes;
   String? _artMimeType;
 
   final Random _random = Random.secure();
-
-  bool get isRunning => _server != null;
-  int? get port => _server?.port;
 
   Future<void> _ensureStarted() async {
     if (_server != null) return;
@@ -53,7 +87,11 @@ class LocalMediaServer {
     );
   }
 
-  Future<Uri?> serveFile(String filePath, {String? targetHost}) async {
+  Future<Uri?> serveFile(
+    String filePath, {
+    String? targetHost,
+    String? displayName,
+  }) async {
     final file = File(filePath);
     if (!await file.exists()) {
       return null;
@@ -68,13 +106,20 @@ class LocalMediaServer {
     final token = _nextToken();
     _mediaToken = token;
     _mediaPath = filePath;
-    _mediaMimeType = lookupMimeType(filePath) ?? 'audio/mpeg';
+    _mediaMimeType = lookupMimeType(filePath) ?? _defaultAudioMime;
+    _proxyToken = null;
+    _proxyTargetUri = null;
+    _proxyMimeType = null;
+    _proxyExtractIcy = false;
 
+    final fileName = _sanitizeUrlFileName(
+      displayName ?? p.basenameWithoutExtension(filePath),
+    );
     return Uri(
-      scheme: 'http',
+      scheme: _httpScheme,
       host: ip,
       port: _server!.port,
-      path: '/media/$token$ext',
+      pathSegments: [_mediaSegment, token, '$fileName$ext'],
     );
   }
 
@@ -82,6 +127,8 @@ class LocalMediaServer {
     String remoteUrl, {
     String? targetHost,
     String? mimeType,
+    bool extractIcyMetadata = false,
+    String? displayName,
   }) async {
     final parsed = Uri.tryParse(remoteUrl);
     if (parsed == null || !parsed.hasScheme) {
@@ -94,7 +141,7 @@ class LocalMediaServer {
     }
 
     final resolvedMime =
-        mimeType ?? lookupMimeType(parsed.path) ?? 'audio/mpeg';
+        mimeType ?? lookupMimeType(parsed.path) ?? _defaultAudioMime;
     final pathExt = p.extension(parsed.path);
     final ext = pathExt.isNotEmpty
         ? pathExt
@@ -108,12 +155,19 @@ class LocalMediaServer {
     _proxyToken = token;
     _proxyTargetUri = parsed;
     _proxyMimeType = resolvedMime;
+    _proxyExtractIcy = extractIcyMetadata;
+    _mediaToken = null;
+    _mediaPath = null;
+    _mediaMimeType = null;
 
+    final fileName = _sanitizeUrlFileName(
+      displayName ?? _defaultStreamFileName,
+    );
     return Uri(
-      scheme: 'http',
+      scheme: _httpScheme,
       host: ip,
       port: _server!.port,
-      path: '/proxy/$token$ext',
+      pathSegments: [_proxySegment, token, '$fileName$ext'],
     );
   }
 
@@ -129,7 +183,7 @@ class LocalMediaServer {
       return null;
     }
 
-    final resolvedMime = mimeType ?? 'image/jpeg';
+    final resolvedMime = mimeType ?? _defaultArtworkMime;
     final ext = switch (resolvedMime) {
       'image/png' => '.png',
       'image/webp' => '.webp',
@@ -141,11 +195,20 @@ class LocalMediaServer {
     _artMimeType = resolvedMime;
 
     return Uri(
-      scheme: 'http',
+      scheme: _httpScheme,
       host: ip,
       port: _server!.port,
-      path: '/art/$token$ext',
+      path: '/$_artSegment/$token$ext',
     );
+  }
+
+  String _sanitizeUrlFileName(String raw) {
+    final cleaned = raw
+        .replaceAll(_invalidFileNameChars, ' ')
+        .trim()
+        .replaceAll(_whitespaceRegex, '_')
+        .replaceAll(_repeatedUnderscoresRegex, '_');
+    return cleaned.isEmpty ? _defaultAudioFileName : cleaned;
   }
 
   String _nextToken() {
@@ -159,21 +222,26 @@ class LocalMediaServer {
       final path = request.uri.path;
       if (_mediaToken != null &&
           _mediaPath != null &&
-          path.startsWith('/media/$_mediaToken')) {
+          path.startsWith('/$_mediaSegment/$_mediaToken/')) {
         await _serveMediaFile(request, File(_mediaPath!), _mediaMimeType!);
         return;
       }
 
       if (_proxyToken != null &&
           _proxyTargetUri != null &&
-          path.startsWith('/proxy/$_proxyToken')) {
-        await _serveProxiedUrl(request, _proxyTargetUri!, _proxyMimeType!);
+          path.startsWith('/$_proxySegment/$_proxyToken/')) {
+        await _serveProxiedUrl(
+          request,
+          _proxyTargetUri!,
+          _proxyMimeType!,
+          extractIcyMetadata: _proxyExtractIcy,
+        );
         return;
       }
 
       if (_artToken != null &&
           _artBytes != null &&
-          path.startsWith('/art/$_artToken')) {
+          path.startsWith('/$_artSegment/$_artToken')) {
         await _serveArtworkBytes(request, _artBytes!, _artMimeType!);
         return;
       }
@@ -196,8 +264,9 @@ class LocalMediaServer {
   Future<void> _serveProxiedUrl(
     HttpRequest request,
     Uri targetUri,
-    String fallbackMimeType,
-  ) async {
+    String fallbackMimeType, {
+    bool extractIcyMetadata = false,
+  }) async {
     final response = request.response;
     final client = _proxyClient ??= HttpClient();
 
@@ -210,8 +279,34 @@ class LocalMediaServer {
       if (rangeHeader != null) {
         upstreamRequest.headers.set(HttpHeaders.rangeHeader, rangeHeader);
       }
+      if (extractIcyMetadata && request.method != _headMethod) {
+        upstreamRequest.headers.set(
+          IcyHeaders.requestMetaData,
+          IcyHeaders.requestMetaDataEnabled,
+        );
+      }
 
       final upstreamResponse = await upstreamRequest.close();
+
+      // Many Icecast/Shoutcast radio servers reject HEAD requests with 400/405
+      // even though GET streams audio normally. Return a valid DLNA streaming
+      // HEAD response so UPnP renderers accept SetAVTransportURI.
+      if (request.method == _headMethod && upstreamResponse.statusCode >= 400) {
+        await upstreamResponse.drain<void>();
+        response.statusCode = HttpStatus.ok;
+        response.headers.set(HttpHeaders.contentTypeHeader, fallbackMimeType);
+        response.headers.set(
+          DlnaHeaders.transferMode,
+          DlnaHeaders.transferModeStreaming,
+        );
+        response.headers.set(
+          DlnaHeaders.contentFeatures,
+          DlnaHeaders.contentFeaturesLive,
+        );
+        await response.close();
+        return;
+      }
+
       response.statusCode = upstreamResponse.statusCode;
 
       final contentType =
@@ -219,11 +314,14 @@ class LocalMediaServer {
           fallbackMimeType;
       response.headers.set(HttpHeaders.contentTypeHeader, contentType);
 
-      if (upstreamResponse.contentLength >= 0) {
+      final isLiveStream = upstreamResponse.contentLength < 0;
+      if (!isLiveStream) {
         response.headers.set(
           HttpHeaders.contentLengthHeader,
           upstreamResponse.contentLength,
         );
+      } else {
+        response.bufferOutput = false;
       }
 
       final contentRange = upstreamResponse.headers.value(
@@ -233,18 +331,55 @@ class LocalMediaServer {
         response.headers.set(HttpHeaders.contentRangeHeader, contentRange);
       }
 
-      final acceptRanges =
-          upstreamResponse.headers.value(HttpHeaders.acceptRangesHeader) ??
-          'bytes';
-      response.headers.set(HttpHeaders.acceptRangesHeader, acceptRanges);
-      response.headers.set('transferMode.dlna.org', 'Streaming');
+      if (!isLiveStream) {
+        final acceptRanges =
+            upstreamResponse.headers.value(HttpHeaders.acceptRangesHeader) ??
+            _rangeUnitBytes;
+        response.headers.set(HttpHeaders.acceptRangesHeader, acceptRanges);
+      }
       response.headers.set(
-        'contentFeatures.dlna.org',
-        'DLNA.ORG_OP=01;DLNA.ORG_CI=0',
+        DlnaHeaders.transferMode,
+        DlnaHeaders.transferModeStreaming,
+      );
+      response.headers.set(
+        DlnaHeaders.contentFeatures,
+        DlnaHeaders.contentFeaturesFor(isLiveStream: isLiveStream),
       );
 
-      if (request.method != 'HEAD') {
-        await response.addStream(upstreamResponse);
+      if (request.method != _headMethod) {
+        final metaInt = extractIcyMetadata
+            ? int.tryParse(
+                upstreamResponse.headers.value(IcyHeaders.metaInt) ?? '',
+              )
+            : null;
+        if (metaInt != null && metaInt > 0) {
+          final headers = upstreamResponse.headers;
+          final audioStream = upstreamResponse.transform(
+            IcyStreamTransformer(
+              metaInt: metaInt,
+              onIcyTitle: (title) {
+                if (!_icyMetadataController.isClosed) {
+                  _icyMetadataController.add(
+                    IcyMetaData(
+                      icyBr: headers.value(IcyHeaders.br) ?? '',
+                      icyGenre: headers.value(IcyHeaders.genre) ?? '',
+                      icyName: headers.value(IcyHeaders.name) ?? '',
+                      icyUrl: headers.value(IcyHeaders.url) ?? '',
+                      icyAudioInfo: headers.value(IcyHeaders.audioInfo) ?? '',
+                      icyPub: headers.value(IcyHeaders.pub) ?? '',
+                      icyDescription:
+                          headers.value(IcyHeaders.description) ?? '',
+                      icyTitle: title,
+                    ),
+                  );
+                }
+              },
+            ),
+          );
+          await response.addStream(audioStream);
+        } else {
+          await response.addStream(upstreamResponse);
+        }
       } else {
         await upstreamResponse.drain<void>();
       }
@@ -270,8 +405,11 @@ class LocalMediaServer {
     final response = request.response;
     response.headers.set(HttpHeaders.contentTypeHeader, mimeType);
     response.headers.set(HttpHeaders.contentLengthHeader, bytes.length);
-    response.headers.set('transferMode.dlna.org', 'Interactive');
-    if (request.method != 'HEAD') {
+    response.headers.set(
+      DlnaHeaders.transferMode,
+      DlnaHeaders.transferModeInteractive,
+    );
+    if (request.method != _headMethod) {
       response.add(bytes);
     }
     await response.close();
@@ -291,16 +429,22 @@ class LocalMediaServer {
 
     final fileLength = await file.length();
     response.headers.set(HttpHeaders.contentTypeHeader, mimeType);
-    response.headers.set(HttpHeaders.acceptRangesHeader, 'bytes');
-    response.headers.set('transferMode.dlna.org', 'Streaming');
+    response.headers.set(HttpHeaders.acceptRangesHeader, _rangeUnitBytes);
     response.headers.set(
-      'contentFeatures.dlna.org',
-      'DLNA.ORG_OP=01;DLNA.ORG_CI=0;DLNA.ORG_FLAGS=01700000000000000000000000000000',
+      DlnaHeaders.transferMode,
+      DlnaHeaders.transferModeStreaming,
+    );
+    response.headers.set(
+      DlnaHeaders.contentFeatures,
+      DlnaHeaders.contentFeaturesSeekable,
     );
 
     final rangeHeader = request.headers.value(HttpHeaders.rangeHeader);
-    if (rangeHeader != null && rangeHeader.startsWith('bytes=')) {
-      final rangeSpec = rangeHeader.substring('bytes='.length).split(',').first;
+    if (rangeHeader != null && rangeHeader.startsWith(_rangeBytesPrefix)) {
+      final rangeSpec = rangeHeader
+          .substring(_rangeBytesPrefix.length)
+          .split(',')
+          .first;
       final parts = rangeSpec.split('-');
       if (parts.length == 2) {
         final start = int.tryParse(parts[0].trim());
@@ -318,7 +462,7 @@ class LocalMediaServer {
           response.statusCode = HttpStatus.requestedRangeNotSatisfiable;
           response.headers.set(
             HttpHeaders.contentRangeHeader,
-            'bytes */$fileLength',
+            '$_rangeUnitBytes */$fileLength',
           );
           await response.close();
           return;
@@ -329,9 +473,9 @@ class LocalMediaServer {
         response.headers.set(HttpHeaders.contentLengthHeader, chunkLength);
         response.headers.set(
           HttpHeaders.contentRangeHeader,
-          'bytes $rangeStart-$rangeEnd/$fileLength',
+          '$_rangeUnitBytes $rangeStart-$rangeEnd/$fileLength',
         );
-        if (request.method != 'HEAD') {
+        if (request.method != _headMethod) {
           await response.addStream(file.openRead(rangeStart, rangeEnd + 1));
         }
         await response.close();
@@ -341,7 +485,7 @@ class LocalMediaServer {
 
     response.statusCode = HttpStatus.ok;
     response.headers.set(HttpHeaders.contentLengthHeader, fileLength);
-    if (request.method != 'HEAD') {
+    if (request.method != _headMethod) {
       await response.addStream(file.openRead());
     }
     await response.close();
@@ -392,6 +536,7 @@ class LocalMediaServer {
     _proxyToken = null;
     _proxyTargetUri = null;
     _proxyMimeType = null;
+    _proxyExtractIcy = false;
     _proxyClient?.close(force: true);
     _proxyClient = null;
     _artToken = null;

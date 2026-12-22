@@ -20,7 +20,7 @@ import '../../radio/view/station_page.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 import '../manager/current_audio_manager.dart';
-import '../manager/mpv_metadata_manager.dart';
+import '../manager/icy_metadata_manager.dart';
 import 'player_track.dart';
 import 'player_view.dart';
 
@@ -37,7 +37,7 @@ class PlayerTitleAndArtist extends ConsumerWidget {
 
     final hoverColor = theme.colorScheme.primary.withValues(alpha: 0.3);
     final icyTitle = ref.watch(
-      mpvMetadataManagerProvider.select((m) => m?.icyTitle),
+      icyMetadataManagerProvider.select((m) => m?.icyTitle),
     );
     final showPositionDuration =
         ref.watch(settingsBoolManagerProvider(SPKeys.showPositionDuration)) ??

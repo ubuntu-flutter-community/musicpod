@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-class MpvMetaData {
+class IcyMetaData {
   final String icyBr;
   final String icyGenre;
   final String icyName;
@@ -9,7 +9,7 @@ class MpvMetaData {
   final String icyPub;
   final String icyDescription;
   final String icyTitle;
-  MpvMetaData({
+  IcyMetaData({
     required this.icyBr,
     required this.icyGenre,
     required this.icyName,
@@ -20,7 +20,7 @@ class MpvMetaData {
     required this.icyTitle,
   });
 
-  MpvMetaData copyWith({
+  IcyMetaData copyWith({
     String? icyBr,
     String? icyGenre,
     String? icyName,
@@ -30,7 +30,7 @@ class MpvMetaData {
     String? icyDescription,
     String? icyTitle,
   }) {
-    return MpvMetaData(
+    return IcyMetaData(
       icyBr: icyBr ?? this.icyBr,
       icyGenre: icyGenre ?? this.icyGenre,
       icyName: icyName ?? this.icyName,
@@ -57,8 +57,8 @@ class MpvMetaData {
     return result;
   }
 
-  factory MpvMetaData.fromMap(Map<String, dynamic> map) {
-    return MpvMetaData(
+  factory IcyMetaData.fromMap(Map<String, dynamic> map) {
+    return IcyMetaData(
       icyBr: map['icy-br'] ?? '',
       icyGenre: map['icy-genre'] ?? '',
       icyName: map['icy-name'] ?? '',
@@ -72,19 +72,39 @@ class MpvMetaData {
 
   String toJson() => json.encode(toMap());
 
-  factory MpvMetaData.fromJson(String source) =>
-      MpvMetaData.fromMap(json.decode(source));
+  factory IcyMetaData.fromJson(String source) =>
+      IcyMetaData.fromMap(json.decode(source));
+
+  bool isValid({Iterable<String> blockedTitles = const []}) {
+    if (icyTitle.isEmpty) {
+      return false;
+    }
+    final lowerTitle = icyTitle.toLowerCase();
+    if (blockedTitles.any((b) => lowerTitle.contains(b.toLowerCase()))) {
+      return false;
+    }
+    if (icyDescription.isEmpty) {
+      return true;
+    }
+    final lowerDescription = icyDescription.toLowerCase();
+    final sanitizedDescription = lowerDescription.replaceAll(
+      RegExp(r'[^a-zA-Z0-9]'),
+      '',
+    );
+    return !lowerTitle.contains(lowerDescription) &&
+        !lowerTitle.contains(sanitizedDescription);
+  }
 
   @override
   String toString() {
-    return 'MpvMetaData(icyBr: $icyBr, icyGenre: $icyGenre, icyName: $icyName, icyUrl: $icyUrl, icyAudioInfo: $icyAudioInfo, icyPub: $icyPub, icyDescription: $icyDescription, icyTitle: $icyTitle)';
+    return 'IcyMetaData(icyBr: $icyBr, icyGenre: $icyGenre, icyName: $icyName, icyUrl: $icyUrl, icyAudioInfo: $icyAudioInfo, icyPub: $icyPub, icyDescription: $icyDescription, icyTitle: $icyTitle)';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is MpvMetaData &&
+    return other is IcyMetaData &&
         other.icyBr == icyBr &&
         other.icyGenre == icyGenre &&
         other.icyName == icyName &&

@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
-import '../../player/manager/mpv_metadata_history_manager.dart';
-import '../../player/manager/mpv_metadata_manager.dart';
+import '../../player/manager/icy_metadata_history_manager.dart';
+import '../../player/manager/icy_metadata_manager.dart';
 import 'radio_history_tile.dart';
 
 class RadioHistoryList extends ConsumerWidget {
@@ -26,13 +26,13 @@ class RadioHistoryList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(mpvMetadataHistoryManagerProvider);
+    ref.watch(icyMetadataHistoryManagerProvider);
     final filtered = ref
-        .read(mpvMetadataHistoryManagerProvider.notifier)
+        .read(icyMetadataHistoryManagerProvider.notifier)
         .filteredHistory(filter: filter)
         .toList();
     final length = filtered.length;
-    final current = ref.watch(mpvMetadataManagerProvider);
+    final current = ref.watch(icyMetadataManagerProvider);
 
     if (length == 0) {
       return NoSearchResultPage(
@@ -94,13 +94,13 @@ class SliverRadioHistoryList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    ref.watch(mpvMetadataHistoryManagerProvider);
+    ref.watch(icyMetadataHistoryManagerProvider);
     final filtered = ref
-        .read(mpvMetadataHistoryManagerProvider.notifier)
+        .read(icyMetadataHistoryManagerProvider.notifier)
         .filteredHistory(filter: filter)
         .toList();
     final length = filtered.length;
-    final current = ref.watch(mpvMetadataManagerProvider);
+    final current = ref.watch(icyMetadataManagerProvider);
 
     if (length == 0) {
       return SliverToBoxAdapter(

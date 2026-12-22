@@ -24,7 +24,6 @@ import 'package:window_manager/window_manager.dart' as _i740;
 import 'app/window_size_to_settings_listener.dart' as _i517;
 import 'cast/service/cast_service.dart' as _i1034;
 import 'cast/service/local_media_server.dart' as _i337;
-import 'cast/service/upnp_cast_backend.dart' as _i514;
 import 'common/persistence/database.dart' as _i115;
 import 'custom_content/service/custom_content_service.dart' as _i314;
 import 'expose/service/expose_service.dart' as _i313;
@@ -38,7 +37,7 @@ import 'local_audio/service/local_cover_service.dart' as _i582;
 import 'lyrics/lyrics_service.dart' as _i546;
 import 'notifications/notifications_service.dart' as _i57;
 import 'player/persistence/player_dao.dart' as _i443;
-import 'player/service/media_kit_backend.dart' as _i153;
+import 'player/service/media_kit_service.dart' as _i913;
 import 'player/service/player_service.dart' as _i456;
 import 'podcasts/persistence/podcast_dao.dart' as _i597;
 import 'podcasts/service/download_service.dart' as _i881;
@@ -69,11 +68,11 @@ extension GetItInjectableX on _i174.GetIt {
     final dioModule = _$DioModule();
     final githubModule = _$GithubModule();
     final localNotifierModule = _$LocalNotifierModule();
-    final mediaKitModule = _$MediaKitModule();
     final packageInfoModule = _$PackageInfoModule();
     final sharedPreferencesModule = _$SharedPreferencesModule();
     final windowManagerModule = _$WindowManagerModule();
     final databaseModule = _$DatabaseModule();
+    final mediaKitModule = _$MediaKitModule();
     final upnpModule = _$UpnpModule();
     final audioServiceModule = _$AudioServiceModule();
     gh.factory<_i415.ExternalPathService>(
@@ -86,7 +85,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => localNotifierModule.create,
       preResolve: true,
     );
-    gh.factory<_i150.VideoController>(() => mediaKitModule.mediaKit);
     await gh.factoryAsync<_i655.PackageInfo>(
       () => packageInfoModule.packageInfo,
       preResolve: true,
@@ -105,8 +103,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1009.LicenseStore>(() => _i1009.LicenseStore());
     gh.lazySingleton<_i115.Database>(() => databaseModule.database);
+    gh.lazySingleton<_i150.VideoController>(() => mediaKitModule.mediaKit);
     gh.lazySingleton<_i781.DeviceDiscoverer>(() => upnpModule.deviceDiscoverer);
-    gh.factory<_i852.OnlineArtService>(
+    gh.lazySingleton<_i852.OnlineArtService>(
       () => _i852.OnlineArtService(dio: gh<_i361.Dio>()),
     );
     gh.factory<_i443.PlayerDao>(
@@ -134,8 +133,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i582.LocalCoverService>(
       () => _i582.LocalCoverService(dao: gh<_i688.LocalAudioDao>()),
     );
-    gh.lazySingleton<_i153.MediaKitBackend>(
-      () => _i153.MediaKitBackend(controller: gh<_i150.VideoController>()),
+    gh.lazySingleton<_i913.MediaKitService>(
+      () => _i913.MediaKitService(controller: gh<_i150.VideoController>()),
     );
     gh.lazySingleton<_i1034.CastService>(
       () => _i1034.CastService(
@@ -150,9 +149,6 @@ extension GetItInjectableX on _i174.GetIt {
         dio: gh<_i361.Dio>(),
         localAudioDao: gh<_i688.LocalAudioDao>(),
       ),
-    );
-    gh.lazySingleton<_i514.UpnpCastBackend>(
-      () => _i514.UpnpCastBackend(castService: gh<_i1034.CastService>()),
     );
     gh.lazySingleton<_i61.LastfmService>(
       () => _i61.LastfmService(settingsService: gh<_i862.SettingsService>()),
@@ -204,12 +200,14 @@ extension GetItInjectableX on _i174.GetIt {
     );
     await gh.singletonAsync<_i456.PlayerService>(() {
       final i = _i456.PlayerService(
-        localBackend: gh<_i153.MediaKitBackend>(),
-        castBackend: gh<_i514.UpnpCastBackend>(),
+        mediaKitService: gh<_i913.MediaKitService>(),
+        castService: gh<_i1034.CastService>(),
         exposeService: gh<_i313.ExposeService>(),
         localCoverService: gh<_i582.LocalCoverService>(),
         podcastService: gh<_i529.PodcastService>(),
         dao: gh<_i443.PlayerDao>(),
+        settingsService: gh<_i862.SettingsService>(),
+        onlineArtService: gh<_i852.OnlineArtService>(),
       );
       return i.init().then((_) => i);
     }, preResolve: true);
@@ -238,8 +236,6 @@ class _$GithubModule extends _i207.GithubModule {}
 
 class _$LocalNotifierModule extends _i8.LocalNotifierModule {}
 
-class _$MediaKitModule extends _i94.MediaKitModule {}
-
 class _$PackageInfoModule extends _i855.PackageInfoModule {}
 
 class _$SharedPreferencesModule extends _i357.SharedPreferencesModule {}
@@ -247,6 +243,8 @@ class _$SharedPreferencesModule extends _i357.SharedPreferencesModule {}
 class _$WindowManagerModule extends _i271.WindowManagerModule {}
 
 class _$DatabaseModule extends _i440.DatabaseModule {}
+
+class _$MediaKitModule extends _i94.MediaKitModule {}
 
 class _$UpnpModule extends _i578.UpnpModule {}
 

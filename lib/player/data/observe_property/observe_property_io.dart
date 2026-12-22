@@ -4,19 +4,10 @@ import '../../../common/logging.dart';
 
 Future<void> observeProperty({
   required String property,
-  required Player player,
+  required PlatformPlayer? platform,
   Future<void> Function(String)? listener,
 }) async {
-  NativePlayer? nativePlayer;
-  try {
-    final platform = player.platform;
-    if (platform is NativePlayer) {
-      nativePlayer = platform;
-    }
-  } catch (e, s) {
-    Logger.e(e, trace: s, tag: 'MpvProperty:$property');
-  }
-
+  final nativePlayer = platform is NativePlayer ? platform : null;
   if (nativePlayer == null) {
     return Future.value();
   }

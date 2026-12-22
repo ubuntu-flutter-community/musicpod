@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'mpv_metadata_manager.dart';
+part of 'icy_metadata_manager.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -9,52 +9,52 @@ part of 'mpv_metadata_manager.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(MpvMetadataManager)
-final mpvMetadataManagerProvider = MpvMetadataManagerProvider._();
+@ProviderFor(IcyMetadataManager)
+final icyMetadataManagerProvider = IcyMetadataManagerProvider._();
 
-final class MpvMetadataManagerProvider
-    extends $NotifierProvider<MpvMetadataManager, MpvMetaData?> {
-  MpvMetadataManagerProvider._()
+final class IcyMetadataManagerProvider
+    extends $NotifierProvider<IcyMetadataManager, IcyMetaData?> {
+  IcyMetadataManagerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'mpvMetadataManagerProvider',
+        name: r'icyMetadataManagerProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$mpvMetadataManagerHash();
+  String debugGetCreateSourceHash() => _$icyMetadataManagerHash();
 
   @$internal
   @override
-  MpvMetadataManager create() => MpvMetadataManager();
+  IcyMetadataManager create() => IcyMetadataManager();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(MpvMetaData? value) {
+  Override overrideWithValue(IcyMetaData? value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<MpvMetaData?>(value),
+      providerOverride: $SyncValueProvider<IcyMetaData?>(value),
     );
   }
 }
 
-String _$mpvMetadataManagerHash() =>
-    r'7e97a04c938dafd366a29e789d5788d1029fcda8';
+String _$icyMetadataManagerHash() =>
+    r'e8c32358dc948207242d3c86d2bbb1778f433fee';
 
-abstract class _$MpvMetadataManager extends $Notifier<MpvMetaData?> {
-  MpvMetaData? build();
+abstract class _$IcyMetadataManager extends $Notifier<IcyMetaData?> {
+  IcyMetaData? build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<MpvMetaData?, MpvMetaData?>;
+    final ref = this.ref as $Ref<IcyMetaData?, IcyMetaData?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<MpvMetaData?, MpvMetaData?>,
-              MpvMetaData?,
+              AnyNotifier<IcyMetaData?, IcyMetaData?>,
+              IcyMetaData?,
               Object?,
               Object?
             >;

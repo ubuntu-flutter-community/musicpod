@@ -50,7 +50,7 @@ final class OnlineArtManagerProvider
   }
 }
 
-String _$onlineArtManagerHash() => r'f73a9e651115d9fd6bcf326d21e81e90110d006d';
+String _$onlineArtManagerHash() => r'6e491fd995faf87191dfc67c08b1b1ac4421d0c2';
 
 final class OnlineArtManagerFamily extends $Family
     with

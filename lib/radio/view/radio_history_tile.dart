@@ -5,14 +5,14 @@ import '../../app/routing_manager.dart';
 import '../../common/view/copy_clipboard_content.dart';
 import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
-import '../../common/view/mpv_metadata_dialog.dart';
+import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/stream_provider_share_button.dart';
 import '../../common/view/tapable_text.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../player/manager/blocked_icy_titles_manager.dart';
-import '../../player/manager/mpv_metadata_history_manager.dart';
+import '../../player/manager/icy_metadata_history_manager.dart';
 import '../manager/radio_manager.dart';
 import '../manager/online_art_manager.dart';
 import 'radio_history_tile_image.dart';
@@ -43,7 +43,7 @@ class RadioHistoryTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final icyName = ref.watch(
-      mpvMetadataHistoryManagerProvider.select((m) => m[icyTitle]?.icyName),
+      icyMetadataHistoryManagerProvider.select((m) => m[icyTitle]?.icyName),
     );
 
     return switch (_variant) {
@@ -74,17 +74,17 @@ class RadioHistoryTile extends ConsumerWidget {
                         .read(onlineArtManagerProvider(icyTitle))
                         .value;
                     final metadata = ref.read(
-                      mpvMetadataHistoryManagerProvider,
+                      icyMetadataHistoryManagerProvider,
                     )[icyTitle];
                     if (metadata == null) return;
 
                     showModal(
                       mode: ModalMode.platformModalMode,
                       context: context,
-                      content: MpvMetadataDialog(
+                      content: IcyMetadataDialog(
                         mode: ModalMode.platformModalMode,
                         image: imageUrl,
-                        mpvMetaData: metadata,
+                        icyMetaData: metadata,
                       ),
                     );
                   case RadioHistoryTileOption.ignoreTitle:
@@ -191,7 +191,7 @@ class _SimpleRadioHistoryTile extends ConsumerWidget {
       ),
       subtitle: Text(
         ref.watch(
-              mpvMetadataHistoryManagerProvider.select(
+              icyMetadataHistoryManagerProvider.select(
                 (m) => m[icyTitle]?.icyName,
               ),
             ) ??

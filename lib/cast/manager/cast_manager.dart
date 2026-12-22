@@ -30,7 +30,9 @@ class CastManager extends _$CastManager {
           state = state.copyWith(isDiscovering: isDiscovering);
         case CastErrorChange(:final message):
           state = state.copyWith(errorMessage: message);
-        case CastTransportStateChange() || CastVolumeChange():
+        case CastTransportStateChange() ||
+            CastVolumeChange() ||
+            CastIcyMetadataChange():
           break;
       }
     });

@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../dependencies.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/service/settings_service.dart';
-import 'mpv_metadata_history_manager.dart';
+import 'icy_metadata_history_manager.dart';
 
 part 'blocked_icy_titles_manager.g.dart';
 
@@ -42,7 +42,7 @@ class BlockedIcyTitlesManager extends _$BlockedIcyTitlesManager {
     final newSet = {...state, title};
     state = newSet;
     await _settingsService.setValue(SPKeys.blockedIcyTitles, newSet.toList());
-    ref.read(mpvMetadataHistoryManagerProvider.notifier).remove(title);
+    ref.read(icyMetadataHistoryManagerProvider.notifier).remove(title);
   }
 
   Future<void> remove(String title) async {

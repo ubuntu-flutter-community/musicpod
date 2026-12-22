@@ -4,20 +4,21 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:async' as _i6;
+import 'dart:async' as _i4;
 
-import 'package:flutter/material.dart' as _i12;
-import 'package:media_kit/media_kit.dart' as _i3;
-import 'package:media_kit_video/media_kit_video.dart' as _i2;
+import 'package:flutter/material.dart' as _i13;
+import 'package:media_kit/media_kit.dart' as _i11;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:musicpod/cast/data/cast_change.dart' as _i7;
-import 'package:musicpod/cast/data/cast_device.dart' as _i8;
-import 'package:musicpod/cast/service/cast_service.dart' as _i5;
-import 'package:musicpod/common/data/audio.dart' as _i9;
-import 'package:musicpod/common/data/audio_type.dart' as _i13;
-import 'package:musicpod/player/data/player_change.dart' as _i11;
-import 'package:musicpod/player/data/queue.dart' as _i4;
-import 'package:musicpod/player/service/player_service.dart' as _i10;
+import 'package:musicpod/cast/data/cast_change.dart' as _i5;
+import 'package:musicpod/cast/data/cast_device.dart' as _i6;
+import 'package:musicpod/cast/service/cast_service.dart' as _i3;
+import 'package:musicpod/common/data/audio.dart' as _i12;
+import 'package:musicpod/common/data/audio_type.dart' as _i14;
+import 'package:musicpod/player/data/icy_meta_data.dart' as _i7;
+import 'package:musicpod/player/data/player_change.dart' as _i10;
+import 'package:musicpod/player/data/queue.dart' as _i2;
+import 'package:musicpod/player/service/playback_backend.dart' as _i8;
+import 'package:musicpod/player/service/player_service.dart' as _i9;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -34,45 +35,34 @@ import 'package:musicpod/player/service/player_service.dart' as _i10;
 // ignore_for_file: subtype_of_sealed_class
 // ignore_for_file: invalid_use_of_internal_member
 
-class _FakeVideoController_0 extends _i1.SmartFake
-    implements _i2.VideoController {
-  _FakeVideoController_0(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakePlayer_1 extends _i1.SmartFake implements _i3.Player {
-  _FakePlayer_1(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
-class _FakeQueue_2 extends _i1.SmartFake implements _i4.Queue {
-  _FakeQueue_2(Object parent, Invocation parentInvocation)
+class _FakeQueue_0 extends _i1.SmartFake implements _i2.Queue {
+  _FakeQueue_0(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
 /// A class which mocks [CastService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockCastService extends _i1.Mock implements _i5.CastService {
+class MockCastService extends _i1.Mock implements _i3.CastService {
   MockCastService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i6.Stream<_i7.CastChange> get changes =>
+  _i4.Stream<_i5.CastChange> get changes =>
       (super.noSuchMethod(
             Invocation.getter(#changes),
-            returnValue: _i6.Stream<_i7.CastChange>.empty(),
+            returnValue: _i4.Stream<_i5.CastChange>.empty(),
           )
-          as _i6.Stream<_i7.CastChange>);
+          as _i4.Stream<_i5.CastChange>);
 
   @override
-  List<_i8.CastDevice> get devices =>
+  List<_i6.CastDevice> get devices =>
       (super.noSuchMethod(
             Invocation.getter(#devices),
-            returnValue: <_i8.CastDevice>[],
+            returnValue: <_i6.CastDevice>[],
           )
-          as List<_i8.CastDevice>);
+          as List<_i6.CastDevice>);
 
   @override
   bool get isCasting =>
@@ -85,152 +75,227 @@ class MockCastService extends _i1.Mock implements _i5.CastService {
           as bool);
 
   @override
-  _i6.Future<void> discoverDevices({
+  _i4.Stream<bool> get playingStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#playingStream),
+            returnValue: _i4.Stream<bool>.empty(),
+          )
+          as _i4.Stream<bool>);
+
+  @override
+  _i4.Stream<Duration> get positionStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#positionStream),
+            returnValue: _i4.Stream<Duration>.empty(),
+          )
+          as _i4.Stream<Duration>);
+
+  @override
+  _i4.Stream<Duration> get durationStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#durationStream),
+            returnValue: _i4.Stream<Duration>.empty(),
+          )
+          as _i4.Stream<Duration>);
+
+  @override
+  _i4.Stream<Duration> get bufferStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#bufferStream),
+            returnValue: _i4.Stream<Duration>.empty(),
+          )
+          as _i4.Stream<Duration>);
+
+  @override
+  _i4.Stream<bool> get completedStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#completedStream),
+            returnValue: _i4.Stream<bool>.empty(),
+          )
+          as _i4.Stream<bool>);
+
+  @override
+  _i4.Stream<double> get volumeStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#volumeStream),
+            returnValue: _i4.Stream<double>.empty(),
+          )
+          as _i4.Stream<double>);
+
+  @override
+  _i4.Stream<double> get rateStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#rateStream),
+            returnValue: _i4.Stream<double>.empty(),
+          )
+          as _i4.Stream<double>);
+
+  @override
+  _i4.Stream<String> get errorStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#errorStream),
+            returnValue: _i4.Stream<String>.empty(),
+          )
+          as _i4.Stream<String>);
+
+  @override
+  _i4.Stream<bool> get isVideoStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#isVideoStream),
+            returnValue: _i4.Stream<bool>.empty(),
+          )
+          as _i4.Stream<bool>);
+
+  @override
+  _i4.Stream<_i7.IcyMetaData> get metadataStream =>
+      (super.noSuchMethod(
+            Invocation.getter(#metadataStream),
+            returnValue: _i4.Stream<_i7.IcyMetaData>.empty(),
+          )
+          as _i4.Stream<_i7.IcyMetaData>);
+
+  @override
+  _i4.Future<void> open(
+    _i8.PlaybackSource? source, {
+    Duration? startPosition,
+    double? volume,
+  }) =>
+      (super.noSuchMethod(
+            Invocation.method(
+              #open,
+              [source],
+              {#startPosition: startPosition, #volume: volume},
+            ),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> playOrPause() =>
+      (super.noSuchMethod(
+            Invocation.method(#playOrPause, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> setRate(double? rate) =>
+      (super.noSuchMethod(
+            Invocation.method(#setRate, [rate]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
+
+  @override
+  _i4.Future<void> discoverDevices({
     Duration? timeout = const Duration(seconds: 4),
   }) =>
       (super.noSuchMethod(
             Invocation.method(#discoverDevices, [], {#timeout: timeout}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> connect(_i8.CastDevice? device) =>
+  _i4.Future<void> connect(_i6.CastDevice? device) =>
       (super.noSuchMethod(
             Invocation.method(#connect, [device]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> disconnect({bool? stopRenderer = true}) =>
+  _i4.Future<void> disconnect({bool? stopRenderer = true}) =>
       (super.noSuchMethod(
             Invocation.method(#disconnect, [], {#stopRenderer: stopRenderer}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> loadAndPlay(_i9.Audio? audio, {Duration? startPosition}) =>
-      (super.noSuchMethod(
-            Invocation.method(
-              #loadAndPlay,
-              [audio],
-              {#startPosition: startPosition},
-            ),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
-          )
-          as _i6.Future<void>);
-
-  @override
-  _i6.Future<void> play() =>
+  _i4.Future<void> play() =>
       (super.noSuchMethod(
             Invocation.method(#play, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> pause() =>
+  _i4.Future<void> pause() =>
       (super.noSuchMethod(
             Invocation.method(#pause, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> stop() =>
+  _i4.Future<void> stop() =>
       (super.noSuchMethod(
             Invocation.method(#stop, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> seek(Duration? position) =>
+  _i4.Future<void> seek(Duration? position) =>
       (super.noSuchMethod(
             Invocation.method(#seek, [position]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> setVolume(double? volume) =>
+  _i4.Future<void> setVolume(double? volume) =>
       (super.noSuchMethod(
             Invocation.method(#setVolume, [volume]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> dispose() =>
+  _i4.Future<void> dispose() =>
       (super.noSuchMethod(
             Invocation.method(#dispose, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 }
 
 /// A class which mocks [PlayerService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
+class MockPlayerService extends _i1.Mock implements _i9.PlayerService {
   MockPlayerService() {
     _i1.throwOnMissingStub(this);
   }
 
   @override
-  _i2.VideoController get controller =>
-      (super.noSuchMethod(
-            Invocation.getter(#controller),
-            returnValue: _FakeVideoController_0(
-              this,
-              Invocation.getter(#controller),
-            ),
-          )
-          as _i2.VideoController);
-
-  @override
-  _i3.Player get player =>
-      (super.noSuchMethod(
-            Invocation.getter(#player),
-            returnValue: _FakePlayer_1(this, Invocation.getter(#player)),
-          )
-          as _i3.Player);
-
-  @override
-  _i6.Stream<_i11.PlayerChange> get changes =>
+  _i4.Stream<_i10.PlayerChange> get changes =>
       (super.noSuchMethod(
             Invocation.getter(#changes),
-            returnValue: _i6.Stream<_i11.PlayerChange>.empty(),
+            returnValue: _i4.Stream<_i10.PlayerChange>.empty(),
           )
-          as _i6.Stream<_i11.PlayerChange>);
+          as _i4.Stream<_i10.PlayerChange>);
 
   @override
-  _i6.Stream<_i11.PlayerChange> get propertiesChanged =>
-      (super.noSuchMethod(
-            Invocation.getter(#propertiesChanged),
-            returnValue: _i6.Stream<_i11.PlayerChange>.empty(),
-          )
-          as _i6.Stream<_i11.PlayerChange>);
-
-  @override
-  _i4.Queue get queue =>
+  _i2.Queue get queue =>
       (super.noSuchMethod(
             Invocation.getter(#queue),
-            returnValue: _FakeQueue_2(this, Invocation.getter(#queue)),
+            returnValue: _FakeQueue_0(this, Invocation.getter(#queue)),
           )
-          as _i4.Queue);
+          as _i2.Queue);
 
   @override
   bool get queueAutoScroll =>
@@ -241,12 +306,12 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
           as bool);
 
   @override
-  _i6.Stream<_i9.Audio?> get newAudioStream =>
+  Map<String, _i7.IcyMetaData> get icyMetaDataHistory =>
       (super.noSuchMethod(
-            Invocation.getter(#newAudioStream),
-            returnValue: _i6.Stream<_i9.Audio?>.empty(),
+            Invocation.getter(#icyMetaDataHistory),
+            returnValue: <String, _i7.IcyMetaData>{},
           )
-          as _i6.Stream<_i9.Audio?>);
+          as Map<String, _i7.IcyMetaData>);
 
   @override
   bool get isVideo =>
@@ -259,12 +324,12 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
           as bool);
 
   @override
-  _i3.PlaylistMode get playlistMode =>
+  _i11.PlaylistMode get playlistMode =>
       (super.noSuchMethod(
             Invocation.getter(#playlistMode),
-            returnValue: _i3.PlaylistMode.none,
+            returnValue: _i11.PlaylistMode.none,
           )
-          as _i3.PlaylistMode);
+          as _i11.PlaylistMode);
 
   @override
   bool get shuffle =>
@@ -277,12 +342,12 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
           as double);
 
   @override
-  _i6.Stream<String> get messageStream =>
+  _i4.Stream<String> get messageStream =>
       (super.noSuchMethod(
             Invocation.getter(#messageStream),
-            returnValue: _i6.Stream<String>.empty(),
+            returnValue: _i4.Stream<String>.empty(),
           )
-          as _i6.Stream<String>);
+          as _i4.Stream<String>);
 
   @override
   Map<String, Duration> get lastPositions =>
@@ -293,31 +358,31 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
           as Map<String, Duration>);
 
   @override
-  set nextAudio(_i9.Audio? value) => super.noSuchMethod(
+  set nextAudio(_i12.Audio? value) => super.noSuchMethod(
     Invocation.setter(#nextAudio, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i6.Future<void> init() =>
+  _i4.Future<void> init() =>
       (super.noSuchMethod(
             Invocation.method(#init, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> dispose({required bool? disposePlayer}) =>
+  _i4.Future<void> dispose({required bool? disposePlayer}) =>
       (super.noSuchMethod(
             Invocation.method(#dispose, [], {#disposePlayer: disposePlayer}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  void setQueue(_i4.Queue? value) => super.noSuchMethod(
+  void setQueue(_i2.Queue? value) => super.noSuchMethod(
     Invocation.method(#setQueue, [value]),
     returnValueForMissingStub: null,
   );
@@ -333,6 +398,21 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
     Invocation.method(#clearQueue, []),
     returnValueForMissingStub: null,
   );
+
+  @override
+  void removeIcyMetaDataHistory(String? icyTitle) => super.noSuchMethod(
+    Invocation.method(#removeIcyMetaDataHistory, [icyTitle]),
+    returnValueForMissingStub: null,
+  );
+
+  @override
+  _i4.Future<void> digestIcyMetaData(_i7.IcyMetaData? value) =>
+      (super.noSuchMethod(
+            Invocation.method(#digestIcyMetaData, [value]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   void setIsPlaying(bool? value) => super.noSuchMethod(
@@ -365,69 +445,69 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
   );
 
   @override
-  _i6.Future<void> setShuffle(bool? value) =>
+  _i4.Future<void> setShuffle(bool? value) =>
       (super.noSuchMethod(
             Invocation.method(#setShuffle, [value]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> connectCastDevice(_i8.CastDevice? device) =>
+  _i4.Future<void> connectCastDevice(_i6.CastDevice? device) =>
       (super.noSuchMethod(
             Invocation.method(#connectCastDevice, [device]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> disconnectCastDevice({bool? resumeLocally = false}) =>
+  _i4.Future<void> disconnectCastDevice({bool? resumeLocally = false}) =>
       (super.noSuchMethod(
             Invocation.method(#disconnectCastDevice, [], {
               #resumeLocally: resumeLocally,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> setVolume(double? value) =>
+  _i4.Future<void> setVolume(double? value) =>
       (super.noSuchMethod(
             Invocation.method(#setVolume, [value]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> setRate(double? value) =>
+  _i4.Future<void> setRate(double? value) =>
       (super.noSuchMethod(
             Invocation.method(#setRate, [value]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> playOrPause() =>
+  _i4.Future<void> playOrPause() =>
       (super.noSuchMethod(
             Invocation.method(#playOrPause, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> pause() =>
+  _i4.Future<void> pause() =>
       (super.noSuchMethod(
             Invocation.method(#pause, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
   void setPauseTimer(Duration? duration, {required String? message}) =>
@@ -437,71 +517,71 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
       );
 
   @override
-  _i6.Future<void> seek(Duration? position) =>
+  _i4.Future<void> seek(Duration? position) =>
       (super.noSuchMethod(
             Invocation.method(#seek, [position]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> resume() =>
+  _i4.Future<void> resume() =>
       (super.noSuchMethod(
             Invocation.method(#resume, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> playNext() =>
+  _i4.Future<void> playNext() =>
       (super.noSuchMethod(
             Invocation.method(#playNext, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> insertIntoQueue(List<_i9.Audio>? newAudios) =>
+  _i4.Future<void> insertIntoQueue(List<_i12.Audio>? newAudios) =>
       (super.noSuchMethod(
             Invocation.method(#insertIntoQueue, [newAudios]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> moveAudioInQueue(int? oldIndex, int? newIndex) =>
+  _i4.Future<void> moveAudioInQueue(int? oldIndex, int? newIndex) =>
       (super.noSuchMethod(
             Invocation.method(#moveAudioInQueue, [oldIndex, newIndex]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> remove(_i9.Audio? deleteMe) =>
+  _i4.Future<void> remove(_i12.Audio? deleteMe) =>
       (super.noSuchMethod(
             Invocation.method(#remove, [deleteMe]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> playPrevious() =>
+  _i4.Future<void> playPrevious() =>
       (super.noSuchMethod(
             Invocation.method(#playPrevious, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> play({
-    required List<_i9.Audio>? audios,
+  _i4.Future<void> play({
+    required List<_i12.Audio>? audios,
     required String? listName,
     int? index,
   }) =>
@@ -511,10 +591,10 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
               #listName: listName,
               #index: index,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
   void setRemoteImageUrl(String? url) => super.noSuchMethod(
@@ -523,28 +603,28 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
   );
 
   @override
-  _i6.Future<void> setRemoteColorFromImageProvider(
-    _i12.ImageProvider<Object>? provider,
+  _i4.Future<void> setRemoteColorFromImageProvider(
+    _i13.ImageProvider<Object>? provider,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#setRemoteColorFromImageProvider, [provider]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> addLastPosition(String? key, Duration? lastPosition) =>
+  _i4.Future<void> addLastPosition(String? key, Duration? lastPosition) =>
       (super.noSuchMethod(
             Invocation.method(#addLastPosition, [key, lastPosition]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> toggleAudiosProgress(
-    List<_i9.Audio>? audios, {
+  _i4.Future<void> toggleAudiosProgress(
+    List<_i12.Audio>? audios, {
     bool? markComplete = true,
   }) =>
       (super.noSuchMethod(
@@ -553,38 +633,38 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
               [audios],
               {#markComplete: markComplete},
             ),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> clearAllLastPositions() =>
+  _i4.Future<void> clearAllLastPositions() =>
       (super.noSuchMethod(
             Invocation.method(#clearAllLastPositions, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> safeCurrentAudioPosition() =>
+  _i4.Future<void> safeCurrentAudioPosition() =>
       (super.noSuchMethod(
             Invocation.method(#safeCurrentAudioPosition, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
   void registerMediaControlsCallBacks({
-    required _i6.Future<void> Function({
-      required _i13.AudioType? audioType,
+    required _i4.Future<void> Function({
+      required _i14.AudioType? audioType,
       required bool isPlaying,
       required bool queueNotEmpty,
     })?
     onIsPlaying,
-    required void Function({required Uri? artUri, required _i9.Audio audio})?
+    required void Function({required Uri? artUri, required _i12.Audio audio})?
     onSetMetaData,
     required void Function(Duration?)? onSetPosition,
     required void Function(Duration?)? onSetDuration,
@@ -601,31 +681,31 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
   );
 
   @override
-  _i6.Future<void> setMediaControlsMetaData({required _i9.Audio? audio}) =>
+  _i4.Future<void> setMediaControlsMetaData({required _i12.Audio? audio}) =>
       (super.noSuchMethod(
             Invocation.method(#setMediaControlsMetaData, [], {#audio: audio}),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> persistPlayerState() =>
+  _i4.Future<void> persistPlayerState() =>
       (super.noSuchMethod(
             Invocation.method(#persistPlayerState, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> resetPlayerState() =>
+  _i4.Future<void> resetPlayerState() =>
       (super.noSuchMethod(
             Invocation.method(#resetPlayerState, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
   void playPath([String? path]) => super.noSuchMethod(
@@ -634,20 +714,20 @@ class MockPlayerService extends _i1.Mock implements _i10.PlayerService {
   );
 
   @override
-  _i6.Future<void> stop() =>
+  _i4.Future<void> stop() =>
       (super.noSuchMethod(
             Invocation.method(#stop, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 
   @override
-  _i6.Future<void> shutdown() =>
+  _i4.Future<void> shutdown() =>
       (super.noSuchMethod(
             Invocation.method(#shutdown, []),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i4.Future<void>);
 }

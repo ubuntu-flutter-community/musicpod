@@ -1,4 +1,35 @@
-import '../../common/data/audio.dart';
+import '../data/icy_meta_data.dart';
+
+/// Backend-agnostic media source descriptor passed to [PlaybackBackend.open].
+class PlaybackSource {
+  const PlaybackSource({
+    this.path,
+    this.url,
+    this.title = '',
+    this.artist,
+    this.album,
+    this.artUri,
+    this.codec,
+    this.localCoverAlbumDbId,
+    this.localCoverMimeType,
+    this.duration = Duration.zero,
+    this.isLiveStream = false,
+    this.preferProxy = false,
+  });
+
+  final String? path;
+  final String? url;
+  final String title;
+  final String? artist;
+  final String? album;
+  final String? artUri;
+  final String? codec;
+  final int? localCoverAlbumDbId;
+  final String? localCoverMimeType;
+  final Duration duration;
+  final bool isLiveStream;
+  final bool preferProxy;
+}
 
 /// Transport-level playback abstraction used by [PlayerService].
 ///
@@ -15,10 +46,15 @@ abstract interface class PlaybackBackend {
   Stream<double> get rateStream;
   Stream<String> get errorStream;
   Stream<bool> get isVideoStream;
+  Stream<IcyMetaData> get metadataStream;
 
   double? get currentVolume;
 
-  Future<void> open(Audio audio, {Duration? startPosition, double? volume});
+  Future<void> open(
+    PlaybackSource source, {
+    Duration? startPosition,
+    double? volume,
+  });
 
   Future<void> play();
   Future<void> pause();

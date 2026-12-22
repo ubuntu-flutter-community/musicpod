@@ -1,32 +1,41 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:mime/mime.dart';
-import 'package:upnp_client/didl.dart';
 import 'package:upnp_client/upnp_client.dart';
 
-import '../../common/data/audio.dart';
 import '../../common/logging.dart';
 import '../../extensions/object_x.dart';
 import '../../local_audio/service/local_cover_service.dart';
+import '../../player/data/icy_meta_data.dart';
+import '../../player/service/playback_backend.dart';
 import '../data/cast_change.dart';
 import '../data/cast_device.dart';
+import '../data/dlna_constants.dart';
 import 'local_media_server.dart';
 
 @lazySingleton
-class CastService {
+class CastService implements PlaybackBackend {
   CastService({
     required LocalMediaServer localMediaServer,
     required LocalCoverService localCoverService,
     required DeviceDiscoverer discoverer,
   }) : _localMediaServer = localMediaServer,
        _localCoverService = localCoverService,
-       _discoverer = discoverer;
+       _discoverer = discoverer {
+    _icyMetaSub = _localMediaServer.icyMetadataStream.listen((meta) {
+      if (isCasting) {
+        _emit(CastIcyMetadataChange(meta));
+      }
+    });
+  }
 
   final LocalMediaServer _localMediaServer;
   final LocalCoverService _localCoverService;
   final DeviceDiscoverer _discoverer;
+  late final StreamSubscription<IcyMetaData> _icyMetaSub;
 
   final StreamController<CastChange> _changesController =
       StreamController<CastChange>.broadcast();
@@ -50,8 +59,68 @@ class CastService {
   bool _expectingStop = false;
   bool _stoppedOnPause = false;
   bool _isPolling = false;
-  Audio? _lastAudio;
+  double? _volume;
+  PlaybackSource? _lastSource;
   Duration? _lastPosition;
+
+  @override
+  Stream<bool> get playingStream =>
+      changes.whereType<CastTransportStateChange>().map((e) => e.isPlaying);
+
+  @override
+  Stream<Duration> get positionStream => changes
+      .whereType<CastTransportStateChange>()
+      .where((e) => e.position != null)
+      .map((e) => e.position!);
+
+  @override
+  Stream<Duration> get durationStream => changes
+      .whereType<CastTransportStateChange>()
+      .where((e) => e.duration != null)
+      .map((e) => e.duration!);
+
+  @override
+  Stream<Duration> get bufferStream => const Stream.empty();
+
+  @override
+  Stream<bool> get completedStream => changes
+      .whereType<CastTransportStateChange>()
+      .where((e) => e.completed)
+      .map((_) => true);
+
+  @override
+  Stream<double> get volumeStream =>
+      changes.whereType<CastVolumeChange>().map((e) => e.volume);
+
+  @override
+  Stream<double> get rateStream => const Stream.empty();
+
+  @override
+  Stream<String> get errorStream =>
+      changes.whereType<CastErrorChange>().map((e) => e.message);
+
+  @override
+  Stream<bool> get isVideoStream => const Stream.empty();
+
+  @override
+  Stream<IcyMetaData> get metadataStream =>
+      changes.whereType<CastIcyMetadataChange>().map((e) => e.metadata);
+
+  @override
+  double? get currentVolume => _volume;
+
+  @override
+  Future<void> open(
+    PlaybackSource source, {
+    Duration? startPosition,
+    double? volume,
+  }) => _loadAndPlay(source, startPosition: startPosition);
+
+  @override
+  Future<void> playOrPause() => _wasPlaying ? pause() : play();
+
+  @override
+  Future<void> setRate(double rate) async {}
 
   void _emit(CastChange change) {
     if (!_changesController.isClosed) {
@@ -140,7 +209,8 @@ class CastService {
       try {
         final vol = await renderingControl.getVolumeOrNull();
         if (vol != null) {
-          _emit(CastVolumeChange(vol.toDouble().clamp(0.0, 100.0)));
+          _volume = vol.toDouble().clamp(0.0, 100.0);
+          _emit(CastVolumeChange(_volume!));
         }
       } catch (e, s) {
         e.logError(
@@ -162,7 +232,7 @@ class CastService {
     _wasPlaying = false;
     _expectingStop = true;
     _stoppedOnPause = false;
-    _lastAudio = null;
+    _lastSource = null;
     _lastPosition = null;
 
     if (stopRenderer && renderer?.avTransport != null) {
@@ -181,61 +251,84 @@ class CastService {
     _emit(const CastActiveDeviceChange(null));
   }
 
-  Future<void> loadAndPlay(Audio audio, {Duration? startPosition}) async {
+  Future<void> _loadAndPlay(
+    PlaybackSource source, {
+    Duration? startPosition,
+  }) async {
     final avTransport = _activeRenderer?.avTransport;
     if (avTransport == null) return;
 
     _expectingStop = true;
     _wasPlaying = false;
     _stoppedOnPause = false;
-    _lastAudio = audio;
+    _lastSource = source;
     _lastPosition = startPosition;
 
     final targetHost = _activeDevice?.host;
     String? mediaUri;
     String mimeType = 'audio/mpeg';
+    var isProxied = false;
 
-    if (audio.path != null) {
+    final displayName = [
+      if (source.artist != null && source.artist!.trim().isNotEmpty)
+        source.artist!.trim(),
+      if (source.title.trim().isNotEmpty) source.title.trim(),
+    ].join(' - ');
+
+    if (source.path != null) {
       final servedUri = await _localMediaServer.serveFile(
-        audio.path!,
+        source.path!,
         targetHost: targetHost,
+        displayName: displayName.isNotEmpty ? displayName : null,
       );
       if (servedUri == null) {
         throw StateError(
-          'Could not serve local file for casting: ${audio.path}',
+          'Could not serve local file for casting: ${source.path}',
         );
       }
       mediaUri = servedUri.toString();
-      mimeType = lookupMimeType(audio.path!) ?? 'audio/mpeg';
-    } else if (audio.url != null) {
-      final parsedPath = Uri.tryParse(audio.url!)?.path ?? audio.url!;
-      mimeType = lookupMimeType(parsedPath) ?? 'audio/mpeg';
-      if (audio.isPodcast) {
+      mimeType = lookupMimeType(source.path!) ?? 'audio/mpeg';
+    } else if (source.url != null) {
+      final parsedUri = Uri.tryParse(source.url!);
+      final parsedPath = parsedUri?.path ?? source.url!;
+      mimeType =
+          lookupMimeType(parsedPath) ??
+          _mimeTypeFromCodec(source.codec) ??
+          'audio/mpeg';
+      final isHttps = parsedUri?.scheme.toLowerCase() == 'https';
+      if (source.preferProxy || source.isLiveStream || isHttps) {
         final proxiedUri = await _localMediaServer.serveRemoteUrl(
-          audio.url!,
+          source.url!,
           targetHost: targetHost,
           mimeType: mimeType,
+          extractIcyMetadata: source.isLiveStream,
+          displayName: displayName.isNotEmpty ? displayName : null,
         );
-        mediaUri = proxiedUri?.toString() ?? audio.url!;
+        if (proxiedUri != null) {
+          mediaUri = proxiedUri.toString();
+          isProxied = true;
+        } else {
+          mediaUri = source.url!;
+        }
       } else {
-        mediaUri = audio.url!;
+        mediaUri = source.url!;
       }
     }
 
     if (mediaUri == null) {
-      throw StateError('No playable URI for casting: ${audio.title}');
+      throw StateError('No playable URI for casting: ${source.title}');
     }
 
-    String? artUri = audio.imageUrl ?? audio.albumArtUrl;
-    if (artUri == null && audio.canHaveLocalCover) {
+    String? artUri = source.artUri;
+    if (artUri == null && source.localCoverAlbumDbId != null) {
       try {
         final bytes = await _localCoverService.getCover(
-          albumId: audio.albumDbId!,
+          albumId: source.localCoverAlbumDbId!,
         );
         if (bytes != null) {
           final servedArt = await _localMediaServer.serveArtwork(
             bytes,
-            mimeType: audio.pictureMimeType,
+            mimeType: source.localCoverMimeType,
             targetHost: targetHost,
           );
           artUri = servedArt?.toString();
@@ -249,26 +342,53 @@ class CastService {
       }
     }
 
-    final duration = audio.durationMs != null
-        ? Duration(milliseconds: audio.durationMs!.round())
-        : Duration.zero;
+    final duration = source.duration;
 
-    final didl = MusicTrack(
-      id: audio.path ?? audio.url ?? '0',
-      uri: mediaUri,
-      title: audio.title ?? '',
-      artist: audio.artist,
-      album: audio.album ?? audio.podcastTitle ?? '',
+    String buildDidl(String uri) => buildDidlLiteMetadata(
+      uri: uri,
+      title: source.title,
+      artist: source.artist,
+      album: source.album,
       duration: duration,
       artUri: artUri,
-      protocolInfo: 'http-get:*:$mimeType:*',
-    ).toXml();
+      mimeType: mimeType,
+      isRadio: source.isLiveStream,
+    );
 
     try {
       await avTransport.stop();
     } catch (_) {}
 
-    await avTransport.setAVTransportURI(mediaUri, metadata: didl);
+    try {
+      await avTransport.setAVTransportURI(
+        mediaUri,
+        metadata: buildDidl(mediaUri),
+      );
+    } on UPnPException catch (e) {
+      if (!isProxied && source.path == null && source.url != null) {
+        Logger.w(
+          'Renderer rejected direct URI ($e), retrying via local proxy',
+          tag: '$CastService',
+        );
+        final proxiedUri = await _localMediaServer.serveRemoteUrl(
+          source.url!,
+          targetHost: targetHost,
+          mimeType: mimeType,
+          displayName: displayName.isNotEmpty ? displayName : null,
+        );
+        if (proxiedUri != null) {
+          mediaUri = proxiedUri.toString();
+          await avTransport.setAVTransportURI(
+            mediaUri,
+            metadata: buildDidl(mediaUri),
+          );
+        } else {
+          rethrow;
+        }
+      } else {
+        rethrow;
+      }
+    }
     await avTransport.play();
 
     _expectingStop = false;
@@ -283,7 +403,7 @@ class CastService {
 
     if (startPosition != null &&
         startPosition > Duration.zero &&
-        !audio.isRadio) {
+        !source.isLiveStream) {
       try {
         await Future<void>.delayed(const Duration(milliseconds: 500));
         await seek(startPosition);
@@ -297,6 +417,7 @@ class CastService {
     }
   }
 
+  @override
   Future<void> play() async {
     final avTransport = _activeRenderer?.avTransport;
     if (avTransport == null) return;
@@ -309,7 +430,7 @@ class CastService {
       _emit(CastTransportStateChange(isPlaying: true, position: resumePos));
       if (resumePos != null &&
           resumePos > Duration.zero &&
-          _lastAudio?.isRadio != true) {
+          _lastSource?.isLiveStream != true) {
         try {
           await Future<void>.delayed(const Duration(milliseconds: 400));
           await seek(resumePos);
@@ -322,18 +443,19 @@ class CastService {
         }
       }
     } on UPnPException catch (e, s) {
-      if (_lastAudio != null) {
+      if (_lastSource != null) {
         Logger.w(
           'Renderer rejected Play ($e), reloading media',
           tag: '$CastService',
         );
-        await loadAndPlay(_lastAudio!, startPosition: _lastPosition);
+        await _loadAndPlay(_lastSource!, startPosition: _lastPosition);
       } else {
         e.logError('UPnP play failed', tag: '$CastService', trace: s);
       }
     }
   }
 
+  @override
   Future<void> pause() async {
     final avTransport = _activeRenderer?.avTransport;
     if (avTransport == null) return;
@@ -365,6 +487,7 @@ class CastService {
     _emit(const CastTransportStateChange(isPlaying: false));
   }
 
+  @override
   Future<void> stop() async {
     final avTransport = _activeRenderer?.avTransport;
     if (avTransport == null) return;
@@ -381,6 +504,7 @@ class CastService {
     );
   }
 
+  @override
   Future<void> seek(Duration position) async {
     final avTransport = _activeRenderer?.avTransport;
     if (avTransport == null) return;
@@ -388,12 +512,14 @@ class CastService {
     _emit(CastTransportStateChange(isPlaying: _wasPlaying, position: position));
   }
 
+  @override
   Future<void> setVolume(double volume) async {
     final renderingControl = _activeRenderer?.renderingControl;
     if (renderingControl == null) return;
     final clamped = volume.round().clamp(0, 100);
     await renderingControl.setVolume(volume: clamped);
-    _emit(CastVolumeChange(clamped.toDouble()));
+    _volume = clamped.toDouble();
+    _emit(CastVolumeChange(_volume!));
   }
 
   void _startPolling() {
@@ -461,13 +587,95 @@ class CastService {
 
   @disposeMethod
   Future<void> dispose() async {
+    await _icyMetaSub.cancel();
     await disconnect(stopRenderer: false);
     _discoverer.dispose();
     await _changesController.close();
   }
 }
 
+String? _mimeTypeFromCodec(String? codec) {
+  final normalized = codec?.trim().toLowerCase();
+  if (normalized == null || normalized.isEmpty) return null;
+  if (normalized.contains('mp3')) return 'audio/mpeg';
+  if (normalized.contains('aac')) return 'audio/aac';
+  if (normalized.contains('ogg') || normalized.contains('vorbis')) {
+    return 'audio/ogg';
+  }
+  if (normalized.contains('flac')) return 'audio/flac';
+  if (normalized.contains('opus')) return 'audio/opus';
+  return null;
+}
+
+/// Builds standards-compliant DIDL-Lite XML metadata for UPnP/DLNA renderers.
+///
+/// Uses `id="0"`, `parentID="-1"`, omits empty optional tags, sets both
+/// `dc:creator` and `upnp:artist`, and includes DLNA protocolInfo flags so
+/// strict renderers display track title, artist, album, and artwork instead of
+/// falling back to the raw URI/IP.
+@visibleForTesting
+String buildDidlLiteMetadata({
+  required String uri,
+  required String title,
+  String? artist,
+  String? album,
+  Duration duration = Duration.zero,
+  String? artUri,
+  String mimeType = 'audio/mpeg',
+  bool isRadio = false,
+}) {
+  String esc(String s) => s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&apos;');
+
+  final upnpClass = isRadio
+      ? 'object.item.audioItem.audioBroadcast'
+      : 'object.item.audioItem.musicTrack';
+  final contentFeatures = DlnaHeaders.contentFeaturesFor(isLiveStream: isRadio);
+  final protocolInfo = 'http-get:*:$mimeType:$contentFeatures';
+
+  final buf = StringBuffer()
+    ..write(
+      '<DIDL-Lite xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/" '
+      'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+      'xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/" '
+      'xmlns:dlna="urn:schemas-dlna-org:metadata-1-0/">',
+    )
+    ..write('<item id="0" parentID="-1" restricted="1">')
+    ..write(
+      '<dc:title>${esc(title.isNotEmpty ? title : 'MusicPod')}</dc:title>',
+    )
+    ..write('<upnp:class>$upnpClass</upnp:class>');
+
+  if (artist != null && artist.isNotEmpty) {
+    final escapedArtist = esc(artist);
+    buf
+      ..write('<dc:creator>$escapedArtist</dc:creator>')
+      ..write('<upnp:artist>$escapedArtist</upnp:artist>');
+  }
+  if (album != null && album.isNotEmpty) {
+    buf.write('<upnp:album>${esc(album)}</upnp:album>');
+  }
+  if (artUri != null && artUri.isNotEmpty) {
+    buf.write('<upnp:albumArtURI>${esc(artUri)}</upnp:albumArtURI>');
+  }
+
+  buf.write('<res protocolInfo="${esc(protocolInfo)}"');
+  if (!isRadio && duration > Duration.zero) {
+    buf.write(' duration="${formatUpnpDuration(duration)}"');
+  }
+  buf
+    ..write('>${esc(uri)}</res>')
+    ..write('</item></DIDL-Lite>');
+
+  return buf.toString();
+}
+
 /// Formats a [Duration] into UPnP `H+:MM:SS` format.
+@visibleForTesting
 String formatUpnpDuration(Duration duration) {
   final safe = duration.isNegative ? Duration.zero : duration;
   final hours = safe.inHours.toString().padLeft(2, '0');
@@ -477,6 +685,7 @@ String formatUpnpDuration(Duration duration) {
 }
 
 /// Parses UPnP `H+:MM:SS(.fff)` duration strings, returning `null` if invalid.
+@visibleForTesting
 Duration? parseUpnpDuration(String? raw) {
   if (raw == null || raw.isEmpty) return null;
   final parts = raw.split(':');

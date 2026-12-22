@@ -41,7 +41,7 @@ final class CastManagerProvider
   }
 }
 
-String _$castManagerHash() => r'292ceed63b519ab3f2a2868b3d1c42ac0992a12e';
+String _$castManagerHash() => r'69b7e06354f9a022ea9d2b21f3ecf25d61958ffb';
 
 abstract class _$CastManager extends $Notifier<CastState> {
   CastState build();
