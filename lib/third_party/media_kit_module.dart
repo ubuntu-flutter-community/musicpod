@@ -6,6 +6,7 @@ import '../app/app_config.dart';
 
 @module
 abstract class MediaKitModule {
+  @lazySingleton
   VideoController get mediaKit {
     MediaKit.ensureInitialized();
     return VideoController(

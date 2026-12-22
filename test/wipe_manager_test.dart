@@ -20,7 +20,7 @@ import 'package:musicpod/settings/service/settings_service.dart';
 import 'package:musicpod/settings/manager/settings_manager.dart';
 import 'package:musicpod/settings/manager/wipe_manager.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart';
+import 'icy_metadata_manager_test.mocks.dart';
 import 'wipe_manager_test.mocks.dart' hide MockSettingsService;
 
 @GenerateMocks([

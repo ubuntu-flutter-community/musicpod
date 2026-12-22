@@ -3,13 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
-import '../../common/view/mpv_metadata_dialog.dart';
+import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
-import '../../player/manager/mpv_metadata_history_manager.dart';
+import '../../player/manager/icy_metadata_history_manager.dart';
 import '../manager/online_art_manager.dart';
 
 class RadioHistoryTileImage extends ConsumerWidget {
@@ -73,20 +73,20 @@ class RadioHistoryTileImage extends ConsumerWidget {
           borderRadius: bR,
           onTap: () {
             final metadata = ref
-                .read(mpvMetadataHistoryManagerProvider.notifier)
+                .read(icyMetadataHistoryManagerProvider.notifier)
                 .getMetadata(icyTitle);
             if (metadata == null) return;
             showModal(
               mode: ModalMode.platformModalMode,
               context: context,
               content: isMobile
-                  ? MpvMetadataDialog.bottomSheet(
+                  ? IcyMetadataDialog.bottomSheet(
                       image: imageUrl,
-                      mpvMetaData: metadata,
+                      icyMetaData: metadata,
                     )
-                  : MpvMetadataDialog.dialog(
+                  : IcyMetadataDialog.dialog(
                       image: imageUrl,
-                      mpvMetaData: metadata,
+                      icyMetaData: metadata,
                     ),
             );
           },

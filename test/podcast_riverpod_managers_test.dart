@@ -19,7 +19,7 @@ import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart' show MockPlayerService;
+import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
 import 'podcast_riverpod_managers_test.mocks.dart';
 
 @GenerateMocks([PodcastService, DownloadService])

@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
+import 'package:synchronized/synchronized.dart';
 
 import '../../app/app_config.dart';
 import '../../common/logging.dart';
@@ -21,18 +23,35 @@ const _kInternetArchiveHeaders = {
   'User-Agent': '${AppConfig.appTitle} (${AppConfig.repoUrl})',
 };
 
-@injectable
+@lazySingleton
 class OnlineArtService {
   OnlineArtService({required Dio dio}) : _dio = dio;
+
+  static const _cacheTtl = Duration(minutes: 10);
+
   final Dio _dio;
+  final Lock _lock = Lock();
+  final Map<String, ({String? url, DateTime fetchedAt})> _cache = {};
 
   Future<String?> fetchAlbumArt({required String icyTitle}) =>
-      compute(
-        _fetchAlbumArt,
-        FetchAlbumArtParam(icyTitle: icyTitle, dio: _dio),
-      ).onError((e, s) {
-        Logger.e(e, trace: s, tag: '$OnlineArtService');
-        return null;
+      _lock.synchronized(() async {
+        final cached = _cache[icyTitle];
+        if (cached != null &&
+            DateTime.now().difference(cached.fetchedAt) < _cacheTtl) {
+          return cached.url;
+        }
+
+        final url =
+            await compute(
+              _fetchAlbumArt,
+              FetchAlbumArtParam(icyTitle: icyTitle, dio: _dio),
+            ).onError((e, s) {
+              Logger.e(e, trace: s, tag: '$OnlineArtService');
+              return null;
+            });
+
+        _cache[icyTitle] = (url: url, fetchedAt: DateTime.now());
+        return url;
       });
 }
 
@@ -50,7 +69,8 @@ Future<String?> _fetchAlbumArt(FetchAlbumArtParam capsule) async {
   if (songInfo.songName == null || songInfo.artist == null) return null;
 
   try {
-    final searchResponse = await dio.get(
+    final searchResponse = await _getWithRateLimitRetry(
+      dio,
       _kMusicBrainzAddress,
       queryParameters: {
         'query':
@@ -104,6 +124,35 @@ Future<String?> _fetchAlbumArt(FetchAlbumArtParam capsule) async {
       trace: s,
     );
     return null;
+  }
+}
+
+Future<Response<dynamic>> _getWithRateLimitRetry(
+  Dio dio,
+  String url, {
+  Map<String, dynamic>? queryParameters,
+  int retriesLeft = 2,
+}) async {
+  try {
+    return await dio.get(url, queryParameters: queryParameters);
+  } on DioException catch (e) {
+    final status = e.response?.statusCode;
+    if ((status == HttpStatus.serviceUnavailable ||
+            status == HttpStatus.tooManyRequests) &&
+        retriesLeft > 0) {
+      final retryAfterSec = int.tryParse(
+        e.response?.headers.value(HttpHeaders.retryAfterHeader) ?? '',
+      );
+      final delay = Duration(seconds: (retryAfterSec ?? 1).clamp(1, 5));
+      await Future<void>.delayed(delay);
+      return _getWithRateLimitRetry(
+        dio,
+        url,
+        queryParameters: queryParameters,
+        retriesLeft: retriesLeft - 1,
+      );
+    }
+    rethrow;
   }
 }
 

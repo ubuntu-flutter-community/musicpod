@@ -16,6 +16,8 @@ import 'package:musicpod/local_audio/service/local_audio_service.dart';
 import 'package:musicpod/local_audio/view/album_page.dart';
 import 'package:musicpod/radio/manager/online_art_manager.dart';
 import 'package:musicpod/radio/service/online_art_service.dart';
+import 'package:musicpod/settings/service/settings_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'standalone_riverpod_managers_test.mocks.dart';
 
@@ -75,6 +77,11 @@ void main() {
       return 'https://example.com/$icyTitle.jpg';
     });
 
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    GetIt.I.registerSingleton<SettingsService>(
+      SettingsService(sharedPreferences: prefs),
+    );
     GetIt.I.registerSingleton<LocalAudioService>(mockLocalAudioService);
     GetIt.I.registerSingleton<OnlineArtService>(mockOnlineArtService);
   });

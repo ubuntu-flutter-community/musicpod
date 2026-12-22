@@ -5,7 +5,7 @@ import '../../common/data/audio.dart';
 import '../../common/view/copy_clipboard_content.dart';
 import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
-import '../../player/manager/mpv_metadata_history_manager.dart';
+import '../../player/manager/icy_metadata_history_manager.dart';
 
 class RadioPageCopyHistoryButton extends ConsumerWidget {
   const RadioPageCopyHistoryButton({super.key, required this.station});
@@ -19,7 +19,7 @@ class RadioPageCopyHistoryButton extends ConsumerWidget {
       SingleChildScrollView(
         child: CopyClipboardContent(
           text: ref
-              .read(mpvMetadataHistoryManagerProvider.notifier)
+              .read(icyMetadataHistoryManagerProvider.notifier)
               .getHistoryList(filter: station.title),
           showActions: false,
         ),

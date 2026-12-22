@@ -33,7 +33,7 @@ final class WipeManagerProvider
   WipeManager create() => WipeManager();
 }
 
-String _$wipeManagerHash() => r'51a9a735c95e7f5d0607e955ed3e113f2e7d0954';
+String _$wipeManagerHash() => r'79e0f5232fec3308d8512a81ee47c32b9e36daba';
 
 abstract class _$WipeManager extends $AsyncNotifier<void> {
   FutureOr<void> build();

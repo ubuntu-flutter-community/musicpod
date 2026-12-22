@@ -32,6 +32,7 @@ apps:
     extensions: [gnome]
     plugs:
       - network
+      - network-bind
       - audio-playback
       - home
       - removable-media

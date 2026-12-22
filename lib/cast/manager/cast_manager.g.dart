@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'mpv_metadata_manager.dart';
+part of 'cast_manager.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -9,52 +9,51 @@ part of 'mpv_metadata_manager.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(MpvMetadataManager)
-final mpvMetadataManagerProvider = MpvMetadataManagerProvider._();
+@ProviderFor(CastManager)
+final castManagerProvider = CastManagerProvider._();
 
-final class MpvMetadataManagerProvider
-    extends $NotifierProvider<MpvMetadataManager, MpvMetaData?> {
-  MpvMetadataManagerProvider._()
+final class CastManagerProvider
+    extends $NotifierProvider<CastManager, CastState> {
+  CastManagerProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'mpvMetadataManagerProvider',
+        name: r'castManagerProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$mpvMetadataManagerHash();
+  String debugGetCreateSourceHash() => _$castManagerHash();
 
   @$internal
   @override
-  MpvMetadataManager create() => MpvMetadataManager();
+  CastManager create() => CastManager();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(MpvMetaData? value) {
+  Override overrideWithValue(CastState value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<MpvMetaData?>(value),
+      providerOverride: $SyncValueProvider<CastState>(value),
     );
   }
 }
 
-String _$mpvMetadataManagerHash() =>
-    r'7e97a04c938dafd366a29e789d5788d1029fcda8';
+String _$castManagerHash() => r'69b7e06354f9a022ea9d2b21f3ecf25d61958ffb';
 
-abstract class _$MpvMetadataManager extends $Notifier<MpvMetaData?> {
-  MpvMetaData? build();
+abstract class _$CastManager extends $Notifier<CastState> {
+  CastState build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<MpvMetaData?, MpvMetaData?>;
+    final ref = this.ref as $Ref<CastState, CastState>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<MpvMetaData?, MpvMetaData?>,
-              MpvMetaData?,
+              AnyNotifier<CastState, CastState>,
+              CastState,
               Object?,
               Object?
             >;

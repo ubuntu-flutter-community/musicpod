@@ -4800,6 +4800,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More'**
   String get more;
+
+  /// No description provided for @castToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast to device'**
+  String get castToDevice;
+
+  /// No description provided for @castingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting to {device}'**
+  String castingTo(String device);
+
+  /// No description provided for @disconnectCast.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnectCast;
+
+  /// No description provided for @searchingForDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for devices...'**
+  String get searchingForDevices;
+
+  /// No description provided for @noCastDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No UPnP/DLNA devices found on your local network.'**
+  String get noCastDevicesFound;
+
+  /// No description provided for @refreshDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refreshDevices;
 }
 
 class _AppLocalizationsDelegate

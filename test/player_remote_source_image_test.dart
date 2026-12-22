@@ -12,9 +12,9 @@ import 'package:musicpod/common/view/icons.dart';
 import 'package:musicpod/common/view/progress.dart';
 import 'package:musicpod/common/view/safe_network_image.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
-import 'package:musicpod/player/data/mpv_meta_data.dart';
+import 'package:musicpod/player/data/icy_meta_data.dart';
 import 'package:musicpod/player/manager/current_audio_manager.dart';
-import 'package:musicpod/player/manager/mpv_metadata_manager.dart';
+import 'package:musicpod/player/manager/icy_metadata_manager.dart';
 import 'package:musicpod/player/view/player_remote_source_image.dart';
 import 'package:musicpod/radio/service/online_art_service.dart';
 import 'package:musicpod/radio/view/radio_history_tile_image.dart';
@@ -143,7 +143,7 @@ void main() {
           audioType: AudioType.radio,
           imageUrl: 'https://example.com/station.jpg',
         );
-        final metadataNotifier = _FakeMpvMetadataManager(null);
+        final metadataNotifier = _FakeIcyMetadataManager(null);
 
         final artCompleter = Completer<String?>();
         when(
@@ -157,7 +157,7 @@ void main() {
             currentAudioManagerProvider.overrideWith(
               () => _FakeCurrentAudioManager(stationAudio),
             ),
-            mpvMetadataManagerProvider.overrideWith(() => metadataNotifier),
+            icyMetadataManagerProvider.overrideWith(() => metadataNotifier),
           ],
         );
         try {
@@ -168,7 +168,7 @@ void main() {
             ),
           );
 
-          // Initially no MPV metadata -> shows station image, no progress
+          // Initially no ICY metadata -> shows station image, no progress
           expect(find.byType(SafeNetworkImage), findsOneWidget);
           var imageWidget = tester.widget<SafeNetworkImage>(
             find.byType(SafeNetworkImage),
@@ -178,7 +178,7 @@ void main() {
 
           // New ICY title arrives
           metadataNotifier.update(
-            MpvMetaData(
+            IcyMetaData(
               icyBr: '',
               icyGenre: '',
               icyName: 'Radio 1',
@@ -294,14 +294,14 @@ class _FakeCurrentAudioManager extends CurrentAudioManager {
   Audio? build() => _initial;
 }
 
-class _FakeMpvMetadataManager extends MpvMetadataManager {
-  _FakeMpvMetadataManager(this._initial);
-  final MpvMetaData? _initial;
+class _FakeIcyMetadataManager extends IcyMetadataManager {
+  _FakeIcyMetadataManager(this._initial);
+  final IcyMetaData? _initial;
 
   @override
-  MpvMetaData? build() => _initial;
+  IcyMetaData? build() => _initial;
 
-  void update(MpvMetaData? data) {
+  void update(IcyMetaData? data) {
     state = data;
   }
 }

@@ -9,7 +9,6 @@ import '../../common/view/ui_constants.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
-import '../service/player_service.dart';
 import 'player_main_controls.dart';
 import 'player_track.dart';
 import 'player_view.dart';
@@ -187,10 +186,7 @@ class SimpleFullHeightVideoPlayer extends StatelessWidget {
       padding: context.isPortrait && isMobile
           ? const EdgeInsets.only(bottom: 40)
           : EdgeInsets.zero,
-      child: Video(
-        controller: di<PlayerService>().controller,
-        controls: controls,
-      ),
+      child: Video(controller: di<VideoController>(), controls: controls),
     ),
   );
 }

@@ -17,7 +17,7 @@ import 'package:musicpod/podcasts/view/podcasts_collection_body.dart';
 import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart' show MockPlayerService;
+import 'icy_metadata_manager_test.mocks.dart' show MockPlayerService;
 import 'podcast_updates_disposal_test.mocks.dart';
 
 @GenerateMocks([PodcastService, SettingsService])

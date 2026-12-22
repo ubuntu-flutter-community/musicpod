@@ -22,7 +22,7 @@ import 'package:musicpod/podcasts/service/podcast_service.dart';
 import 'package:musicpod/podcasts/view/podcast_page_control_panel.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
 
-import 'mpv_metadata_manager_test.mocks.dart';
+import 'icy_metadata_manager_test.mocks.dart';
 import 'podcast_page_control_panel_test.mocks.dart' hide MockSettingsService;
 
 @GenerateMocks([SettingsService, PodcastService])
