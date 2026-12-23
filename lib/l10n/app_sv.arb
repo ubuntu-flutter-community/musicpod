@@ -935,5 +935,18 @@
     },
     "codec": "Kodek",
     "stopPlayback": "Stoppa uppspelning",
-    "more": "Mer"
+    "more": "Mer",
+    "castToDevice": "Casta till enhet",
+    "castingTo": "Castar till {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Koppla från",
+    "searchingForDevices": "Söker efter enheter...",
+    "noCastDevicesFound": "Inga UPnP/DLNA-enheter hittades på ditt lokala nätverk.",
+    "refreshDevices": "Uppdatera"
 }
