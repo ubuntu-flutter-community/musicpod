@@ -153,6 +153,9 @@ class AppLocalizationsGa extends AppLocalizations {
   String get showAlbumPage => 'Taispeáin leathanach an albaim';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Albam';
 
   @override

@@ -12,8 +12,6 @@ import '../../common/view/default_page_body.dart';
 import '../../common/view/error_page.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/view/settings_action.dart';
 import '../data/podcast_update_capsule.dart';
@@ -25,6 +23,8 @@ import '../manager/subscribed_podcasts_manager.dart';
 import 'podcast_collection_card.dart';
 import 'podcast_collection_control_panel.dart';
 import 'sliver_podcast_page_list.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class PodcastsCollectionBody extends ConsumerStatefulWidget {
   const PodcastsCollectionBody({super.key});
@@ -107,7 +107,7 @@ class _PodcastsCollectionBodyState
               hasScrollBody: false,
               child: Center(
                 child: Column(
-                  spacing: kLargestSpace,
+                  spacing: A.largeSpacing,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Progress(value: progress, adaptive: false),
@@ -140,7 +140,7 @@ class _PodcastsCollectionBodyState
             )
           : SliverGrid.builder(
               itemCount: itemCount,
-              gridDelegate: audioCardGridDelegate,
+              gridDelegate: AppLayout.audioCardGridDelegate,
               itemBuilder: (context, index) {
                 final String? feedUrl;
                 if (downloadsOnly) {

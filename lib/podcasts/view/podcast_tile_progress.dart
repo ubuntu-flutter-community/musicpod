@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/duration_manager.dart';
 import '../../player/manager/position_manager.dart';
@@ -44,7 +43,7 @@ class PodcastTileProgress extends ConsumerWidget {
             ? (pos.inSeconds.toDouble() / dur.inSeconds.toDouble())
             : 0,
         backgroundColor: Colors.transparent,
-        strokeWidth: progressStrokeWidth,
+        strokeWidth: 3.0,
       ),
     );
   }

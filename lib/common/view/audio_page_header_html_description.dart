@@ -4,7 +4,6 @@ import '../../extensions/build_context_x.dart';
 import '../theme/app_dimens.dart';
 import 'adaptive_modal.dart';
 import 'html_text.dart';
-import 'ui_constants.dart';
 
 class AudioPageHeaderHtmlDescription extends StatelessWidget {
   const AudioPageHeaderHtmlDescription({
@@ -24,7 +23,7 @@ class AudioPageHeaderHtmlDescription extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
-          maxWidth: kAudioHeaderDescriptionWidth,
+          maxWidth: A.audioHeaderDescriptionWidth,
           maxHeight: 60,
         ),
         child: InkWell(

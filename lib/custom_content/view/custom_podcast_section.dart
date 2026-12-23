@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/service/podcast_service.dart';
@@ -42,7 +42,7 @@ class _CustomPodcastSectionState extends ConsumerState<CustomPodcastSection> {
           controller: _urlController,
           decoration: InputDecoration(label: Text(context.l10n.podcastFeedUrl)),
         ),
-        const SizedBox(height: kLargestSpace),
+        const SizedBox(height: A.largeSpacing),
         Align(
           alignment: Alignment.bottomRight,
           child: Wrap(

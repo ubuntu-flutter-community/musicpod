@@ -8,7 +8,6 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_header_html_description.dart';
 import '../../common/view/safe_network_image.dart';
-import '../../common/view/ui_constants.dart';
 import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
@@ -56,8 +55,8 @@ class PodcastPageHeader extends ConsumerWidget {
                       ),
                       child: SafeNetworkImage(
                         url: shortInfo.imageUrl!,
-                        height: kAudioTrackWidth,
-                        width: kAudioTrackWidth,
+                        height: A.audioTrackWidth,
+                        width: A.audioTrackWidth,
                         fit: BoxFit.cover,
                       ),
                     )

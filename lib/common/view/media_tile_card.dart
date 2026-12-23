@@ -29,8 +29,8 @@ class MediaTileCard extends StatelessWidget {
     final theme = context.theme;
     final colorScheme = context.colorScheme;
     final titleStyle = context.textTheme.bodyMedium?.copyWith(
-      fontWeight: FontWeight.w500,
-      color: selected ? theme.contrastyPrimary : null,
+      fontWeight: FontWeight.w600,
+      color: selected ? theme.contrastyPrimary : colorScheme.onSurface,
     );
     final subtitleStyle = context.textTheme.bodySmall?.copyWith(
       color: colorScheme.onSurfaceVariant,
@@ -38,11 +38,8 @@ class MediaTileCard extends StatelessWidget {
 
     return Material(
       color: selected
-          ? Color.alphaBlend(
-              colorScheme.onSurface.withValues(alpha: 0.08),
-              theme.cardColor,
-            )
-          : theme.cardColor,
+          ? colorScheme.onSurface.withValues(alpha: 0.08)
+          : Colors.transparent,
       borderRadius: BorderRadius.circular(A.buttonRadius),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -50,14 +47,14 @@ class MediaTileCard extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: A.mediaTileCardHeight),
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: A.smallSpacing,
-              vertical: A.smallSpacing,
-            ),
+            padding: const EdgeInsets.only(right: A.tinySpacing),
             child: Row(
               spacing: A.compactSpacing,
               children: [
-                leading,
+                SizedBox.square(
+                  dimension: A.mediaTileImageSize,
+                  child: AspectRatio(aspectRatio: 1, child: leading),
+                ),
                 Expanded(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_scheme_x.dart';
 import '../../extensions/color_x.dart';
-import 'theme.dart';
+import '../theme/app_dimens.dart';
 
 class SideBarFallBackImage extends StatelessWidget {
   const SideBarFallBackImage({
@@ -33,8 +33,8 @@ class SideBarFallBackImage extends StatelessWidget {
           ],
         ),
       ),
-      width: width ?? sideBarImageSize,
-      height: height ?? sideBarImageSize,
+      width: width ?? A.sideBarImageSize,
+      height: height ?? A.sideBarImageSize,
       child: Theme(
         data: context.theme.copyWith(
           iconTheme: context.theme.iconTheme.copyWith(

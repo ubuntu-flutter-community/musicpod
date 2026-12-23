@@ -153,6 +153,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get showAlbumPage => 'Προβολή σελίδας άλμπουμ';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Άλμπουμ';
 
   @override

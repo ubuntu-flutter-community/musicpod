@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
-import '../../common/view/theme.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
@@ -46,11 +45,18 @@ class PodcastTilePlayButton extends ConsumerWidget {
       ),
     );
 
+    final colorScheme = context.colorScheme;
     return Stack(
       alignment: Alignment.center,
       children: [
         IconButton.filled(
-          style: translucentIconButtonStyle(context.colorScheme),
+          style: IconButton.styleFrom(
+            shape: const CircleBorder(),
+            backgroundColor: colorScheme.outline.withAlpha(80),
+            foregroundColor: colorScheme.onSurface,
+            hoverColor: colorScheme.primary.withAlpha(80),
+            focusColor: colorScheme.primary.withAlpha(80),
+          ),
           icon: (isPlayerPlaying && selected)
               ? Icon(context.icons.pause, semanticLabel: label)
               : Padding(

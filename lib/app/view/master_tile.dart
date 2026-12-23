@@ -6,9 +6,10 @@ import '../../common/view/audio_page_type.dart';
 import '../../common/view/global_keys.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/spaced_divider.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
+import '../../extensions/color_x.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import '../data/play_anywhere_param.dart';
@@ -86,9 +87,9 @@ class _MasterTile extends StatelessWidget {
     } else {
       tile = Padding(
         padding: const EdgeInsets.only(
-          bottom: kSmallestSpace,
-          left: kMediumSpace,
-          right: kMediumSpace,
+          bottom: A.smallestSpacing,
+          left: A.mediumSpacing,
+          right: A.mediumSpacing,
         ),
         child: masterTile,
       );
@@ -143,7 +144,7 @@ class _FramedMasterTile extends StatelessWidget {
       children: [
         const SpacedDivider(top: 10, bottom: 10, right: 0, left: 0),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: kMediumSpace),
+          padding: const EdgeInsets.symmetric(horizontal: A.mediumSpacing),
           child: tile,
         ),
         const SpacedDivider(top: 10, bottom: 10, right: 0, left: 0),
@@ -205,9 +206,17 @@ class __PlayAbleMasterTileState extends ConsumerState<_PlayAbleMasterTile> {
               right: 25,
               top: 12,
               child: SizedBox.square(
-                dimension: kTinyButtonSize,
+                dimension: A.tinyButtonSize,
                 child: IconButton(
-                  style: tonedIconButtonStyle(context.colorScheme),
+                  style: IconButton.styleFrom(
+                    shape: const CircleBorder(),
+                    backgroundColor: context.colorScheme.outline.scale(
+                      lightness: context.colorScheme.isLight ? 0.4 : -0.1,
+                    ),
+                    foregroundColor: context.colorScheme.primary,
+                    hoverColor: context.colorScheme.primary.withAlpha(80),
+                    focusColor: context.colorScheme.primary.withAlpha(80),
+                  ),
                   onPressed: isRunning
                       ? null
                       : () => ref
@@ -228,7 +237,7 @@ class __PlayAbleMasterTileState extends ConsumerState<_PlayAbleMasterTile> {
                           isPlaying && isEnQueued
                               ? context.icons.pause
                               : context.icons.playFilled,
-                          size: kTinyButtonIconSize,
+                          size: A.tinyButtonIconSize,
                           color: context.theme.colorScheme.onSurface,
                         ),
                 ),

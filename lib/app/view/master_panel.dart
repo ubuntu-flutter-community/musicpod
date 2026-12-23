@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../local_audio/manager/pinned_album_ids_manager.dart';
 import '../../local_audio/manager/playlist_ids_manager.dart';
 import '../../podcasts/manager/subscribed_podcasts_manager.dart';
@@ -22,13 +22,13 @@ class MasterPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const SizedBox(
-    width: kMasterDetailSideBarWidth,
+    width: A.masterDetailSideBarWidth,
     child: Column(
       children: [
         HeaderBar(
           actions: [
             Padding(
-              padding: EdgeInsets.only(right: kSmallestSpace),
+              padding: EdgeInsets.only(right: A.smallestSpacing),
               child: const RecentDownloadsButton(),
             ),
           ],

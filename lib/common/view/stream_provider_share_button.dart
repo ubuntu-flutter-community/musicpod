@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class StreamProviderShareButton extends StatelessWidget {
   const StreamProviderShareButton({
@@ -50,10 +50,10 @@ class StreamProviderShareButton extends StatelessWidget {
     if (tile) {
       return ListTile(
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: kLargestSpace,
-          vertical: kSmallestSpace,
+          horizontal: A.largeSpacing,
+          vertical: A.smallestSpacing,
         ),
-        minLeadingWidth: 2 * kLargestSpace,
+        minLeadingWidth: 2 * A.largeSpacing,
         leading: Icon(iconData),
         title: Text('$tooltip ${context.l10n.search}'),
         onTap: () => launchUrl(Uri.parse(address)),

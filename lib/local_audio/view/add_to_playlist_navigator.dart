@@ -5,7 +5,7 @@ import '../../app/page_ids.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/global_keys.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/liked_audio_paths_manager.dart';
 import '../data/playlist_action.dart';
@@ -154,11 +154,11 @@ class _NewViewState extends ConsumerState<_NewView> {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(controller: _controller),
-            const SizedBox(height: kLargestSpace),
+            const SizedBox(height: A.largeSpacing),
             Align(
               alignment: Alignment.centerRight,
               child: Wrap(
-                spacing: kLargestSpace,
+                spacing: A.largeSpacing,
                 runSpacing: 10,
                 children: [
                   OutlinedButton(

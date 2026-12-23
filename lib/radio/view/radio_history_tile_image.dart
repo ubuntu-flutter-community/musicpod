@@ -5,7 +5,7 @@ import '../../common/view/modals.dart';
 import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../player/manager/icy_metadata_history_manager.dart';
@@ -15,8 +15,8 @@ class RadioHistoryTileImage extends ConsumerWidget {
   const RadioHistoryTileImage({
     super.key,
     required this.icyTitle,
-    this.height = kAudioTrackWidth,
-    this.width = kAudioTrackWidth,
+    this.height = A.audioTrackWidth,
+    this.width = A.audioTrackWidth,
     this.fit,
   });
 

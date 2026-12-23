@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
-import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_content_page.dart';
 import '../../discover/view/discover_page.dart';
 import '../../extensions/build_context_x.dart';
@@ -23,6 +22,9 @@ import '../../settings/view/settings_page.dart';
 import '../page_ids.dart';
 import 'main_page_icon.dart';
 import 'master_item.dart';
+
+import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_colors.dart';
 
 Iterable<MasterItem> getAllMasterItems({
   required List<String> playlistIDs,
@@ -107,7 +109,7 @@ Iterable<MasterItem> createPlaylistMasterItems(List<String> playlistIDs) =>
         pageId: id,
         pageBuilder: (_) => PlaylistPage(pageId: id),
         iconBuilder: (selected) => SideBarFallBackImage(
-          color: getAlphabetColor(id),
+          color: AppColors.alphabetColor(id),
           child: Builder(builder: (context) => Icon(context.icons.playlist)),
         ),
         audioPageType: AudioPageType.playlist,
@@ -125,7 +127,7 @@ Iterable<MasterItem> createStarredStationsMasterItems(
     iconBuilder: (selected) => StationPageIcon(
       uuid: uuid,
       selected: selected,
-      dimension: sideBarImageSize,
+      dimension: A.sideBarImageSize,
     ),
     audioPageType: AudioPageType.radio,
   ),

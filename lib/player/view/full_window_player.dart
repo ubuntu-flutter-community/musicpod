@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../manager/current_audio_manager.dart';
@@ -46,7 +46,7 @@ class FullWindowPlayer extends ConsumerWidget {
     }
 
     return Column(
-      spacing: isVideo || isMobile ? 0 : kMediumSpace,
+      spacing: isVideo || isMobile ? 0 : A.mediumSpacing,
       children: [
         FullWindowPlayerHeaderBar(isVideo: isVideo),
         Expanded(child: body),

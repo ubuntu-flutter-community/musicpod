@@ -9,7 +9,7 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/global_keys.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_scheme_x.dart';
 
@@ -23,7 +23,7 @@ class SettingsTile extends ConsumerWidget {
     return Material(
       color: context.theme.scaffoldBackgroundColor,
       child: Padding(
-        padding: const EdgeInsetsGeometry.all(kMediumSpace),
+        padding: const EdgeInsetsGeometry.all(A.mediumSpacing),
         child: ListTile(
           selected: selectedPageId == PageIDs.settings,
           leading: Icon(context.icons.settings),

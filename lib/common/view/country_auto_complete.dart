@@ -4,7 +4,8 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/country_x.dart';
-import 'theme.dart';
+import '../theme/app_dimens.dart';
+import '../theme/app_layout.dart';
 
 class CountryAutoComplete extends StatelessWidget {
   const CountryAutoComplete({
@@ -49,7 +50,7 @@ class CountryAutoComplete extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.theme;
     final useYaruTheme = context.isYaruTheme;
-    final inputHeight = getInputHeight();
+    final inputHeight = AppLayout.inputHeight;
 
     return SizedBox(
       height: height ?? inputHeight,
@@ -86,16 +87,24 @@ class CountryAutoComplete extends StatelessWidget {
                         ? TextAlignVertical.center
                         : null,
                     cursorWidth: useYaruTheme ? 1 : 2.0,
-                    decoration: createInputDecoration(
-                      theme: theme,
-                      style: style,
+                    decoration: InputDecoration(
                       isDense: isDense,
                       border: border,
+                      enabledBorder: border,
+                      focusedBorder: border?.copyWith(
+                        borderSide: BorderSide(
+                          color: theme.colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
                       filled: filled,
                       fillColor: fillColor,
                       contentPadding: contentPadding,
                       hintText: hintText,
                       suffixIcon: suffixIcon,
+                      helperStyle: style,
+                      hintStyle: style,
+                      labelStyle: style,
                     ),
                     controller: textEditingController,
                     focusNode: focusNode,
@@ -108,7 +117,7 @@ class CountryAutoComplete extends StatelessWidget {
               return Align(
                 alignment: Alignment.topLeft,
                 child: SizedBox(
-                  width: width ?? searchBarWidth,
+                  width: width ?? A.filterInputWidth,
                   height: (options.length * 50) > 400
                       ? 400
                       : options.length * 50,

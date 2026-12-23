@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_layout.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/error_page.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/data/podcast_charts_filter.dart';
 import '../../podcasts/data/podcast_genre.dart';
@@ -49,12 +48,12 @@ class _PodcastGenreChartsPageState
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+            padding: AppLayout.gridPadding,
             sliver: chartsAsync.when(
               skipLoadingOnRefresh: false,
               loading: () => SliverGrid.builder(
                 itemCount: 24,
-                gridDelegate: audioCardGridDelegate,
+                gridDelegate: AppLayout.audioCardGridDelegate,
                 itemBuilder: (_, _) =>
                     const AudioCard(bottom: AudioCardBottom(text: '')),
               ),
@@ -89,7 +88,7 @@ class _PodcastGenreChartsPageState
                   slivers: [
                     SliverGrid.builder(
                       itemCount: items.length,
-                      gridDelegate: audioCardGridDelegate,
+                      gridDelegate: AppLayout.audioCardGridDelegate,
                       itemBuilder: (context, index) {
                         final item = items[index];
                         return DiscoverPodcastCard(

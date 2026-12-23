@@ -6,7 +6,7 @@ import 'package:yaru/yaru.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/data/playlist_action.dart';
 import '../../local_audio/manager/has_tracks_manager.dart';
@@ -69,7 +69,7 @@ class _CustomPlaylistsSectionState
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(context.l10n.noLocalTitlesFound),
-          const SizedBox(height: kLargestSpace),
+          const SizedBox(height: A.largeSpacing),
           const SettingsButton.important(scrollIndex: 2),
         ],
       );
@@ -124,7 +124,7 @@ class _CustomPlaylistsSectionState
           children: [
             const Expanded(child: Divider()),
             Padding(
-              padding: const EdgeInsets.all(kMediumSpace),
+              padding: const EdgeInsets.all(A.mediumSpacing),
               child: Text(l10n.or),
             ),
             const Expanded(child: Divider()),
@@ -164,7 +164,7 @@ class _CustomPlaylistsSectionState
         if (playlists.isNotEmpty &&
             playlists.entries.any((e) => e.value.none((e) => e.isLocal)))
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: kLargestSpace),
+            padding: const EdgeInsets.symmetric(vertical: A.largeSpacing),
             child: YaruInfoBox(
               yaruInfoType: YaruInfoType.warning,
               trailing: TextButton(

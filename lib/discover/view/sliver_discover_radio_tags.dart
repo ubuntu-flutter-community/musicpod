@@ -74,16 +74,13 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
       slivers: [
         SliverToBoxAdapter(
           child: DiscoverSectionHeader(
+            onTap: () => ref
+                .read(routingManagerProvider.notifier)
+                .push(
+                  pageId: PageIDs.radioAllTags,
+                  builder: (_) => const RadioAllTagsPage(),
+                ),
             title: '${l10n.radio} · ${l10n.tags}',
-            trailing: TextButton(
-              onPressed: () => ref
-                  .read(routingManagerProvider.notifier)
-                  .push(
-                    pageId: PageIDs.radioAllTags,
-                    builder: (_) => const RadioAllTagsPage(),
-                  ),
-              child: Text(l10n.all),
-            ),
           ),
         ),
         SliverToBoxAdapter(

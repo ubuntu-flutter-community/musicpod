@@ -5,16 +5,15 @@ abstract final class A {
   // Breakpoints & Layout
   static const double masterDetailBreakPoint = 720.0;
   static const double masterDetailSideBarWidth = 250.0;
-  static const double adaptiveContainerBreakPoint = 1200.0;
-  static const double desktopSearchBarWidth = 520.0;
+  static const double desktopSearchBarWidth = 350.0;
   static const double mobileSearchBarWidth = 300.0;
   static const double searchResultChipWidth = 200.0;
-  static const double mediaTileCardHeight = 60.0;
+  static const double mediaTileCardHeight = 52.0;
   static const double mediaTileCardWidth = 240.0;
+  static const double mediaTileImageSize = mediaTileCardHeight;
   static const double artistHeroAvatarSize = 96.0;
   static const double artistHeroTwoColumnBreakPoint = 620.0;
   static const double radioPickCardWidth = 310.0;
-  static const double radioSearchCardHeight = 76.0;
   static const double filterInputWidth = 300.0;
   static const double macOSTrafficLightsWidth = 76.0;
   static const double playerExplorerWidth = 500.0;
@@ -22,6 +21,7 @@ abstract final class A {
   static const double audioHeaderDescriptionWidth = 400.0;
   static const double fullWindowPlayerImageSize = 300.0;
   static const double audioTrackWidth = 40.0;
+  static const double sideBarImageSize = 38.0;
   static const double audioCardDimension = 150.0;
   static const double mobileAudioCardDimension = 135.0;
   static const double audioCardBottomHeight = 50.0;
@@ -53,11 +53,13 @@ abstract final class A {
   static const double titleBarSearchHeight = 32.0;
   static const double titleBarItemHeight = 34.0;
   static const double desktopButtonHeight = 42.0;
-  static const double titleBarHeight = 46.0;
   static const double mobileButtonHeight = 48.0;
 
   // Dialog Widths
   static const double dialogWidthSmall = 343.0;
   static const double dialogWidthMedium = 480.0;
   static const double dialogWidthLarge = 900.0;
+
+  // Thresholds
+  static const int showLeadingThreshold = 500;
 }

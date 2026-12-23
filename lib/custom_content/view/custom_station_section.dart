@@ -4,7 +4,7 @@ import 'package:yaru/yaru.dart';
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_star_station_manager.dart';
 import '../../radio/manager/radio_manager.dart';
@@ -43,9 +43,9 @@ class _AddStationDialogState extends ConsumerState<CustomStationSection> {
           controller: _urlController,
           decoration: const InputDecoration(label: Text('Url')),
         ),
-        const SizedBox(height: kLargestSpace),
+        const SizedBox(height: A.largeSpacing),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: kLargestSpace),
+          padding: const EdgeInsets.symmetric(vertical: A.largeSpacing),
           child: YaruInfoBox(
             yaruInfoType: YaruInfoType.warning,
             trailing: TextButton(

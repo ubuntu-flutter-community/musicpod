@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/no_search_result_page.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/icy_metadata_history_manager.dart';
 import '../../player/manager/icy_metadata_manager.dart';
@@ -43,7 +43,7 @@ class RadioHistoryList extends ConsumerWidget {
     return Align(
       alignment: Alignment.topCenter,
       child: ListView.builder(
-        padding: kGridPadding,
+        padding: AppLayout.gridPadding,
         itemCount: length,
         itemBuilder: (context, index) {
           final reversedIndex = length - index - 1;

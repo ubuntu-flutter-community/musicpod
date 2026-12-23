@@ -5,8 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../manager/find_all_tracks_manager.dart';
@@ -78,14 +77,14 @@ class _PlaylistAddAudioAutoCompleteState
         ref.watch(playlistManagerProvider(widget.pageId)).value ?? [];
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: kMediumSpace),
+      padding: const EdgeInsets.only(bottom: A.mediumSpacing),
       child: SizedBox(
         width: 400,
         height: 50,
         child: isRunning
             ? const Center(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(vertical: kMediumSpace),
+                  padding: EdgeInsets.symmetric(vertical: A.mediumSpacing),
                   child: LinearProgress(),
                 ),
               )
@@ -124,10 +123,7 @@ class _PlaylistAddAudioAutoCompleteState
                             ? TextAlignVertical.center
                             : null,
                         cursorWidth: useYaruTheme ? 1 : 2.0,
-                        decoration: createInputDecoration(
-                          theme: theme,
-                          hintText: hintText,
-                        ),
+                        decoration: InputDecoration(hintText: hintText),
 
                         focusNode: focusNode,
                         onSubmitted: (String value) {

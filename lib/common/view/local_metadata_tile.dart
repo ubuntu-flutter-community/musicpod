@@ -9,7 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../local_audio/manager/change_local_meta_data_manager.dart';
 import '../../local_audio/data/change_metadata_capsule.dart';
 import '../data/audio.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class LocalMetadataTile extends ConsumerStatefulWidget {
   const LocalMetadataTile.title({super.key, required this.audio, this.pageId})
@@ -118,7 +118,7 @@ class _LocalMetadataTileState extends ConsumerState<LocalMetadataTile> {
         };
 
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+      contentPadding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
       subtitle: TextField(
         controller: _controller,
         onSubmitted: updateDraft,

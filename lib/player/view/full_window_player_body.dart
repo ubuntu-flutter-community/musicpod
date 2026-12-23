@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import 'full_window_player_image.dart';
@@ -19,19 +19,20 @@ class FullWindowPlayerBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final mediaQuerySize = context.mediaQuerySize;
 
-    final playerWithSidePanel = mediaQuerySize.width > 2 * kPlayerExplorerWidth;
+    final playerWithSidePanel =
+        mediaQuerySize.width > 2 * A.playerExplorerWidth;
 
     return playerWithSidePanel
         ? Padding(
-            padding: const EdgeInsets.only(bottom: 3 * kLargestSpace),
+            padding: const EdgeInsets.only(bottom: 3 * A.largeSpacing),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const SizedBox(
-                  width: kPlayerExplorerWidth,
+                  width: A.playerExplorerWidth,
                   child: Column(
-                    spacing: kLargestSpace,
+                    spacing: A.largeSpacing,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       FullWindowPlayerImage(),
@@ -43,7 +44,7 @@ class FullWindowPlayerBody extends StatelessWidget {
                 ),
                 ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxWidth: kPlayerExplorerWidth,
+                    maxWidth: A.playerExplorerWidth,
                     maxHeight:
                         mediaQuerySize.height - 0.3 * mediaQuerySize.height,
                   ),
@@ -63,11 +64,11 @@ class FullWindowPlayerBody extends StatelessWidget {
                   firstChild: Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
-                      spacing: kLargestSpace,
+                      spacing: A.largeSpacing,
                       children: [
                         FullWindowPlayerImage(
                           dimension: isMobile
-                              ? kFullWindowPlayerImageSize + 45
+                              ? A.fullWindowPlayerImageSize + 45
                               : null,
                         ),
                         if (!isMobile)
@@ -82,9 +83,9 @@ class FullWindowPlayerBody extends StatelessWidget {
               if (isMobile) ...[
                 const Padding(
                   padding: EdgeInsets.only(
-                    bottom: 1 * kLargestSpace,
-                    left: 2 * kLargestSpace,
-                    right: 2 * kLargestSpace,
+                    bottom: 1 * A.largeSpacing,
+                    left: 2 * A.largeSpacing,
+                    right: 2 * A.largeSpacing,
                   ),
                   child: Row(
                     children: [
@@ -98,14 +99,14 @@ class FullWindowPlayerBody extends StatelessWidget {
                 ),
                 const Padding(
                   padding: EdgeInsets.only(
-                    bottom: 3 * kLargestSpace,
-                    left: 2 * kLargestSpace,
-                    right: 2 * kLargestSpace,
+                    bottom: 3 * A.largeSpacing,
+                    left: 2 * A.largeSpacing,
+                    right: 2 * A.largeSpacing,
                   ),
                   child: const PlayerTrack(),
                 ),
                 PlayerMainControls(active: active),
-                const SizedBox(height: 3 * kLargestSpace),
+                const SizedBox(height: 3 * A.largeSpacing),
               ],
             ],
           );

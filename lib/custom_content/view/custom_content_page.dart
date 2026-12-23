@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import 'custom_playlists_section.dart';
 import 'custom_podcast_section.dart';
@@ -17,7 +17,7 @@ class CustomContentPage extends StatelessWidget {
     return Scaffold(
       appBar: const HeaderBar(actions: [SizedBox(width: 10)]),
       body: Padding(
-        padding: const EdgeInsets.all(kLargestSpace),
+        padding: const EdgeInsets.all(A.largeSpacing),
         child: Center(
           child: SizedBox(
             width: 600,
@@ -25,8 +25,8 @@ class CustomContentPage extends StatelessWidget {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(
-                    top: kLargestSpace,
-                    bottom: kLargestSpace,
+                    top: A.largeSpacing,
+                    bottom: A.largeSpacing,
                   ),
                   child: Text(
                     l10n.customContentDescription,
@@ -36,7 +36,7 @@ class CustomContentPage extends StatelessWidget {
                 Flexible(
                   child: YaruExpansionPanel(
                     shrinkWrap: true,
-                    // margin: const EdgeInsets.all(kLargestSpace),
+                    // margin: const EdgeInsets.all(A.largeSpacing),
                     headers: [
                       Text(context.l10n.playlist),
                       Text(context.l10n.station),
@@ -50,7 +50,7 @@ class CustomContentPage extends StatelessWidget {
                             ]
                             .map(
                               (e) => Padding(
-                                padding: const EdgeInsets.all(kLargestSpace),
+                                padding: const EdgeInsets.all(A.largeSpacing),
                                 child: e,
                               ),
                             )

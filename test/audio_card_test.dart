@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:musicpod/common/theme/app_dimens.dart';
+import 'package:musicpod/common/theme/app_layout.dart';
 import 'package:musicpod/common/view/audio_card.dart';
 import 'package:musicpod/common/view/audio_card_bottom.dart';
-import 'package:musicpod/common/view/ui_constants.dart';
 
 void main() {
   testWidgets(
     'AudioCard stays 1:1 square across mobile and desktop grids without overflow',
     (tester) async {
       for (final delegate in [
-        kAudioCardMobileGridDelegate,
-        kAudioCardGridDelegate,
+        AppLayout.mobileAudioCardGridDelegate,
+        AppLayout.desktopAudioCardGridDelegate,
       ]) {
         for (final screenWidth in [320.0, 360.0, 390.0, 412.0, 600.0, 1200.0]) {
           await tester.pumpWidget(
@@ -23,7 +23,7 @@ void main() {
                   child: CustomScrollView(
                     slivers: [
                       SliverPadding(
-                        padding: kGridPadding,
+                        padding: AppLayout.gridPadding,
                         sliver: SliverGrid.builder(
                           itemCount: 3,
                           gridDelegate: delegate,

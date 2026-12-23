@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/sliver_app_bar_bottom_space.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../data/podcast_episode_filter.dart';
 import '../manager/episodes_manager.dart';
@@ -52,7 +51,7 @@ class _PodcastPageSearchFieldState
         .localize(l10n);
 
     final field = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+      padding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
       child: SizedBox(
         width: 300,
         child: TextField(
@@ -94,7 +93,7 @@ class _PodcastPageSearchFieldState
 
     if (!widget.sliver) {
       return Padding(
-        padding: const EdgeInsets.only(top: kLargestSpace),
+        padding: const EdgeInsets.only(top: A.largeSpacing),
         child: field,
       );
     }

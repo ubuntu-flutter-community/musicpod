@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
+
+import '../../common/theme/app_colors.dart';
 
 class DiscoverGenreTile extends StatelessWidget {
   const DiscoverGenreTile({
@@ -19,7 +20,7 @@ class DiscoverGenreTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor = getAlphabetColor(label).scale(saturation: -0.15);
+    final accentColor = AppColors.alphabetColor(label).scale(saturation: -0.15);
     final surfaceColor = context.theme.cardColor;
 
     return Material(

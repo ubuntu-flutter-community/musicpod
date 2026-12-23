@@ -6,7 +6,6 @@ import '../theme/app_dimens.dart';
 import 'modals.dart';
 import 'safe_network_image.dart';
 import 'stream_provider_share_button.dart';
-import 'ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 
 class IcyMetadataDialog extends StatelessWidget {
@@ -58,8 +57,8 @@ class IcyMetadataDialog extends StatelessWidget {
             subtitle: Text(icyMetaData.icyName),
             leading: ClipRRect(
               borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(kAudioTrackWidth / 10),
-                topRight: Radius.circular(kAudioTrackWidth / 10),
+                topLeft: Radius.circular(A.audioTrackWidth / 10),
+                topRight: Radius.circular(A.audioTrackWidth / 10),
               ),
               child: Icon(context.icons.radio),
             ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/color_scheme_x.dart';
+import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
@@ -29,7 +30,7 @@ class PlayerView extends ConsumerWidget {
 
     final playerBg = !usePlayerColor
         ? baseColor
-        : getPlayerBg(
+        : _playerBg(
             theme,
             playerColor,
             blendAmount: _position == PlayerPosition.bottom
@@ -69,4 +70,19 @@ enum PlayerPosition {
       ),
     };
   }
+}
+
+Color _playerBg(
+  ThemeData theme,
+  Color? playerAccent, {
+  double blendAmount = 0.3,
+  double saturation = -0.5,
+}) {
+  final colorScheme = theme.colorScheme;
+  final isLight = colorScheme.isLight;
+  final bgBaseColor = isLight ? colorScheme.surface : Colors.black;
+  final accent =
+      playerAccent?.scale(saturation: saturation) ?? theme.colorScheme.primary;
+
+  return bgBaseColor.blend(accent, blendAmount);
 }

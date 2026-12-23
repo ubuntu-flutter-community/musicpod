@@ -9,7 +9,6 @@ import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/avatar_play_button.dart';
 import '../../common/view/stream_provider_share_button.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../../player/manager/current_audio_manager.dart';
@@ -143,7 +142,7 @@ class PodcastPageOptionButton extends ConsumerWidget {
       title: Text(title ?? ''),
       subtitle: artist != null ? Text(artist!) : null,
       headerLeading: firstEpisode != null
-          ? AudioTileImage(size: kAudioTrackWidth, audio: firstEpisode)
+          ? AudioTileImage(size: A.audioTrackWidth, audio: firstEpisode)
           : null,
       footer: StreamProviderRow(
         iconColor: context.colorScheme.onSurface,

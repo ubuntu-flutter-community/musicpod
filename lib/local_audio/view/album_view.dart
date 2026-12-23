@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/sliver_fill_remaining_progress.dart';
-import '../../common/view/theme.dart';
 import '../manager/pinned_album_ids_manager.dart';
 import 'album_card.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class AlbumsView extends ConsumerWidget {
   const AlbumsView({
@@ -39,7 +40,7 @@ class AlbumsView extends ConsumerWidget {
 
     return SliverGrid.builder(
       itemCount: sortedAlbums.length,
-      gridDelegate: audioCardGridDelegate,
+      gridDelegate: AppLayout.audioCardGridDelegate,
       itemBuilder: (context, index) {
         final albumID = sortedAlbums.elementAt(index);
         return AlbumCard(key: ValueKey(albumID), id: albumID);

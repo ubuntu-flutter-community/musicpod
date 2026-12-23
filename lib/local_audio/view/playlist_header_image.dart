@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../common/view/fall_back_header_image.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
+
+import '../../common/theme/app_colors.dart';
 
 class PlaylistHeaderImage extends StatelessWidget {
   const PlaylistHeaderImage({super.key, required this.pageId});
@@ -11,7 +12,7 @@ class PlaylistHeaderImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FallBackHeaderImage(
-    color: getAlphabetColor(pageId),
+    color: AppColors.alphabetColor(pageId),
     child: Icon(context.icons.playlist, size: 65),
   );
 }

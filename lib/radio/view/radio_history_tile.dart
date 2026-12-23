@@ -7,7 +7,7 @@ import '../../common/view/modals.dart';
 import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/stream_provider_share_button.dart';
 import '../../common/view/tapable_text.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../player/manager/blocked_icy_titles_manager.dart';
@@ -53,14 +53,14 @@ class RadioHistoryTile extends ConsumerWidget {
       _RadioHistoryTileVariant.regular => ListTile(
         selected: selected,
         selectedColor: context.theme.contrastyPrimary,
-        contentPadding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+        contentPadding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
         leading: RadioHistoryTileImage(
           key: ValueKey(icyTitle),
           icyTitle: icyTitle,
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
-          spacing: kSmallestSpace,
+          spacing: A.smallestSpacing,
           children: [
             PopupMenuButton<RadioHistoryTileOption>(
               icon: Icon(context.icons.viewMore),
@@ -101,7 +101,7 @@ class RadioHistoryTile extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Row(
-                      spacing: kMediumSpace,
+                      spacing: A.mediumSpacing,
                       children: [
                         Icon(context.icons.info),
                         Expanded(child: Text(context.l10n.metadata)),
@@ -114,7 +114,7 @@ class RadioHistoryTile extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     child: Row(
-                      spacing: kMediumSpace,
+                      spacing: A.mediumSpacing,
                       children: [
                         Icon(context.icons.remove),
                         Expanded(
@@ -179,7 +179,7 @@ class _SimpleRadioHistoryTile extends ConsumerWidget {
     return ListTile(
       selected: selected,
       selectedColor: context.theme.colorScheme.onSurface,
-      contentPadding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+      contentPadding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
       leading: Visibility(visible: selected, child: const Text('>')),
       trailing: Visibility(visible: selected, child: const Text('<')),
       title: TapAbleText(

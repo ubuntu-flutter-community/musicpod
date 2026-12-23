@@ -543,4 +543,8 @@ class Audio {
             .replaceAll(RegExp(r'[^a-zA-Z0-9_]'), '_');
     return '$baseString$urlExtension';
   }
+
+  @override
+  String toString() =>
+      'Audio(path: $path, url: $url, audioType: $audioType, imageUrl: $imageUrl, description: $description, website: $website, title: $title, durationMs: $durationMs, artist: $artist, album: $album, albumArtist: $albumArtist, trackNumber: $trackNumber, trackTotal: $trackTotal, discNumber: $discNumber, discTotal: $discTotal, year: $year, genre: $genre, pictureMimeType: $pictureMimeType, pictureData: $pictureData, fileSize: $fileSize, albumArtUrl: $albumArtUrl, lyrics: $lyrics, uuid: $uuid, language: $language, radioTags: $radioTags, codec: $codec, clicks: $clicks, bitRate: $bitRate, feedUrl: $feedUrl, podcastTitle: $podcastTitle, copyright: $copyright, podcastDescription: $podcastDescription, episodeDescription: $episodeDescription, publicationDate: $publicationDate, albumDbId: $albumDbId)';
 }

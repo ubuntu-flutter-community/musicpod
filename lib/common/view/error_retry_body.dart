@@ -8,7 +8,7 @@ import '../logging.dart';
 import '../manager/retry_manager.dart';
 import 'error_page.dart';
 import 'no_search_result_page.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class ErrorRetryBody extends ConsumerStatefulWidget {
   const ErrorRetryBody({
@@ -54,7 +54,7 @@ class _ErrorRetryBodyState extends ConsumerState<ErrorRetryBody> {
 
     final retryButton = Column(
       mainAxisSize: MainAxisSize.min,
-      spacing: kMediumSpace,
+      spacing: A.mediumSpacing,
       children: [
         FilledButton(
           onPressed: cooldownValue > 0

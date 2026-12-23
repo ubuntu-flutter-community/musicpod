@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../theme/app_dimens.dart';
-import 'theme.dart';
+import '../theme/app_layout.dart';
 
 class AudioCardVignette extends StatefulWidget {
   const AudioCardVignette({super.key, this.onTap, required this.iconData});
@@ -36,8 +36,8 @@ class _AudioCardVignetteState extends State<AudioCardVignette> {
             color: _focused ? colorScheme.primary : colorScheme.inverseSurface,
             borderRadius: borderRadius,
           ),
-          width: audioCardDimension / (isMobile ? 3 : 4),
-          height: audioCardDimension / (isMobile ? 3 : 4),
+          width: AppLayout.audioCardDimension / (isMobile ? 3 : 4),
+          height: AppLayout.audioCardDimension / (isMobile ? 3 : 4),
           child: Icon(
             widget.iconData,
             color: _focused

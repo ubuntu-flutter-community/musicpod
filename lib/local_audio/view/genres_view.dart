@@ -7,10 +7,11 @@ import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/view/sliver_fill_remaining_progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../extensions/color_x.dart';
 import 'genre_page.dart';
+
+import '../../common/theme/app_colors.dart';
 
 class GenresView extends ConsumerWidget {
   const GenresView({
@@ -37,10 +38,10 @@ class GenresView extends ConsumerWidget {
     }
     return SliverGrid.builder(
       itemCount: genres!.length,
-      gridDelegate: kDiskGridDelegate,
+      gridDelegate: AppLayout.diskGridDelegate,
       itemBuilder: (context, index) {
         final text = genres!.elementAt(index);
-        final color = getAlphabetColor(text).scale(saturation: -0.2);
+        final color = AppColors.alphabetColor(text).scale(saturation: -0.2);
         final textColor = color.contrastColor;
         return YaruSelectableContainer(
           selected: false,

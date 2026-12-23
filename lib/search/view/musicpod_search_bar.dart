@@ -6,12 +6,13 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/nav_back_button.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../manager/search_trigger_manager.dart';
 import 'search_anchor_unified_suggestions.dart';
 import 'search_results_page.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class MusicPodSearchBar extends ConsumerStatefulWidget {
   const MusicPodSearchBar({
@@ -106,8 +107,8 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
   Widget build(BuildContext context) {
     final theme = context.theme;
     final hintText = context.l10n.search;
-    final barRadius = getSearchBarBorderRadius(context.isYaruTheme);
-    final barHeight = isMobile ? getInputHeight() : A.titleBarSearchHeight;
+    final barRadius = context.isYaruTheme ? A.buttonRadius : 100.0;
+    final barHeight = isMobile ? AppLayout.inputHeight : A.titleBarSearchHeight;
     final border = OutlineInputBorder(
       borderRadius: BorderRadius.circular(barRadius),
       borderSide: BorderSide(
@@ -168,11 +169,17 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
             controller.clear();
             controller.openView();
           },
-          decoration: createInputDecoration(
-            theme: theme,
+          decoration: InputDecoration(
             hintText: hintText,
             fillColor: fillColor,
             border: border,
+            enabledBorder: border,
+            focusedBorder: border.copyWith(
+              borderSide: BorderSide(
+                color: theme.colorScheme.primary,
+                width: 2,
+              ),
+            ),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: A.compactSpacing,
             ),

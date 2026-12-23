@@ -13,8 +13,7 @@ import 'audio_tile_image.dart';
 import 'audio_tile_option_button.dart';
 import 'like_icon_button.dart';
 import 'tapable_text.dart';
-import 'theme.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class LocalAudioTile extends StatefulWidget {
   const LocalAudioTile({
@@ -93,12 +92,12 @@ class _LocalAudioTileState extends State<LocalAudioTile> {
       child: ListTile(
         key: ObjectKey(widget.audio),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        minLeadingWidth: kAudioTrackWidth,
+        minLeadingWidth: A.audioTrackWidth,
         leading: _AudioTileLeading(
           style: widget.style,
           audioPageType: widget.audioPageType,
           audio: widget.audio,
-          dimension: kAudioTrackWidth,
+          dimension: A.audioTrackWidth,
           color: color,
           selected: widget.selected,
           isPlayerPlaying: widget.isPlayerPlaying,
@@ -113,15 +112,15 @@ class _LocalAudioTileState extends State<LocalAudioTile> {
         selectedTileColor: isMobile
             ? theme.colorScheme.onSurface.withValues(alpha: 0.05)
             : Colors.transparent,
-        contentPadding: audioTilePadding,
+        contentPadding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
         onTap: isMobile ? widget.onTap : null,
         title: Row(
-          spacing: kLargestSpace,
+          spacing: A.largeSpacing,
           children: [
             Expanded(
               flex: 5,
               child: Padding(
-                padding: const EdgeInsets.only(right: kLargestSpace),
+                padding: const EdgeInsets.only(right: A.largeSpacing),
                 child: TapAbleText(
                   onTap: isMobile ? null : widget.onTap,
                   text: widget.audio.title ?? l10n.unknown,
@@ -206,7 +205,7 @@ class _AudioTileTrailing extends ConsumerWidget {
     );
 
     return Row(
-      spacing: kSmallestSpace,
+      spacing: A.smallestSpacing,
       mainAxisSize: MainAxisSize.min,
       children: [
         if (!isMobile)

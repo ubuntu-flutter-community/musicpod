@@ -150,6 +150,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get showAlbumPage => '显示相册页面';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => '专辑';
 
   @override

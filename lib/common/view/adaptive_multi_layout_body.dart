@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_dimens.dart';
 import 'sliver_audio_page_control_panel.dart';
-import 'ui_constants.dart';
 
 const _trashHold = 900.0;
 const _singleWidth = 300.0;
@@ -123,9 +122,9 @@ class _PanedLayout extends StatelessWidget {
           flex: 2,
           child: Padding(
             padding: const EdgeInsets.only(
-              top: 4 * kLargestSpace,
-              left: 3 * kLargestSpace,
-              bottom: kLargestSpace,
+              top: 4 * A.largeSpacing,
+              left: 3 * A.largeSpacing,
+              bottom: A.largeSpacing,
             ),
             child: ConstrainedBox(
               constraints: BoxConstraints(minWidth: singleWidth),
@@ -144,9 +143,9 @@ class _PanedLayout extends StatelessWidget {
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.only(
-                  top: (3 * kLargestSpace) + kMediumSpace,
-                  right: 6 * kLargestSpace,
-                  bottom: kLargestSpace,
+                  top: (3 * A.largeSpacing) + A.mediumSpacing,
+                  right: 6 * A.largeSpacing,
+                  bottom: A.largeSpacing,
                 ),
                 sliver: sliverBody,
               ),

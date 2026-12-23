@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/theme.dart';
 import '../manager/local_cover_manager.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class LocalCover extends ConsumerWidget {
   const LocalCover({
@@ -24,7 +25,9 @@ class LocalCover extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0;
     const maxDecodeDimension = 1024;
-    final targetDim = dimension.isFinite ? dimension : audioCardDimension;
+    final targetDim = dimension.isFinite
+        ? dimension
+        : AppLayout.audioCardDimension;
     final cacheDim = (targetDim * dpr).round().clamp(1, maxDecodeDimension);
 
     return SizedBox.square(

@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../common/view/modals.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/duration_x.dart';
 import '../../extensions/platform_x.dart';
@@ -127,78 +126,78 @@ class _BottomSheetState extends ConsumerState<_BottomSheet> {
     return BottomSheet(
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.all(kLargestSpace),
+          padding: const EdgeInsets.all(A.largeSpacing),
           child: Column(
-            children: space(
-              heightGap: kLargestSpace,
-              children: [
-                Text(
-                  context.l10n.schedulePlaybackStopTimer,
-                  style: context.textTheme.headlineSmall,
-                ),
-                YaruTimeEntry(
-                  autofocus: true,
-                  initialTimeOfDay: _timeOfDay,
-                  onChanged: (value) {
-                    if (value != null) {
-                      setState(() => _timeOfDay = value);
-                    }
-                  },
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Row(
-                        children: space(
-                          expandAll: true,
-                          children: [
-                            TextButton(
-                              onPressed: () {
-                                ref
-                                    .read(pauseTimerManagerProvider.notifier)
-                                    .setTimer(
-                                      null,
-                                      message:
-                                          context.l10n.playbackTimerCancelled,
-                                    );
-                                context.pop();
-                              },
-                              child: Text(context.l10n.cancel),
-                            ),
-                            ElevatedButton(
-                              onPressed: () {
-                                final duration = durationUntilNextTimeOfDay(
-                                  targetTime: _timeOfDay,
-                                  now: DateTime.now(),
-                                );
-                                ref
-                                    .read(pauseTimerManagerProvider.notifier)
-                                    .setTimer(
-                                      duration,
-                                      message:
-                                          context.l10n.playbackWasPausedByTimer,
-                                    );
-                                context.toast(
-                                  Text(
-                                    context.l10n.playbackWillStopIn(
-                                      duration.formattedTime,
-                                      _timeOfDay.format(context),
-                                    ),
-                                  ),
-                                );
-                                context.pop();
-                              },
-                              child: Text(context.l10n.ok),
-                            ),
-                          ],
+            spacing: A.largeSpacing,
+            children: [
+              Text(
+                context.l10n.schedulePlaybackStopTimer,
+                style: context.textTheme.headlineSmall,
+              ),
+              YaruTimeEntry(
+                autofocus: true,
+                initialTimeOfDay: _timeOfDay,
+                onChanged: (value) {
+                  if (value != null) {
+                    setState(() => _timeOfDay = value);
+                  }
+                },
+              ),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Row(
+                      spacing: A.smallestSpacing,
+                      children: [
+                        Expanded(
+                          child: TextButton(
+                            onPressed: () {
+                              ref
+                                  .read(pauseTimerManagerProvider.notifier)
+                                  .setTimer(
+                                    null,
+                                    message:
+                                        context.l10n.playbackTimerCancelled,
+                                  );
+                              context.pop();
+                            },
+                            child: Text(context.l10n.cancel),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                        Expanded(
+                          child: ElevatedButton(
+                            onPressed: () {
+                              final duration = durationUntilNextTimeOfDay(
+                                targetTime: _timeOfDay,
+                                now: DateTime.now(),
+                              );
+                              ref
+                                  .read(pauseTimerManagerProvider.notifier)
+                                  .setTimer(
+                                    duration,
+                                    message:
+                                        context.l10n.playbackWasPausedByTimer,
+                                  );
+                              context.toast(
+                                Text(
+                                  context.l10n.playbackWillStopIn(
+                                    duration.formattedTime,
+                                    _timeOfDay.format(context),
+                                  ),
+                                ),
+                              );
+                              context.pop();
+                            },
+                            child: Text(context.l10n.ok),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },

@@ -153,6 +153,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showAlbumPage => 'Mostrar página do álbum';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Álbum';
 
   @override

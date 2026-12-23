@@ -153,6 +153,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get showAlbumPage => 'ஆல்பம் பக்கத்தைக் காட்டு';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'ஆல்பம்';
 
   @override

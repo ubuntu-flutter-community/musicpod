@@ -12,7 +12,7 @@ import 'copy_clipboard_content.dart';
 import 'local_metadata_covers.dart';
 import 'local_metadata_tile.dart';
 import 'modals.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class MetaDataContent extends ConsumerWidget {
   const MetaDataContent.dialog({
@@ -59,7 +59,7 @@ class MetaDataContent extends ConsumerWidget {
               audio.path != null &&
               audio.albumDbId != null) ...[
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+              padding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
               child: SizedBox.square(
                 dimension: MetaDataContent.dimension,
                 child: LocalMetadataCovers(audio: audio),
@@ -152,7 +152,9 @@ class LocalMetdadataItems extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: A.largeSpacing,
+          ),
           title: TextField(
             readOnly: true,
             decoration: InputDecoration(

@@ -152,6 +152,9 @@ extension ColorX on Color {
     return '#${toHexByte(a)}${toHexByte(r)}${toHexByte(g)}${toHexByte(b)}';
   }
 
+  Color blend(Color other, double amount) =>
+      Color.lerp(this, other, amount) ?? this;
+
   Color get contrastColor =>
       ThemeData.estimateBrightnessForColor(this) == Brightness.light
       ? Colors.black

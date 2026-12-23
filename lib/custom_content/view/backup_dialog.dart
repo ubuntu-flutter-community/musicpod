@@ -7,7 +7,7 @@ import '../../dependencies.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/view/common_widgets.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/backup_manager.dart';
 import '../service/custom_content_service.dart';
@@ -45,7 +45,7 @@ class BackupDialog extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
-          spacing: kLargestSpace,
+          spacing: A.largeSpacing,
           children: [
             if (breakingChange) ...[
               Text(context.l10n.breakingChangesPleaseBackupDescription),
@@ -167,9 +167,9 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        left: kMediumSpace,
-        right: kMediumSpace,
-        bottom: kMediumSpace,
+        left: A.mediumSpacing,
+        right: A.mediumSpacing,
+        bottom: A.mediumSpacing,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -5,8 +5,7 @@ import '../../common/view/error_page.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import '../manager/radio_tag_stations_manager.dart';
@@ -53,7 +52,7 @@ class _RadioTagPageState extends ConsumerState<RadioTagPage>
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+            padding: AppLayout.gridPadding,
             sliver: stationsAsync.when(
               loading: () => const SliverFillRemaining(
                 hasScrollBody: false,

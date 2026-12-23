@@ -5,10 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:yaru/yaru.dart';
 
+import '../../common/theme/app_colors.dart';
 import '../../common/theme/app_icons.dart';
+import '../../common/theme/app_theme.dart';
+import '../../common/theme/yaru_theme_tweaks.dart';
 import '../../common/view/error_page.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../l10n/app_localizations.dart';
@@ -53,7 +54,7 @@ class _MusicPodMaterialAppState extends ConsumerState<MusicPodMaterialApp> {
         themeConfig.accentOverride ??
         widget.systemAccent ??
         yaru?.theme.colorScheme.primary ??
-        kMusicPodDefaultColor;
+        AppColors.defaultAccent;
 
     final theme = _resolveTheme(
       yaruOverride: hasAccentOverride ? null : yaruWithTweaks(yaru?.theme),
@@ -131,7 +132,9 @@ ThemeData? _resolveTheme({
                   ? createYaruDarkTheme(primaryColor: color)
                   : createYaruLightTheme(primaryColor: color),
             )
-      : (isDark ? lightDarkTheme(color) : lightBaseTheme(color));
+      : (isDark
+            ? phoenixTheme(color: color).darkTheme
+            : phoenixTheme(color: color).lightTheme);
   if (resolved == null) return null;
   return applyChineseFontToTheme(theme: resolved).withAppIcons(appIcons);
 }

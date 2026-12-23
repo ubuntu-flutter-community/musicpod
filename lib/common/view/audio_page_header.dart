@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../theme/app_dimens.dart';
-import 'ui_constants.dart';
 
 class AudioPageHeader extends StatelessWidget {
   const AudioPageHeader({
@@ -51,7 +50,7 @@ class AudioPageHeader extends StatelessWidget {
         children: [
           if (image != null)
             SizedBox.square(
-              dimension: kMaxAudioPageHeaderHeight,
+              dimension: A.maxAudioPageHeaderHeight,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: radius,
@@ -69,8 +68,8 @@ class AudioPageHeader extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.only(
-              top: kLargestSpace,
-              bottom: kMediumSpace,
+              top: A.largeSpacing,
+              bottom: A.mediumSpacing,
             ),
             child: Text(
               title,

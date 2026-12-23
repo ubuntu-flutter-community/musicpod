@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio_type.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../lyrics/view/lyrics_viewer.dart';
@@ -59,7 +59,7 @@ class _PlayerExplorerState extends ConsumerState<PlayerExplorer>
     final audio = ref.watch(currentAudioManagerProvider);
 
     return Column(
-      spacing: kLargestSpace,
+      spacing: A.largeSpacing,
       children: [
         TabBar(
           onTap: (index) => ref

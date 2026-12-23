@@ -5,7 +5,8 @@ import 'package:yaru/yaru.dart';
 
 import '../../common/theme/app_icons.dart';
 import '../../common/view/common_widgets.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_colors.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_mode_x.dart';
@@ -38,7 +39,7 @@ class ThemeSection extends ConsumerWidget {
         ref.watch(settingsBoolManagerProvider(SPKeys.usePlayerColor)) ?? false;
 
     final color = customThemeColor == null
-        ? kMusicPodDefaultColor
+        ? AppColors.defaultAccent
         : Color(customThemeColor);
     final iconSetIndex =
         ref.watch(settingsIntManagerProvider(SPKeys.iconSetIndex)) ??
@@ -53,7 +54,7 @@ class ThemeSection extends ConsumerWidget {
           position: ListTilePosition.first,
           title: Wrap(
             alignment: WrapAlignment.start,
-            spacing: kLargestSpace,
+            spacing: A.largeSpacing,
             children: [
               for (var i = 0; i < ThemeMode.values.length; ++i)
                 Column(

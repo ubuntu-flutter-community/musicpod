@@ -7,13 +7,15 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import 'open_radio_discover_page_button.dart';
 import 'radio_tag_page.dart';
+
+import '../../common/theme/app_colors.dart';
+import '../../common/theme/app_layout.dart';
 
 class FavoriteRadioTagsGrid extends ConsumerWidget {
   const FavoriteRadioTagsGrid({super.key});
@@ -28,7 +30,7 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
         message: Column(
           children: [
             Text(context.l10n.noStarredTags),
-            const SizedBox(height: kLargestSpace),
+            const SizedBox(height: A.largeSpacing),
             const OpenRadioSearchButton(),
           ],
         ),
@@ -36,11 +38,11 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
     }
 
     return SliverGrid.builder(
-      gridDelegate: diskGridDelegate,
+      gridDelegate: AppLayout.diskGridDelegate,
       itemCount: favTagsLength,
       itemBuilder: (context, index) {
         final text = favTags.elementAt(index);
-        final color = getAlphabetColor(text).scale(saturation: -0.2);
+        final color = AppColors.alphabetColor(text).scale(saturation: -0.2);
         final textColor = color.contrastColor;
         final tag = favTags.elementAt(index);
         return YaruSelectableContainer(

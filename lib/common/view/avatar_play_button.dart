@@ -7,7 +7,7 @@ import '../../extensions/build_context_x.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import 'audio_page_type.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class AvatarPlayButton extends ConsumerWidget {
   const AvatarPlayButton({
@@ -34,7 +34,7 @@ class AvatarPlayButton extends ConsumerWidget {
 
     final label = context.l10n.playAll;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kSmallestSpace),
+      padding: const EdgeInsets.symmetric(horizontal: A.smallestSpacing),
       child: IconButton(
         style: IconButton.styleFrom(
           shape: const CircleBorder(),

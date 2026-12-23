@@ -4,7 +4,7 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../../common/view/common_widgets.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
@@ -140,7 +140,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
             padding: const EdgeInsets.only(
               left: 8,
               right: 8,
-              bottom: kLargestSpace,
+              bottom: A.largeSpacing,
             ),
             child: ValueListenableBuilder(
               valueListenable: _keyController,

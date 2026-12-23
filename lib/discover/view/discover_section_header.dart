@@ -4,14 +4,23 @@ import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 
 class DiscoverSectionHeader extends StatelessWidget {
-  const DiscoverSectionHeader({super.key, required this.title, this.trailing});
+  const DiscoverSectionHeader({
+    super.key,
+    required this.title,
+    this.trailing,
+    this.onTap,
+  });
 
   final String title;
   final Widget? trailing;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    splashColor: Colors.transparent,
+    borderRadius: BorderRadius.circular(A.containerRadius),
+    child: Padding(
       padding: const EdgeInsets.only(bottom: A.compactSpacing),
       child: Row(
         children: [
@@ -25,9 +34,12 @@ class DiscoverSectionHeader extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          if (trailing != null) trailing!,
+          if (trailing != null)
+            trailing!
+          else if (onTap != null)
+            Icon(context.icons.chevron),
         ],
       ),
-    );
-  }
+    ),
+  );
 }

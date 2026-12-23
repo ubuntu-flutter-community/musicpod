@@ -5,7 +5,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../../app/full_window_mode_manager.dart';
 import '../../cast/view/cast_button.dart';
 import '../../common/data/audio_type.dart';
-import '../../common/view/theme.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../manager/current_audio_manager.dart';
@@ -32,7 +32,9 @@ class FullWindowPlayerTopControls extends ConsumerWidget {
     final isFullScreen = isFullscreen(context);
 
     return Padding(
-      padding: padding ?? playerTopControlsPadding,
+      padding:
+          padding ??
+          EdgeInsets.only(right: isMacOS ? A.smallestSpacing : A.mediumSpacing),
       child: Wrap(
         alignment: WrapAlignment.end,
         spacing: 5.0,

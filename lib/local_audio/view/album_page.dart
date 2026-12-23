@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
@@ -12,8 +13,6 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/local_audio_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/find_album_manager.dart';
 import '../manager/find_album_name_manager.dart';
@@ -21,6 +20,8 @@ import '../manager/find_artist_of_album_manager.dart';
 import 'artist_page.dart';
 import 'local_cover.dart';
 import 'pin_album_button.dart';
+
+import '../../common/theme/app_colors.dart';
 
 class AlbumPage extends ConsumerWidget {
   const AlbumPage({super.key, required this.id});
@@ -100,24 +101,32 @@ class AlbumPageSideBarArtist extends ConsumerWidget {
 }
 
 class AlbumPageSideBarIcon extends ConsumerWidget {
-  const AlbumPageSideBarIcon({super.key, required this.albumId});
+  const AlbumPageSideBarIcon({
+    super.key,
+    required this.albumId,
+    this.dimension,
+  });
 
   final int albumId;
+  final double? dimension;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final size = dimension ?? A.sideBarImageSize;
     final albumName = ref.watch(findAlbumNameManagerProvider(albumId)).value;
-    final alphabetColor = getAlphabetColor(albumName ?? 'a');
+    final alphabetColor = AppColors.alphabetColor(albumName ?? 'a');
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(5),
+      borderRadius: BorderRadius.circular(A.inputDecorationRadius),
       child: LocalCover(
         albumId: albumId,
         fallback: SideBarFallBackImage(
           color: alphabetColor,
+          width: size,
+          height: size,
           child: Icon(context.icons.startPlayList),
         ),
-        dimension: sideBarImageSize,
+        dimension: size,
       ),
     );
   }
@@ -134,12 +143,12 @@ class AlbumPageImage extends StatelessWidget {
     child: audio != null && audio!.canHaveLocalCover
         ? LocalCover(
             albumId: audio!.albumDbId!,
-            dimension: kMaxAudioPageHeaderHeight,
+            dimension: A.maxAudioPageHeaderHeight,
             fallback: const CoverBackground(
-              dimension: kMaxAudioPageHeaderHeight,
+              dimension: A.maxAudioPageHeaderHeight,
             ),
           )
-        : const CoverBackground(dimension: kMaxAudioPageHeaderHeight),
+        : const CoverBackground(dimension: A.maxAudioPageHeaderHeight),
   );
 }
 
@@ -157,23 +166,22 @@ class AlbumPageControlPanel extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     mainAxisAlignment: MainAxisAlignment.center,
-    children: space(
-      children: [
-        PinAlbumButton(albumId: id),
-        AvatarPlayButton(
-          pageId: id.toString(),
-          audioPageType: AudioPageType.album,
-        ),
-        AudioTileOptionButton(
-          audios: album,
-          playlistId: id.toString(),
-          allowRemove: false,
-          searchTerm:
-              '${album.firstOrNull?.artist} - ${album.firstOrNull?.album}',
-          title: Text('${album.firstOrNull?.artist}'),
-          subTitle: Text('${album.firstOrNull?.album}'),
-        ),
-      ],
-    ),
+    spacing: A.smallestSpacing,
+    children: [
+      PinAlbumButton(albumId: id),
+      AvatarPlayButton(
+        pageId: id.toString(),
+        audioPageType: AudioPageType.album,
+      ),
+      AudioTileOptionButton(
+        audios: album,
+        playlistId: id.toString(),
+        allowRemove: false,
+        searchTerm:
+            '${album.firstOrNull?.artist} - ${album.firstOrNull?.album}',
+        title: Text('${album.firstOrNull?.artist}'),
+        subTitle: Text('${album.firstOrNull?.album}'),
+      ),
+    ],
   );
 }

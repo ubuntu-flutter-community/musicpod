@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'discover_radio_filter_controls.dart';
@@ -25,11 +24,11 @@ class RadioDiscoverStationsPage extends ConsumerWidget with RadioConnectMixin {
         ),
         actions: const [DiscoverRadioFilterControls()],
       ),
-      body: CustomScrollView(
+      body: const CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
-            sliver: const SliverDiscoverRadio(),
+            padding: AppLayout.gridPadding,
+            sliver: SliverDiscoverRadio(),
           ),
         ],
       ),

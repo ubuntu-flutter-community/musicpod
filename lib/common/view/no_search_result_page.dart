@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class NoSearchResultPage extends StatelessWidget {
   const NoSearchResultPage({super.key, this.message, this.icon});
@@ -31,7 +31,7 @@ class NoSearchResultPage extends StatelessWidget {
             textAlign: TextAlign.center,
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              spacing: kLargestSpace,
+              spacing: A.largeSpacing,
               children: [
                 message ??
                     Text(

@@ -3,9 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
-import '../../common/view/theme.dart';
 import '../manager/podcast_short_info_manager.dart';
 import '../../extensions/build_context_x.dart';
+
+import '../../common/theme/app_dimens.dart';
 
 class PodcastPageSideBarIcon extends ConsumerWidget {
   const PodcastPageSideBarIcon({super.key, required this.feedUrl});
@@ -29,14 +30,14 @@ class PodcastPageSideBarIcon extends ConsumerWidget {
           return ClipRRect(
             borderRadius: BorderRadius.circular(5),
             child: SizedBox(
-              width: sideBarImageSize,
-              height: sideBarImageSize,
+              width: A.sideBarImageSize,
+              height: A.sideBarImageSize,
               child: SafeNetworkImage(
                 url: trimmed,
-                height: sideBarImageSize,
-                width: sideBarImageSize,
-                cacheHeight: (sideBarImageSize * 2).toInt(),
-                cacheWidth: (sideBarImageSize * 2).toInt(),
+                height: A.sideBarImageSize,
+                width: A.sideBarImageSize,
+                cacheHeight: (A.sideBarImageSize * 2).toInt(),
+                cacheWidth: (A.sideBarImageSize * 2).toInt(),
                 fit: BoxFit.fitHeight,
                 filterQuality: FilterQuality.medium,
                 loadingWidget: Icon(context.icons.podcast),

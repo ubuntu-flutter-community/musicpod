@@ -9,7 +9,7 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
@@ -58,7 +58,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: kMediumSpace),
+            padding: const EdgeInsets.symmetric(vertical: A.mediumSpacing),
             child: TextField(
               autofocus: true,
               decoration: InputDecoration(
@@ -67,7 +67,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
               controller: _controller,
             ),
           ),
-          const SizedBox(height: kLargestSpace),
+          const SizedBox(height: A.largeSpacing),
           Align(
             alignment: Alignment.centerLeft,
             child: Wrap(

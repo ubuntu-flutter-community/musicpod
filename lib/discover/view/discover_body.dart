@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'sliver_discover_podcast_charts_carousel.dart';
 import 'sliver_discover_podcast_genres.dart';
@@ -20,22 +19,22 @@ class DiscoverBody extends ConsumerWidget with RadioConnectMixin {
     return CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: kGridPadding.copyWith(
+          padding: AppLayout.gridPadding.copyWith(
             top: A.smallSpacing,
             bottom: A.bigSpacing,
           ),
           sliver: const SliverDiscoverPodcastChartsCarousel(),
         ),
         SliverPadding(
-          padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+          padding: AppLayout.gridPadding.copyWith(top: 0, bottom: A.bigSpacing),
           sliver: const SliverDiscoverPodcastGenres(),
         ),
         SliverPadding(
-          padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+          padding: AppLayout.gridPadding.copyWith(top: 0, bottom: A.bigSpacing),
           sliver: const SliverDiscoverRadioPicks(),
         ),
         SliverPadding(
-          padding: kGridPadding.copyWith(top: 0, bottom: bottomPlayerPageGap),
+          padding: AppLayout.gridPadding.copyWith(top: 0),
           sliver: const SliverDiscoverRadioTags(),
         ),
       ],

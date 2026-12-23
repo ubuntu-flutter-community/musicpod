@@ -153,6 +153,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get showAlbumPage => 'Albüm sayfasını göster';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Albüm';
 
   @override
