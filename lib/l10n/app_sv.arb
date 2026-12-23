@@ -948,5 +948,6 @@
     "disconnectCast": "Koppla från",
     "searchingForDevices": "Söker efter enheter...",
     "noCastDevicesFound": "Inga UPnP/DLNA-enheter hittades på ditt lokala nätverk.",
-    "refreshDevices": "Uppdatera"
+    "refreshDevices": "Uppdatera",
+    "showStationPage": "Visa stationssida"
 }
