@@ -99,16 +99,19 @@ class _QueueBodyState extends ConsumerState<QueueBody>
 
     ref.listen(currentAudioManagerProvider, (previous, next) {
       if (next == null) return;
-      final scrollState = ref.read(queueScrollManagerProvider);
-      if (scrollState.autoScroll) {
-        final notifier = ref.read(queueScrollManagerProvider.notifier);
-        _jump(
-          isJumping: scrollState.isJumping,
-          autoScrollEnabled: scrollState.autoScroll,
-          setJumping: notifier.setJumping,
-          setShowSpinner: notifier.setShowSpinner,
-        );
-      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final scrollState = ref.read(queueScrollManagerProvider);
+        if (scrollState.autoScroll) {
+          final notifier = ref.read(queueScrollManagerProvider.notifier);
+          _jump(
+            isJumping: scrollState.isJumping,
+            autoScrollEnabled: scrollState.autoScroll,
+            setJumping: notifier.setJumping,
+            setShowSpinner: notifier.setShowSpinner,
+          );
+        }
+      });
     });
 
     final currentAudio = ref.watch(currentAudioManagerProvider);

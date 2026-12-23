@@ -36,7 +36,7 @@ class ThemeSection extends ConsumerWidget {
     );
 
     final usePlayerColor =
-        ref.watch(settingsBoolManagerProvider(SPKeys.usePlayerColor)) ?? false;
+        ref.watch(settingsBoolManagerProvider(SPKeys.usePlayerColor)) ?? true;
 
     final color = customThemeColor == null
         ? AppColors.defaultAccent

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
+import '../../cast/manager/cast_manager.dart';
 import '../../cast/view/cast_button.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
@@ -220,7 +221,17 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
                   const PlayerPauseTimerButton(),
                   const CastButton(),
                   ShareButton(audio: audio, active: active),
-                  if (!isMobile) const VolumeSliderPopup(),
+                  if (!isMobile)
+                    const VolumeSliderPopup()
+                  else
+                    Consumer(
+                      builder: (context, ref, _) =>
+                          ref.watch(
+                            castManagerProvider.select((s) => s.isCasting),
+                          )
+                          ? const VolumeSliderPopup()
+                          : const SizedBox.shrink(),
+                    ),
 
                   Consumer(
                     builder: (context, ref, _) => IconButton(

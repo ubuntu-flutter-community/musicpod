@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../extensions/build_context_x.dart';
-import '../../extensions/theme_data_x.dart';
 import '../app_router.dart';
 
 const double _kButtonSize = 50;
@@ -108,6 +107,7 @@ class _BackGestureState extends ConsumerState<BackGesture>
                 AnimatedBuilder(
                   animation: _swipeBackController,
                   builder: (context, child) {
+                    final colorScheme = context.colorScheme;
                     return Positioned(
                       top: _yPosition,
                       left: _xPosition,
@@ -120,16 +120,17 @@ class _BackGestureState extends ConsumerState<BackGesture>
                             onPressed: () {},
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.zero,
-                              backgroundColor: context.theme.isLight
-                                  ? Colors.grey[100]
-                                  : Colors.grey[900],
+                              backgroundColor: colorScheme.inverseSurface,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(
                                   _kButtonSize,
                                 ),
                               ),
                             ),
-                            child: Icon(context.icons.goBack),
+                            child: Icon(
+                              context.icons.goBack,
+                              color: colorScheme.onInverseSurface,
+                            ),
                           ),
                         ),
                       ),
