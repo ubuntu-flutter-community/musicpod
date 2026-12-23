@@ -16,6 +16,12 @@ ThemeData? yaruWithTweaks(ThemeData? theme) {
   );
   return theme.copyWith(
     extensions: [...theme.extensions.values, const AppThemeStyle.yaru()],
+    pageTransitionsTheme: PageTransitionsTheme(
+      builders: {
+        ...theme.pageTransitionsTheme.builders,
+        TargetPlatform.android: const FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
     textTheme: mergedTextTheme,
     listTileTheme: ListTileThemeData(
       iconColor: theme.listTileTheme.iconColor,

@@ -69,6 +69,10 @@ ThemePair phoenixTheme({
   );
 }
 
+const appPageTransitionsTheme = PageTransitionsTheme(
+  builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
+);
+
 ThemeData _phoenixTheme({
   required ColorScheme colorScheme,
   double? buttonRadius,
@@ -85,6 +89,7 @@ ThemeData _phoenixTheme({
 
   return ThemeData(
     extensions: const [AppThemeStyle.phoenix()],
+    pageTransitionsTheme: appPageTransitionsTheme,
     iconTheme: IconThemeData(size: _iconSize, color: colorScheme.onSurface),
     colorScheme: colorScheme,
     scaffoldBackgroundColor: colorScheme.surface,
