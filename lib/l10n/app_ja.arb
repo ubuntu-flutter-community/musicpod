@@ -928,5 +928,18 @@
     },
     "codec": "コーデック",
     "stopPlayback": "再生を停止",
-    "more": "詳細"
+    "more": "詳細",
+    "castToDevice": "デバイスにキャスト",
+    "castingTo": "{device} にキャスト中",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "切断",
+    "searchingForDevices": "デバイスの検索中...",
+    "noCastDevicesFound": "ローカルネットワーク上で UPnP/DLNA 対応デバイスは見つかりませんでした。",
+    "refreshDevices": "更新"
 }
