@@ -16,6 +16,7 @@ import 'package:musicpod/podcasts/manager/download_manager.dart';
 import 'package:musicpod/podcasts/manager/episodes_manager.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
+import 'package:musicpod/settings/service/settings_service.dart';
 
 import 'test_mocks/test_mocks.mocks.dart';
 
@@ -296,6 +297,10 @@ void main() {
       when(mockPlayerService.isPlaying).thenReturn(false);
       when(mockPlayerService.lastPositions).thenReturn({});
       GetIt.I.registerSingleton<PlayerService>(mockPlayerService);
+
+      final mockSettingsService = MockSettingsService();
+      when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
+      GetIt.I.registerSingleton<SettingsService>(mockSettingsService);
     });
 
     test('initially loads only pageSize episodes into state', () async {

@@ -2,47 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
+import '../../common/theme/app_colors.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../../player/manager/current_audio_manager.dart';
-import '../manager/episodes_manager.dart';
 import 'podcast_icon_button_progress.dart';
+import 'podcast_replay_button.dart';
 
-class PodcastMarkDoneButton extends ConsumerWidget {
-  const PodcastMarkDoneButton({super.key, required this.feedUrl});
-
-  final String feedUrl;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final podcast = ref.watch(episodesManagerProvider(feedUrl)).value?.episodes;
-    final isToggling = ref.watch(
-      audioProgressManagerProvider.select((s) => s.isToggling),
-    );
-
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        IconButton(
-          tooltip: context.l10n.markAllEpisodesAsDone,
-          onPressed: isToggling
-              ? null
-              : () => ref
-                    .read(audioProgressManagerProvider.notifier)
-                    .toggleAudiosProgress(
-                      audios: podcast ?? [],
-                      markComplete: true,
-                    ),
-          icon: Icon(context.icons.markAllRead),
-        ),
-        if (isToggling) const PodcastIconButtonProgress(),
-      ],
-    );
-  }
-}
-
-class EpisodeMarkDownButton extends ConsumerWidget {
-  const EpisodeMarkDownButton({super.key, required this.episode});
+class EpisodeMarkDoneButton extends ConsumerWidget {
+  const EpisodeMarkDoneButton({super.key, required this.episode});
 
   final Audio episode;
 
@@ -61,31 +30,47 @@ class EpisodeMarkDownButton extends ConsumerWidget {
       audioProgressManagerProvider.select((s) => s.isToggling),
     );
     final isCompleted =
-        lastPosition?.inMilliseconds == episode.durationMs?.toInt() &&
-        episode.durationMs != null;
+        episode.durationMs != null &&
+        lastPosition?.inMilliseconds == episode.durationMs!.toInt();
+    final hasPartialProgress =
+        lastPosition != null && lastPosition > Duration.zero && !isCompleted;
+    final canToggle =
+        !isRunning &&
+        episode.url != null &&
+        (isCompleted || episode.durationMs != null);
 
-    return Stack(
-      alignment: Alignment.center,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      spacing: A.smallestSpacing,
       children: [
-        IconButton(
-          tooltip: episode.durationMs == null
-              ? context.l10n.podcastDoesNotSendEpisodeDuration
-              : context.l10n.markEpisodeAsDone,
-          isSelected: isCompleted,
-          onPressed: isRunning || episode.durationMs == null
-              ? null
-              : () => ref
-                    .read(audioProgressManagerProvider.notifier)
-                    .toggleAudiosProgress(
-                      audios: [episode],
-                      markComplete: true,
-                    ),
-          icon: Icon(
-            context.icons.markAllRead,
-            color: isCompleted && !isPlaying ? Colors.green : null,
-          ),
+        if (hasPartialProgress)
+          PodcastEpisodeResetProgressButton(audio: episode),
+        Stack(
+          alignment: Alignment.center,
+          children: [
+            IconButton(
+              tooltip: isCompleted
+                  ? context.l10n.replayEpisode
+                  : episode.durationMs == null
+                  ? context.l10n.podcastDoesNotSendEpisodeDuration
+                  : context.l10n.markEpisodeAsDone,
+              isSelected: isCompleted,
+              onPressed: !canToggle
+                  ? null
+                  : () => ref
+                        .read(audioProgressManagerProvider.notifier)
+                        .toggleAudiosProgress(
+                          audios: [episode],
+                          markComplete: !isCompleted,
+                        ),
+              icon: Icon(
+                context.icons.markAllRead,
+                color: isCompleted && !isPlaying ? AppColors.success : null,
+              ),
+            ),
+            if (isRunning) const PodcastIconButtonProgress(),
+          ],
         ),
-        if (isRunning) const PodcastIconButtonProgress(),
       ],
     );
   }

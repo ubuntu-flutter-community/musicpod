@@ -8,6 +8,8 @@ import '../../common/util/action_gate.dart';
 import '../../common/view/audio_filter.dart';
 import '../../dependencies.dart';
 import '../../player/manager/audio_progress_manager.dart';
+import '../../settings/data/shared_preferences_keys.dart';
+import '../../settings/manager/settings_manager.dart';
 import '../data/episodes_state.dart';
 import '../data/podcast_episode_filter.dart';
 import '../data/podcast_update_capsule.dart';
@@ -48,10 +50,25 @@ class EpisodesManager extends _$EpisodesManager
       return Completer<EpisodesState>().future;
     }
 
-    final hideCompleted = ref.watch(podcastUpdatesOnlyManagerProvider);
-    final showDownloadsOnly = ref.watch(podcastDownloadsOnlyManagerProvider);
-    ref.watch(audioProgressManagerProvider);
-    ref.watch(downloadManagerProvider);
+    ref.listen(
+      settingsBoolManagerProvider(SPKeys.hideCompletedEpisodes),
+      (_, _) => _recompute(),
+    );
+    ref.listen(podcastDownloadsOnlyManagerProvider, (_, _) => _recompute());
+    ref.listen(audioProgressManagerProvider.select((s) => s.lastPositions), (
+      _,
+      _,
+    ) {
+      if (ref.read(settingsBoolManagerProvider(SPKeys.hideCompletedEpisodes)) ??
+          false) {
+        _recompute();
+      }
+    });
+    ref.listen(downloadManagerProvider, (_, _) {
+      if (ref.read(podcastDownloadsOnlyManagerProvider)) {
+        _recompute();
+      }
+    });
 
     final wasEmpty = _rawEpisodes.isEmpty;
     _rawEpisodes = await _podcastService.findEpisodes(
@@ -70,16 +87,19 @@ class EpisodesManager extends _$EpisodesManager
           : AudioSortOrder.descending;
     }
 
-    return _computeState(
-      hideCompletedEpisodes: hideCompleted,
-      showDownloadsOnly: showDownloadsOnly,
-    );
+    return _computeState();
   }
 
-  EpisodesState _computeState({
-    required bool hideCompletedEpisodes,
-    required bool showDownloadsOnly,
-  }) {
+  void _recompute() {
+    if (!state.hasValue || state.isLoading) return;
+    state = AsyncData(_computeState());
+  }
+
+  EpisodesState _computeState() {
+    final hideCompletedEpisodes =
+        ref.read(settingsBoolManagerProvider(SPKeys.hideCompletedEpisodes)) ??
+        false;
+    final showDownloadsOnly = ref.read(podcastDownloadsOnlyManagerProvider);
     final downloadManager = ref.read(downloadManagerProvider.notifier);
     final lastPositions = ref.read(audioProgressManagerProvider).lastPositions;
 
@@ -156,14 +176,7 @@ class EpisodesManager extends _$EpisodesManager
   void setSearchQuery(String value) {
     _searchQuery = value;
     _displayedCount = pageSize;
-    final hideCompleted = ref.read(podcastUpdatesOnlyManagerProvider);
-    final showDownloadsOnly = ref.read(podcastDownloadsOnlyManagerProvider);
-    state = AsyncData(
-      _computeState(
-        hideCompletedEpisodes: hideCompleted,
-        showDownloadsOnly: showDownloadsOnly,
-      ),
-    );
+    state = AsyncData(_computeState());
   }
 
   void setFilter() {
@@ -172,14 +185,7 @@ class EpisodesManager extends _$EpisodesManager
       PodcastEpisodeFilter.description => PodcastEpisodeFilter.title,
     };
     _displayedCount = pageSize;
-    final hideCompleted = ref.read(podcastUpdatesOnlyManagerProvider);
-    final showDownloadsOnly = ref.read(podcastDownloadsOnlyManagerProvider);
-    state = AsyncData(
-      _computeState(
-        hideCompletedEpisodes: hideCompleted,
-        showDownloadsOnly: showDownloadsOnly,
-      ),
-    );
+    state = AsyncData(_computeState());
   }
 
   Future<void> reorder(AudioSortOrder order) async {
@@ -191,14 +197,7 @@ class EpisodesManager extends _$EpisodesManager
       tryFromDbOnly: true,
       order: order,
     );
-    final hideCompleted = ref.read(podcastUpdatesOnlyManagerProvider);
-    final showDownloadsOnly = ref.read(podcastDownloadsOnlyManagerProvider);
-    state = AsyncData(
-      _computeState(
-        hideCompletedEpisodes: hideCompleted,
-        showDownloadsOnly: showDownloadsOnly,
-      ),
-    );
+    state = AsyncData(_computeState());
   }
 
   Future<void> refresh() => runAction(
@@ -210,12 +209,7 @@ class EpisodesManager extends _$EpisodesManager
         order: _order,
       );
       ref.invalidate(podcastShortInfoManagerProvider(feedUrl));
-      final hideCompleted = ref.read(podcastUpdatesOnlyManagerProvider);
-      final showDownloadsOnly = ref.read(podcastDownloadsOnlyManagerProvider);
-      return _computeState(
-        hideCompletedEpisodes: hideCompleted,
-        showDownloadsOnly: showDownloadsOnly,
-      );
+      return _computeState();
     },
     mode: ActionMode.drop,
     dropWhileBuilding: true,

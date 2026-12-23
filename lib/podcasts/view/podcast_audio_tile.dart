@@ -16,7 +16,6 @@ import '../../extensions/platform_x.dart';
 import '../../player/manager/queue_manager.dart';
 import 'download_button.dart';
 import 'podcast_mark_done_button.dart';
-import 'podcast_replay_button.dart';
 import 'podcast_tile_play_button.dart';
 
 class PodcastAudioTile extends ConsumerWidget {
@@ -139,8 +138,7 @@ class PodcastAudioTile extends ConsumerWidget {
                             },
                             icon: Icon(context.icons.insertIntoQueue),
                           ),
-                          PodcastEpisodeResetProgressButton(audio: audio),
-                          EpisodeMarkDownButton(episode: audio),
+                          EpisodeMarkDoneButton(episode: audio),
                         ],
                       ),
                     ),
