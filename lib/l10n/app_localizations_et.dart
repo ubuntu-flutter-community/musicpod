@@ -2507,23 +2507,23 @@ class AppLocalizationsEt extends AppLocalizations {
   String get more => 'Näita veel';
 
   @override
-  String get castToDevice => 'Cast to device';
+  String get castToDevice => 'Meediumiedastus seadmesse';
 
   @override
   String castingTo(String device) {
-    return 'Casting to $device';
+    return 'Meediumiedastus seadmesse: $device';
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => 'Katkesta ühendus';
 
   @override
-  String get searchingForDevices => 'Searching for devices...';
+  String get searchingForDevices => 'Otsin seadmeid…';
 
   @override
   String get noCastDevicesFound =>
-      'No UPnP/DLNA devices found on your local network.';
+      'Sinu kohtvõrgus ei leidunud UPnP/DLNA seadmeid.';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => 'Värskenda andmed';
 }

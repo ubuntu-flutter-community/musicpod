@@ -2440,23 +2440,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get more => '詳細';
 
   @override
-  String get castToDevice => 'Cast to device';
+  String get castToDevice => 'デバイスにキャスト';
 
   @override
   String castingTo(String device) {
-    return 'Casting to $device';
+    return '$device にキャスト中';
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => '切断';
 
   @override
-  String get searchingForDevices => 'Searching for devices...';
+  String get searchingForDevices => 'デバイスの検索中...';
 
   @override
-  String get noCastDevicesFound =>
-      'No UPnP/DLNA devices found on your local network.';
+  String get noCastDevicesFound => 'ローカルネットワーク上で UPnP/DLNA 対応デバイスは見つかりませんでした。';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => '更新';
 }

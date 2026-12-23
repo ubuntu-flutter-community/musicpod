@@ -2499,23 +2499,23 @@ class AppLocalizationsSv extends AppLocalizations {
   String get more => 'Mer';
 
   @override
-  String get castToDevice => 'Cast to device';
+  String get castToDevice => 'Casta till enhet';
 
   @override
   String castingTo(String device) {
-    return 'Casting to $device';
+    return 'Castar till $device';
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => 'Koppla från';
 
   @override
-  String get searchingForDevices => 'Searching for devices...';
+  String get searchingForDevices => 'Söker efter enheter...';
 
   @override
   String get noCastDevicesFound =>
-      'No UPnP/DLNA devices found on your local network.';
+      'Inga UPnP/DLNA-enheter hittades på ditt lokala nätverk.';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => 'Uppdatera';
 }

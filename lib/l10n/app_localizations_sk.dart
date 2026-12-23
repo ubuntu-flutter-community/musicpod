@@ -2506,23 +2506,23 @@ class AppLocalizationsSk extends AppLocalizations {
   String get more => 'Viac';
 
   @override
-  String get castToDevice => 'Cast to device';
+  String get castToDevice => 'Prenášať do zariadenia';
 
   @override
   String castingTo(String device) {
-    return 'Casting to $device';
+    return 'Prenáša sa do $device';
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => 'Odpojiť';
 
   @override
-  String get searchingForDevices => 'Searching for devices...';
+  String get searchingForDevices => 'Hľadajú sa zariadenia...';
 
   @override
   String get noCastDevicesFound =>
-      'No UPnP/DLNA devices found on your local network.';
+      'V lokálnej sieti sa nenašli žiadne zariadenia UPnP/DLNA.';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => 'Obnoviť';
 }
