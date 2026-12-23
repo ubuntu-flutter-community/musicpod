@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
@@ -10,7 +8,8 @@ import '../../podcasts/data/podcast_genre.dart';
 import '../../podcasts/manager/podcast_load_genres_manager.dart';
 import 'discover_genre_tile.dart';
 import 'discover_section_header.dart';
-import 'podcast_genre_charts_page.dart';
+
+import '../../app/app_router.dart';
 
 class SliverDiscoverPodcastGenres extends ConsumerWidget {
   const SliverDiscoverPodcastGenres({super.key});
@@ -57,11 +56,8 @@ class SliverDiscoverPodcastGenres extends ConsumerWidget {
                   return DiscoverGenreTile(
                     label: genre.localize(l10n),
                     onTap: () => ref
-                        .read(routingManagerProvider.notifier)
-                        .push(
-                          pageId: PageIDs.podcastCharts(genre.id),
-                          builder: (_) => PodcastGenreChartsPage(genre: genre),
-                        ),
+                        .read(routerProvider)
+                        .pushUnique(AppRoutes.podcastCharts(genre)),
                   );
                 },
               ),

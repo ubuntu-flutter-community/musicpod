@@ -5,15 +5,15 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../extensions/build_context_x.dart';
-import '../../podcasts/view/podcast_page.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class DiscoverPodcastCard extends ConsumerWidget {
   const DiscoverPodcastCard({super.key, required this.item});
@@ -58,11 +58,8 @@ class DiscoverPodcastCard extends ConsumerWidget {
           return;
         }
         ref
-            .read(routingManagerProvider.notifier)
-            .push(
-              builder: (context) => PodcastPage(feedUrl: feedUrl, genre: genre),
-              pageId: feedUrl,
-            );
+            .read(routerProvider)
+            .pushUnique(AppRoutes.podcast(feedUrl, genre: genre));
       },
     );
   }

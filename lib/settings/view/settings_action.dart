@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app/app_router.dart';
 import '../../app/full_window_mode_manager.dart';
-import '../../app/routing_manager.dart';
-import '../../app/page_ids.dart';
 import '../../extensions/build_context_x.dart';
 
 import '../manager/settings_manager.dart';
@@ -33,9 +32,7 @@ class SettingsButton extends ConsumerWidget {
           .setFullWindowMode(false);
       await Future.delayed(const Duration(milliseconds: 300));
       ref.read(settingsScrollIndexProvider.notifier).set(scrollIndex);
-      await ref
-          .read(routingManagerProvider.notifier)
-          .push(pageId: PageIDs.settings);
+      ref.read(routerProvider).go(AppRoutes.settings);
     }
 
     return switch (_mode) {

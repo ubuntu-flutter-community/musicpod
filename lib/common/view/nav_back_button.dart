@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/manager/settings_manager.dart';
 
@@ -13,7 +13,7 @@ class NavBackButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     void onTap() {
       ref.read(settingsScrollIndexProvider.notifier).set(0);
-      ref.read(routingManagerProvider.notifier).pop();
+      ref.read(routerProvider).popOrRoot();
     }
 
     if (context.isYaruTheme) {

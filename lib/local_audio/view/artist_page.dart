@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/audio_page_header.dart';
@@ -20,10 +19,10 @@ import '../manager/album_ids_of_artist_manager.dart';
 import '../manager/artist_grid_view_manager.dart';
 import '../manager/find_titles_of_artist_manager.dart';
 import '../service/local_audio_service.dart';
-import 'album_page.dart';
 import 'album_view.dart';
 import 'artist_image.dart';
-import 'genre_page.dart';
+
+import '../../app/app_router.dart';
 
 class ArtistPage extends StatelessWidget {
   const ArtistPage({super.key, required this.pageId});
@@ -69,12 +68,8 @@ class _ArtistPageBody extends ConsumerWidget {
         label: context.l10n.artist,
         onLabelTab: (text) =>
             onAlbumTap(text: text, context: context, ref: ref),
-        onSubTitleTab: (text) => ref
-            .read(routingManagerProvider.notifier)
-            .push(
-              builder: (context) => GenrePage(genre: text),
-              pageId: text,
-            ),
+        onSubTitleTab: (text) =>
+            ref.read(routerProvider).pushUnique(AppRoutes.genre(text)),
       ),
       controlPanel: _ArtistPageControlPanel(
         pageId: pageId,
@@ -109,12 +104,7 @@ class _ArtistPageBody extends ConsumerWidget {
       return;
     }
 
-    await ref
-        .read(routingManagerProvider.notifier)
-        .push(
-          builder: (_) => AlbumPage(id: id),
-          pageId: id.toString(),
-        );
+    ref.read(routerProvider).pushUnique(AppRoutes.album(id));
   }
 }
 

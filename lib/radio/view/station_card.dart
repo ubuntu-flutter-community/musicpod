@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
@@ -15,6 +14,8 @@ import 'station_title.dart';
 import '../../extensions/build_context_x.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class StationCard extends ConsumerWidget {
   const StationCard({super.key, required this.uuid});
@@ -52,7 +53,7 @@ class StationCard extends ConsumerWidget {
           .play(
             PlayAnywhereParam(pageId: uuid, audioPageType: AudioPageType.radio),
           ),
-      onTap: () => ref.read(routingManagerProvider.notifier).push(pageId: uuid),
+      onTap: () => ref.read(routerProvider).pushUnique(AppRoutes.station(uuid)),
       image: SizedBox.expand(
         child: StationPageIcon(
           uuid: uuid,

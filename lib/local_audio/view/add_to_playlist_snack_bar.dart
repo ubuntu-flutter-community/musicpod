@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
+import '../../app/app_router.dart';
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../extensions/build_context_x.dart';
 
 void showAddedToPlaylistSnackBar({
@@ -11,7 +11,7 @@ void showAddedToPlaylistSnackBar({
   required String id,
 }) {
   final container = ProviderScope.containerOf(context, listen: false);
-  if (id == container.read(routingManagerProvider)) {
+  if (id == container.read(currentPageIdProvider)) {
     return;
   }
 
@@ -30,7 +30,12 @@ void showAddedToPlaylistSnackBar({
         container
             .read(fullWindowModeManagerProvider.notifier)
             .setFullWindowMode(false);
-        container.read(routingManagerProvider.notifier).push(pageId: id);
+        final router = container.read(routerProvider);
+        if (id == PageIDs.likedAudios) {
+          router.go(AppRoutes.likedAudios);
+        } else {
+          router.pushUnique(AppRoutes.playlist(id));
+        }
       },
       label: context.l10n.open,
     ),

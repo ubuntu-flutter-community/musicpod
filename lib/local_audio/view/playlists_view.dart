@@ -4,16 +4,16 @@ import 'package:yaru/yaru.dart'
     hide YaruColorExtension, YaruColorSchemeExtension;
 
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/view/round_image_container.dart';
 import '../../custom_content/view/custom_playlists_section.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_scheme_x.dart';
 import '../../extensions/color_x.dart';
-import 'playlist_page.dart';
 
 import '../../common/theme/app_colors.dart';
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class PlaylistsView extends ConsumerWidget {
   const PlaylistsView({
@@ -58,12 +58,9 @@ class PlaylistsView extends ConsumerWidget {
                     ),
                   ),
                 )
-              : ref
-                    .read(routingManagerProvider.notifier)
-                    .push(
-                      builder: (_) => PlaylistPage(pageId: id),
-                      pageId: id,
-                    ),
+              : id == PageIDs.likedAudios
+              ? ref.read(routerProvider).go(AppRoutes.likedAudios)
+              : ref.read(routerProvider).pushUnique(AppRoutes.playlist(id)),
           borderRadius: BorderRadius.circular(300),
           child: Stack(
             alignment: Alignment.center,

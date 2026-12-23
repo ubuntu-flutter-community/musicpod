@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../dependencies.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/theme/app_dimens.dart';
@@ -50,7 +47,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final routingManager = ref.read(routingManagerProvider.notifier);
+    final router = ref.read(routerProvider);
     final l10n = context.l10n;
     return AdaptiveModal(
       scrollable: true,
@@ -92,9 +89,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
       ),
       confirmLabel: context.l10n.save,
       onConfirm: () async {
-        unawaited(
-          routingManager.push(pageId: PageIDs.localAudio, replace: true),
-        );
+        router.go(AppRoutes.localAudio);
         await ref
             .read(settingsIntManagerProvider(SPKeys.localAudioIndex).notifier)
             .set(LocalAudioView.playlists.index);

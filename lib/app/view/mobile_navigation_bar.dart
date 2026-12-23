@@ -5,8 +5,8 @@ import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
+import '../app_router.dart';
 import '../page_ids.dart';
-import '../routing_manager.dart';
 
 class MobileNavigationBar extends ConsumerWidget {
   const MobileNavigationBar({super.key});
@@ -14,8 +14,8 @@ class MobileNavigationBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final selectedPageId = ref.watch(routingManagerProvider);
-    final routing = ref.read(routingManagerProvider.notifier);
+    final selectedPageId = ref.watch(currentPageIdProvider);
+    final router = ref.read(routerProvider);
     final selectedColor = context.theme.contrastyPrimary;
     final unselectedColor = context.colorScheme.onSurfaceVariant;
     final navButtonStyle = ButtonStyle(
@@ -47,7 +47,7 @@ class MobileNavigationBar extends ConsumerWidget {
               ),
               icon: Icon(context.icons.explore, semanticLabel: l10n.discover),
               tooltip: l10n.discover,
-              onPressed: () => routing.push(pageId: PageIDs.discover),
+              onPressed: () => router.go(AppRoutes.discover),
             ),
             IconButton(
               style: navButtonStyle,
@@ -58,7 +58,7 @@ class MobileNavigationBar extends ConsumerWidget {
               ),
               icon: Icon(context.icons.localAudio, semanticLabel: l10n.local),
               tooltip: l10n.local,
-              onPressed: () => routing.push(pageId: PageIDs.localAudio),
+              onPressed: () => router.go(AppRoutes.localAudio),
             ),
             IconButton(
               style: navButtonStyle,
@@ -69,7 +69,7 @@ class MobileNavigationBar extends ConsumerWidget {
               ),
               icon: Icon(context.icons.radio, semanticLabel: l10n.radio),
               tooltip: l10n.radio,
-              onPressed: () => routing.push(pageId: PageIDs.radio),
+              onPressed: () => router.go(AppRoutes.radio),
             ),
             IconButton(
               style: navButtonStyle,
@@ -80,7 +80,7 @@ class MobileNavigationBar extends ConsumerWidget {
               ),
               icon: Icon(context.icons.podcast, semanticLabel: l10n.podcasts),
               tooltip: l10n.podcasts,
-              onPressed: () => routing.push(pageId: PageIDs.podcasts),
+              onPressed: () => router.go(AppRoutes.podcasts),
             ),
             IconButton(
               style: navButtonStyle,
@@ -91,7 +91,7 @@ class MobileNavigationBar extends ConsumerWidget {
               ),
               icon: Icon(context.icons.settings, semanticLabel: l10n.settings),
               tooltip: l10n.settings,
-              onPressed: () => routing.push(pageId: PageIDs.settings),
+              onPressed: () => router.go(AppRoutes.settings),
             ),
           ],
         ),

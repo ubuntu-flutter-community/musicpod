@@ -2,13 +2,10 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_header_html_description.dart';
 import '../../common/view/safe_network_image.dart';
-import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../l10n/app_localizations.dart';
@@ -17,6 +14,8 @@ import '../manager/podcast_genre_manager.dart';
 import '../manager/podcast_load_genres_manager.dart';
 import '../manager/podcast_short_info_manager.dart';
 import 'podcast_page_image.dart';
+
+import '../../app/app_router.dart';
 
 class PodcastPageHeader extends ConsumerWidget {
   const PodcastPageHeader({
@@ -88,12 +87,7 @@ class PodcastPageHeader extends ConsumerWidget {
     );
 
     if (genreOrNull != null) {
-      await ref
-          .read(routingManagerProvider.notifier)
-          .push(
-            pageId: PageIDs.podcastCharts(genreOrNull.id),
-            builder: (_) => PodcastGenreChartsPage(genre: genreOrNull),
-          );
+      ref.read(routerProvider).pushUnique(AppRoutes.podcastCharts(genreOrNull));
     } else {
       _onArtistTap(text: text, ref: ref);
     }

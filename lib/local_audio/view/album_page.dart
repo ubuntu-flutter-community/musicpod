@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
@@ -17,11 +16,12 @@ import '../../extensions/build_context_x.dart';
 import '../manager/find_album_manager.dart';
 import '../manager/find_album_name_manager.dart';
 import '../manager/find_artist_of_album_manager.dart';
-import 'artist_page.dart';
 import 'local_cover.dart';
 import 'pin_album_button.dart';
 
 import '../../common/theme/app_colors.dart';
+
+import '../../app/app_router.dart';
 
 class AlbumPage extends ConsumerWidget {
   const AlbumPage({super.key, required this.id});
@@ -48,12 +48,8 @@ class AlbumPage extends ConsumerWidget {
             );
           }
 
-          void onArtistTap(String text) => ref
-              .read(routingManagerProvider.notifier)
-              .push(
-                builder: (_) => ArtistPage(pageId: text),
-                pageId: text,
-              );
+          void onArtistTap(String text) =>
+              ref.read(routerProvider).pushUnique(AppRoutes.artist(text));
 
           return LocalAudioPage(
             pageId: id.toString(),

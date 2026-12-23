@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
@@ -17,6 +16,8 @@ import '../../player/manager/queue_manager.dart';
 import 'download_button.dart';
 import 'podcast_mark_done_button.dart';
 import 'podcast_tile_play_button.dart';
+
+import '../../app/app_router.dart';
 
 class PodcastAudioTile extends ConsumerWidget {
   const PodcastAudioTile({
@@ -87,8 +88,8 @@ class PodcastAudioTile extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(radius / 2),
                     onTap: audio.feedUrl != null
                         ? () => ref
-                              .read(routingManagerProvider.notifier)
-                              .push(pageId: audio.feedUrl!)
+                              .read(routerProvider)
+                              .pushUnique(AppRoutes.podcast(audio.feedUrl!))
                         : null,
                     child: AudioTileImage(audio: audio, size: radius * 2),
                   ),

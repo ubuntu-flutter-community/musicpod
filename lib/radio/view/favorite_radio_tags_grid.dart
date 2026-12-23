@@ -3,8 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart'
     hide YaruColorExtension, YaruColorSchemeExtension;
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/theme/app_dimens.dart';
@@ -12,10 +10,11 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import 'open_radio_discover_page_button.dart';
-import 'radio_tag_page.dart';
 
 import '../../common/theme/app_colors.dart';
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class FavoriteRadioTagsGrid extends ConsumerWidget {
   const FavoriteRadioTagsGrid({super.key});
@@ -47,12 +46,8 @@ class FavoriteRadioTagsGrid extends ConsumerWidget {
         final tag = favTags.elementAt(index);
         return YaruSelectableContainer(
           selected: false,
-          onTap: () => ref
-              .read(routingManagerProvider.notifier)
-              .push(
-                pageId: PageIDs.radioTag(tag),
-                builder: (_) => RadioTagPage(tag: tag),
-              ),
+          onTap: () =>
+              ref.read(routerProvider).pushUnique(AppRoutes.radioTag(tag)),
           borderRadius: BorderRadius.circular(300),
           child: Stack(
             alignment: Alignment.center,

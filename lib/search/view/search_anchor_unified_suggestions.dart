@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../discover/view/podcast_genre_charts_page.dart';
-import '../../discover/view/radio_discover_stations_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/data/podcast_genre.dart';
 import 'search_anchor_local_suggestions.dart';
 import 'search_anchor_podcast_suggestions.dart';
 import 'search_anchor_radio_suggestions.dart';
 import 'search_anchor_section_header.dart';
-import 'search_results_page.dart';
+
+import '../../app/app_router.dart';
 
 class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
   const SearchAnchorUnifiedSuggestions({
@@ -43,12 +40,8 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
             onTap: () {
               onDismiss();
               ref
-                  .read(routingManagerProvider.notifier)
-                  .push(
-                    pageId: PageIDs.podcastCharts(PodcastGenre.all.id),
-                    builder: (_) =>
-                        const PodcastGenreChartsPage(genre: PodcastGenre.all),
-                  );
+                  .read(routerProvider)
+                  .pushUnique(AppRoutes.podcastCharts(PodcastGenre.all));
             },
           ),
           ListTile(
@@ -58,12 +51,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
             subtitle: Text(l10n.radio),
             onTap: () {
               onDismiss();
-              ref
-                  .read(routingManagerProvider.notifier)
-                  .push(
-                    pageId: PageIDs.radioDiscover,
-                    builder: (_) => const RadioDiscoverStationsPage(),
-                  );
+              ref.read(routerProvider).pushUnique(AppRoutes.radioDiscover);
             },
           ),
         ],
@@ -92,12 +80,7 @@ class SearchAnchorUnifiedSuggestions extends ConsumerWidget {
           title: Text('${l10n.all}: "$trimmed"'),
           onTap: () {
             onDismiss();
-            ref
-                .read(routingManagerProvider.notifier)
-                .push(
-                  pageId: PageIDs.search(trimmed),
-                  builder: (_) => SearchResultsPage(query: trimmed),
-                );
+            ref.read(routerProvider).pushUnique(AppRoutes.search(trimmed));
           },
         ),
       ],

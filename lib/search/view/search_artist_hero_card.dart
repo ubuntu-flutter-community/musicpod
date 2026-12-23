@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
@@ -15,10 +14,11 @@ import '../../extensions/duration_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../../local_audio/manager/find_titles_of_artist_manager.dart';
 import '../../local_audio/view/artist_image.dart';
-import '../../local_audio/view/artist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/shuffle_manager.dart';
+
+import '../../app/app_router.dart';
 
 class SearchArtistHeroCard extends ConsumerWidget {
   const SearchArtistHeroCard({super.key, required this.artist});
@@ -133,12 +133,8 @@ class _ArtistHeroIdentity extends ConsumerWidget {
     final colorScheme = context.colorScheme;
 
     return InkWell(
-      onTap: () => ref
-          .read(routingManagerProvider.notifier)
-          .push(
-            pageId: artist,
-            builder: (_) => ArtistPage(pageId: artist),
-          ),
+      onTap: () =>
+          ref.read(routerProvider).pushUnique(AppRoutes.artist(artist)),
       child: Stack(
         children: [
           PositionedDirectional(

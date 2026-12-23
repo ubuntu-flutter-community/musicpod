@@ -2,12 +2,12 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../data/audio.dart';
 import 'tapable_text.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
-import '../../local_audio/view/genre_page.dart';
+
+import '../../app/app_router.dart';
 
 class GenreBar extends ConsumerWidget {
   const GenreBar({super.key, required this.audios});
@@ -39,12 +39,8 @@ class GenreBar extends ConsumerWidget {
                     style: style,
                     wrapInFlexible: false,
                     text: e,
-                    onTap: () => ref
-                        .read(routingManagerProvider.notifier)
-                        .push(
-                          builder: (context) => GenrePage(genre: e),
-                          pageId: e,
-                        ),
+                    onTap: () =>
+                        ref.read(routerProvider).pushUnique(AppRoutes.genre(e)),
                   ),
                   if (i != genres.length - 1) const Text(' · '),
                 ],

@@ -2,17 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/nav_back_button.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../manager/search_trigger_manager.dart';
 import 'search_anchor_unified_suggestions.dart';
-import 'search_results_page.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class MusicPodSearchBar extends ConsumerStatefulWidget {
   const MusicPodSearchBar({
@@ -95,12 +94,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
     if (controller != null) {
       _closeViewIfOpen(controller);
     }
-    ref
-        .read(routingManagerProvider.notifier)
-        .push(
-          pageId: PageIDs.search(trimmed),
-          builder: (_) => SearchResultsPage(query: trimmed),
-        );
+    ref.read(routerProvider).pushUnique(AppRoutes.search(trimmed));
   }
 
   @override

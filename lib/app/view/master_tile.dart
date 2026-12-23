@@ -15,7 +15,7 @@ import '../../player/manager/queue_manager.dart';
 import '../data/play_anywhere_param.dart';
 import '../page_ids.dart';
 import '../play_anywhere_manager.dart';
-import '../routing_manager.dart';
+import '../app_router.dart';
 import 'master_item.dart';
 
 class MasterTile extends ConsumerWidget {
@@ -32,8 +32,14 @@ class MasterTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => _MasterTile(
     key: ValueKey(item.pageId),
     audioPageType: item.audioPageType,
-    onTap: () =>
-        ref.read(routingManagerProvider.notifier).push(pageId: item.pageId),
+    onTap: () {
+      final router = ref.read(routerProvider);
+      if (PageIDs.permanent.contains(item.pageId)) {
+        router.go(item.location);
+      } else {
+        router.pushUnique(item.location);
+      }
+    },
     pageId: item.pageId,
     leading: item.iconBuilder(selectedPageId == item.pageId),
     title: item.titleBuilder(context),

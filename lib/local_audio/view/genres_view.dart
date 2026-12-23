@@ -3,15 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart'
     hide YaruColorExtension, YaruColorSchemeExtension;
 
-import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/view/sliver_fill_remaining_progress.dart';
 import '../../common/theme/app_layout.dart';
 import '../../extensions/color_x.dart';
-import 'genre_page.dart';
 
 import '../../common/theme/app_colors.dart';
+
+import '../../app/app_router.dart';
 
 class GenresView extends ConsumerWidget {
   const GenresView({
@@ -45,12 +45,8 @@ class GenresView extends ConsumerWidget {
         final textColor = color.contrastColor;
         return YaruSelectableContainer(
           selected: false,
-          onTap: () => ref
-              .read(routingManagerProvider.notifier)
-              .push(
-                builder: (_) => GenrePage(genre: text),
-                pageId: text,
-              ),
+          onTap: () =>
+              ref.read(routerProvider).pushUnique(AppRoutes.genre(text)),
           borderRadius: BorderRadius.circular(300),
           child: Stack(
             alignment: Alignment.center,

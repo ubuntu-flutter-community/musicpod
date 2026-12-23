@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
@@ -14,11 +12,12 @@ import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
 import '../../radio/manager/radio_manager.dart';
-import '../../radio/view/radio_tag_page.dart';
 import '../../radio/view/sliver_radio_station_grid.dart';
 import '../manager/radio_quick_search_manager.dart';
 import 'search_results_chip_strip.dart';
 import 'search_results_sub_header.dart';
+
+import '../../app/app_router.dart';
 
 class SliverSearchResultsRadioFull extends ConsumerStatefulWidget {
   const SliverSearchResultsRadioFull({super.key, required this.query});
@@ -83,11 +82,8 @@ class _SliverSearchResultsRadioFullState
                           )
                         : null,
                     onTap: () => ref
-                        .read(routingManagerProvider.notifier)
-                        .push(
-                          pageId: PageIDs.radioTag(tag.name),
-                          builder: (_) => RadioTagPage(tag: tag.name),
-                        ),
+                        .read(routerProvider)
+                        .pushUnique(AppRoutes.radioTag(tag.name)),
                   ),
               ],
             ),

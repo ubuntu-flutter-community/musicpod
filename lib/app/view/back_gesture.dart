@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
-import '../routing_manager.dart';
+import '../app_router.dart';
 
 const double _kButtonSize = 50;
 const double _kMaxExtent = 400;
@@ -85,14 +85,14 @@ class _BackGestureState extends ConsumerState<BackGesture>
       });
     });
     if (_currentExtent > (_kMaxExtent / 2)) {
-      ref.read(routingManagerProvider.notifier).pop();
+      ref.read(routerProvider).popOrRoot();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(routingManagerProvider);
-    final canPop = ref.read(routingManagerProvider.notifier).canPop;
+    ref.watch(currentPageIdProvider);
+    final canPop = ref.read(routerProvider).canPopOrRoot;
 
     return LayoutBuilder(
       builder: (context, constraints) {

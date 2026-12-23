@@ -13,7 +13,7 @@ import '../../radio/manager/radio_star_station_manager.dart';
 import '../../settings/view/settings_action.dart';
 import '../app_config.dart';
 import '../page_ids.dart';
-import '../routing_manager.dart';
+import '../app_router.dart';
 import 'create_master_items.dart';
 import 'master_tile.dart';
 
@@ -70,7 +70,7 @@ class PermanentPageList extends ConsumerWidget {
     final masterItems = permanentMasterItems.whereNot(
       (e) => e.pageId == PageIDs.settings,
     );
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
     return SliverList.builder(
       itemCount: masterItems.length,
       itemBuilder: (context, index) => MasterTile(
@@ -86,7 +86,7 @@ class PlaylistList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
     final playlistIDs = ref.watch(playlistIDsManagerProvider).value ?? [];
     final masterItems = createPlaylistMasterItems(playlistIDs);
     return SliverList.builder(
@@ -104,7 +104,7 @@ class PodcastList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
     final subs =
         ref.watch(subscribedPodcastsManagerProvider).value ?? <String>{};
     final masterItems = createPodcastMasterItems(subs.toList());
@@ -123,7 +123,7 @@ class StationsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
     final starredStationIDs =
         ref.watch(radioStarStationManagerProvider).value ?? {};
     final masterItems = createStarredStationsMasterItems(starredStationIDs);
@@ -142,7 +142,7 @@ class AlbumsList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
     final pinnedAlbums = ref.watch(pinnedAlbumIDsManagerProvider).value ?? [];
     final masterItems = createPinnedAlbumsMasterItems(pinnedAlbums);
     return SliverList.builder(

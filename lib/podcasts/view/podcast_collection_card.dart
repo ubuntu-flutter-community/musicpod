@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
@@ -12,6 +11,8 @@ import '../../extensions/build_context_x.dart';
 import '../manager/podcast_short_info_manager.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class PodcastCollectionCard extends ConsumerWidget {
   const PodcastCollectionCard({
@@ -73,7 +74,7 @@ class PodcastCollectionCard extends ConsumerWidget {
             ),
           ),
       onTap: () =>
-          ref.read(routingManagerProvider.notifier).push(pageId: feedUrl),
+          ref.read(routerProvider).pushUnique(AppRoutes.podcast(feedUrl)),
     );
   }
 }

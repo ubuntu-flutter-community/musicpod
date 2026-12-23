@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
@@ -54,7 +53,7 @@ class _CustomPlaylistsSectionState
     await Future.delayed(
       const Duration(milliseconds: 200),
       () =>
-          ref.read(routingManagerProvider.notifier).push(pageId: playlistName),
+          ref.read(routerProvider).pushUnique(AppRoutes.playlist(playlistName)),
     );
   }
 
@@ -174,9 +173,8 @@ class _CustomPlaylistsSectionState
                   ),
                   foregroundColor: YaruInfoType.warning.getColor(context),
                 ),
-                onPressed: () => ref
-                    .read(routingManagerProvider.notifier)
-                    .push(pageId: PageIDs.discover),
+                onPressed: () =>
+                    ref.read(routerProvider).go(AppRoutes.discover),
                 child: Text(l10n.search),
               ),
               subtitle: Text(l10n.onlyLocalAudioForPlaylists),
@@ -205,9 +203,9 @@ class _CustomPlaylistsSectionState
                             )
                             .importPlaylists();
 
-                        await ref
-                            .read(routingManagerProvider.notifier)
-                            .push(pageId: firstKey);
+                        ref
+                            .read(routerProvider)
+                            .pushUnique(AppRoutes.playlist(firstKey));
                       }
                     : null,
                 child: Text(l10n.add),

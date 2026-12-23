@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/data/play_anywhere_param.dart';
-import '../../app/page_ids.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
@@ -19,9 +17,9 @@ import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../radio/manager/radio_discover_manager.dart';
 import '../../radio/manager/radio_manager.dart';
-import '../../radio/view/station_page.dart';
 import 'discover_section_header.dart';
-import 'radio_discover_stations_page.dart';
+
+import '../../app/app_router.dart';
 
 class SliverDiscoverRadioPicks extends ConsumerWidget {
   const SliverDiscoverRadioPicks({super.key});
@@ -42,12 +40,8 @@ class SliverDiscoverRadioPicks extends ConsumerWidget {
         SliverToBoxAdapter(
           child: DiscoverSectionHeader(
             title: l10n.radio,
-            onTap: () => ref
-                .read(routingManagerProvider.notifier)
-                .push(
-                  pageId: PageIDs.radioDiscover,
-                  builder: (_) => const RadioDiscoverStationsPage(),
-                ),
+            onTap: () =>
+                ref.read(routerProvider).pushUnique(AppRoutes.radioDiscover),
           ),
         ),
         SliverToBoxAdapter(
@@ -145,12 +139,8 @@ class _DiscoverRadioPickTile extends ConsumerWidget {
         ),
     leading: AudioTileImage(size: A.mediaTileImageSize, audio: station),
     title: GestureDetector(
-      onTap: () => ref
-          .read(routingManagerProvider.notifier)
-          .push(
-            pageId: station.uuid!,
-            builder: (_) => StationPage(uuid: station.uuid!),
-          ),
+      onTap: () =>
+          ref.read(routerProvider).pushUnique(AppRoutes.station(station.uuid!)),
       child: Text(station.title ?? context.l10n.station),
     ),
     subtitle: station.tags?.isNotEmpty == true

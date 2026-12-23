@@ -4,7 +4,6 @@ import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/audio_page_header.dart';
@@ -22,12 +21,12 @@ import '../manager/playlist_manager.dart';
 import '../manager/local_audio_manager.dart';
 import '../data/playlist_action.dart';
 import '../manager/playlist_ids_manager.dart';
-import 'album_page.dart';
-import 'artist_page.dart';
 import 'failed_import_snackbar.dart';
 import 'playlist_add_audio_autocomplete.dart';
 import 'playlist_control_panel.dart';
 import 'playlist_header_image.dart';
+
+import '../../app/app_router.dart';
 
 class PlaylistPage extends ConsumerWidget {
   const PlaylistPage({super.key, required this.pageId});
@@ -73,23 +72,16 @@ class PlaylistPage extends ConsumerWidget {
         body: isInitializing
             ? const Center(child: CircularProgressIndicator())
             : _PlaylistPageBody(
-                onArtistTap: (text) => ref
-                    .read(routingManagerProvider.notifier)
-                    .push(
-                      builder: (_) => ArtistPage(pageId: text),
-                      pageId: text,
-                    ),
+                onArtistTap: (text) =>
+                    ref.read(routerProvider).pushUnique(AppRoutes.artist(text)),
                 onAlbumTap: (audio) {
                   if (audio.albumDbId == null) {
                     context.toast(Text(context.l10n.nothingFound));
                     return;
                   }
                   ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        builder: (_) => AlbumPage(id: audio.albumDbId!),
-                        pageId: audio.albumDbId!.toString(),
-                      );
+                      .read(routerProvider)
+                      .pushUnique(AppRoutes.album(audio.albumDbId!));
                 },
                 image: PlaylistHeaderImage(pageId: pageId),
                 pageId: pageId,

@@ -15,8 +15,8 @@ import '../../extensions/theme_data_x.dart';
 import '../../l10n/app_localizations.dart';
 import '../app_config.dart';
 import '../app_init_manager.dart';
+import '../app_router.dart';
 import '../app_theme_manager.dart';
-import '../routing_manager.dart';
 import 'mouse_and_keyboard_command_wrapper.dart';
 import 'splash_screen.dart';
 
@@ -72,7 +72,7 @@ class _MusicPodMaterialAppState extends ConsumerState<MusicPodMaterialApp> {
     );
 
     final routerConfig = isInitialized
-        ? ref.watch(routingManagerProvider.notifier).router
+        ? ref.watch(routerProvider)
         : _splashRouter;
 
     return MaterialApp.router(

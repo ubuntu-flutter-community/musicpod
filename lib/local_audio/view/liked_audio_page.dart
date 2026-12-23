@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/retry_capsule.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/error_retry_body.dart';
@@ -13,7 +12,8 @@ import '../../common/view/local_audio_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../manager/liked_audios_manager.dart';
-import 'artist_page.dart';
+
+import '../../app/app_router.dart';
 
 class LikedAudioPage extends ConsumerWidget {
   const LikedAudioPage({super.key});
@@ -32,12 +32,8 @@ class LikedAudioPage extends ConsumerWidget {
           stackTrace: st,
         ),
         data: (likedAudios) => LocalAudioPage(
-          onPageLabelTab: (text) => ref
-              .read(routingManagerProvider.notifier)
-              .push(
-                builder: (_) => ArtistPage(pageId: text),
-                pageId: text,
-              ),
+          onPageLabelTab: (text) =>
+              ref.read(routerProvider).pushUnique(AppRoutes.artist(text)),
           noSearchResultMessage: Text(context.l10n.likedSongsSubtitle),
           audios: likedAudios,
           audioPageType: AudioPageType.likedAudio,
