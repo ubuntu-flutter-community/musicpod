@@ -264,11 +264,22 @@ class PodcastDao {
       _db.podcastTable,
     )..where((t) => t.feedUrl.equals(feedUrl))).getSingleOrNull();
     if (row == null) return null;
+
+    var description = row.description;
+    if (description.isEmpty) {
+      final episodeRow =
+          await (_db.select(_db.podcastEpisodeTable)
+                ..where((t) => t.podcastFeedUrl.equals(feedUrl))
+                ..limit(1))
+              .getSingleOrNull();
+      description = episodeRow?.podcastDescription ?? '';
+    }
+
     return PodcastShortInfo(
       name: row.name,
       artist: row.artist,
       imageUrl: row.imageUrl,
-      description: row.description,
+      description: description.isEmpty ? null : description,
     );
   }
 
@@ -278,6 +289,7 @@ class PodcastDao {
     required String? imageUrl,
     required String name,
     required String artist,
+    String? description,
   }) async {
     final now = DateTime.now();
     await _db
@@ -287,7 +299,7 @@ class PodcastDao {
             feedUrl: feedUrl,
             name: name,
             artist: artist,
-            description: '',
+            description: description ?? '',
             imageUrl: Value(imageUrl),
             lastUpdated: now,
             subscribed: Value(subscribe),

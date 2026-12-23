@@ -123,6 +123,7 @@ class _AdaptiveMenuButtonState extends State<AdaptiveMenuButton> {
           title: widget.title,
           subtitle: widget.subtitle,
           headerIcon: widget.headerLeading,
+          cancelLabel: context.l10n.back,
           additionalActions: [
             if (widget.headerTrailing != null) widget.headerTrailing!,
           ],

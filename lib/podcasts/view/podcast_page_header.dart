@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_header.dart';
 import '../../common/view/audio_page_header_html_description.dart';
+import '../../common/view/safe_network_image.dart';
+import '../../common/view/ui_constants.dart';
 import '../../discover/view/podcast_genre_charts_page.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
@@ -42,12 +45,25 @@ class PodcastPageHeader extends ConsumerWidget {
       ),
       label: genre ?? l10n.podcast,
       subTitle: shortInfo?.artist,
-      description: shortInfo?.description == null
-          ? null
-          : AudioPageHeaderHtmlDescription(
+      description: shortInfo?.description?.isNotEmpty == true
+          ? AudioPageHeaderHtmlDescription(
               description: shortInfo!.description!,
               title: shortInfo.name,
-            ),
+              headerIcon: shortInfo.imageUrl != null
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(
+                        A.inputDecorationRadius,
+                      ),
+                      child: SafeNetworkImage(
+                        url: shortInfo.imageUrl!,
+                        height: kAudioTrackWidth,
+                        width: kAudioTrackWidth,
+                        fit: BoxFit.cover,
+                      ),
+                    )
+                  : null,
+            )
+          : null,
       title: title ?? shortInfo?.name.unEscapeHtml ?? '',
       onLabelTab: (text) => _onGenreTap(l10n: l10n, text: text, ref: ref),
       onSubTitleTab: (text) => _onArtistTap(text: text, ref: ref),

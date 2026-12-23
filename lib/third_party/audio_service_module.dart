@@ -52,6 +52,7 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
       androidNotificationChannelName: AppConfig.appName,
       androidNotificationChannelId: AppConfig.androidChannelId,
       androidNotificationChannelDescription: 'MusicPod Media Controls',
+      androidNotificationIcon: 'drawable/ic_launcher_monochrome',
     ),
     builder: () => AudioServiceHandler(
       onPlay: playerService.playOrPause,

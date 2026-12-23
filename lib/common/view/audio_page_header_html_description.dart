@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../extensions/build_context_x.dart';
-import '../../extensions/theme_data_x.dart';
+import '../theme/app_dimens.dart';
+import 'adaptive_modal.dart';
 import 'html_text.dart';
 import 'ui_constants.dart';
 
@@ -11,29 +11,35 @@ class AudioPageHeaderHtmlDescription extends StatelessWidget {
     super.key,
     required this.description,
     required this.title,
+    this.headerIcon,
   });
 
   final String description;
   final String title;
+  final Widget? headerIcon;
 
   @override
   Widget build(BuildContext context) {
-    final descriptionStyle = context.theme.pageHeaderDescription;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+      padding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
       child: ConstrainedBox(
         constraints: const BoxConstraints(
-          minWidth: kAudioHeaderDescriptionWidth,
           maxWidth: kAudioHeaderDescriptionWidth,
-          maxHeight: 100,
+          maxHeight: 60,
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(kYaruButtonRadius),
-          onTap: () => context.dialog(
-            (context) => _HtmlDialog(
-              title: title,
-              description: description,
-              descriptionStyle: descriptionStyle,
+          borderRadius: BorderRadius.circular(A.buttonRadius),
+          onTap: () => AdaptiveModal.show<void>(
+            context: context,
+            title: Text(title),
+            headerIcon: headerIcon,
+            showConfirm: false,
+            scrollable: true,
+            cancelLabel: context.l10n.back,
+            content: HtmlText(
+              text: description,
+              color: context.colorScheme.onSurface,
+              textAlign: TextAlign.justify,
             ),
           ),
           child: HtmlText(
@@ -43,44 +49,6 @@ class AudioPageHeaderHtmlDescription extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _HtmlDialog extends StatelessWidget {
-  const _HtmlDialog({
-    required this.title,
-    required this.description,
-    required this.descriptionStyle,
-  });
-
-  final String title;
-  final String? description;
-  final TextStyle? descriptionStyle;
-
-  @override
-  Widget build(BuildContext context) {
-    return SimpleDialog(
-      titlePadding: EdgeInsets.zero,
-      contentPadding: EdgeInsets.zero,
-      title: YaruDialogTitleBar(
-        title: Text(title),
-        backgroundColor: Colors.transparent,
-        border: BorderSide.none,
-      ),
-      children: [
-        SizedBox(
-          width: 400,
-          child: Padding(
-            padding: const EdgeInsets.all(kLargestSpace),
-            child: HtmlText(
-              text: description ?? '',
-              color: context.colorScheme.onSurface,
-              textAlign: TextAlign.justify,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

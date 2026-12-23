@@ -76,5 +76,46 @@ void main() {
         expect(ep2.albumArtUrl, podcastImageUrl);
       },
     );
+
+    test(
+      'getPodcastShortInfo returns saved description and falls back to episode podcastDescription',
+      () async {
+        await dao.addPodcast(
+          feedUrl: feedUrl,
+          subscribe: true,
+          imageUrl: podcastImageUrl,
+          name: 'Show Name',
+          artist: 'Show Artist',
+          description: '<p>Podcast description</p>',
+        );
+
+        final directInfo = await dao.getPodcastShortInfo(feedUrl);
+        expect(directInfo?.description, '<p>Podcast description</p>');
+
+        const legacyFeedUrl = 'https://example.com/legacy.xml';
+        await dao.addPodcast(
+          feedUrl: legacyFeedUrl,
+          subscribe: true,
+          imageUrl: podcastImageUrl,
+          name: 'Legacy Show',
+          artist: 'Legacy Artist',
+        );
+        await dao.upsertEpisodes(
+          feedUrl: legacyFeedUrl,
+          podcastDescription: '<p>Legacy description</p>',
+          episodes: const [
+            Audio(
+              url: 'https://example.com/legacy-ep1.mp3',
+              title: 'Legacy Ep 1',
+              audioType: AudioType.podcast,
+              feedUrl: legacyFeedUrl,
+            ),
+          ],
+        );
+
+        final legacyInfo = await dao.getPodcastShortInfo(legacyFeedUrl);
+        expect(legacyInfo?.description, '<p>Legacy description</p>');
+      },
+    );
   });
 }

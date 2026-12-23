@@ -66,7 +66,7 @@ class PodcastPageControlPanel extends ConsumerWidget {
       additionalActions: [
         OutlinedButton(
           onPressed: () {
-            Navigator.pop(context);
+            Navigator.of(context, rootNavigator: true).pop();
             ref
                 .read(currentAudioManagerProvider.notifier)
                 .play(audios: loadedEpisodes, listName: feedUrl);

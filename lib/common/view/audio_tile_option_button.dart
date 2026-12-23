@@ -13,18 +13,16 @@ import '../../local_audio/data/playlist_action.dart';
 import '../../local_audio/manager/liked_audios_manager.dart';
 import '../../local_audio/manager/playlist_ids_manager.dart';
 import '../../local_audio/service/local_audio_service.dart';
-import '../../local_audio/view/add_to_playlist_dialog.dart';
+import '../../local_audio/view/add_to_playlist_navigator.dart';
 import '../../local_audio/view/album_page.dart';
 import '../../local_audio/view/artist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import '../data/audio.dart';
-import '../data/audio_type.dart';
 import 'adaptive_menu_button.dart';
+import 'adaptive_modal.dart';
 import 'audio_tile_image.dart';
-import 'like_all_icon_button.dart';
 import 'meta_data_dialog.dart';
-import 'stared_station_icon_button.dart';
 import 'stream_provider_share_button.dart';
 import 'ui_constants.dart';
 
@@ -63,13 +61,7 @@ class AudioTileOptionButton extends ConsumerWidget {
       headerLeading: audios.isNotEmpty
           ? AudioTileImage(size: kAudioTrackWidth, audio: audios.first)
           : null,
-      headerTrailing: audios.isNotEmpty
-          ? switch (audios.first.audioType) {
-              AudioType.radio => StaredStationIconButton(audio: audios.first),
-              AudioType.local => LikeAllIconButton(audios: audios),
-              _ => null,
-            }
-          : null,
+
       footer: hasNonRadio
           ? StreamProviderRow(
               iconColor: context.colorScheme.onSurface,
@@ -135,8 +127,14 @@ class AudioTileOptionButton extends ConsumerWidget {
             AdaptiveMenuAction(
               icon: icons.plus,
               label: '${l10n.addToPlaylist} ...',
-              onTap: () => context.dialog(
-                (context) => AddToPlaylistDialog(audios: audios),
+              onTap: () => AdaptiveModal.show(
+                context: context,
+                title: Text(context.l10n.addToPlaylist),
+                headerIcon: const SizedBox.shrink(),
+                showCancel: false,
+                showConfirm: false,
+                content: AddToPlaylistNavigator(audios: audios),
+                scrollable: true,
               ),
             ),
           if (audios.length == 1 && isLocalOnly) ...[
