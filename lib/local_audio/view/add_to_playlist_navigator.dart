@@ -23,14 +23,12 @@ class AddToPlaylistNavigator extends StatelessWidget {
       key: playlistNavigatorKey,
       onDidRemovePage: (page) {},
       initialRoute: '/',
-      onGenerateRoute: (settings) {
-        return PageRouteBuilder(
-          pageBuilder: (_, __, ___) => settings.name == '/new'
-              ? _NewView(audios: audios)
-              : _PlaylistTilesList(audios: audios),
-          transitionDuration: const Duration(milliseconds: 500),
-        );
-      },
+      onGenerateRoute: (settings) => PageRouteBuilder(
+        pageBuilder: (_, __, ___) => settings.name == '/new'
+            ? _NewView(audios: audios)
+            : _PlaylistTilesList(audios: audios),
+        transitionDuration: const Duration(milliseconds: 500),
+      ),
     );
   }
 }
@@ -48,10 +46,7 @@ class _PlaylistTilesList extends ConsumerWidget {
       ListTile(
         contentPadding: _PlaylistTile.padding,
         onTap: () => playlistNavigatorKey.currentState?.pushNamed('/new'),
-        leading: SideBarFallBackImage(
-          color: Colors.transparent,
-          child: Icon(context.icons.plus),
-        ),
+        leading: SideBarFallBackImage(child: Icon(context.icons.plus)),
         title: Text(context.l10n.createNewPlaylist),
       ),
       _PlaylistTile(
@@ -115,7 +110,6 @@ class _PlaylistTile extends ConsumerWidget {
         Navigator.of(context, rootNavigator: true).maybePop();
       },
       leading: SideBarFallBackImage(
-        color: Colors.transparent,
         child: Icon(iconData ?? context.icons.playlist),
       ),
       title: Text(title ?? playlistId),

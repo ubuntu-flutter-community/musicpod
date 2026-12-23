@@ -4,6 +4,8 @@ import 'package:yaru/yaru.dart';
 
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
+import '../../common/theme/app_dimens.dart';
+import '../../common/view/adaptive_modal.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/html_text.dart';
 import '../../common/view/share_button.dart';
@@ -111,10 +113,7 @@ class PodcastAudioTile extends ConsumerWidget {
                 : EdgeInsets.only(left: (radius * 2) + 30, right: 60),
             child: Column(
               children: [
-                _Description(
-                  description: audio.episodeDescription,
-                  title: audio.title,
-                ),
+                _Description(audio: audio),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
@@ -178,7 +177,7 @@ class _Center extends StatelessWidget {
         Text(
           title,
           style: textStyle,
-          maxLines: 1,
+          maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         SizedBox(
@@ -197,42 +196,36 @@ class _Center extends StatelessWidget {
 }
 
 class _Description extends StatelessWidget {
-  const _Description({required this.description, required this.title});
+  const _Description({required this.audio});
 
-  final String? description;
-  final String? title;
+  final Audio audio;
 
   @override
   Widget build(BuildContext context) {
-    final useYaruTheme = context.isYaruTheme;
-    final theme = context.theme;
     return InkWell(
-      borderRadius: BorderRadius.circular(8),
-      onTap: () => context.dialog(
-        (c) => SimpleDialog(
-          titlePadding: EdgeInsets.zero,
-          title: YaruDialogTitleBar(
-            backgroundColor: theme.dialogTheme.backgroundColor,
-            border: BorderSide.none,
-            title: Text(title ?? ''),
-          ),
-          contentPadding: EdgeInsets.only(
-            top: useYaruTheme ? 0 : kLargestSpace,
-            left: kLargestSpace,
-            right: kLargestSpace,
-            bottom: kLargestSpace,
-          ),
-          children: [
-            SizedBox(width: 400, child: HtmlText(text: description ?? '')),
-          ],
+      borderRadius: BorderRadius.circular(A.buttonRadius),
+      onTap: () => AdaptiveModal.show<void>(
+        context: context,
+        title: Text(audio.title ?? ''),
+        headerIcon: AudioTileImage(size: kAudioTrackWidth, audio: audio),
+        showConfirm: false,
+        scrollable: true,
+        cancelLabel: context.l10n.back,
+        content: HtmlText(
+          text: audio.episodeDescription ?? '',
+          color: context.colorScheme.onSurface,
+          textAlign: TextAlign.justify,
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: kSmallestSpace),
+        padding: const EdgeInsets.symmetric(horizontal: A.smallestSpacing),
         child: SizedBox(
           height: 100,
           width: double.infinity,
-          child: HtmlText(text: description ?? '', wrapInFakeScroll: true),
+          child: HtmlText(
+            text: audio.episodeDescription ?? '',
+            wrapInFakeScroll: true,
+          ),
         ),
       ),
     );

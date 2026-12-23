@@ -204,6 +204,7 @@ class PodcastService {
       imageUrl: podcast.image,
       name: podcast.title ?? '',
       artist: podcast.copyright ?? '',
+      description: podcast.description,
     );
 
     final episodes = podcast.episodes

@@ -187,6 +187,73 @@ void main() {
   );
 
   testWidgets(
+    'playing loaded subset in portrait bottom sheet pops modal without popping nested navigator',
+    (tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      final state = createEpisodesState(
+        loadedEpisodes: loadedEpisodes,
+        allEpisodes: allEpisodes,
+        hasMoreEpisodes: true,
+      );
+
+      final nestedNavKey = GlobalKey<NavigatorState>();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            episodesManagerProvider(
+              feedUrl,
+            ).overrideWith(() => FakeEpisodesManager(state)),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Navigator(
+              key: nestedNavKey,
+              onGenerateRoute: (_) => MaterialPageRoute<void>(
+                builder: (_) => const Scaffold(
+                  body: PodcastPageControlPanel(feedUrl: feedUrl),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      // Push a second route on the nested navigator (simulating opening PodcastPage)
+      unawaited(
+        nestedNavKey.currentState!.push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                const Scaffold(body: PodcastPageControlPanel(feedUrl: feedUrl)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(nestedNavKey.currentState!.canPop(), isTrue);
+
+      await tester.tap(find.byType(AvatarPlayButton));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AdaptiveModal), findsOneWidget);
+
+      await tester.tap(find.text('Play only 25'));
+      await tester.pumpAndSettle();
+
+      // Modal is dismissed, nested route is still intact
+      expect(find.byType(AdaptiveModal), findsNothing);
+      expect(nestedNavKey.currentState!.canPop(), isTrue);
+
+      verify(
+        mockPlayerService.play(audios: loadedEpisodes, listName: feedUrl),
+      ).called(1);
+    },
+  );
+
+  testWidgets(
     'shows confirmation dialog when more episodes exist, and allows playing all episodes',
     (tester) async {
       final state = createEpisodesState(
