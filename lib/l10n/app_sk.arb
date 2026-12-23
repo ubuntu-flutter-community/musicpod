@@ -928,5 +928,18 @@
     },
     "codec": "Kodek",
     "stopPlayback": "Zastaviť prehrávanie",
-    "more": "Viac"
+    "more": "Viac",
+    "castToDevice": "Prenášať do zariadenia",
+    "castingTo": "Prenáša sa do {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Odpojiť",
+    "searchingForDevices": "Hľadajú sa zariadenia...",
+    "noCastDevicesFound": "V lokálnej sieti sa nenašli žiadne zariadenia UPnP/DLNA.",
+    "refreshDevices": "Obnoviť"
 }
