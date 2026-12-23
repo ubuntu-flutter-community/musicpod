@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/round_image_container.dart';
 import '../../common/view/sliver_fill_remaining_progress.dart';
 import 'artist_image.dart';
-import 'artist_page.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class ArtistsView extends ConsumerWidget {
   const ArtistsView({
@@ -45,12 +45,8 @@ class ArtistsView extends ConsumerWidget {
         return YaruSelectableContainer(
           key: ValueKey(artistName),
           selected: false,
-          onTap: () => ref
-              .read(routingManagerProvider.notifier)
-              .push(
-                builder: (_) => ArtistPage(pageId: artistName),
-                pageId: artistName,
-              ),
+          onTap: () =>
+              ref.read(routerProvider).pushUnique(AppRoutes.artist(artistName)),
           borderRadius: radius,
           child: Stack(
             alignment: Alignment.center,

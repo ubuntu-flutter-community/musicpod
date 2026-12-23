@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/view/album_page.dart';
-import '../../local_audio/view/artist_page.dart';
-import '../../local_audio/view/genre_page.dart';
-import '../../local_audio/view/playlist_page.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../manager/local_quick_search_manager.dart';
+
+import '../../app/app_router.dart';
 
 class SearchAnchorLocalSuggestions extends ConsumerWidget {
   const SearchAnchorLocalSuggestions({
@@ -100,12 +98,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
                 subtitle: AlbumPageSideBarArtist(albumId: albumId),
                 onTap: () {
                   onDismiss();
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: albumId.toString(),
-                        builder: (_) => AlbumPage(id: albumId),
-                      );
+                  ref.read(routerProvider).pushUnique(AppRoutes.album(albumId));
                 },
               ),
             for (final artist in artists)
@@ -120,12 +113,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
                 subtitle: Text(l10n.artist),
                 onTap: () {
                   onDismiss();
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: artist,
-                        builder: (_) => ArtistPage(pageId: artist),
-                      );
+                  ref.read(routerProvider).pushUnique(AppRoutes.artist(artist));
                 },
               ),
             for (final genre in genres)
@@ -140,12 +128,7 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
                 subtitle: Text(l10n.genre),
                 onTap: () {
                   onDismiss();
-                  ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: genre,
-                        builder: (_) => GenrePage(genre: genre),
-                      );
+                  ref.read(routerProvider).pushUnique(AppRoutes.genre(genre));
                 },
               ),
             for (final playlist in playlists)
@@ -161,11 +144,8 @@ class SearchAnchorLocalSuggestions extends ConsumerWidget {
                 onTap: () {
                   onDismiss();
                   ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: playlist,
-                        builder: (_) => PlaylistPage(pageId: playlist),
-                      );
+                      .read(routerProvider)
+                      .pushUnique(AppRoutes.playlist(playlist));
                 },
               ),
           ],

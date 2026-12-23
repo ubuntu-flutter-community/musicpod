@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/data/playlist_action.dart';
@@ -14,12 +11,9 @@ import '../../local_audio/manager/liked_audios_manager.dart';
 import '../../local_audio/manager/playlist_ids_manager.dart';
 import '../../local_audio/service/local_audio_service.dart';
 import '../../local_audio/view/add_to_playlist_navigator.dart';
-import '../../local_audio/view/album_page.dart';
-import '../../local_audio/view/artist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import '../../radio/manager/radio_star_station_manager.dart';
-import '../../radio/view/station_page.dart';
 import '../data/audio.dart';
 import '../theme/app_dimens.dart';
 import 'adaptive_menu_button.dart';
@@ -27,6 +21,8 @@ import 'adaptive_modal.dart';
 import 'audio_tile_image.dart';
 import 'meta_data_dialog.dart';
 import 'stream_provider_share_button.dart';
+
+import '../../app/app_router.dart';
 
 class AudioTileOptionButton extends ConsumerWidget {
   const AudioTileOptionButton({
@@ -106,11 +102,8 @@ class AudioTileOptionButton extends ConsumerWidget {
               icon: icons.radio,
               label: l10n.showStationPage,
               onTap: () => ref
-                  .read(routingManagerProvider.notifier)
-                  .push(
-                    pageId: singleStation.uuid!,
-                    builder: (_) => StationPage(uuid: singleStation.uuid!),
-                  ),
+                  .read(routerProvider)
+                  .pushUnique(AppRoutes.station(singleStation.uuid!)),
             ),
           ],
           if (isLocalOnly)
@@ -180,11 +173,8 @@ class AudioTileOptionButton extends ConsumerWidget {
                 final artistId = audios.firstOrNull?.artist;
                 if (artistId != null) {
                   ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: artistId,
-                        builder: (c) => ArtistPage(pageId: artistId),
-                      );
+                      .read(routerProvider)
+                      .pushUnique(AppRoutes.artist(artistId));
                 }
               },
             ),
@@ -198,14 +188,9 @@ class AudioTileOptionButton extends ConsumerWidget {
                     albumId,
                   );
                   if (albumAudios != null) {
-                    unawaited(
-                      ref
-                          .read(routingManagerProvider.notifier)
-                          .push(
-                            pageId: albumId.toString(),
-                            builder: (context) => AlbumPage(id: albumId),
-                          ),
-                    );
+                    ref
+                        .read(routerProvider)
+                        .pushUnique(AppRoutes.album(albumId));
                   }
                 }
               },

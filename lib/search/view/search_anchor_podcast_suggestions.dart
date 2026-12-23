@@ -2,13 +2,13 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../extensions/build_context_x.dart';
-import '../../podcasts/view/podcast_page.dart';
 import '../manager/podcast_quick_search_manager.dart';
+
+import '../../app/app_router.dart';
 
 class SearchAnchorPodcastSuggestions extends ConsumerWidget {
   const SearchAnchorPodcastSuggestions({
@@ -87,12 +87,8 @@ class SearchAnchorPodcastSuggestions extends ConsumerWidget {
                       item.primaryGenreName ?? item.genre?.firstOrNull?.name;
                   onDismiss();
                   ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: feedUrl,
-                        builder: (_) =>
-                            PodcastPage(feedUrl: feedUrl, genre: genre),
-                      );
+                      .read(routerProvider)
+                      .pushUnique(AppRoutes.podcast(feedUrl, genre: genre));
                 },
               ),
           ],

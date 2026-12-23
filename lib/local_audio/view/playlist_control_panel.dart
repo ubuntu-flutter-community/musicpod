@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/avatar_play_button.dart';
@@ -91,9 +90,7 @@ class PlaylistControlPanel extends ConsumerWidget {
                     settingsIntManagerProvider(SPKeys.localAudioIndex).notifier,
                   )
                   .set(LocalAudioView.playlists.index);
-              ref
-                  .read(routingManagerProvider.notifier)
-                  .push(pageId: PageIDs.localAudio, replace: true);
+              ref.read(routerProvider).go(AppRoutes.localAudio);
             },
           ),
           tooltip: context.l10n.deletePlaylist,

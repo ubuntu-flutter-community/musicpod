@@ -41,7 +41,7 @@ final class AppThemeManagerProvider
   }
 }
 
-String _$appThemeManagerHash() => r'bf858236aef3d9f308c47f327f064352245778cf';
+String _$appThemeManagerHash() => r'07a837b54a85e09eb35b1766a2822ba3cd6faaef';
 
 abstract class _$AppThemeManager extends $Notifier<AppThemeConfig> {
   AppThemeConfig build();

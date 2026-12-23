@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/app_config.dart';
 import '../../app/latest_release_manager.dart';
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/view/global_keys.dart';
 import '../../common/view/progress.dart';
 import '../../common/theme/app_dimens.dart';
@@ -18,7 +18,7 @@ class SettingsTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
 
     return Material(
       color: context.theme.scaffoldBackgroundColor,
@@ -33,9 +33,7 @@ class SettingsTile extends ConsumerWidget {
               ?..closeEndDrawer()
               ..closeDrawer();
 
-            ref
-                .read(routingManagerProvider.notifier)
-                .push(pageId: PageIDs.settings);
+            ref.read(routerProvider).go(AppRoutes.settings);
           },
           trailing: (AppConfig.allowManualUpdate)
               ? const _UpdateButton()

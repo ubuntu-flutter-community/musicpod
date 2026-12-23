@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../extensions/platform_x.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import '../../radio/manager/radio_manager.dart';
 import '../../search/manager/search_trigger_manager.dart';
+import '../app_router.dart';
 import '../full_window_mode_manager.dart';
-import '../page_ids.dart';
-import '../routing_manager.dart';
 import 'back_gesture.dart';
 
 class MouseAndKeyboardCommandWrapper extends ConsumerWidget {
@@ -66,9 +66,7 @@ class MouseAndKeyboardCommandWrapper extends ConsumerWidget {
                   .read(fullWindowModeManagerProvider.notifier)
                   .setFullWindowMode(false);
             }
-            ref
-                .read(routingManagerProvider.notifier)
-                .push(pageId: PageIDs.settings);
+            ref.read(routerProvider).go(AppRoutes.settings);
             return null;
           },
         ),
@@ -79,7 +77,7 @@ class MouseAndKeyboardCommandWrapper extends ConsumerWidget {
                   .read(fullWindowModeManagerProvider.notifier)
                   .setFullWindowMode(false);
             }
-            ref.read(routingManagerProvider.notifier).pop();
+            ref.read(routerProvider).popOrRoot();
             return null;
           },
         ),
@@ -145,10 +143,10 @@ class MouseAndKeyboardCommandWrapper extends ConsumerWidget {
                 () => _MouseBackButtonRecognizer(),
                 (instance) =>
                     instance.onTapDown = (details) =>
-                        ref.read(routingManagerProvider.notifier).pop(),
+                        ref.read(routerProvider).popOrRoot(),
               ),
         },
-        child: BackGesture(child: child),
+        child: isMobile ? child : BackGesture(child: child),
       ),
     ),
   );

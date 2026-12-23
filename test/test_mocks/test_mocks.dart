@@ -1,7 +1,6 @@
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:github/github.dart';
 import 'package:mockito/annotations.dart';
-import 'package:musicpod/app/routing_manager.dart';
 import 'package:musicpod/cast/service/cast_service.dart';
 import 'package:musicpod/common/persistence/database.dart';
 import 'package:musicpod/expose/service/expose_service.dart';
@@ -38,7 +37,6 @@ import 'package:musicpod/settings/service/settings_service.dart';
   MockSpec<PodcastService>(),
   MockSpec<RadioService>(),
   MockSpec<RepositoriesService>(),
-  MockSpec<RoutingManager>(),
   MockSpec<SecureBookmarkService>(),
   MockSpec<SettingsService>(),
 ])

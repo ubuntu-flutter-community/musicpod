@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
-import '../../radio/view/radio_tag_page.dart';
 import '../manager/album_ids_of_genre_manager.dart';
 import 'album_view.dart';
+
+import '../../app/app_router.dart';
 
 class GenrePage extends ConsumerWidget {
   const GenrePage({required this.genre, super.key});
@@ -30,11 +29,8 @@ class GenrePage extends ConsumerWidget {
                 IconButton(
                   tooltip: context.l10n.searchForRadioStationsWithGenreName,
                   onPressed: () => ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: PageIDs.radioTag(genre),
-                        builder: (_) => RadioTagPage(tag: genre),
-                      ),
+                      .read(routerProvider)
+                      .pushUnique(AppRoutes.radioTag(genre)),
                   icon: Icon(context.icons.radio),
                 ),
                 Expanded(

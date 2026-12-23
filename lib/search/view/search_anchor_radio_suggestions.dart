@@ -4,8 +4,6 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 
 import '../../app/data/play_anywhere_param.dart';
 import '../../app/play_anywhere_manager.dart';
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
@@ -13,9 +11,9 @@ import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
-import '../../radio/view/radio_tag_page.dart';
-import '../../radio/view/station_page.dart';
 import '../manager/radio_quick_search_manager.dart';
+
+import '../../app/app_router.dart';
 
 class SearchAnchorRadioSuggestions extends ConsumerWidget {
   const SearchAnchorRadioSuggestions({
@@ -69,12 +67,7 @@ class SearchAnchorRadioSuggestions extends ConsumerWidget {
             subtitle: Text(l10n.tags),
             onTap: () {
               onDismiss();
-              ref
-                  .read(routingManagerProvider.notifier)
-                  .push(
-                    pageId: PageIDs.radioTag(tag.name),
-                    builder: (_) => RadioTagPage(tag: tag.name),
-                  );
+              ref.read(routerProvider).pushUnique(AppRoutes.radioTag(tag.name));
             },
           ),
         searchAsync.when(
@@ -126,11 +119,8 @@ class SearchAnchorRadioSuggestions extends ConsumerWidget {
                       onPressed: () {
                         onDismiss();
                         ref
-                            .read(routingManagerProvider.notifier)
-                            .push(
-                              pageId: station.uuid!,
-                              builder: (_) => StationPage(uuid: station.uuid!),
-                            );
+                            .read(routerProvider)
+                            .pushUnique(AppRoutes.station(station.uuid!));
                       },
                     ),
                     onTap: () {

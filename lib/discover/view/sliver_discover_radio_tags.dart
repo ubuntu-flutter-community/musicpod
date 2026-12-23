@@ -2,18 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
-import '../../radio/view/radio_tag_page.dart';
 import 'discover_genre_tile.dart';
 import 'discover_section_header.dart';
-import 'radio_all_tags_page.dart';
+
+import '../../app/app_router.dart';
 
 const _curatedRadioTags = [
   'pop',
@@ -74,12 +72,8 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
       slivers: [
         SliverToBoxAdapter(
           child: DiscoverSectionHeader(
-            onTap: () => ref
-                .read(routingManagerProvider.notifier)
-                .push(
-                  pageId: PageIDs.radioAllTags,
-                  builder: (_) => const RadioAllTagsPage(),
-                ),
+            onTap: () =>
+                ref.read(routerProvider).pushUnique(AppRoutes.radioTags),
             title: '${l10n.radio} · ${l10n.tags}',
           ),
         ),
@@ -109,11 +103,8 @@ class SliverDiscoverRadioTags extends ConsumerWidget {
                           )
                         : null,
                     onTap: () => ref
-                        .read(routingManagerProvider.notifier)
-                        .push(
-                          pageId: PageIDs.radioTag(tagName),
-                          builder: (_) => RadioTagPage(tag: tagName),
-                        ),
+                        .read(routerProvider)
+                        .pushUnique(AppRoutes.radioTag(tagName)),
                   );
                 },
               ),

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/service/podcast_service.dart';
-import '../../podcasts/view/podcast_page.dart';
+
+import '../../app/app_router.dart';
 
 class CustomPodcastSection extends ConsumerStatefulWidget {
   const CustomPodcastSection({super.key});
@@ -69,12 +69,9 @@ class _CustomPodcastSectionState extends ConsumerState<CustomPodcastSection> {
                                   );
                                 } else if (context.mounted) {
                                   ref
-                                      .read(routingManagerProvider.notifier)
-                                      .push(
-                                        pageId: _urlController.text,
-                                        builder: (context) => PodcastPage(
-                                          feedUrl: _urlController.text,
-                                        ),
+                                      .read(routerProvider)
+                                      .pushUnique(
+                                        AppRoutes.podcast(_urlController.text),
                                       );
                                 }
                               });

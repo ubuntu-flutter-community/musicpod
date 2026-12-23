@@ -2,8 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
@@ -130,9 +129,8 @@ class _PodcastsCollectionBodyState
                   Text(context.l10n.noPodcastSubsFound),
                   const SizedBox(height: A.mediumSpacing),
                   ElevatedButton(
-                    onPressed: () => ref
-                        .read(routingManagerProvider.notifier)
-                        .push(pageId: PageIDs.discover),
+                    onPressed: () =>
+                        ref.read(routerProvider).go(AppRoutes.discover),
                     child: Text(context.l10n.discover),
                   ),
                 ],

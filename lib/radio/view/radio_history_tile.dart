@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/routing_manager.dart';
 import '../../common/view/copy_clipboard_content.dart';
 import '../../common/view/modals.dart';
 import '../../common/view/icy_metadata_dialog.dart';
@@ -15,7 +14,8 @@ import '../../player/manager/icy_metadata_history_manager.dart';
 import '../manager/radio_manager.dart';
 import '../manager/online_art_manager.dart';
 import 'radio_history_tile_image.dart';
-import 'station_page.dart';
+
+import '../../app/app_router.dart';
 
 enum _RadioHistoryTileVariant { regular, simple }
 
@@ -149,11 +149,8 @@ class RadioHistoryTile extends ConsumerWidget {
                         final uuid = v?.firstOrNull?.uuid;
                         if (uuid != null) {
                           ref
-                              .read(routingManagerProvider.notifier)
-                              .push(
-                                builder: (_) => StationPage(uuid: uuid),
-                                pageId: uuid,
-                              );
+                              .read(routerProvider)
+                              .pushUnique(AppRoutes.station(uuid));
                         }
                       });
                 },

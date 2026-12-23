@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../dependencies.dart';
 
 import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/no_search_result_page.dart';
@@ -14,8 +13,8 @@ import '../../common/view/sliver_fill_remaining_progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/local_audio_manager.dart';
 import '../service/local_audio_service.dart';
-import 'album_page.dart';
-import 'artist_page.dart';
+
+import '../../app/app_router.dart';
 
 class TitlesView extends ConsumerWidget {
   const TitlesView({
@@ -55,12 +54,8 @@ class TitlesView extends ConsumerWidget {
       audios: audios!,
       audioPageType: AudioPageType.allTitlesView,
       pageId: PageIDs.localAudio,
-      onSubTitleTab: (artist) => ref
-          .read(routingManagerProvider.notifier)
-          .push(
-            builder: (_) => ArtistPage(pageId: artist),
-            pageId: artist,
-          ),
+      onSubTitleTab: (artist) =>
+          ref.read(routerProvider).pushUnique(AppRoutes.artist(artist)),
       onSubSubTitleTab: (Audio audio) async {
         if (audio.album == null || audio.artist == null) {
           context.toast(Text(context.l10n.nothingFound));
@@ -76,12 +71,7 @@ class TitlesView extends ConsumerWidget {
           return;
         }
 
-        await ref
-            .read(routingManagerProvider.notifier)
-            .push(
-              builder: (_) => AlbumPage(id: id),
-              pageId: id.toString(),
-            );
+        ref.read(routerProvider).pushUnique(AppRoutes.album(id));
       },
     );
   }

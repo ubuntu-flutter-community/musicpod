@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
@@ -12,9 +10,10 @@ import '../../podcasts/data/podcast_genre.dart';
 import '../../podcasts/manager/podcast_charts_manager.dart';
 import 'discover_podcast_card.dart';
 import 'discover_section_header.dart';
-import 'podcast_genre_charts_page.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
   const SliverDiscoverPodcastChartsCarousel({super.key});
@@ -33,12 +32,8 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
         SliverToBoxAdapter(
           child: DiscoverSectionHeader(
             onTap: () => ref
-                .read(routingManagerProvider.notifier)
-                .push(
-                  pageId: PageIDs.podcastCharts(PodcastGenre.all.id),
-                  builder: (_) =>
-                      const PodcastGenreChartsPage(genre: PodcastGenre.all),
-                ),
+                .read(routerProvider)
+                .pushUnique(AppRoutes.podcastCharts(PodcastGenre.all)),
             title: '${l10n.podcasts} · ${l10n.charts}',
           ),
         ),

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
@@ -13,8 +11,9 @@ import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
-import '../../radio/view/radio_tag_page.dart';
 import 'discover_genre_tile.dart';
+
+import '../../app/app_router.dart';
 
 class RadioAllTagsPage extends ConsumerStatefulWidget {
   const RadioAllTagsPage({super.key});
@@ -159,11 +158,8 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                             .toggleFavRadioTag(tag.name),
                       ),
                       onTap: () => ref
-                          .read(routingManagerProvider.notifier)
-                          .push(
-                            pageId: PageIDs.radioTag(tag.name),
-                            builder: (_) => RadioTagPage(tag: tag.name),
-                          ),
+                          .read(routerProvider)
+                          .pushUnique(AppRoutes.radioTag(tag.name)),
                     );
                   },
                 );

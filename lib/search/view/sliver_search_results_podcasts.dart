@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
@@ -16,6 +14,8 @@ import '../manager/podcast_quick_search_manager.dart';
 import 'search_section_results_page.dart';
 
 import '../../common/theme/app_layout.dart';
+
+import '../../app/app_router.dart';
 
 class SliverSearchResultsPodcasts extends ConsumerWidget {
   const SliverSearchResultsPodcasts({super.key, required this.query});
@@ -45,10 +45,9 @@ class SliverSearchResultsPodcasts extends ConsumerWidget {
                 trailing: items.isNotEmpty
                     ? TextButton(
                         onPressed: () => ref
-                            .read(routingManagerProvider.notifier)
-                            .push(
-                              pageId: PageIDs.searchPodcasts(query),
-                              builder: (_) => SearchSectionResultsPage(
+                            .read(routerProvider)
+                            .pushUnique(
+                              AppRoutes.searchSection(
                                 query: query,
                                 section: SearchResultsSection.podcasts,
                               ),

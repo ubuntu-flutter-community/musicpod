@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/full_window_mode_manager.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/view/copy_clipboard_content.dart';
@@ -13,16 +12,14 @@ import '../../extensions/platform_x.dart';
 import '../../extensions/string_x.dart';
 import '../../local_audio/manager/local_audio_manager.dart';
 import '../../local_audio/service/local_audio_service.dart';
-import '../../local_audio/view/album_page.dart';
-import '../../local_audio/view/artist_page.dart';
-import '../../podcasts/view/podcast_page.dart';
-import '../../radio/view/station_page.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 import '../manager/current_audio_manager.dart';
 import '../manager/icy_metadata_manager.dart';
 import 'player_track.dart';
 import 'player_view.dart';
+
+import '../../app/app_router.dart';
 
 class PlayerTitleAndArtist extends ConsumerWidget {
   const PlayerTitleAndArtist({super.key, required this.playerPosition});
@@ -229,19 +226,12 @@ class PlayerTitleAndArtist extends ConsumerWidget {
     await container
         .read(fullWindowModeManagerProvider.notifier)
         .setFullWindowMode(false);
-    await container
-        .read(routingManagerProvider.notifier)
-        .push(
-          builder: (_) => AlbumPage(id: id),
-          pageId: id.toString(),
-        );
+    container.read(routerProvider).pushUnique(AppRoutes.album(id));
   }
 
   void _onArtistTap({required BuildContext context, required Audio audio}) {
-    final routingManager = ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(routingManagerProvider.notifier);
+    final container = ProviderScope.containerOf(context, listen: false);
+    final router = container.read(routerProvider);
     switch (audio.audioType) {
       case AudioType.local:
         _onLocalAudioArtistTap(context: context, audio: audio);
@@ -251,13 +241,10 @@ class PlayerTitleAndArtist extends ConsumerWidget {
         return;
       case AudioType.podcast:
         if (audio.feedUrl != null &&
-            routingManager.selectedPageId != audio.feedUrl) {
+            container.read(currentPageIdProvider) != audio.feedUrl) {
           final feedUrl = audio.feedUrl!;
 
-          routingManager.push(
-            pageId: feedUrl,
-            builder: (context) => PodcastPage(feedUrl: feedUrl),
-          );
+          router.pushUnique(AppRoutes.podcast(feedUrl));
         }
         return;
     }
@@ -267,19 +254,13 @@ class PlayerTitleAndArtist extends ConsumerWidget {
     required BuildContext context,
     required Audio audio,
   }) {
-    final routingManager = ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(routingManagerProvider.notifier);
+    final container = ProviderScope.containerOf(context, listen: false);
     if (audio.url == null ||
         audio.uuid == null ||
-        routingManager.selectedPageId == audio.uuid) {
+        container.read(currentPageIdProvider) == audio.uuid) {
       return;
     }
-    routingManager.push(
-      builder: (_) => StationPage(uuid: audio.uuid!),
-      pageId: audio.uuid!,
-    );
+    container.read(routerProvider).pushUnique(AppRoutes.station(audio.uuid!));
   }
 
   void _onLocalAudioArtistTap({
@@ -292,11 +273,6 @@ class PlayerTitleAndArtist extends ConsumerWidget {
     container
         .read(fullWindowModeManagerProvider.notifier)
         .setFullWindowMode(false);
-    container
-        .read(routingManagerProvider.notifier)
-        .push(
-          builder: (_) => ArtistPage(pageId: artistId),
-          pageId: artistId,
-        );
+    container.read(routerProvider).pushUnique(AppRoutes.artist(artistId));
   }
 }

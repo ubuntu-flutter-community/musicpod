@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
+import '../../app/app_router.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_star_station_manager.dart';
@@ -55,9 +54,7 @@ class _AddStationDialogState extends ConsumerState<CustomStationSection> {
                 ),
                 foregroundColor: YaruInfoType.warning.getColor(context),
               ),
-              onPressed: () => ref
-                  .read(routingManagerProvider.notifier)
-                  .push(pageId: PageIDs.discover),
+              onPressed: () => ref.read(routerProvider).go(AppRoutes.discover),
               child: Text(l10n.search),
             ),
             subtitle: Text(l10n.customStationWarning),

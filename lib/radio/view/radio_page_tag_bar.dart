@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/tapable_text.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
-import 'radio_tag_page.dart';
+
+import '../../app/app_router.dart';
 
 class RadioPageTagBar extends ConsumerWidget {
   const RadioPageTagBar({
@@ -82,12 +81,8 @@ class RadioPageTagBar extends ConsumerWidget {
               TapAbleText(
                 style: style,
                 wrapInFlexible: false,
-                onTap: () => ref
-                    .read(routingManagerProvider.notifier)
-                    .push(
-                      pageId: PageIDs.radioTag(e),
-                      builder: (_) => RadioTagPage(tag: e),
-                    ),
+                onTap: () =>
+                    ref.read(routerProvider).pushUnique(AppRoutes.radioTag(e)),
                 text: e.length > 20 ? e.substring(0, 19) : e,
               ),
               if (i != tags.length - 1) const Text(' · '),

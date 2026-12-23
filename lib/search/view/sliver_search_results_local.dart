@@ -4,8 +4,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../app/page_ids.dart';
-import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/theme/app_layout.dart';
 import '../../common/view/audio_tile_image.dart';
@@ -18,9 +16,6 @@ import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/view/album_page.dart';
 import '../../local_audio/view/artist_image.dart';
-import '../../local_audio/view/artist_page.dart';
-import '../../local_audio/view/genre_page.dart';
-import '../../local_audio/view/playlist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../manager/local_quick_search_manager.dart';
@@ -28,6 +23,8 @@ import 'search_artist_hero_card.dart';
 import 'search_results_chip_strip.dart';
 import 'search_results_sub_header.dart';
 import 'search_section_results_page.dart';
+
+import '../../app/app_router.dart';
 
 class SliverSearchResultsLocal extends ConsumerWidget {
   const SliverSearchResultsLocal({
@@ -114,10 +111,9 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     title: l10n.localAudio,
                     trailing: TextButton(
                       onPressed: () => ref
-                          .read(routingManagerProvider.notifier)
-                          .push(
-                            pageId: PageIDs.searchLocal(query),
-                            builder: (_) => SearchSectionResultsPage(
+                          .read(routerProvider)
+                          .pushUnique(
+                            AppRoutes.searchSection(
                               query: query,
                               section: SearchResultsSection.local,
                             ),
@@ -169,13 +165,9 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                         ),
 
                                         onTap: () => ref
-                                            .read(
-                                              routingManagerProvider.notifier,
-                                            )
-                                            .push(
-                                              pageId: albumId.toString(),
-                                              builder: (_) =>
-                                                  AlbumPage(id: albumId),
+                                            .read(routerProvider)
+                                            .pushUnique(
+                                              AppRoutes.album(albumId),
                                             ),
                                       ),
                                     );
@@ -218,13 +210,9 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                         title: Text(artist),
                                         subtitle: Text(l10n.artist),
                                         onTap: () => ref
-                                            .read(
-                                              routingManagerProvider.notifier,
-                                            )
-                                            .push(
-                                              pageId: artist,
-                                              builder: (_) =>
-                                                  ArtistPage(pageId: artist),
+                                            .read(routerProvider)
+                                            .pushUnique(
+                                              AppRoutes.artist(artist),
                                             ),
                                       ),
                                     );
@@ -249,11 +237,8 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                             size: A.tinyButtonIconSize,
                           ),
                           onTap: () => ref
-                              .read(routingManagerProvider.notifier)
-                              .push(
-                                pageId: genre,
-                                builder: (_) => GenrePage(genre: genre),
-                              ),
+                              .read(routerProvider)
+                              .pushUnique(AppRoutes.genre(genre)),
                         ),
                     ],
                   ),
@@ -271,11 +256,8 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                             size: A.tinyButtonIconSize,
                           ),
                           onTap: () => ref
-                              .read(routingManagerProvider.notifier)
-                              .push(
-                                pageId: playlist,
-                                builder: (_) => PlaylistPage(pageId: playlist),
-                              ),
+                              .read(routerProvider)
+                              .pushUnique(AppRoutes.playlist(playlist)),
                         ),
                     ],
                   ),
@@ -327,7 +309,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                           .play(
                             audios: titles,
                             index: index,
-                            listName: PageIDs.search(query),
+                            listName: AppRoutes.search(query),
                           ),
                     );
                   },

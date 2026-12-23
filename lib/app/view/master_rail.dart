@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../player/view/player_main_controls.dart';
 import '../page_ids.dart';
-import '../routing_manager.dart';
+import '../app_router.dart';
 import 'create_master_items.dart';
 import '../../extensions/build_context_x.dart';
 
@@ -14,7 +14,7 @@ class MasterRail extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedPageId = ref.watch(routingManagerProvider);
+    final selectedPageId = ref.watch(currentPageIdProvider);
 
     final destinations = permanentMasterItems
         .map(
@@ -40,8 +40,8 @@ class MasterRail extends ConsumerWidget {
       extended: true,
       minExtendedWidth: 180,
       onDestinationSelected: (index) => ref
-          .read(routingManagerProvider.notifier)
-          .push(pageId: permanentMasterItems.elementAt(index).pageId),
+          .read(routerProvider)
+          .go(permanentMasterItems.elementAt(index).location),
       destinations: destinations,
       selectedIndex: selectedItem == null
           ? 0
