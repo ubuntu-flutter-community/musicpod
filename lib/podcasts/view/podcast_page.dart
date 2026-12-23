@@ -70,9 +70,8 @@ class _PodcastPageState extends ConsumerState<PodcastPage> {
       canPop: true,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
-          ref
-              .read(podcastCleanManagerProvider.notifier)
-              .clean(reclaimDiskSpace: false);
+          final cleanManager = ref.read(podcastCleanManagerProvider.notifier);
+          Future.microtask(() => cleanManager.clean(reclaimDiskSpace: false));
         }
       },
       child: ref
