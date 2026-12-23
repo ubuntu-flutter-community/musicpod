@@ -284,14 +284,23 @@ class _ScrollChevronButton extends StatelessWidget {
                 key: ValueKey(icon),
                 padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
                 child: IconButton(
-                  style: IconButton.styleFrom(
-                    backgroundColor: context.colorScheme.primaryContainer,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    minimumSize: Size.square(size),
-                    fixedSize: Size.square(size),
-                    padding: EdgeInsets.zero,
-                    shape: const CircleBorder(),
-                  ),
+                  style:
+                      IconButton.styleFrom(
+                        foregroundColor: context.colorScheme.onSurface,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        minimumSize: Size.square(size),
+                        fixedSize: Size.square(size),
+                        padding: EdgeInsets.zero,
+                        shape: const CircleBorder(),
+                      ).copyWith(
+                        backgroundColor: WidgetStateProperty.resolveWith(
+                          (states) => context.colorScheme.onSurface.withValues(
+                            alpha: states.contains(WidgetState.hovered)
+                                ? 0.2
+                                : 0.1,
+                          ),
+                        ),
+                      ),
                   iconSize: A.iconSize,
                   icon: Icon(icon),
                   tooltip: tooltip,

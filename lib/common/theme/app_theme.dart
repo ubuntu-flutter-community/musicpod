@@ -137,10 +137,45 @@ ThemeData _phoenixTheme({
     cardTheme: _cardTheme(colorScheme),
     drawerTheme: _drawerTheme(colorScheme),
     inputDecorationTheme: createInputDecorationTheme(colorScheme),
+    chipTheme: _createChipTheme(colorScheme),
     listTileTheme: _createListTileTheme(colorScheme),
     bottomSheetTheme: _createBottomSheetTheme(colorScheme),
   );
 }
+
+ChipThemeData _createChipTheme(ColorScheme colorScheme) => ChipThemeData(
+  color: WidgetStateProperty.resolveWith((states) {
+    if (states.contains(WidgetState.selected)) {
+      return colorScheme.inverseSurface;
+    }
+    if (states.contains(WidgetState.hovered)) {
+      return colorScheme.onSurface.withValues(alpha: 0.2);
+    }
+    return colorScheme.onSurface.withValues(alpha: 0.1);
+  }),
+  side: BorderSide.none,
+  padding: const EdgeInsets.symmetric(
+    horizontal: A.compactSpacing,
+    vertical: A.mediumSpacing,
+  ),
+  labelPadding: const EdgeInsets.symmetric(horizontal: A.tinySpacing),
+  labelStyle: TextStyle(
+    color: colorScheme.onSurface,
+    fontWeight: FontWeight.normal,
+    height: 1.0,
+    leadingDistribution: TextLeadingDistribution.even,
+  ),
+  secondaryLabelStyle: TextStyle(
+    color: colorScheme.onInverseSurface,
+    fontWeight: FontWeight.w500,
+    height: 1.0,
+    leadingDistribution: TextLeadingDistribution.even,
+  ),
+  checkmarkColor: colorScheme.onInverseSurface,
+  shape: RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(A.buttonRadius),
+  ),
+);
 
 BottomSheetThemeData _createBottomSheetTheme(ColorScheme colorScheme) =>
     BottomSheetThemeData(

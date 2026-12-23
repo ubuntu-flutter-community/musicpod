@@ -77,14 +77,19 @@ class _ArtistPageBody extends ConsumerWidget {
       ),
       sliverBody: (constraints) => useGridView
           ? _AlbumsOfArtistGridView(artist: pageId)
-          : SliverLocalAudioTileList(
-              audios: artistAudios,
-              pageId: pageId,
-              audioPageType: AudioPageType.artist,
-              onSubTitleTab: (text) =>
-                  onAlbumTap(text: text, context: context, ref: ref),
-              constraints: constraints,
-              startNewPlaylistOnTap: true,
+          : SliverPadding(
+              padding: const EdgeInsetsGeometry.symmetric(
+                horizontal: A.smallSpacing,
+              ),
+              sliver: SliverLocalAudioTileList(
+                audios: artistAudios,
+                pageId: pageId,
+                audioPageType: AudioPageType.artist,
+                onSubTitleTab: (text) =>
+                    onAlbumTap(text: text, context: context, ref: ref),
+                constraints: constraints,
+                startNewPlaylistOnTap: true,
+              ),
             ),
     );
   }
@@ -114,8 +119,11 @@ class _AlbumsOfArtistGridView extends ConsumerWidget {
   final String artist;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => AlbumsView(
-    albumIDs: ref.watch(albumIDsOfArtistManagerProvider(artist)).value,
+  Widget build(BuildContext context, WidgetRef ref) => SliverPadding(
+    padding: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
+    sliver: AlbumsView(
+      albumIDs: ref.watch(albumIDsOfArtistManagerProvider(artist)).value,
+    ),
   );
 }
 

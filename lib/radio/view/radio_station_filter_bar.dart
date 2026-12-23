@@ -35,110 +35,109 @@ class RadioStationFilterBar extends StatelessWidget {
 
     const itemHeight = A.titleBarItemHeight;
 
-    return SizedBox(
-      height: itemHeight,
-      child: Row(
-        spacing: A.smallSpacing,
-        children: [
-          if (filter.isActive)
-            IconButton(
-              tooltip: l10n.reset,
-              style: IconButton.styleFrom(
-                backgroundColor: context.colorScheme.surfaceContainerHighest,
-                foregroundColor: context.colorScheme.onSurfaceVariant,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                minimumSize: const Size.square(itemHeight),
-                fixedSize: const Size.square(itemHeight),
-                padding: EdgeInsets.zero,
-                shape: const CircleBorder(),
+    return Row(
+      spacing: A.smallSpacing,
+      children: [
+        if (filter.isActive)
+          IconButton(
+            tooltip: l10n.reset,
+            style: IconButton.styleFrom(
+              backgroundColor: context.colorScheme.inverseSurface,
+              foregroundColor: context.colorScheme.onInverseSurface,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              minimumSize: const Size.square(itemHeight),
+              fixedSize: const Size.square(itemHeight),
+              padding: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(A.buttonRadius),
               ),
-              iconSize: A.iconSize,
-              icon: Icon(context.icons.close),
-              onPressed: () => onChanged(RadioStationFilter(sort: filter.sort)),
             ),
-          Expanded(
-            child: ScrollableHorizontalBar(
-              showButtons: true,
-              spacing: A.smallSpacing,
-              chevronSize: itemHeight,
-              children: [
-                _FilterMenuChip<RadioStationSort>(
-                  icon: context.icons.descending,
-                  label: sortLabel(filter.sort),
-                  selected: filter.sort != RadioStationSort.clicks,
-                  entries: [
-                    for (final sort in RadioStationSort.values)
-                      (value: sort, label: sortLabel(sort)),
-                  ],
-                  onSelected: (sort) => onChanged(filter.copyWith(sort: sort)),
-                ),
-                if (bitRates.isNotEmpty)
-                  _FilterMenuChip<int>(
-                    label: filter.minBitRate == null
-                        ? l10n.quality
-                        : '≥ ${filter.minBitRate} kbps',
-                    selected: filter.minBitRate != null,
-                    entries: [
-                      (value: 0, label: l10n.all),
-                      for (final rate in bitRates)
-                        (value: rate, label: '≥ $rate kbps'),
-                    ],
-                    onSelected: (rate) => onChanged(
-                      rate == 0
-                          ? filter.copyWith(clearMinBitRate: true)
-                          : filter.copyWith(minBitRate: rate),
-                    ),
-                  ),
-                if (codecs.length > 1)
-                  _FilterMenuChip<String>(
-                    label: filter.codec ?? l10n.codec,
-                    selected: filter.codec != null,
-                    entries: [
-                      (value: '', label: l10n.all),
-                      for (final codec in codecs) (value: codec, label: codec),
-                    ],
-                    onSelected: (codec) => onChanged(
-                      codec.isEmpty
-                          ? filter.copyWith(clearCodec: true)
-                          : filter.copyWith(codec: codec),
-                    ),
-                  ),
-                if (languages.length > 1)
-                  _FilterMenuChip<String>(
-                    icon: context.icons.globe,
-                    label: filter.language?.capitalized ?? l10n.language,
-                    selected: filter.language != null,
-                    entries: [
-                      (value: '', label: l10n.all),
-                      for (final lang in languages)
-                        (value: lang, label: lang.capitalized),
-                    ],
-                    onSelected: (lang) => onChanged(
-                      lang.isEmpty
-                          ? filter.copyWith(clearLanguage: true)
-                          : filter.copyWith(language: lang),
-                    ),
-                  ),
-                if (tags.length > 1)
-                  _FilterMenuChip<String>(
-                    label: filter.tag?.capitalized ?? l10n.tags,
-                    selected: filter.tag != null,
-                    entries: [
-                      (value: '', label: l10n.all),
-                      for (final tag in tags)
-                        (value: tag, label: tag.capitalized),
-                    ],
-                    onSelected: (tag) => onChanged(
-                      tag.isEmpty
-                          ? filter.copyWith(clearTag: true)
-                          : filter.copyWith(tag: tag),
-                    ),
-                  ),
-              ],
-            ),
+            iconSize: A.iconSize,
+            icon: Icon(context.icons.close),
+            onPressed: () => onChanged(RadioStationFilter(sort: filter.sort)),
           ),
-        ],
-      ),
+        Expanded(
+          child: ScrollableHorizontalBar(
+            showButtons: true,
+            spacing: A.smallSpacing,
+            chevronSize: itemHeight,
+            children: [
+              _FilterMenuChip<RadioStationSort>(
+                icon: context.icons.descending,
+                label: sortLabel(filter.sort),
+                selected: filter.sort != RadioStationSort.clicks,
+                entries: [
+                  for (final sort in RadioStationSort.values)
+                    (value: sort, label: sortLabel(sort)),
+                ],
+                onSelected: (sort) => onChanged(filter.copyWith(sort: sort)),
+              ),
+              if (bitRates.isNotEmpty)
+                _FilterMenuChip<int>(
+                  label: filter.minBitRate == null
+                      ? l10n.quality
+                      : '≥ ${filter.minBitRate} kbps',
+                  selected: filter.minBitRate != null,
+                  entries: [
+                    (value: 0, label: l10n.all),
+                    for (final rate in bitRates)
+                      (value: rate, label: '≥ $rate kbps'),
+                  ],
+                  onSelected: (rate) => onChanged(
+                    rate == 0
+                        ? filter.copyWith(clearMinBitRate: true)
+                        : filter.copyWith(minBitRate: rate),
+                  ),
+                ),
+              if (codecs.length > 1)
+                _FilterMenuChip<String>(
+                  label: filter.codec ?? l10n.codec,
+                  selected: filter.codec != null,
+                  entries: [
+                    (value: '', label: l10n.all),
+                    for (final codec in codecs) (value: codec, label: codec),
+                  ],
+                  onSelected: (codec) => onChanged(
+                    codec.isEmpty
+                        ? filter.copyWith(clearCodec: true)
+                        : filter.copyWith(codec: codec),
+                  ),
+                ),
+              if (languages.length > 1)
+                _FilterMenuChip<String>(
+                  icon: context.icons.globe,
+                  label: filter.language?.capitalized ?? l10n.language,
+                  selected: filter.language != null,
+                  entries: [
+                    (value: '', label: l10n.all),
+                    for (final lang in languages)
+                      (value: lang, label: lang.capitalized),
+                  ],
+                  onSelected: (lang) => onChanged(
+                    lang.isEmpty
+                        ? filter.copyWith(clearLanguage: true)
+                        : filter.copyWith(language: lang),
+                  ),
+                ),
+              if (tags.length > 1)
+                _FilterMenuChip<String>(
+                  label: filter.tag?.capitalized ?? l10n.tags,
+                  selected: filter.tag != null,
+                  entries: [
+                    (value: '', label: l10n.all),
+                    for (final tag in tags)
+                      (value: tag, label: tag.capitalized),
+                  ],
+                  onSelected: (tag) => onChanged(
+                    tag.isEmpty
+                        ? filter.copyWith(clearTag: true)
+                        : filter.copyWith(tag: tag),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -162,6 +161,10 @@ class _FilterMenuChip<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
 
+    final selectedIconColor = context.isYaruTheme
+        ? colorScheme.onSecondaryContainer
+        : colorScheme.onInverseSurface;
+
     return MenuAnchor(
       menuChildren: [
         for (final entry in entries)
@@ -172,23 +175,37 @@ class _FilterMenuChip<T> extends StatelessWidget {
       ],
       builder: (context, controller, _) => FilterChip(
         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        padding: const EdgeInsets.symmetric(horizontal: A.smallSpacing),
-        labelPadding: const EdgeInsets.symmetric(horizontal: A.tinySpacing),
         elevation: 0,
         pressElevation: 0,
         selected: selected,
         showCheckmark: false,
-        avatar: icon == null ? null : Icon(icon, size: A.tinyButtonIconSize),
+        avatar: icon == null
+            ? null
+            : Icon(
+                icon,
+                size: A.tinyButtonIconSize,
+                color: selected
+                    ? selectedIconColor
+                    : colorScheme.onSurfaceVariant,
+              ),
         label: Row(
           mainAxisSize: MainAxisSize.min,
           spacing: A.tinySpacing,
           children: [
-            Text(label),
+            Text(
+              label,
+              style: selected
+                  ? TextStyle(
+                      color: selectedIconColor,
+                      fontWeight: FontWeight.w500,
+                    )
+                  : null,
+            ),
             Icon(
               context.icons.dropdown,
               size: A.iconSize,
               color: selected
-                  ? colorScheme.onSecondaryContainer
+                  ? selectedIconColor
                   : colorScheme.onSurfaceVariant,
             ),
           ],
