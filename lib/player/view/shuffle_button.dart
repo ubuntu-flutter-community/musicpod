@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../manager/shuffle_manager.dart';
@@ -22,7 +21,7 @@ class ShuffleButton extends ConsumerWidget {
       isSelected: shuffle,
       tooltip: context.l10n.shuffle,
       color: color,
-      icon: Icon(Iconz.shuffle),
+      icon: Icon(context.icons.shuffle),
       onPressed: !active
           ? null
           : () => ref.read(shuffleManagerProvider.notifier).toggle(),

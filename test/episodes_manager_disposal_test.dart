@@ -6,6 +6,7 @@ import 'package:mockito/mockito.dart';
 import 'package:musicpod/podcasts/manager/episodes_manager.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
+import 'package:musicpod/settings/service/settings_service.dart';
 
 import 'test_mocks/test_mocks.mocks.dart';
 
@@ -50,6 +51,9 @@ void main() {
 
     GetIt.I.registerSingleton<PodcastService>(mockPodcastService);
     GetIt.I.registerSingleton<DownloadService>(mockDownloadService);
+    final mockSettingsService = MockSettingsService();
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
+    GetIt.I.registerSingleton<SettingsService>(mockSettingsService);
   });
 
   tearDown(() async {

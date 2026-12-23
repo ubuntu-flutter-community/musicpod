@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio_type.dart';
 import '../../common/view/audio_signal_indicator.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -49,7 +48,10 @@ class MainPageIcon extends ConsumerWidget {
         } else {
           return Padding(
             padding: mainPageIconPadding,
-            child: Icon(Iconz.playFilled, color: context.colorScheme.primary),
+            child: Icon(
+              context.icons.playFilled,
+              color: context.colorScheme.primary,
+            ),
           );
         }
       }
@@ -57,7 +59,11 @@ class MainPageIcon extends ConsumerWidget {
 
     return Padding(
       padding: mainPageIconPadding,
-      child: Icon(selected ? audioType.selectedIconData : audioType.iconData),
+      child: Icon(
+        selected
+            ? audioType.selectedIconData(context.icons)
+            : audioType.iconData(context.icons),
+      ),
     );
   }
 }
@@ -100,7 +106,9 @@ class LocalMainPageIcon extends ConsumerWidget {
     return Padding(
       padding: mainPageIconPadding,
       child: Icon(
-        selected ? AudioType.local.selectedIconData : AudioType.local.iconData,
+        selected
+            ? AudioType.local.selectedIconData(context.icons)
+            : AudioType.local.iconData(context.icons),
       ),
     );
   }

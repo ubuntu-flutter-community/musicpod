@@ -9,7 +9,6 @@ import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
@@ -61,7 +60,9 @@ class SearchAnchorRadioSuggestions extends ConsumerWidget {
           ListTile(
             dense: true,
             leading: Icon(
-              favTags.contains(tag.name) ? Iconz.starFilled : Iconz.star,
+              favTags.contains(tag.name)
+                  ? context.icons.starFilled
+                  : context.icons.star,
               size: A.iconSize,
             ),
             title: Text(tag.name, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -121,7 +122,7 @@ class SearchAnchorRadioSuggestions extends ConsumerWidget {
                         : null,
                     trailing: IconButton(
                       tooltip: l10n.station,
-                      icon: Icon(Iconz.info, size: A.iconSize),
+                      icon: Icon(context.icons.info, size: A.iconSize),
                       onPressed: () {
                         onDismiss();
                         ref

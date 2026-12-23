@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
@@ -47,7 +46,7 @@ class PlayerPauseTimerButton extends ConsumerWidget {
         content: isMobile ? const _BottomSheet() : const _Dialog(),
       ),
       icon: Icon(
-        isTimerActive ? Iconz.sleepFilled : Iconz.sleep,
+        isTimerActive ? context.icons.sleepFilled : context.icons.sleep,
         color: iconColor,
       ),
     );

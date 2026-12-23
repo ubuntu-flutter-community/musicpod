@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../theme/app_dimens.dart';
-import 'icons.dart';
 
 /// Horizontally scrollable container that automatically shows left/right
 /// chevron buttons with a smooth transition whenever its content overflows
@@ -224,7 +223,7 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
       children: [
         _ScrollChevronButton(
           visible: showLeft,
-          icon: Iconz.goBack,
+          icon: context.icons.goBack,
           tooltip: l10n.back,
           size: widget.chevronSize,
           onPressed: stepMode
@@ -237,7 +236,7 @@ class _ScrollableHorizontalBarState extends State<ScrollableHorizontalBar> {
         ),
         _ScrollChevronButton(
           visible: showRight,
-          icon: Iconz.goNext,
+          icon: context.icons.goNext,
           tooltip: l10n.next,
           size: widget.chevronSize,
           onPressed: stepMode

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../common/data/audio_type.dart';
 import '../../common/view/audio_page_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
 import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_content_page.dart';
@@ -42,7 +41,8 @@ Iterable<MasterItem> permanentMasterItems = [
   MasterItem(
     titleBuilder: (context) => Text(context.l10n.discover),
     pageBuilder: (_) => const DiscoverPage(),
-    iconBuilder: (_) => Icon(Iconz.explore),
+    iconBuilder: (_) =>
+        Builder(builder: (context) => Icon(context.icons.explore)),
     pageId: PageIDs.discover,
     audioPageType: AudioPageType.none,
   ),
@@ -71,7 +71,8 @@ Iterable<MasterItem> permanentMasterItems = [
     audioPageType: AudioPageType.none,
   ),
   MasterItem(
-    iconBuilder: (selected) => Icon(Iconz.plus),
+    iconBuilder: (selected) =>
+        Builder(builder: (context) => Icon(context.icons.plus)),
     titleBuilder: (context) => Text(context.l10n.add),
     pageBuilder: (_) => const CustomContentPage(),
     pageId: PageIDs.customContent,
@@ -87,8 +88,11 @@ Iterable<MasterItem> permanentMasterItems = [
   ),
   MasterItem(
     titleBuilder: (context) => Text(context.l10n.settings),
-    iconBuilder: (selected) =>
-        Icon(selected ? Iconz.settingsFilled : Iconz.settings),
+    iconBuilder: (selected) => Builder(
+      builder: (context) => Icon(
+        selected ? context.icons.settingsFilled : context.icons.settings,
+      ),
+    ),
     pageBuilder: (_) => const SettingsPage(),
     pageId: PageIDs.settings,
     audioPageType: AudioPageType.none,
@@ -104,7 +108,7 @@ Iterable<MasterItem> createPlaylistMasterItems(List<String> playlistIDs) =>
         pageBuilder: (_) => PlaylistPage(pageId: id),
         iconBuilder: (selected) => SideBarFallBackImage(
           color: getAlphabetColor(id),
-          child: Icon(Iconz.playlist),
+          child: Builder(builder: (context) => Icon(context.icons.playlist)),
         ),
         audioPageType: AudioPageType.playlist,
       ),

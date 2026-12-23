@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/view/copy_clipboard_content.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/icy_metadata_history_manager.dart';
 
@@ -25,6 +24,6 @@ class RadioPageCopyHistoryButton extends ConsumerWidget {
         ),
       ),
     ),
-    icon: Icon(Iconz.copy),
+    icon: Icon(context.icons.copy),
   );
 }

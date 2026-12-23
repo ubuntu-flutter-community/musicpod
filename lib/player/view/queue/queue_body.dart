@@ -4,7 +4,6 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../../common/data/audio.dart';
 import '../../../common/view/adaptive_modal.dart';
-import '../../../common/view/icons.dart';
 import '../../../common/view/progress.dart';
 import '../../../common/view/ui_constants.dart';
 import '../../../extensions/build_context_x.dart';
@@ -207,14 +206,17 @@ class _QueueBodyState extends ConsumerState<QueueBody>
                           },
                         ),
                   icon: Icon(
-                    Iconz.createPlaylist,
+                    context.icons.createPlaylist,
                     color: queue.audios.where((e) => e.isLocal).isEmpty
                         ? theme.disabledColor
                         : widget.selectedColor,
                   ),
                 ),
                 IconButton(
-                  icon: Icon(Iconz.clearAll, semanticLabel: l10n.clearQueue),
+                  icon: Icon(
+                    context.icons.clearAll,
+                    semanticLabel: l10n.clearQueue,
+                  ),
                   tooltip: l10n.clearQueue,
                   onPressed: queue.audios.isEmpty || currentAudio == null
                       ? null
@@ -225,7 +227,7 @@ class _QueueBodyState extends ConsumerState<QueueBody>
                 IconButton(
                   tooltip: l10n.autoScrolling,
                   isSelected: queueAutoScroll,
-                  icon: Icon(Iconz.autoScrollOn),
+                  icon: Icon(context.icons.autoScrollOn),
                   onPressed: () {
                     if (!queueAutoScroll) {
                       _jump(
@@ -322,7 +324,7 @@ class _QueueTileState extends ConsumerState<_QueueTile> {
                       onPressed: () => ref
                           .read(queueManagerProvider.notifier)
                           .remove(widget.audio),
-                      icon: Icon(Iconz.remove),
+                      icon: Icon(context.icons.remove),
                     ),
                   )
                 else

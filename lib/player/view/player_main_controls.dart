@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
 import '../../common/data/audio_type.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
@@ -96,7 +95,7 @@ class PlayerMainControls extends ConsumerWidget {
           onPressed: active
               ? () => ref.read(queueManagerProvider.notifier).playNext()
               : null,
-          icon: Icon(Iconz.refresh, color: defaultColor),
+          icon: Icon(context.icons.refresh, color: defaultColor),
         ),
         _ => const SizedBox.shrink(),
       },
@@ -107,7 +106,7 @@ class PlayerMainControls extends ConsumerWidget {
           onPressed: !active
               ? null
               : () => ref.read(queueManagerProvider.notifier).playPrevious(),
-          icon: Icon(Iconz.skipBackward, color: defaultColor),
+          icon: Icon(context.icons.skipBackward, color: defaultColor),
         ),
       playButton,
       if (showSkipButtons)
@@ -117,7 +116,7 @@ class PlayerMainControls extends ConsumerWidget {
           onPressed: !active || queueLength < 2
               ? null
               : () => ref.read(queueManagerProvider.notifier).playNext(),
-          icon: Icon(Iconz.skipForward, color: defaultColor),
+          icon: Icon(context.icons.skipForward, color: defaultColor),
         ),
 
       switch (audio?.audioType) {
@@ -195,7 +194,7 @@ class PlayerCompactControls extends ConsumerWidget {
             onPressed: () => ref
                 .read(fullWindowModeManagerProvider.notifier)
                 .setFullWindowMode(true),
-            icon: Icon(Iconz.fullScreen),
+            icon: Icon(context.icons.fullScreen),
           ),
         ],
       ),

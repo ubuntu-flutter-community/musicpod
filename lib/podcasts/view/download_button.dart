@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -48,7 +47,7 @@ class DownloadButton extends ConsumerWidget {
               ? context.l10n.removeDownloadEpisode
               : context.l10n.downloadEpisode,
           icon: Icon(
-            hasDownload ? Iconz.downloadFilled : Iconz.download,
+            hasDownload ? context.icons.downloadFilled : context.icons.download,
             color: hasDownload ? theme.colorScheme.primary : null,
           ),
           onPressed: () {

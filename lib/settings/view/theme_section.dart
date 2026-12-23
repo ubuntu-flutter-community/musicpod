@@ -3,9 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../app/view/musicpod.dart';
+import '../../common/theme/app_icons.dart';
 import '../../common/view/common_widgets.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
@@ -42,7 +41,8 @@ class ThemeSection extends ConsumerWidget {
         ? kMusicPodDefaultColor
         : Color(customThemeColor);
     final iconSetIndex =
-        ref.watch(settingsIntManagerProvider(SPKeys.iconSetIndex)) ?? 0;
+        ref.watch(settingsIntManagerProvider(SPKeys.iconSetIndex)) ??
+        IconSet.platformDefaultIndex;
     final showPositionDuration =
         ref.watch(settingsBoolManagerProvider(SPKeys.showPositionDuration)) ??
         false;
@@ -120,11 +120,9 @@ class ThemeSection extends ConsumerWidget {
                         ).notifier,
                       )
                       .set(value);
-                  ref.read(settingsScrollIndexProvider.notifier).set(0);
-                  appRestartNotifier.value = UniqueKey();
                 }
               },
-              icon: Icon(Iconz.dropdown),
+              icon: Icon(context.icons.dropdown),
               child: Text(IconSet.values[iconSetIndex].name),
             ),
           ),
@@ -162,7 +160,7 @@ class ThemeSection extends ConsumerWidget {
         if (useCustomThemeColor)
           SettingsListTile(
             position: ListTilePosition.middle,
-            leading: Icon(Iconz.color, color: color),
+            leading: Icon(context.icons.color, color: color),
             title: Text(l10n.selectColor),
             onTap: () =>
                 ColorPicker(

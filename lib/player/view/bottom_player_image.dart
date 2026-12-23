@@ -4,11 +4,11 @@ import 'package:media_kit_video/media_kit_video.dart';
 
 import '../../app/full_window_mode_manager.dart';
 import '../../common/data/audio.dart';
-import '../../common/view/icons.dart';
 import '../../dependencies.dart';
 import '../../local_audio/view/local_cover.dart';
 import 'player_fall_back_image.dart';
 import 'player_remote_source_image.dart';
+import '../../extensions/build_context_x.dart';
 
 class BottomPlayerImage extends ConsumerStatefulWidget {
   const BottomPlayerImage({
@@ -106,8 +106,8 @@ class _BottomPlayerImageState extends ConsumerState<BottomPlayerImage> {
                             .toggleFullWindowMode(),
                         icon: Icon(
                           fullWindowMode
-                              ? Iconz.fullScreenExit
-                              : Iconz.fullScreen,
+                              ? context.icons.fullScreenExit
+                              : context.icons.fullScreen,
                           color: fullWindowMode ? null : Colors.white,
                         ),
                       ),

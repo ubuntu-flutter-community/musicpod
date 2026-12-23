@@ -9,7 +9,6 @@ import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../extensions/build_context_x.dart';
@@ -76,7 +75,7 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
               runSpacing: 10,
               children: [
                 TextButton.icon(
-                  icon: Icon(Iconz.export),
+                  icon: Icon(context.icons.export),
                   onPressed:
                       widget.playlistName == null || widget.audios == null
                       ? null

@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
-import 'icons.dart';
 import 'ui_constants.dart';
 
 class StreamProviderShareButton extends StatelessWidget {
@@ -73,7 +72,10 @@ class StreamProviderShareButton extends StatelessWidget {
           },
       icon: Padding(
         padding: const EdgeInsets.only(bottom: 2),
-        child: Icon(onSearch != null ? Iconz.globe : iconData, color: color),
+        child: Icon(
+          onSearch != null ? context.icons.globe : iconData,
+          color: color,
+        ),
       ),
     );
   }

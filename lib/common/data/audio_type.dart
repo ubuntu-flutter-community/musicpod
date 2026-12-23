@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../view/icons.dart';
+import '../theme/app_icons.dart';
 
 enum AudioType {
   local,
@@ -26,16 +26,16 @@ enum AudioType {
     podcast => l10n.podcastSubscriptions,
   };
 
-  IconData get iconData => switch (this) {
-    local => Iconz.localAudio,
-    radio => Iconz.radio,
-    podcast => Iconz.podcast,
+  IconData iconData(AppIcons icons) => switch (this) {
+    local => icons.localAudio,
+    radio => icons.radio,
+    podcast => icons.podcast,
   };
 
-  IconData get selectedIconData => switch (this) {
-    local => Iconz.localAudioFilled,
-    radio => Iconz.radioFilled,
-    podcast => Iconz.podcastFilled,
+  IconData selectedIconData(AppIcons icons) => switch (this) {
+    local => icons.localAudioFilled,
+    radio => icons.radioFilled,
+    podcast => icons.podcastFilled,
   };
 
   static AudioType? fromString(String type) => switch (type) {

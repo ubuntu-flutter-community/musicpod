@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/radio_discover_manager.dart';
@@ -116,7 +115,11 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         trailing: IconButton(
-                          icon: Icon(isFav ? Iconz.starFilled : Iconz.star),
+                          icon: Icon(
+                            isFav
+                                ? context.icons.starFilled
+                                : context.icons.star,
+                          ),
                           onPressed: () => ref
                               .read(radioFavTagManagerProvider.notifier)
                               .toggleFavRadioTag(tag.name),

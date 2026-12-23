@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/sliver_app_bar_bottom_space.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
@@ -80,7 +79,10 @@ class _PodcastPageSearchFieldState
               onPressed: ref
                   .read(episodesManagerProvider(widget.feedUrl).notifier)
                   .toggleShowSearch,
-              icon: Icon(Iconz.search, semanticLabel: context.l10n.search),
+              icon: Icon(
+                context.icons.search,
+                semanticLabel: context.l10n.search,
+              ),
             ),
           ),
           onChanged: ref

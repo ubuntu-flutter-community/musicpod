@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:get_it/get_it.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,9 +16,13 @@ import 'package:musicpod/podcasts/manager/podcast_feeds_with_downloads_manager.d
 import 'package:musicpod/podcasts/manager/podcast_genre_manager.dart';
 import 'package:musicpod/podcasts/manager/podcast_load_genres_manager.dart';
 import 'package:musicpod/podcasts/manager/podcast_short_info_manager.dart';
+import 'package:musicpod/player/manager/audio_progress_manager.dart';
 import 'package:musicpod/player/service/player_service.dart';
 import 'package:musicpod/podcasts/service/download_service.dart';
 import 'package:musicpod/podcasts/service/podcast_service.dart';
+import 'package:musicpod/settings/data/settings_change.dart';
+import 'package:musicpod/settings/data/shared_preferences_keys.dart';
+import 'package:musicpod/settings/service/settings_service.dart';
 
 import 'test_mocks/test_mocks.mocks.dart';
 
@@ -24,21 +30,25 @@ void main() {
   late MockPodcastService mockPodcastService;
   late MockDownloadService mockDownloadService;
   late MockPlayerService mockPlayerService;
+  late MockSettingsService mockSettingsService;
 
   setUp(() async {
     await GetIt.I.reset();
     mockPodcastService = MockPodcastService();
     mockDownloadService = MockDownloadService();
     mockPlayerService = MockPlayerService();
+    mockSettingsService = MockSettingsService();
 
     when(mockPlayerService.changes).thenAnswer((_) => const Stream.empty());
     when(mockPlayerService.audio).thenReturn(null);
     when(mockPlayerService.isPlaying).thenReturn(false);
     when(mockPlayerService.lastPositions).thenReturn({});
+    when(mockSettingsService.changes).thenAnswer((_) => const Stream.empty());
 
     GetIt.I.registerSingleton<PodcastService>(mockPodcastService);
     GetIt.I.registerSingleton<DownloadService>(mockDownloadService);
     GetIt.I.registerSingleton<PlayerService>(mockPlayerService);
+    GetIt.I.registerSingleton<SettingsService>(mockSettingsService);
   });
 
   tearDown(() async {
@@ -365,6 +375,98 @@ void main() {
         expect(
           container.read(episodesManagerProvider(feedUrl)).value!.showSearch,
           isTrue,
+        );
+      },
+    );
+
+    test(
+      'marking episodes as done does not transition EpisodesManager to loading',
+      () async {
+        const feedUrl = 'https://example.com/podcast.xml';
+        const episode = Audio(
+          audioType: AudioType.podcast,
+          url: 'https://example.com/ep1.mp3',
+          feedUrl: feedUrl,
+          title: 'Episode 1',
+          durationMs: 60000,
+        );
+
+        when(mockPodcastService.ascendingPodcasts).thenAnswer((_) async => {});
+        when(
+          mockPodcastService.findEpisodes(
+            feedUrl: feedUrl,
+            tryFromDbOnly: anyNamed('tryFromDbOnly'),
+            order: anyNamed('order'),
+          ),
+        ).thenAnswer((_) async => [episode]);
+        when(mockPodcastService.getDownloadPath(any)).thenReturn(null);
+        when(
+          mockPlayerService.toggleAudiosProgress(
+            any,
+            markComplete: anyNamed('markComplete'),
+          ),
+        ).thenAnswer((_) async {});
+
+        final container = ProviderContainer();
+        addTearDown(container.dispose);
+
+        var enteredLoadingAfterInitialLoad = false;
+        var initialLoadDone = false;
+        final sub = container.listen(episodesManagerProvider(feedUrl), (_, s) {
+          if (initialLoadDone && s.isLoading) {
+            enteredLoadingAfterInitialLoad = true;
+          }
+        });
+        addTearDown(sub.close);
+
+        await container.read(episodesManagerProvider(feedUrl).future);
+        initialLoadDone = true;
+
+        when(
+          mockPlayerService.lastPositions,
+        ).thenReturn({episode.url!: const Duration(milliseconds: 60000)});
+        await container
+            .read(audioProgressManagerProvider.notifier)
+            .toggleAudiosProgress(audios: [episode], markComplete: true);
+
+        expect(enteredLoadingAfterInitialLoad, isFalse);
+        expect(
+          container.read(episodesManagerProvider(feedUrl)).isLoading,
+          isFalse,
+        );
+
+        // Enabling hideCompletedEpisodes filters out the completed episode without loading
+        final settingsChanges = StreamController<SettingsChange>.broadcast();
+        addTearDown(settingsChanges.close);
+        when(
+          mockSettingsService.changes,
+        ).thenAnswer((_) => settingsChanges.stream);
+        final hideContainer = ProviderContainer();
+        addTearDown(hideContainer.dispose);
+        var hideEnteredLoading = false;
+        var hideInitialDone = false;
+        final hideSub = hideContainer.listen(episodesManagerProvider(feedUrl), (
+          _,
+          s,
+        ) {
+          if (hideInitialDone && s.isLoading) {
+            hideEnteredLoading = true;
+          }
+        });
+        addTearDown(hideSub.close);
+
+        await hideContainer.read(episodesManagerProvider(feedUrl).future);
+        hideInitialDone = true;
+
+        settingsChanges.add(
+          const SettingsBoolChange(SPKeys.hideCompletedEpisodes, true),
+        );
+        await Future<void>.delayed(Duration.zero);
+
+        expect(hideEnteredLoading, isFalse);
+        expect(
+          hideContainer.read(episodesManagerProvider(feedUrl)).value!.episodes,
+          isEmpty,
         );
       },
     );

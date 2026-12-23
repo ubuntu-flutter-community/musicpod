@@ -5,7 +5,6 @@ import '../../extensions/color_scheme_x.dart';
 import '../../extensions/color_x.dart';
 import '../theme/app_dimens.dart';
 import '../util/result.dart';
-import 'icons.dart';
 import 'modal_avatar.dart';
 
 export 'modal_avatar.dart';
@@ -585,7 +584,7 @@ class _AdaptiveModalState<T> extends State<AdaptiveModal<T>> {
                     maximumSize: const Size.square(A.tinyButtonSize),
                   ),
                   icon: Icon(
-                    Iconz.close,
+                    context.icons.close,
                     color: context.colorScheme.onSurfaceVariant,
                   ),
                   onPressed: _cancelCallback,

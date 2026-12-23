@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/full_window_mode_manager.dart';
 import '../../app/routing_manager.dart';
 import '../../app/page_ids.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 
 import '../manager/settings_manager.dart';
@@ -43,7 +42,7 @@ class SettingsButton extends ConsumerWidget {
       _SettingsButtonMode.icon => IconButton(
         tooltip: l10n.settings,
         onPressed: onPressed,
-        icon: Icon(Iconz.settings, semanticLabel: l10n.settings),
+        icon: Icon(context.icons.settings, semanticLabel: l10n.settings),
       ),
       _SettingsButtonMode.important => ElevatedButton(
         onPressed: onPressed,

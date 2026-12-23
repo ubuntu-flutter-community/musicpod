@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/subscribed_podcasts_manager.dart';
 
@@ -32,7 +31,9 @@ class PodcastSubButton extends ConsumerWidget {
           ? context.l10n.removeFromCollection
           : context.l10n.addToCollection,
       icon: Icon(
-        subscribed ? Iconz.removeFromLibrary : Iconz.addToLibrary,
+        subscribed
+            ? context.icons.removeFromLibrary
+            : context.icons.addToLibrary,
         color: subscribed || disabled ? null : context.colorScheme.primary,
       ),
       onPressed: disabled

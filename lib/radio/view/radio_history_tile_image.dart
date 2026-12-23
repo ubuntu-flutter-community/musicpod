@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/modals.dart';
 import '../../common/view/icy_metadata_dialog.dart';
 import '../../common/view/progress.dart';
@@ -44,7 +43,7 @@ class RadioHistoryTileImage extends ConsumerWidget {
         ),
       );
     } else if (imageUrl == null) {
-      content = Center(child: Icon(Iconz.radio));
+      content = Center(child: Icon(context.icons.radio));
     } else {
       content = SafeNetworkImage(
         url: imageUrl,
@@ -59,7 +58,7 @@ class RadioHistoryTileImage extends ConsumerWidget {
             child: const Progress(strokeWidth: 2),
           ),
         ),
-        errorWidget: Icon(Iconz.radio),
+        errorWidget: Icon(context.icons.radio),
         filterQuality: FilterQuality.medium,
         fit: fit ?? BoxFit.fitHeight,
       );

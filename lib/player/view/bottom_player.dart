@@ -6,7 +6,6 @@ import '../../cast/view/cast_button.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/share_button.dart';
 import '../../common/view/theme.dart';
 import '../../common/view/ui_constants.dart';
@@ -234,8 +233,8 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
                           : l10n.hearingHistory,
                       icon: Icon(
                         audio == null || !audio.isRadio
-                            ? Iconz.playlist
-                            : Iconz.radioHistory,
+                            ? context.icons.playlist
+                            : context.icons.radioHistory,
                       ),
                       onPressed: () => ref
                           .read(fullWindowModeManagerProvider.notifier)

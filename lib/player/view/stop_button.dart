@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/play_pause_manager.dart';
 import '../manager/queue_manager.dart';
@@ -24,6 +23,6 @@ class StopButton extends ConsumerWidget {
             ref.read(queueManagerProvider.notifier).clearQueue();
           }
         : null,
-    icon: Icon(Iconz.stopFilled),
+    icon: Icon(context.icons.stopFilled),
   );
 }

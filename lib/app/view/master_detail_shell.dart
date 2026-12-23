@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/global_keys.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
@@ -134,7 +133,7 @@ class _Drawer extends StatelessWidget {
             right: A.smallestSpacing,
             child: IconButton(
               onPressed: masterScaffoldKey.currentState?.closeDrawer,
-              icon: Icon(Iconz.close),
+              icon: Icon(context.icons.close),
             ),
           ),
         ],

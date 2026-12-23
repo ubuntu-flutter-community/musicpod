@@ -4,7 +4,6 @@ import 'package:podcast_search/podcast_search.dart';
 
 import '../../common/view/common_widgets.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../custom_content/service/custom_content_service.dart';
 import '../../dependencies.dart';
@@ -128,7 +127,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
                       )
                       .set(_keyController.text),
                   icon: Icon(
-                    Iconz.check,
+                    context.icons.check,
                     color: podcastIndexApiKey == _initialKey
                         ? theme.colorScheme.success
                         : theme.colorScheme.onSurface,
@@ -163,7 +162,7 @@ class _PodcastSectionState extends ConsumerState<PodcastSection> {
                           )
                           .set(_secretController.text),
                       icon: Icon(
-                        Iconz.check,
+                        context.icons.check,
                         color: podcastIndexApiSecret == _initialSecret
                             ? theme.colorScheme.success
                             : theme.colorScheme.onSurface,
@@ -219,7 +218,7 @@ class _ControlCollectionTile extends ConsumerWidget {
         children: [
           IconButton(
             icon: Icon(
-              Iconz.export,
+              context.icons.export,
               semanticLabel: context.l10n.exportPodcastsToOpmlFile,
             ),
             tooltip: context.l10n.exportPodcastsToOpmlFile,
@@ -233,7 +232,7 @@ class _ControlCollectionTile extends ConsumerWidget {
           ),
           IconButton(
             icon: Icon(
-              Iconz.import,
+              context.icons.import,
               semanticLabel: context.l10n.importPodcastsFromOpmlFile,
             ),
             tooltip: context.l10n.importPodcastsFromOpmlFile,
@@ -246,11 +245,11 @@ class _ControlCollectionTile extends ConsumerWidget {
             ),
           ),
           IconButton(
-            icon: Icon(Iconz.remove),
+            icon: Icon(context.icons.remove),
             tooltip: context.l10n.podcasts,
             onPressed: () => AdaptiveModal.show(
               modalLevel: ModalLevel.error,
-              headerIconData: Iconz.remove,
+              headerIconData: context.icons.remove,
               context: context,
               title: Text(context.l10n.removeAllPodcastsConfirm),
               content: Text(context.l10n.removeAllPodcastsDescription),

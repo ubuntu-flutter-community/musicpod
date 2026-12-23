@@ -10,7 +10,6 @@ import '../../common/data/audio.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/audio_tile_image.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/duration_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -146,7 +145,7 @@ class _ArtistHeroIdentity extends ConsumerWidget {
             top: A.compactSpacing,
             end: A.compactSpacing,
             child: Icon(
-              Iconz.chevron,
+              context.icons.chevron,
               size: A.iconSize,
               color: colorScheme.onSurfaceVariant,
             ),
@@ -201,7 +200,10 @@ class _ArtistHeroIdentity extends ConsumerWidget {
                                         audioPageType: AudioPageType.artist,
                                       ),
                                     ),
-                                icon: Icon(Iconz.playFilled, size: A.iconSize),
+                                icon: Icon(
+                                  context.icons.playFilled,
+                                  size: A.iconSize,
+                                ),
                                 label: Text(l10n.play),
                               ),
                               OutlinedButton.icon(
@@ -228,7 +230,10 @@ class _ArtistHeroIdentity extends ConsumerWidget {
                                       .read(shuffleManagerProvider.notifier)
                                       .setShuffle(true);
                                 },
-                                icon: Icon(Iconz.shuffle, size: A.iconSize),
+                                icon: Icon(
+                                  context.icons.shuffle,
+                                  size: A.iconSize,
+                                ),
                                 label: Text(l10n.shuffle),
                               ),
                             ],

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
@@ -53,12 +52,12 @@ class PodcastTilePlayButton extends ConsumerWidget {
         IconButton.filled(
           style: translucentIconButtonStyle(context.colorScheme),
           icon: (isPlayerPlaying && selected)
-              ? Icon(Iconz.pause, semanticLabel: label)
+              ? Icon(context.icons.pause, semanticLabel: label)
               : Padding(
-                  padding: Iconz.cupertino
+                  padding: context.icons.isCupertino
                       ? const EdgeInsets.only(left: 3)
                       : EdgeInsets.zero,
-                  child: Icon(Iconz.playFilled, semanticLabel: label),
+                  child: Icon(context.icons.playFilled, semanticLabel: label),
                 ),
           onPressed: () {
             // let's update the database episode duration in case it is not set

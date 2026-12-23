@@ -10,7 +10,6 @@ import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
 import '../../common/view/genre_bar.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/like_all_icon_button.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/sliver_local_audio_tile_list.dart';
@@ -147,14 +146,14 @@ class _ArtistPageControlPanel extends ConsumerWidget {
       children: space(
         children: [
           IconButton(
-            icon: Icon(Iconz.grid),
+            icon: Icon(context.icons.grid),
             isSelected: useGridView,
             onPressed: () => ref
                 .read(artistGridViewManagerProvider(pageId).notifier)
                 .setUseArtistGridView(true),
           ),
           IconButton(
-            icon: Icon(Iconz.list),
+            icon: Icon(context.icons.list),
             isSelected: !useGridView,
             onPressed: () => ref
                 .read(artistGridViewManagerProvider(pageId).notifier)

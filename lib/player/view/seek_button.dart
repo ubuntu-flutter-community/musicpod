@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/position_manager.dart';
 
@@ -21,7 +20,7 @@ class SeekButton extends ConsumerWidget {
     final theme = context.theme;
 
     final icon = Icon(
-      forward ? Iconz.forward30 : Iconz.backward10,
+      forward ? context.icons.forward30 : context.icons.backward10,
       color: iconColor,
     );
     return IconButton(
@@ -33,7 +32,7 @@ class SeekButton extends ConsumerWidget {
                 .read(positionManagerProvider.notifier)
                 .seekInSeconds(forward ? 30 : -10)
           : null,
-      icon: Iconz.yaru
+      icon: context.icons.isYaru
           ? Stack(
               alignment: Alignment.center,
               children: [

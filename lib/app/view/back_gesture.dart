@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../routing_manager.dart';
@@ -130,7 +129,7 @@ class _BackGestureState extends ConsumerState<BackGesture>
                                 ),
                               ),
                             ),
-                            child: Icon(Iconz.goBack),
+                            child: Icon(context.icons.goBack),
                           ),
                         ),
                       ),

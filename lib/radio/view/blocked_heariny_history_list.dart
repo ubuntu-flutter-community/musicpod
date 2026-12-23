@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/blocked_icy_titles_manager.dart';
 
@@ -23,7 +22,7 @@ class BlockedHearinyHistoryList extends ConsumerWidget {
             onPressed: () => ref
                 .read(blockedIcyTitlesManagerProvider.notifier)
                 .remove(title),
-            icon: Icon(Iconz.remove),
+            icon: Icon(context.icons.remove),
           ),
         );
       },

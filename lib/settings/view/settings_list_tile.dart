@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 
 class SettingsListTile extends StatelessWidget {
@@ -68,7 +67,7 @@ class SettingsListTile extends StatelessWidget {
                 ),
               ),
           subtitle: subtitle,
-          trailing: onTap != null ? Icon(Iconz.chevron) : trailing,
+          trailing: onTap != null ? Icon(context.icons.chevron) : trailing,
         ),
       ),
     );

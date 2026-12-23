@@ -6,7 +6,6 @@ import 'package:yaru/yaru.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/data/playlist_action.dart';
@@ -149,7 +148,10 @@ class _CustomPlaylistsSectionState
               subtitle: Text('${e.value.length} ${l10n.titles}'),
               trailing: IconButton(
                 tooltip: l10n.deletePlaylist,
-                icon: Icon(Iconz.remove, semanticLabel: l10n.deletePlaylist),
+                icon: Icon(
+                  context.icons.remove,
+                  semanticLabel: l10n.deletePlaylist,
+                ),
                 onPressed: () => ref
                     .read(externalPlaylistDraftsManagerProvider.notifier)
                     .removePlaylist(name: e.key),

@@ -5,7 +5,6 @@ import 'package:yaru/yaru.dart';
 import '../../app/routing_manager.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/manager/settings_manager.dart';
-import 'icons.dart';
 
 class NavBackButton extends ConsumerWidget {
   const NavBackButton({super.key});
@@ -21,7 +20,7 @@ class NavBackButton extends ConsumerWidget {
       return YaruBackButton(
         style: YaruBackButtonStyle.rounded,
         onPressed: onTap,
-        icon: Icon(Iconz.goBack),
+        icon: Icon(context.icons.goBack),
       );
     }
     return Center(child: BackButton(onPressed: onTap));

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/nav_back_button.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -152,7 +151,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
         if (widget.compact) {
           return IconButton(
             tooltip: hintText,
-            icon: Icon(Iconz.search),
+            icon: Icon(context.icons.search),
             onPressed: () {
               controller.clear();
               controller.openView();
@@ -182,7 +181,7 @@ class _MusicPodSearchBarState extends ConsumerState<MusicPodSearchBar> {
                     dimension: barHeight,
                     child: const NavBackButton(),
                   )
-                : Icon(Iconz.search, size: A.iconSize),
+                : Icon(context.icons.search, size: A.iconSize),
           ),
         );
       },

@@ -6,7 +6,6 @@ import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
@@ -78,7 +77,7 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
                         ).notifier,
                       )
                       .refresh(),
-                  icon: Icon(Iconz.refresh, size: A.iconSize),
+                  icon: Icon(context.icons.refresh, size: A.iconSize),
                   label: Text(l10n.retry),
                 ),
               ),

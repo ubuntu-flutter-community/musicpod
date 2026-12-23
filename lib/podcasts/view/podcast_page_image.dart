@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/podcast_short_info_manager.dart';
@@ -18,7 +17,11 @@ class PodcastPageImage extends ConsumerWidget {
 
   Widget _fallback(BuildContext context) => showFallBackOrErrorIcon
       ? Center(
-          child: Icon(Iconz.podcast, size: 80, color: context.theme.hintColor),
+          child: Icon(
+            context.icons.podcast,
+            size: 80,
+            color: context.theme.hintColor,
+          ),
         )
       : const SizedBox.shrink();
 

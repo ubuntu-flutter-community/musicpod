@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/global_keys.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/spaced_divider.dart';
 import '../../common/view/theme.dart';
@@ -227,8 +226,8 @@ class __PlayAbleMasterTileState extends ConsumerState<_PlayAbleMasterTile> {
                         )
                       : Icon(
                           isPlaying && isEnQueued
-                              ? Iconz.pause
-                              : Iconz.playFilled,
+                              ? context.icons.pause
+                              : context.icons.playFilled,
                           size: kTinyButtonIconSize,
                           color: context.theme.colorScheme.onSurface,
                         ),

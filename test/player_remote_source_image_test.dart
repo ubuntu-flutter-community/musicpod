@@ -7,7 +7,7 @@ import 'package:get_it/get_it.dart';
 import 'package:mockito/mockito.dart';
 import 'package:musicpod/common/data/audio.dart';
 import 'package:musicpod/common/data/audio_type.dart';
-import 'package:musicpod/common/view/icons.dart';
+import 'package:musicpod/common/theme/app_icons.dart';
 import 'package:musicpod/common/view/progress.dart';
 import 'package:musicpod/common/view/safe_network_image.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
@@ -276,7 +276,7 @@ void main() {
 
         expect(find.byType(Progress), findsNothing);
         expect(find.byType(SafeNetworkImage), findsNothing);
-        expect(find.byIcon(Iconz.radio), findsOneWidget);
+        expect(find.byIcon(AppIcons.platformDefault.radio), findsOneWidget);
       } finally {
         container.dispose();
       }

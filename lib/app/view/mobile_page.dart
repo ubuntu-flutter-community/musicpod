@@ -2,7 +2,6 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/queue_manager.dart';
@@ -139,11 +138,11 @@ class MasterRail extends ConsumerWidget {
         .map(
           (e) => NavigationRailDestination(
             icon: e.pageId == PageIDs.likedAudios
-                ? Icon(Iconz.heart)
+                ? Icon(context.icons.heart)
                 : e.iconBuilder(false),
             label: e.titleBuilder(context),
             selectedIcon: e.pageId == PageIDs.likedAudios
-                ? Icon(Iconz.heartFilled)
+                ? Icon(context.icons.heartFilled)
                 : e.iconBuilder(true),
             padding: const EdgeInsets.symmetric(vertical: kSmallestSpace),
           ),

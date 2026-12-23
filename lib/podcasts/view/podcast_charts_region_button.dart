@@ -5,7 +5,6 @@ import 'package:podcast_search/podcast_search.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/view/country_auto_complete.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/language_autocomplete.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/country_x.dart';
@@ -50,7 +49,7 @@ class PodcastChartsRegionButton extends ConsumerWidget {
     if (iconOnly) {
       return IconButton(
         tooltip: tooltip,
-        icon: Icon(Iconz.globe),
+        icon: Icon(context.icons.globe),
         onPressed: openPicker,
       );
     }
@@ -58,7 +57,7 @@ class PodcastChartsRegionButton extends ConsumerWidget {
     return Tooltip(
       message: tooltip,
       child: TextButton.icon(
-        icon: Icon(Iconz.globe, size: A.iconSize),
+        icon: Icon(context.icons.globe, size: A.iconSize),
         label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         onPressed: openPicker,
       ),

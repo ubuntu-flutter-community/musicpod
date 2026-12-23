@@ -6,7 +6,6 @@ import '../logging.dart';
 import '../theme/app_dimens.dart';
 import '../util/failed_image_urls.dart';
 import '../util/image_cache_manager.dart';
-import 'icons.dart';
 import 'progress.dart';
 
 class SafeNetworkImage extends StatelessWidget {
@@ -45,7 +44,7 @@ class SafeNetworkImage extends StatelessWidget {
       child:
           this.errorWidget ??
           Icon(
-            Iconz.imageMissing,
+            context.icons.imageMissing,
             size: height != null ? height! * 0.7 : null,
             color: context.theme.hintColor,
           ),

@@ -7,7 +7,6 @@ import '../../common/data/audio.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/avatar_play_button.dart';
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
@@ -38,7 +37,7 @@ class PlaylistControlPanel extends ConsumerWidget {
         children: [
           IconButton(
             tooltip: l10n.editPlaylist,
-            icon: Icon(Iconz.pen),
+            icon: Icon(context.icons.pen),
             onPressed: () => context.dialog(
               (context) => EditPlaylistDialog(
                 audios: audios,
@@ -49,7 +48,7 @@ class PlaylistControlPanel extends ConsumerWidget {
           ),
           IconButton(
             tooltip: l10n.clearPlaylist,
-            icon: Icon(Iconz.clearAll),
+            icon: Icon(context.icons.clearAll),
             onPressed: () => ref
                 .read(playlistIDsManagerProvider.notifier)
                 .createOrChangePlaylist(
@@ -67,17 +66,17 @@ class PlaylistControlPanel extends ConsumerWidget {
           IconButton(
             isSelected: ref.watch(showPlaylistAddAudiosManagerProvider(pageId)),
             tooltip: l10n.add,
-            icon: Icon(Iconz.plus),
+            icon: Icon(context.icons.plus),
             onPressed: () => ref
                 .read(showPlaylistAddAudiosManagerProvider(pageId).notifier)
                 .toggle(),
           ),
           IconButton(
-            icon: Icon(Iconz.remove),
+            icon: Icon(context.icons.remove),
             onPressed: () => AdaptiveModal.show(
               title: Text(l10n.deletePlaylist),
               modalLevel: ModalLevel.error,
-              headerIconData: Iconz.remove,
+              headerIconData: context.icons.remove,
               context: context,
               onConfirm: () {
                 if (context.mounted && context.canPop()) {

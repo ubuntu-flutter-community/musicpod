@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_scheme_x.dart';
 import 'adaptive_modal.dart';
-import 'icons.dart';
 
 class ModalAvatar extends StatelessWidget {
   const ModalAvatar({
@@ -79,23 +78,27 @@ class ModalAvatar extends StatelessWidget {
           (iconData != null ? Icon(iconData, color: color) : null) ??
           switch (type) {
             ModalLevel.warning => Icon(
-              Iconz.warning,
+              context.icons.warning,
               color: color,
               size: iconSize,
             ),
             ModalLevel.error => Icon(
-              Iconz.warning,
+              context.icons.warning,
               color: color,
               size: iconSize,
             ),
-            ModalLevel.info => Icon(Iconz.info, color: color, size: iconSize),
+            ModalLevel.info => Icon(
+              context.icons.info,
+              color: color,
+              size: iconSize,
+            ),
             ModalLevel.success => Icon(
-              Iconz.check,
+              context.icons.check,
               color: color,
               size: iconSize,
             ),
             ModalLevel.neutral => Icon(
-              Iconz.info,
+              context.icons.info,
               color: color,
               size: iconSize,
             ),

@@ -9,7 +9,6 @@ import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/avatar_play_button.dart';
 import '../../common/view/cover_background.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/local_audio_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
@@ -116,7 +115,7 @@ class AlbumPageSideBarIcon extends ConsumerWidget {
         albumId: albumId,
         fallback: SideBarFallBackImage(
           color: alphabetColor,
-          child: Icon(Iconz.startPlayList),
+          child: Icon(context.icons.startPlayList),
         ),
         dimension: sideBarImageSize,
       ),

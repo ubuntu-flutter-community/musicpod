@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../app/app_config.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/tapable_text.dart';
@@ -86,7 +85,7 @@ class _AboutPage extends ConsumerWidget {
                             child: ClipRRect(
                               borderRadius: const BorderRadius.all(radius),
                               child: e.avatarUrl == null
-                                  ? Icon(Iconz.artist)
+                                  ? Icon(context.icons.artist)
                                   : SafeNetworkImage(
                                       fit: BoxFit.cover,
                                       url: e.avatarUrl!,

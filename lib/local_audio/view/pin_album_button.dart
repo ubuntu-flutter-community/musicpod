@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/pinned_album_ids_manager.dart';
 
@@ -18,7 +17,7 @@ class PinAlbumButton extends ConsumerWidget {
     return IconButton(
       tooltip: pinnedAlbum ? context.l10n.unPinAlbum : context.l10n.pinAlbum,
       isSelected: pinnedAlbum,
-      icon: Icon(pinnedAlbum ? Iconz.pinFilled : Iconz.pin),
+      icon: Icon(pinnedAlbum ? context.icons.pinFilled : context.icons.pin),
       onPressed: () => ref
           .read(pinnedAlbumIDsManagerProvider.notifier)
           .togglePinAlbum(albumId),

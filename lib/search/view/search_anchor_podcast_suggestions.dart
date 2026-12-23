@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../extensions/build_context_x.dart';
@@ -67,7 +66,7 @@ class SearchAnchorPodcastSuggestions extends ConsumerWidget {
                     width: A.extraBigSpacing,
                     height: A.extraBigSpacing,
                     fit: BoxFit.cover,
-                    errorWidget: Icon(Iconz.podcast, size: A.iconSize),
+                    errorWidget: Icon(context.icons.podcast, size: A.iconSize),
                   ),
                 ),
                 title: Text(

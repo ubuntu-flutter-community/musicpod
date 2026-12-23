@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -42,8 +41,11 @@ class MobileNavigationBar extends ConsumerWidget {
             IconButton(
               style: navButtonStyle,
               isSelected: selectedPageId == PageIDs.discover,
-              selectedIcon: Icon(Iconz.explore, semanticLabel: l10n.discover),
-              icon: Icon(Iconz.explore, semanticLabel: l10n.discover),
+              selectedIcon: Icon(
+                context.icons.explore,
+                semanticLabel: l10n.discover,
+              ),
+              icon: Icon(context.icons.explore, semanticLabel: l10n.discover),
               tooltip: l10n.discover,
               onPressed: () => routing.push(pageId: PageIDs.discover),
             ),
@@ -51,18 +53,21 @@ class MobileNavigationBar extends ConsumerWidget {
               style: navButtonStyle,
               isSelected: selectedPageId == PageIDs.localAudio,
               selectedIcon: Icon(
-                Iconz.localAudioFilled,
+                context.icons.localAudioFilled,
                 semanticLabel: l10n.local,
               ),
-              icon: Icon(Iconz.localAudio, semanticLabel: l10n.local),
+              icon: Icon(context.icons.localAudio, semanticLabel: l10n.local),
               tooltip: l10n.local,
               onPressed: () => routing.push(pageId: PageIDs.localAudio),
             ),
             IconButton(
               style: navButtonStyle,
               isSelected: selectedPageId == PageIDs.radio,
-              selectedIcon: Icon(Iconz.radioFilled, semanticLabel: l10n.radio),
-              icon: Icon(Iconz.radio, semanticLabel: l10n.radio),
+              selectedIcon: Icon(
+                context.icons.radioFilled,
+                semanticLabel: l10n.radio,
+              ),
+              icon: Icon(context.icons.radio, semanticLabel: l10n.radio),
               tooltip: l10n.radio,
               onPressed: () => routing.push(pageId: PageIDs.radio),
             ),
@@ -70,10 +75,10 @@ class MobileNavigationBar extends ConsumerWidget {
               style: navButtonStyle,
               isSelected: selectedPageId == PageIDs.podcasts,
               selectedIcon: Icon(
-                Iconz.podcastFilled,
+                context.icons.podcastFilled,
                 semanticLabel: l10n.podcasts,
               ),
-              icon: Icon(Iconz.podcast, semanticLabel: l10n.podcasts),
+              icon: Icon(context.icons.podcast, semanticLabel: l10n.podcasts),
               tooltip: l10n.podcasts,
               onPressed: () => routing.push(pageId: PageIDs.podcasts),
             ),
@@ -81,10 +86,10 @@ class MobileNavigationBar extends ConsumerWidget {
               style: navButtonStyle,
               isSelected: selectedPageId == PageIDs.settings,
               selectedIcon: Icon(
-                Iconz.settingsFilled,
+                context.icons.settingsFilled,
                 semanticLabel: l10n.settings,
               ),
-              icon: Icon(Iconz.settings, semanticLabel: l10n.settings),
+              icon: Icon(context.icons.settings, semanticLabel: l10n.settings),
               tooltip: l10n.settings,
               onPressed: () => routing.push(pageId: PageIDs.settings),
             ),

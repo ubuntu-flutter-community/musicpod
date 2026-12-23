@@ -14,7 +14,6 @@ import '../../local_audio/data/change_metadata_capsule.dart';
 import '../../local_audio/manager/change_local_meta_data_manager.dart';
 import '../../local_audio/view/local_cover.dart';
 import '../data/audio.dart';
-import 'icons.dart';
 import 'meta_data_dialog.dart';
 import 'ui_constants.dart';
 
@@ -42,7 +41,10 @@ class LocalMetadataCovers extends ConsumerWidget {
                       ? const SizedBox.shrink()
                       : LocalCover(
                           albumId: audio.albumDbId!,
-                          fallback: Icon(Iconz.musicNote, size: dimension / 2),
+                          fallback: Icon(
+                            context.icons.musicNote,
+                            size: dimension / 2,
+                          ),
                           dimension: dimension,
                         )
                 : YaruCarousel(
@@ -81,7 +83,7 @@ class LocalMetadataCovers extends ConsumerWidget {
                                         ),
                                         borderRadius: BorderRadius.circular(20),
                                         isDense: true,
-                                        icon: Icon(Iconz.dropdown),
+                                        icon: Icon(context.icons.dropdown),
                                         underline: const SizedBox.shrink(),
                                         value: picture.pictureType,
                                         items: PictureType.values
@@ -147,7 +149,7 @@ class LocalMetadataCovers extends ConsumerWidget {
               top: kMediumSpace,
               right: kMediumSpace,
               child: FloatingActionButton.small(
-                child: Icon(Iconz.plus),
+                child: Icon(context.icons.plus),
                 onPressed: () async {
                   final paths = await di<ExternalPathService>()
                       .getPathsOfFiles();
@@ -173,7 +175,7 @@ class LocalMetadataCovers extends ConsumerWidget {
               top: kMediumSpace,
               left: kMediumSpace,
               child: FloatingActionButton.small(
-                child: Icon(Iconz.refresh),
+                child: Icon(context.icons.refresh),
                 onPressed: () async {
                   final paths = await di<ExternalPathService>()
                       .getPathsOfFiles();

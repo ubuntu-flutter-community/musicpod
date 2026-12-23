@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../manager/cast_manager.dart';
@@ -30,7 +29,7 @@ class CastButton extends ConsumerWidget {
       color: isCasting
           ? context.theme.contrastyPrimary
           : (color ?? context.colorScheme.onSurface),
-      icon: Icon(isCasting ? Iconz.castConnected : Iconz.cast),
+      icon: Icon(isCasting ? context.icons.castConnected : context.icons.cast),
       onPressed: () {
         unawaited(ref.read(castManagerProvider.notifier).discoverDevices());
         unawaited(CastDeviceModal.show(context));

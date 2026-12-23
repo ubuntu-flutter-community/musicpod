@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/rate_manager.dart';
 
@@ -19,9 +18,9 @@ class PlaybackRateButton extends ConsumerWidget {
       tooltip: 'x$rate',
       icon: Icon(
         switch (rate) {
-          2.0 => Iconz.levelHigh,
-          1.5 => Iconz.levelMiddle,
-          _ => Iconz.levelLow,
+          2.0 => context.icons.levelHigh,
+          1.5 => context.icons.levelMiddle,
+          _ => context.icons.levelLow,
         },
         color:
             color ??

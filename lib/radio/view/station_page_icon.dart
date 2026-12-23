@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/icons.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
 import '../../common/view/theme.dart';
@@ -31,17 +30,15 @@ class StationPageIcon extends ConsumerWidget {
         height: dimension ?? sideBarImageSize,
         width: dimension ?? sideBarImageSize,
         child: imageResult.when(
-          loading: () => _getIcon(context.colorScheme, selected),
-          error: (error, _) => _getIcon(context.theme.colorScheme, selected),
+          loading: () => _getIcon(context, selected),
+          error: (error, _) => _getIcon(context, selected),
           data: (url) => url == null
-              ? _getIcon(context.colorScheme, selected)
+              ? _getIcon(context, selected)
               : SafeNetworkImage(
-                  errorWidget: _getIcon(context.theme.colorScheme, selected),
+                  errorWidget: _getIcon(context, selected),
                   height: dimension ?? sideBarImageSize,
                   width: dimension ?? sideBarImageSize,
-                  loadingWidget: Center(
-                    child: _getIcon(context.theme.colorScheme, selected),
-                  ),
+                  loadingWidget: Center(child: _getIcon(context, selected)),
                   cacheHeight: ((dimension ?? sideBarImageSize) * 2).toInt(),
                   cacheWidth: ((dimension ?? sideBarImageSize) * 2).toInt(),
                   fit: BoxFit.fitHeight,
@@ -53,13 +50,13 @@ class StationPageIcon extends ConsumerWidget {
     );
   }
 
-  SideBarFallBackImage _getIcon(ColorScheme colorScheme, bool selected) =>
+  SideBarFallBackImage _getIcon(BuildContext context, bool selected) =>
       SideBarFallBackImage(
         height: dimension ?? sideBarImageSize,
         width: dimension ?? sideBarImageSize,
         color: getAlphabetColor(uuid),
         child: Icon(
-          selected ? Iconz.starFilled : Iconz.star,
+          selected ? context.icons.starFilled : context.icons.star,
           size: dimension != null ? dimension! * 0.5 : null,
         ),
       );

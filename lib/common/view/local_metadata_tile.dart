@@ -9,7 +9,6 @@ import '../../l10n/app_localizations.dart';
 import '../../local_audio/manager/change_local_meta_data_manager.dart';
 import '../../local_audio/data/change_metadata_capsule.dart';
 import '../data/audio.dart';
-import 'icons.dart';
 import 'ui_constants.dart';
 
 class LocalMetadataTile extends ConsumerStatefulWidget {
@@ -153,7 +152,10 @@ class _LocalMetadataTileState extends ConsumerState<LocalMetadataTile> {
                   ),
                 ),
                 icon: thisFieldWasChanged && !audioChangePersisted
-                    ? Icon(Iconz.download, color: context.colorScheme.primary)
+                    ? Icon(
+                        context.icons.download,
+                        color: context.colorScheme.primary,
+                      )
                     : YaruAnimatedVectorIcon(
                         YaruAnimatedIcons.ok_filled,
                         color: audioChangePersisted

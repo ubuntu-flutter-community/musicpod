@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../common/data/audio.dart';
 import '../../common/view/global_keys.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
 import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
@@ -51,14 +50,14 @@ class _PlaylistTilesList extends ConsumerWidget {
         onTap: () => playlistNavigatorKey.currentState?.pushNamed('/new'),
         leading: SideBarFallBackImage(
           color: Colors.transparent,
-          child: Icon(Iconz.plus),
+          child: Icon(context.icons.plus),
         ),
         title: Text(context.l10n.createNewPlaylist),
       ),
       _PlaylistTile(
         playlistId: PageIDs.likedAudios,
         title: context.l10n.likedSongs,
-        iconData: Iconz.heartFilled,
+        iconData: context.icons.heartFilled,
         audios: audios,
       ),
       ...playlistNames.map(
@@ -117,7 +116,7 @@ class _PlaylistTile extends ConsumerWidget {
       },
       leading: SideBarFallBackImage(
         color: Colors.transparent,
-        child: Icon(iconData ?? Iconz.playlist),
+        child: Icon(iconData ?? context.icons.playlist),
       ),
       title: Text(title ?? playlistId),
     );

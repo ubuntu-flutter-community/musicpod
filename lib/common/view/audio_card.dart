@@ -4,7 +4,6 @@ import 'package:shimmer/shimmer.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
-import 'icons.dart';
 import 'theme.dart';
 
 class AudioCard extends StatefulWidget {
@@ -95,7 +94,7 @@ class _AudioCardState extends State<AudioCard> {
                         backgroundColor: Colors.white,
                         hoverColor: theme.colorScheme.primary,
                         child: Icon(
-                          widget.playIcon ?? Iconz.playFilled,
+                          widget.playIcon ?? context.icons.playFilled,
                           color: Colors.black,
                         ),
                       ),

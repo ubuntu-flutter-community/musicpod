@@ -7,7 +7,6 @@ import '../../extensions/build_context_x.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../../player/manager/queue_manager.dart';
 import 'audio_page_type.dart';
-import 'icons.dart';
 import 'ui_constants.dart';
 
 class AvatarPlayButton extends ConsumerWidget {
@@ -30,8 +29,8 @@ class AvatarPlayButton extends ConsumerWidget {
       queueManagerProvider.select((q) => q.name == pageId),
     );
     final iconData = isPlayerPlaying && pageIsQueue
-        ? Iconz.pause
-        : Iconz.playFilled;
+        ? context.icons.pause
+        : context.icons.playFilled;
 
     final label = context.l10n.playAll;
     return Padding(

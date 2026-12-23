@@ -7,7 +7,6 @@ import '../../common/data/retry_capsule.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/error_retry_body.dart';
 import '../../common/view/fall_back_header_image.dart';
-import '../../common/view/icons.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
 import '../../common/view/local_audio_page.dart';
@@ -50,7 +49,9 @@ class LikedAudioPage extends ConsumerWidget {
             context.l10n.likedSongsSubtitle,
             style: context.theme.pageHeaderDescription,
           ),
-          image: FallBackHeaderImage(child: Icon(Iconz.heart, size: 65)),
+          image: FallBackHeaderImage(
+            child: Icon(context.icons.heart, size: 65),
+          ),
           startNewPlaylistOnTap: true,
         ),
       );
@@ -63,6 +64,8 @@ class LikedAudioPageIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SideBarFallBackImage(
-    child: selected ? Icon(Iconz.heartFilled) : Icon(Iconz.heart),
+    child: selected
+        ? Icon(context.icons.heartFilled)
+        : Icon(context.icons.heart),
   );
 }

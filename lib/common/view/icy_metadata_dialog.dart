@@ -3,11 +3,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../player/data/icy_meta_data.dart';
 import '../theme/app_dimens.dart';
-import 'icons.dart';
 import 'modals.dart';
 import 'safe_network_image.dart';
 import 'stream_provider_share_button.dart';
 import 'ui_constants.dart';
+import '../../extensions/build_context_x.dart';
 
 class IcyMetadataDialog extends StatelessWidget {
   const IcyMetadataDialog({
@@ -46,7 +46,7 @@ class IcyMetadataDialog extends StatelessWidget {
             child: SizedBox(
               width: 250,
               child: SafeNetworkImage(
-                errorWidget: Icon(Iconz.imageMissing),
+                errorWidget: Icon(context.icons.imageMissing),
                 fit: BoxFit.fitHeight,
                 url: image!,
               ),
@@ -61,7 +61,7 @@ class IcyMetadataDialog extends StatelessWidget {
                 topLeft: Radius.circular(kAudioTrackWidth / 10),
                 topRight: Radius.circular(kAudioTrackWidth / 10),
               ),
-              child: Icon(Iconz.radio),
+              child: Icon(context.icons.radio),
             ),
           ),
       Padding(
