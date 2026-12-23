@@ -32,12 +32,10 @@ void main() {
     const color = kMusicPodDefaultColor;
     final phoenixLight = applyChineseFontToTheme(theme: lightBaseTheme(color));
     final phoenixDark = applyChineseFontToTheme(theme: lightDarkTheme(color));
-    final yaruLight = yaruLightWithTweaks(
+    final yaruLight = yaruWithTweaks(
       createYaruLightTheme(primaryColor: color),
     )!;
-    final yaruDark = yaruDarkWithTweaks(
-      createYaruDarkTheme(primaryColor: color),
-    )!;
+    final yaruDark = yaruWithTweaks(createYaruDarkTheme(primaryColor: color))!;
 
     final useYaru = ValueNotifier<bool>(false);
     final themeMode = ValueNotifier<ThemeMode>(ThemeMode.dark);

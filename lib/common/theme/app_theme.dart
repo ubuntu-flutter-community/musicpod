@@ -215,7 +215,7 @@ DialogThemeData _dialogTheme(ColorScheme colorScheme) {
 }
 
 CardThemeData _cardTheme(ColorScheme colorScheme) {
-  return CardThemeData(color: _cardColor(colorScheme));
+  return CardThemeData(color: _cardColor(colorScheme), elevation: 0);
 }
 
 Color _cardColor(ColorScheme colorScheme) {

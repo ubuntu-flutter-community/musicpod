@@ -8,6 +8,9 @@ extension ThemeDataX on ThemeData {
   bool get isLight => brightness == Brightness.light;
   bool get isYaru => extension<AppThemeStyle>()?.isYaru ?? false;
   AppIcons get icons => extension<AppIcons>() ?? AppIcons.platformDefault;
+  ThemeData withAppIcons(AppIcons appIcons) => copyWith(
+    extensions: [...extensions.values.where((e) => e is! AppIcons), appIcons],
+  );
   Color get contrastyPrimary =>
       colorScheme.primary.scale(lightness: isLight ? -0.3 : 0.3, saturation: 1);
 

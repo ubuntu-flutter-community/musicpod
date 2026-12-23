@@ -13,49 +13,12 @@ import '../theme/app_theme.dart';
 import 'ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 
-ThemeData? yaruDarkWithTweaks(ThemeData? darkTheme) {
-  if (darkTheme == null) return null;
-  final mergedTextTheme = darkTheme.textTheme
-      .merge(createTextTheme(darkTheme.colorScheme.onSurface))
-      .useSystemChineseFont(Brightness.dark);
-  return darkTheme.copyWith(
-    extensions: [...darkTheme.extensions.values, const AppThemeStyle.yaru()],
-    textTheme: mergedTextTheme,
-    listTileTheme: ListTileThemeData(
-      iconColor: darkTheme.listTileTheme.iconColor,
-      textColor: darkTheme.listTileTheme.textColor,
-      selectedColor: darkTheme.listTileTheme.selectedColor,
-      selectedTileColor: darkTheme.listTileTheme.selectedTileColor,
-      tileColor: darkTheme.listTileTheme.tileColor,
-      shape: darkTheme.listTileTheme.shape,
-      contentPadding: darkTheme.listTileTheme.contentPadding,
-      minVerticalPadding: darkTheme.listTileTheme.minVerticalPadding,
-      visualDensity: darkTheme.listTileTheme.visualDensity,
-    ),
-    actionIconTheme: ActionIconThemeData(
-      backButtonIconBuilder: (context) => Icon(context.icons.goBack),
-    ),
-    scaffoldBackgroundColor: darkTheme.scaffoldBackgroundColor.scale(
-      lightness: -0.35,
-    ),
-    dividerColor: yaruFixDarkDividerColor,
-    dividerTheme: const DividerThemeData(
-      color: yaruFixDarkDividerColor,
-      space: 1.0,
-      thickness: 0.0,
-    ),
-    cardColor: darkTheme.cardColor.scale(lightness: -0.2),
-    iconButtonTheme: iconButtonTheme(darkTheme),
-  );
-}
-
-const fallbackFonts = ['NotoColorEmoji'];
-
-ThemeData? yaruLightWithTweaks(ThemeData? theme) {
+ThemeData? yaruWithTweaks(ThemeData? theme) {
   if (theme == null) return null;
-  final mergedTextTheme = theme.textTheme
-      .merge(createTextTheme(theme.colorScheme.onSurface))
-      .useSystemChineseFont(Brightness.light);
+  final isDark = !theme.isLight;
+  final mergedTextTheme = theme.textTheme.merge(
+    createTextTheme(theme.colorScheme.onSurface),
+  );
   return theme.copyWith(
     extensions: [...theme.extensions.values, const AppThemeStyle.yaru()],
     textTheme: mergedTextTheme,
@@ -73,98 +36,25 @@ ThemeData? yaruLightWithTweaks(ThemeData? theme) {
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (context) => Icon(context.icons.goBack),
     ),
+    scaffoldBackgroundColor: isDark
+        ? theme.scaffoldBackgroundColor.scale(lightness: -0.35)
+        : null,
+    dividerColor: isDark ? yaruFixDarkDividerColor : null,
+    dividerTheme: isDark
+        ? const DividerThemeData(
+            color: yaruFixDarkDividerColor,
+            space: 1.0,
+            thickness: 0.0,
+          )
+        : null,
+    cardColor: isDark ? theme.cardColor.scale(lightness: -0.2) : null,
     iconButtonTheme: iconButtonTheme(theme),
   );
 }
 
-ThemeData lightBaseTheme(Color color) =>
-    phoenixTheme(color: color).lightTheme.copyWith(
-      cardTheme: phoenixTheme(
-        color: color,
-      ).lightTheme.cardTheme.copyWith(elevation: 0),
-    );
+ThemeData lightBaseTheme(Color color) => phoenixTheme(color: color).lightTheme;
 
-ThemeData lightDarkTheme(Color color) =>
-    phoenixTheme(color: color).darkTheme.copyWith(
-      cardTheme: phoenixTheme(
-        color: color,
-      ).darkTheme.cardTheme.copyWith(elevation: 0),
-    );
-
-TextTheme textThemeWithEmojis(ThemeData theme) => theme.textTheme.copyWith(
-  bodySmall: theme.textTheme.bodySmall?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.bodySmall?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  bodyMedium: theme.textTheme.bodyMedium?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.bodyMedium?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  bodyLarge: theme.textTheme.bodyLarge?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.bodyLarge?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  labelSmall: theme.textTheme.labelSmall?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.labelSmall?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  labelMedium: theme.textTheme.labelMedium?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.labelMedium?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  labelLarge: theme.textTheme.labelLarge?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.labelLarge?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  headlineSmall: theme.textTheme.headlineSmall?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.headlineSmall?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  headlineMedium: theme.textTheme.headlineMedium?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.headlineMedium?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  headlineLarge: theme.textTheme.headlineLarge?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.headlineLarge?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  titleSmall: theme.textTheme.titleSmall?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.titleSmall?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  titleMedium: theme.textTheme.titleMedium?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.titleMedium?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-  titleLarge: theme.textTheme.titleLarge?.copyWith(
-    fontFamilyFallback: [
-      ...?theme.textTheme.titleLarge?.fontFamilyFallback,
-      ...fallbackFonts,
-    ],
-  ),
-);
+ThemeData lightDarkTheme(Color color) => phoenixTheme(color: color).darkTheme;
 
 IconButtonThemeData iconButtonTheme(ThemeData? data) {
   return IconButtonThemeData(
@@ -475,7 +365,7 @@ ThemeData applyChineseFontToTheme({required ThemeData theme}) {
   return theme.copyWith(
     textTheme: theme.textTheme.useSystemChineseFont(theme.brightness),
     primaryTextTheme: theme.primaryTextTheme.useSystemChineseFont(
-      Brightness.light,
+      theme.brightness,
     ),
   );
 }
