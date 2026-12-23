@@ -153,6 +153,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get showAlbumPage => 'Страница альбома';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Альбом';
 
   @override

@@ -11,14 +11,15 @@ import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/stared_station_icon_button.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/station_manager.dart';
 import 'radio_history_list.dart';
 import 'radio_page_copy_histoy_button.dart';
 import 'radio_page_tag_bar.dart';
 import 'station_error_page.dart';
+
+import '../../common/theme/app_colors.dart';
 
 class StationPage extends StatelessWidget {
   const StationPage({super.key, required this.uuid});
@@ -56,25 +57,25 @@ class _StationPageBody extends ConsumerWidget {
             subTitle: station.codec == null ? null : station.codec ?? '',
             label: '${context.l10n.station} · ${station.bitRate ?? ''} kbps',
             description: SizedBox(
-              width: kAudioHeaderDescriptionWidth,
+              width: A.audioHeaderDescriptionWidth,
               child: RadioPageTagBar(station: station),
             ),
             image: station.imageUrl == null
                 ? AudioFallBackIcon(
-                    iconSize: kMaxAudioPageHeaderHeight / 2,
+                    iconSize: A.maxAudioPageHeaderHeight / 2,
                     audio: station,
-                    color: getAlphabetColor(station.uuid ?? 'a'),
+                    color: AppColors.alphabetColor(station.uuid ?? 'a'),
                   )
                 : SafeNetworkImage(
                     loadingWidget: AudioFallBackIcon(
-                      iconSize: kMaxAudioPageHeaderHeight / 2,
+                      iconSize: A.maxAudioPageHeaderHeight / 2,
                       audio: station,
-                      color: getAlphabetColor(station.uuid ?? 'a'),
+                      color: AppColors.alphabetColor(station.uuid ?? 'a'),
                     ),
                     errorWidget: AudioFallBackIcon(
-                      iconSize: kMaxAudioPageHeaderHeight / 2,
+                      iconSize: A.maxAudioPageHeaderHeight / 2,
                       audio: station,
-                      color: getAlphabetColor(station.uuid ?? 'a'),
+                      color: AppColors.alphabetColor(station.uuid ?? 'a'),
                     ),
                     url: station.imageUrl!,
                     fit: BoxFit.scaleDown,
@@ -102,18 +103,17 @@ class _StationPageControlPanel extends ConsumerWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
-      children: space(
-        children: [
-          StaredStationIconButton(audio: station),
-          if (station?.uuid != null) ...[
-            AvatarPlayButton(
-              pageId: station!.uuid!,
-              audioPageType: AudioPageType.radio,
-            ),
-            RadioPageCopyHistoryButton(station: station),
-          ],
+      spacing: A.smallestSpacing,
+      children: [
+        StaredStationIconButton(audio: station),
+        if (station?.uuid != null) ...[
+          AvatarPlayButton(
+            pageId: station!.uuid!,
+            audioPageType: AudioPageType.radio,
+          ),
+          RadioPageCopyHistoryButton(station: station),
         ],
-      ),
+      ],
     );
   }
 }

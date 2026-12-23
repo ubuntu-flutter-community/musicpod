@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/ui_constants.dart';
 import '../../local_audio/view/local_cover.dart';
 import '../manager/current_audio_manager.dart';
 import 'player_fall_back_image.dart';
@@ -29,8 +28,8 @@ class FullWindowPlayerImage extends ConsumerWidget {
     final fallBackImage = PlayerFallBackImage(
       noIcon: emptyFallBack,
       audioType: audio?.audioType,
-      height: dimension ?? kFullWindowPlayerImageSize,
-      width: dimension ?? kFullWindowPlayerImageSize,
+      height: dimension ?? A.fullWindowPlayerImageSize,
+      width: dimension ?? A.fullWindowPlayerImageSize,
     );
 
     Widget image;
@@ -38,14 +37,14 @@ class FullWindowPlayerImage extends ConsumerWidget {
       image = LocalCover(
         key: ValueKey(audio!.albumDbId!),
         albumId: audio.albumDbId!,
-        dimension: dimension ?? kFullWindowPlayerImageSize,
+        dimension: dimension ?? A.fullWindowPlayerImageSize,
         fit: fit ?? BoxFit.fitHeight,
         fallback: fallBackImage,
       );
     } else {
       image = PlayerRemoteSourceImage(
-        height: dimension ?? kFullWindowPlayerImageSize,
-        width: dimension ?? kFullWindowPlayerImageSize,
+        height: dimension ?? A.fullWindowPlayerImageSize,
+        width: dimension ?? A.fullWindowPlayerImageSize,
         fit: fit,
         fallBackIcon: fallBackImage,
         errorIcon: fallBackImage,

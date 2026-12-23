@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/no_search_result_page.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/radio_star_station_manager.dart';
 import 'open_radio_discover_page_button.dart';
 import 'station_card.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class StarredStationsGrid extends ConsumerWidget {
   const StarredStationsGrid({super.key});
@@ -22,7 +23,7 @@ class StarredStationsGrid extends ConsumerWidget {
         message: Column(
           children: [
             Text(context.l10n.noStarredStations),
-            const SizedBox(height: kLargestSpace),
+            const SizedBox(height: A.largeSpacing),
             const OpenRadioSearchButton(),
           ],
         ),
@@ -30,7 +31,7 @@ class StarredStationsGrid extends ConsumerWidget {
     }
 
     return SliverGrid.builder(
-      gridDelegate: audioCardGridDelegate,
+      gridDelegate: AppLayout.audioCardGridDelegate,
       itemCount: length,
       itemBuilder: (context, index) {
         final uuid = stations.elementAt(index);

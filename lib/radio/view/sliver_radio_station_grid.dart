@@ -83,7 +83,7 @@ class _SliverRadioStationGridState
             itemCount: filteredStations.length,
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: A.playerExplorerWidth,
-              mainAxisExtent: A.radioSearchCardHeight,
+              mainAxisExtent: A.mediaTileCardHeight,
               crossAxisSpacing: A.defaultSpacing,
               mainAxisSpacing: A.compactSpacing,
             ),

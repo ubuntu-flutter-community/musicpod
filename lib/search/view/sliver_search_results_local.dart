@@ -7,12 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_layout.dart';
 import '../../common/view/audio_tile_image.dart';
+import '../../common/view/audio_tile_option_button.dart';
 import '../../common/view/media_tile_card.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../discover/view/discover_genre_tile.dart';
 import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
@@ -102,9 +102,9 @@ class SliverSearchResultsLocal extends ConsumerWidget {
             : titles.length;
 
         return SliverPadding(
-          padding: kGridPadding.copyWith(
+          padding: AppLayout.gridPadding.copyWith(
             top: 0,
-            bottom: isPreview ? A.bigSpacing : bottomPlayerPageGap,
+            bottom: isPreview ? A.bigSpacing : null,
           ),
           sliver: SliverMainAxisGroup(
             slivers: [
@@ -151,7 +151,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                   scrollDirection: Axis.horizontal,
                                   itemCount: visibleAlbums.length,
                                   separatorBuilder: (_, _) =>
-                                      const SizedBox(width: A.smallSpacing),
+                                      const SizedBox(width: A.compactSpacing),
                                   itemBuilder: (context, index) {
                                     final albumId = visibleAlbums[index];
                                     return SizedBox(
@@ -159,6 +159,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                       child: MediaTileCard(
                                         leading: AlbumPageSideBarIcon(
                                           albumId: albumId,
+                                          dimension: A.mediaTileImageSize,
                                         ),
                                         title: AlbumPageSideBarName(
                                           albumId: albumId,
@@ -166,6 +167,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                         subtitle: AlbumPageSideBarArtist(
                                           albumId: albumId,
                                         ),
+
                                         onTap: () => ref
                                             .read(
                                               routingManagerProvider.notifier,
@@ -203,7 +205,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                   scrollDirection: Axis.horizontal,
                                   itemCount: visibleArtists.length,
                                   separatorBuilder: (_, _) =>
-                                      const SizedBox(width: A.smallSpacing),
+                                      const SizedBox(width: A.compactSpacing),
                                   itemBuilder: (context, index) {
                                     final artist = visibleArtists[index];
                                     return SizedBox(
@@ -211,7 +213,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                                       child: MediaTileCard(
                                         leading: ArtistImage(
                                           artist: artist,
-                                          dimension: A.audioTrackWidth,
+                                          dimension: A.mediaTileImageSize,
                                         ),
                                         title: Text(artist),
                                         subtitle: Text(l10n.artist),
@@ -288,7 +290,7 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     maxCrossAxisExtent: A.playerExplorerWidth,
                     mainAxisExtent: A.mediaTileCardHeight,
                     crossAxisSpacing: A.defaultSpacing,
-                    mainAxisSpacing: A.smallSpacing,
+                    mainAxisSpacing: A.compactSpacing,
                   ),
                   itemBuilder: (context, index) {
                     final audio = titles[index];
@@ -296,8 +298,16 @@ class SliverSearchResultsLocal extends ConsumerWidget {
                     return MediaTileCard(
                       selected: selected,
                       leading: AudioTileImage(
-                        size: A.audioTrackWidth,
+                        size: A.mediaTileImageSize,
                         audio: audio,
+                      ),
+                      trailing: AudioTileOptionButton(
+                        audios: [audio],
+                        playlistId: audio.toString(),
+                        allowRemove: false,
+                        searchTerm: '${audio.artist} - ${audio.title}',
+                        title: Text(audio.title ?? l10n.unknown),
+                        subTitle: Text(audio.artist ?? l10n.unknown),
                       ),
                       title: Text(audio.title ?? l10n.unknown),
                       subtitle:

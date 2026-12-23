@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 
@@ -141,7 +141,7 @@ class LicenseText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final paragraphs = license.paragraphs.toList();
-    const padding = EdgeInsetsDirectional.all(kLargestSpace);
+    const padding = EdgeInsetsDirectional.all(A.largeSpacing);
     return ListView.builder(
       padding: padding,
       itemCount: paragraphs.length,

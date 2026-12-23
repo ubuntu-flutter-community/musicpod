@@ -152,6 +152,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get showAlbumPage => 'Zobrazit stránku alba';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Album';
 
   @override

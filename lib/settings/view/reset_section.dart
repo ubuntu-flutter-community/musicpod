@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/adaptive_modal.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../custom_content/view/backup_dialog.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/wipe_manager.dart';
@@ -42,7 +42,7 @@ class ResetSection extends ConsumerWidget {
             barrierDismissible: false,
             title: Text(l10n.confirm),
             content: Padding(
-              padding: const EdgeInsets.all(kMediumPlusSpace),
+              padding: const EdgeInsets.all(A.mediumPlusSpacing),
               child: Text(l10n.resetAllSettingsConfirm),
             ),
             onConfirm: () => ref.read(wipeManagerProvider.notifier).wipe(),

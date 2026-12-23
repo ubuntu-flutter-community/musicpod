@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:yaru/yaru.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 
 class ThemeTile extends StatelessWidget {
   const ThemeTile(this.themeMode, {super.key});
@@ -26,7 +26,7 @@ class ThemeTile extends StatelessWidget {
       ),
     );
     final titleBar = Container(
-      height: kLargestSpace,
+      height: A.largeSpacing,
       decoration: BoxDecoration(
         color: themeMode == ThemeMode.dark
             ? Colors.white.withValues(alpha: 0.05)

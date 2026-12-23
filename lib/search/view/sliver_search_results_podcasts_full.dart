@@ -5,11 +5,12 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/no_search_result_page.dart';
-import '../../common/view/theme.dart';
 import '../../discover/view/discover_podcast_card.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/service/podcast_service.dart';
 import '../manager/podcast_quick_search_manager.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class SliverSearchResultsPodcastsFull extends ConsumerStatefulWidget {
   const SliverSearchResultsPodcastsFull({super.key, required this.query});
@@ -43,7 +44,7 @@ class _SliverSearchResultsPodcastsFullState
     return searchAsync.when(
       loading: () => SliverGrid.builder(
         itemCount: PodcastQuickSearchManager.pageDefaultLimit,
-        gridDelegate: audioCardGridDelegate,
+        gridDelegate: AppLayout.audioCardGridDelegate,
         itemBuilder: (_, _) =>
             const AudioCard(bottom: AudioCardBottom(text: '')),
       ),
@@ -64,7 +65,7 @@ class _SliverSearchResultsPodcastsFullState
           slivers: [
             SliverGrid.builder(
               itemCount: items.length,
-              gridDelegate: audioCardGridDelegate,
+              gridDelegate: AppLayout.audioCardGridDelegate,
               itemBuilder: (context, index) {
                 final item = items[index];
                 return DiscoverPodcastCard(

@@ -11,8 +11,7 @@ import '../../common/data/retry_capsule.dart';
 import '../../common/view/common_widgets.dart';
 import '../../common/view/error_retry_body.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -101,12 +100,12 @@ class _PlayerLyricsState extends ConsumerState<_PlayerLyrics> {
     final lyricsAsync = ref.watch(lyricsManagerProvider(param));
 
     const padding = EdgeInsets.symmetric(
-      vertical: kLargestSpace,
-      horizontal: 2 * kLargestSpace,
+      vertical: A.largeSpacing,
+      horizontal: 2 * A.largeSpacing,
     );
 
     return Column(
-      spacing: kLargestSpace,
+      spacing: A.largeSpacing,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
@@ -139,7 +138,7 @@ class _PlayerLyricsState extends ConsumerState<_PlayerLyrics> {
                       padding: padding,
                       child: SelectableText(
                         result.plainLyrics!.trim(),
-                        style: getPlayerLyricsTextStyle(theme: context.theme),
+                        style: _lyricsTextStyle(theme: context.theme),
                       ),
                     )
                   : const NoLyricsFound(),
@@ -147,7 +146,7 @@ class _PlayerLyricsState extends ConsumerState<_PlayerLyrics> {
         ),
         Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: 2 * kLargestSpace + kMediumPlusSpace,
+            horizontal: 2 * A.largeSpacing + A.mediumPlusSpacing,
           ),
           child: YaruExpandable(
             header: Text(l10n.settings),
@@ -184,12 +183,12 @@ class _PlayerLyricsState extends ConsumerState<_PlayerLyrics> {
                   ),
                   title: Text(context.l10n.autoScrolling, maxLines: 1),
                 ),
-                const SizedBox(height: kMediumSpace),
+                const SizedBox(height: A.mediumSpacing),
               ],
             ),
           ),
         ),
-        const SizedBox(height: kMediumSpace),
+        const SizedBox(height: A.mediumSpacing),
       ],
     );
   }
@@ -200,7 +199,7 @@ class NoLyricsFound extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(kLargestSpace),
+    padding: const EdgeInsets.all(A.largeSpacing),
     child: Text(context.l10n.noLyricsFound),
   );
 }
@@ -277,7 +276,7 @@ class _LrcLineViewerState extends ConsumerState<_LrcLineViewer> {
               selectedColor: color,
               title: Text(
                 widget.lrc.elementAt(index).lyrics,
-                style: getPlayerLyricsTextStyle(
+                style: _lyricsTextStyle(
                   theme: context.theme,
                   index: index,
                   selectedIndex: _selectedIndex,
@@ -289,4 +288,24 @@ class _LrcLineViewerState extends ConsumerState<_LrcLineViewer> {
       ),
     );
   }
+}
+
+TextStyle? _lyricsTextStyle({
+  required ThemeData theme,
+  int? index,
+  int? selectedIndex,
+}) {
+  return theme.textTheme.bodyLarge?.copyWith(
+    fontSize: selectedIndex != null && selectedIndex == index ? 18 : 15,
+    fontWeight: index == null
+        ? null
+        : selectedIndex == index
+        ? FontWeight.bold
+        : FontWeight.w300,
+    color: index == null
+        ? theme.colorScheme.onSurface
+        : selectedIndex == index
+        ? theme.contrastyPrimary
+        : null,
+  );
 }

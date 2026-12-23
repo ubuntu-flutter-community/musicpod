@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/data/audio_type.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_signal_indicator.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../local_audio/manager/local_audio_manager.dart';
 import '../../player/manager/current_audio_manager.dart';
@@ -47,7 +47,7 @@ class MainPageIcon extends ConsumerWidget {
           return const ActiveAudioSignalIndicator();
         } else {
           return Padding(
-            padding: mainPageIconPadding,
+            padding: const EdgeInsets.only(right: A.tinySpacing),
             child: Icon(
               context.icons.playFilled,
               color: context.colorScheme.primary,
@@ -58,7 +58,7 @@ class MainPageIcon extends ConsumerWidget {
     }
 
     return Padding(
-      padding: mainPageIconPadding,
+      padding: const EdgeInsets.only(right: A.tinySpacing),
       child: Icon(
         selected
             ? audioType.selectedIconData(context.icons)
@@ -89,13 +89,9 @@ class LocalMainPageIcon extends ConsumerWidget {
     );
 
     if (isLocalAudioImporting) {
-      return Padding(
-        padding: mainPageIconPadding,
-        child: const SizedBox(
-          width: 16,
-          height: 16,
-          child: Progress(strokeWidth: 2),
-        ),
+      return const Padding(
+        padding: EdgeInsets.only(right: A.tinySpacing),
+        child: SizedBox(width: 16, height: 16, child: Progress(strokeWidth: 2)),
       );
     }
 
@@ -104,7 +100,7 @@ class LocalMainPageIcon extends ConsumerWidget {
     }
 
     return Padding(
-      padding: mainPageIconPadding,
+      padding: const EdgeInsets.only(right: A.tinySpacing),
       child: Icon(
         selected
             ? AudioType.local.selectedIconData(context.icons)

@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:radio_browser_api/radio_browser_api.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/radio_discover_manager.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import '../manager/radio_load_tags_manager.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class RadioDiscoverTagPicker extends ConsumerWidget {
   const RadioDiscoverTagPicker({
@@ -37,7 +38,7 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
     ];
 
     return SizedBox(
-      height: getInputHeight(),
+      height: AppLayout.inputHeight,
       width: width,
       child: LayoutBuilder(
         builder: (context, constraints) => Autocomplete<Tag>(
@@ -78,10 +79,16 @@ class RadioDiscoverTagPicker extends ConsumerWidget {
                       onFieldSubmitted();
                     }
                   },
-                  decoration: createInputDecoration(
-                    theme: theme,
+                  decoration: InputDecoration(
                     hintText: hintText,
                     border: border,
+                    enabledBorder: border,
+                    focusedBorder: border?.copyWith(
+                      borderSide: BorderSide(
+                        color: theme.colorScheme.primary,
+                        width: 2,
+                      ),
+                    ),
                   ),
                 );
               },

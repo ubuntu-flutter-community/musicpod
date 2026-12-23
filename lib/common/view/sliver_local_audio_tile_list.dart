@@ -6,7 +6,7 @@ import '../../player/manager/play_pause_manager.dart';
 import '../data/audio.dart';
 import 'audio_page_type.dart';
 import 'local_audio_tile.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class SliverLocalAudioTileList extends ConsumerWidget {
   const SliverLocalAudioTileList({
@@ -39,7 +39,7 @@ class SliverLocalAudioTileList extends ConsumerWidget {
     final isPlaying = ref.watch(playPauseManagerProvider);
     final currentAudio = ref.watch(currentAudioManagerProvider);
     final allowLeadingImage =
-        audios.length < kShowLeadingThreshold &&
+        audios.length < A.showLeadingThreshold &&
         audioPageType != AudioPageType.allTitlesView;
 
     return SliverList(
@@ -50,7 +50,7 @@ class SliverLocalAudioTileList extends ConsumerWidget {
         final audio = audios.elementAt(index);
         final audioSelected = currentAudio == audio;
         return Padding(
-          padding: const EdgeInsets.only(bottom: kSmallestSpace),
+          padding: const EdgeInsets.only(bottom: A.smallestSpacing),
           child: LocalAudioTile(
             showSubSubTitle: width > 1200,
             showDuration: width > 1000,

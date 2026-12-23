@@ -4,7 +4,7 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
@@ -52,10 +52,10 @@ class FullWindowVideoPlayer extends StatelessWidget {
           ),
         ),
       ],
-      seekBarMargin: const EdgeInsets.all(kLargestSpace),
+      seekBarMargin: const EdgeInsets.all(A.largeSpacing),
       topButtonBarMargin: EdgeInsets.only(
-        right: kLargestSpace,
-        top: isMobile ? 2 * kLargestSpace : 0,
+        right: A.largeSpacing,
+        top: isMobile ? 2 * A.largeSpacing : 0,
       ),
       topButtonBar: _buildTopButtonBar(
         baseColor: baseColor,
@@ -66,7 +66,7 @@ class FullWindowVideoPlayer extends StatelessWidget {
       bottomButtonBar: [
         Flexible(
           child: Tooltip(
-            margin: const EdgeInsets.symmetric(horizontal: kLargestSpace),
+            margin: const EdgeInsets.symmetric(horizontal: A.largeSpacing),
             message: text,
             child: Text(
               text,
@@ -156,12 +156,12 @@ class _LinuxFullWindowVideoPlayerState
             opacity: _hovered ? 1 : 0,
             child: const Padding(
               padding: EdgeInsets.only(
-                bottom: kLargestSpace,
-                left: kLargestSpace,
-                right: kLargestSpace,
+                bottom: A.largeSpacing,
+                left: A.largeSpacing,
+                right: A.largeSpacing,
               ),
               child: SizedBox(
-                height: kLargestSpace,
+                height: A.largeSpacing,
                 width: 600,
                 child: PlayerTrack(),
               ),
@@ -198,7 +198,7 @@ class OverlayContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(kSmallestSpace),
+      padding: const EdgeInsets.all(A.smallestSpacing),
       decoration: BoxDecoration(
         color: Colors.black54,
         borderRadius: BorderRadius.circular(90),

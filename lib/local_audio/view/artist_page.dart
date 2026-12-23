@@ -13,8 +13,7 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/like_all_icon_button.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/sliver_local_audio_tile_list.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/album_ids_of_artist_manager.dart';
@@ -64,7 +63,7 @@ class _ArtistPageBody extends ConsumerWidget {
         title: pageId,
         image: ArtistImage(
           artist: pageId,
-          dimension: kMaxAudioPageHeaderHeight,
+          dimension: A.maxAudioPageHeaderHeight,
         ),
         subTitleWidget: GenreBar(audios: artistAudios),
         label: context.l10n.artist,
@@ -143,34 +142,33 @@ class _ArtistPageControlPanel extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
-      children: space(
-        children: [
-          IconButton(
-            icon: Icon(context.icons.grid),
-            isSelected: useGridView,
-            onPressed: () => ref
-                .read(artistGridViewManagerProvider(pageId).notifier)
-                .setUseArtistGridView(true),
-          ),
-          IconButton(
-            icon: Icon(context.icons.list),
-            isSelected: !useGridView,
-            onPressed: () => ref
-                .read(artistGridViewManagerProvider(pageId).notifier)
-                .setUseArtistGridView(false),
-          ),
-          AvatarPlayButton(pageId: pageId, audioPageType: AudioPageType.artist),
-          LikeAllIconButton(audios: audios),
-          AudioTileOptionButton(
-            audios: audios,
-            playlistId: pageId,
-            allowRemove: false,
-            searchTerm: pageId,
-            title: Text(pageId),
-            subTitle: const SizedBox.shrink(),
-          ),
-        ],
-      ),
+      spacing: A.smallestSpacing,
+      children: [
+        IconButton(
+          icon: Icon(context.icons.grid),
+          isSelected: useGridView,
+          onPressed: () => ref
+              .read(artistGridViewManagerProvider(pageId).notifier)
+              .setUseArtistGridView(true),
+        ),
+        IconButton(
+          icon: Icon(context.icons.list),
+          isSelected: !useGridView,
+          onPressed: () => ref
+              .read(artistGridViewManagerProvider(pageId).notifier)
+              .setUseArtistGridView(false),
+        ),
+        AvatarPlayButton(pageId: pageId, audioPageType: AudioPageType.artist),
+        LikeAllIconButton(audios: audios),
+        AudioTileOptionButton(
+          audios: audios,
+          playlistId: pageId,
+          allowRemove: false,
+          searchTerm: pageId,
+          title: Text(pageId),
+          subTitle: const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }

@@ -6,12 +6,14 @@ import 'package:yaru/yaru.dart'
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/view/round_image_container.dart';
-import '../../common/view/theme.dart';
 import '../../custom_content/view/custom_playlists_section.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_scheme_x.dart';
 import '../../extensions/color_x.dart';
 import 'playlist_page.dart';
+
+import '../../common/theme/app_colors.dart';
+import '../../common/theme/app_layout.dart';
 
 class PlaylistsView extends ConsumerWidget {
   const PlaylistsView({
@@ -36,7 +38,7 @@ class PlaylistsView extends ConsumerWidget {
 
     return SliverGrid.builder(
       itemCount: lists.length,
-      gridDelegate: diskGridDelegate,
+      gridDelegate: AppLayout.diskGridDelegate,
       itemBuilder: (context, index) {
         final id = lists.elementAt(index);
         final yaruSelectableContainer = YaruSelectableContainer(
@@ -95,7 +97,7 @@ class PlaylistsView extends ConsumerWidget {
                 RoundImageContainerVignette(
                   text: id,
                   backgroundColor: Colors.transparent,
-                  textColor: getAlphabetColor(
+                  textColor: AppColors.alphabetColor(
                     id,
                   ).scale(saturation: -0.2).contrastColor,
                 ),

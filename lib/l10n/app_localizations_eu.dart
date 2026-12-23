@@ -153,6 +153,9 @@ class AppLocalizationsEu extends AppLocalizations {
   String get showAlbumPage => 'Erakutsi albumaren orrialdea';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Albuma';
 
   @override

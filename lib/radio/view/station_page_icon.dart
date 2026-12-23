@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/side_bar_fall_back_image.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/station_manager.dart';
+
+import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_colors.dart';
 
 class StationPageIcon extends ConsumerWidget {
   const StationPageIcon({
@@ -27,8 +29,8 @@ class StationPageIcon extends ConsumerWidget {
       borderRadius: BorderRadius.circular(6),
       child: Container(
         color: context.theme.cardColor,
-        height: dimension ?? sideBarImageSize,
-        width: dimension ?? sideBarImageSize,
+        height: dimension ?? A.sideBarImageSize,
+        width: dimension ?? A.sideBarImageSize,
         child: imageResult.when(
           loading: () => _getIcon(context, selected),
           error: (error, _) => _getIcon(context, selected),
@@ -36,11 +38,11 @@ class StationPageIcon extends ConsumerWidget {
               ? _getIcon(context, selected)
               : SafeNetworkImage(
                   errorWidget: _getIcon(context, selected),
-                  height: dimension ?? sideBarImageSize,
-                  width: dimension ?? sideBarImageSize,
+                  height: dimension ?? A.sideBarImageSize,
+                  width: dimension ?? A.sideBarImageSize,
                   loadingWidget: Center(child: _getIcon(context, selected)),
-                  cacheHeight: ((dimension ?? sideBarImageSize) * 2).toInt(),
-                  cacheWidth: ((dimension ?? sideBarImageSize) * 2).toInt(),
+                  cacheHeight: ((dimension ?? A.sideBarImageSize) * 2).toInt(),
+                  cacheWidth: ((dimension ?? A.sideBarImageSize) * 2).toInt(),
                   fit: BoxFit.fitHeight,
                   url: url,
                   filterQuality: FilterQuality.medium,
@@ -52,9 +54,9 @@ class StationPageIcon extends ConsumerWidget {
 
   SideBarFallBackImage _getIcon(BuildContext context, bool selected) =>
       SideBarFallBackImage(
-        height: dimension ?? sideBarImageSize,
-        width: dimension ?? sideBarImageSize,
-        color: getAlphabetColor(uuid),
+        height: dimension ?? A.sideBarImageSize,
+        width: dimension ?? A.sideBarImageSize,
+        color: AppColors.alphabetColor(uuid),
         child: Icon(
           selected ? context.icons.starFilled : context.icons.star,
           size: dimension != null ? dimension! * 0.5 : null,

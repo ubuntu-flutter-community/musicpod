@@ -2,7 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/manager/queue_manager.dart';
 import '../../player/view/player_main_controls.dart';
@@ -144,7 +144,7 @@ class MasterRail extends ConsumerWidget {
             selectedIcon: e.pageId == PageIDs.likedAudios
                 ? Icon(context.icons.heartFilled)
                 : e.iconBuilder(true),
-            padding: const EdgeInsets.symmetric(vertical: kSmallestSpace),
+            padding: const EdgeInsets.symmetric(vertical: A.smallestSpacing),
           ),
         )
         .toList();

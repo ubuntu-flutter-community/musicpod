@@ -5,11 +5,10 @@ import 'package:radio_browser_api/radio_browser_api.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
@@ -59,7 +58,7 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
       body: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: kGridPadding.copyWith(
+            padding: AppLayout.gridPadding.copyWith(
               top: A.smallSpacing,
               bottom: A.compactSpacing,
             ),
@@ -68,16 +67,22 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
                 alignment: Alignment.centerLeft,
                 child: SizedBox(
                   width: A.filterInputWidth,
-                  height: getInputHeight(),
+                  height: AppLayout.inputHeight,
                   child: TextField(
                     controller: _filterController,
                     style: useYaruTheme ? theme.textTheme.bodyMedium : null,
                     textAlignVertical: TextAlignVertical.center,
                     onChanged: (value) => setState(() => _query = value),
-                    decoration: createInputDecoration(
-                      theme: theme,
+                    decoration: InputDecoration(
                       hintText: '${l10n.search}: ${l10n.tags}',
                       border: inputBorder,
+                      enabledBorder: inputBorder,
+                      focusedBorder: inputBorder.copyWith(
+                        borderSide: BorderSide(
+                          color: theme.colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
                       prefixIcon: Icon(context.icons.search, size: A.iconSize),
                       suffixIcon: _query.isEmpty
                           ? null
@@ -97,7 +102,7 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
             ),
           ),
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+            padding: AppLayout.gridPadding,
             sliver: tagsAsync.when(
               loading: () => const SliverFillRemaining(
                 hasScrollBody: false,

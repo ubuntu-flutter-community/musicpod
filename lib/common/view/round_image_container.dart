@@ -5,7 +5,7 @@ import 'package:yaru/yaru.dart'
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import 'four_images_grid.dart';
-import 'theme.dart';
+import '../theme/app_colors.dart';
 
 class RoundImageContainer extends StatelessWidget {
   const RoundImageContainer({
@@ -32,7 +32,7 @@ class RoundImageContainer extends StatelessWidget {
     );
     final color =
         backgroundColor ??
-        getAlphabetColor(fallBackText).scale(saturation: -0.2);
+        AppColors.alphabetColor(fallBackText).scale(saturation: -0.2);
 
     final linearGradient = LinearGradient(
       colors: [color, color.scale(saturation: -0.6)],

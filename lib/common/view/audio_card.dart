@@ -4,7 +4,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
-import 'theme.dart';
+import '../theme/app_layout.dart';
 
 class AudioCard extends StatefulWidget {
   const AudioCard({
@@ -181,16 +181,16 @@ class _AudioCard extends StatelessWidget {
     if (height == null && width == null) {
       return ConstrainedBox(
         constraints: BoxConstraints(
-          maxHeight: audioCardDimension,
-          maxWidth: audioCardDimension,
+          maxHeight: AppLayout.audioCardDimension,
+          maxWidth: AppLayout.audioCardDimension,
         ),
         child: AspectRatio(aspectRatio: 1, child: card),
       );
     }
 
     return SizedBox(
-      height: height ?? audioCardDimension,
-      width: width ?? audioCardDimension,
+      height: height ?? AppLayout.audioCardDimension,
+      width: width ?? AppLayout.audioCardDimension,
       child: card,
     );
   }

@@ -9,12 +9,13 @@ import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
-import '../../common/view/theme.dart';
 import '../../discover/view/discover_podcast_card.dart';
 import '../../discover/view/discover_section_header.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/podcast_quick_search_manager.dart';
 import 'search_section_results_page.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class SliverSearchResultsPodcasts extends ConsumerWidget {
   const SliverSearchResultsPodcasts({super.key, required this.query});
@@ -31,7 +32,7 @@ class SliverSearchResultsPodcasts extends ConsumerWidget {
 
     return SliverLayoutBuilder(
       builder: (context, constraints) {
-        final layout = audioCardGridDelegate.getLayout(constraints);
+        final layout = AppLayout.audioCardGridDelegate.getLayout(constraints);
         final crossAxisCount = layout is SliverGridRegularTileLayout
             ? layout.crossAxisCount
             : 2;
@@ -60,7 +61,7 @@ class SliverSearchResultsPodcasts extends ConsumerWidget {
             searchAsync.when(
               loading: () => SliverGrid.builder(
                 itemCount: crossAxisCount,
-                gridDelegate: audioCardGridDelegate,
+                gridDelegate: AppLayout.audioCardGridDelegate,
                 itemBuilder: (_, _) =>
                     const AudioCard(bottom: AudioCardBottom(text: '')),
               ),
@@ -89,7 +90,7 @@ class SliverSearchResultsPodcasts extends ConsumerWidget {
 
                 return SliverGrid.builder(
                   itemCount: math.min(items.length, crossAxisCount),
-                  gridDelegate: audioCardGridDelegate,
+                  gridDelegate: AppLayout.audioCardGridDelegate,
                   itemBuilder: (context, index) {
                     final item = items[index];
                     return DiscoverPodcastCard(

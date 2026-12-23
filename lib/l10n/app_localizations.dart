@@ -427,6 +427,12 @@ abstract class AppLocalizations {
   /// **'Show album page'**
   String get showAlbumPage;
 
+  /// No description provided for @showStationPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Show station page'**
+  String get showStationPage;
+
   /// No description provided for @album.
   ///
   /// In en, this message translates to:

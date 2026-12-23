@@ -3,11 +3,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../common/view/theme.dart';
 import '../../local_audio/view/local_cover.dart';
 import '../manager/current_audio_manager.dart';
 import 'player_fall_back_image.dart';
 import 'player_remote_source_image.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class PlayerBlurredBackground extends ConsumerWidget {
   const PlayerBlurredBackground({super.key});
@@ -15,7 +16,7 @@ class PlayerBlurredBackground extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final audio = ref.watch(currentAudioManagerProvider);
-    final size = audioCardDimension;
+    final size = AppLayout.audioCardDimension;
 
     final fallBackImage = PlayerFallBackImage(
       noIcon: true,

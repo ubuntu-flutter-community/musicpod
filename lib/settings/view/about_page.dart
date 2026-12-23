@@ -7,7 +7,7 @@ import '../../app/app_config.dart';
 import '../../common/view/progress.dart';
 import '../../common/view/safe_network_image.dart';
 import '../../common/view/tapable_text.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/contributors_manager.dart';
 
@@ -60,8 +60,8 @@ class _AboutPage extends ConsumerWidget {
                 ),
                 AsyncData(:final value) => SliverPadding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: kLargestSpace,
-                    vertical: kSmallestSpace,
+                    horizontal: A.largeSpacing,
+                    vertical: A.smallestSpacing,
                   ),
                   sliver: SliverGrid.builder(
                     gridDelegate:
@@ -112,10 +112,10 @@ class _AboutPage extends ConsumerWidget {
               },
               SliverPadding(
                 padding: const EdgeInsets.only(
-                  left: kLargestSpace,
-                  right: kLargestSpace,
-                  top: kLargestSpace,
-                  bottom: kSmallestSpace,
+                  left: A.largeSpacing,
+                  right: A.largeSpacing,
+                  top: A.largeSpacing,
+                  bottom: A.smallestSpacing,
                 ),
                 sliver: SliverToBoxAdapter(
                   child: Text(
@@ -127,19 +127,19 @@ class _AboutPage extends ConsumerWidget {
               ..._sponsor.entries.map(
                 (e) => SliverPadding(
                   padding: const EdgeInsets.only(
-                    left: kLargestSpace + kMediumSpace,
-                    right: kLargestSpace,
-                    top: kSmallestSpace,
-                    bottom: kSmallestSpace,
+                    left: A.largeSpacing + A.mediumSpacing,
+                    right: A.largeSpacing,
+                    top: A.smallestSpacing,
+                    bottom: A.smallestSpacing,
                   ),
                   sliver: SliverToBoxAdapter(
                     child: Row(
-                      spacing: kMediumSpace,
+                      spacing: A.mediumSpacing,
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Container(
-                          width: kSmallestSpace,
-                          height: kSmallestSpace,
+                          width: A.smallestSpacing,
+                          height: A.smallestSpacing,
                           decoration: BoxDecoration(
                             color: context.theme.colorScheme.onSurface,
                             borderRadius: BorderRadius.circular(
@@ -173,9 +173,9 @@ class _AboutPage extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(
-            left: kLargestSpace,
-            right: kLargestSpace,
-            bottom: kMediumSpace,
+            left: A.largeSpacing,
+            right: A.largeSpacing,
+            bottom: A.mediumSpacing,
           ),
           child: TapAbleText(
             style: linkStyle,

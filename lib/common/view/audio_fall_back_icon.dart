@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../data/audio.dart';
-import 'theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
+
+import '../theme/app_colors.dart';
 
 class AudioFallBackIcon extends StatelessWidget {
   const AudioFallBackIcon({
@@ -27,7 +28,10 @@ class AudioFallBackIcon extends StatelessWidget {
     final fallBackColor = theme.primaryColor;
     final gradientColor =
         color ??
-        getAlphabetColor(audio?.title ?? audio?.album ?? '', fallBackColor);
+        AppColors.alphabetColor(
+          audio?.title ?? audio?.album ?? '',
+          fallBackColor,
+        );
     return Container(
       height: dimension ?? double.infinity,
       width: dimension ?? double.infinity,

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 
 import '../manager/settings_manager.dart';
@@ -79,9 +79,9 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       index: i,
                       child: Padding(
                         padding: const EdgeInsets.only(
-                          bottom: kLargestSpace,
-                          left: kLargestSpace,
-                          right: kLargestSpace,
+                          bottom: A.largeSpacing,
+                          left: A.largeSpacing,
+                          right: A.largeSpacing,
                         ),
                         child: e,
                       ),

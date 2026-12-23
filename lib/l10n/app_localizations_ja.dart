@@ -150,6 +150,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get showAlbumPage => 'アルバムページを表示';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'アルバム';
 
   @override

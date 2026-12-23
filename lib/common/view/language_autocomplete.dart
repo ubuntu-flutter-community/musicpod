@@ -3,8 +3,9 @@ import 'package:flutter/scheduler.dart';
 
 import '../../extensions/build_context_x.dart';
 import '../../extensions/string_x.dart';
+import '../theme/app_dimens.dart';
 import 'languages.dart';
-import 'theme.dart';
+import '../theme/app_layout.dart';
 
 class LanguageAutoComplete extends StatelessWidget {
   const LanguageAutoComplete({
@@ -49,7 +50,7 @@ class LanguageAutoComplete extends StatelessWidget {
     final useYaruTheme = context.isYaruTheme;
 
     return SizedBox(
-      height: height ?? getInputHeight(),
+      height: height ?? AppLayout.inputHeight,
       width: width,
       child: LayoutBuilder(
         builder: (_, constraints) {
@@ -77,16 +78,24 @@ class LanguageAutoComplete extends StatelessWidget {
                         ? TextAlignVertical.center
                         : null,
                     cursorWidth: useYaruTheme ? 1 : 2.0,
-                    decoration: createInputDecoration(
-                      theme: theme,
-                      style: style,
+                    decoration: InputDecoration(
                       isDense: isDense,
                       border: border,
+                      enabledBorder: border,
+                      focusedBorder: border?.copyWith(
+                        borderSide: BorderSide(
+                          color: theme.colorScheme.primary,
+                          width: 2,
+                        ),
+                      ),
                       filled: filled,
                       fillColor: fillColor,
                       contentPadding: contentPadding,
                       hintText: hintText,
                       suffixIcon: suffixIcon,
+                      helperStyle: style,
+                      hintStyle: style,
+                      labelStyle: style,
                     ),
                     controller: textEditingController,
                     focusNode: focusNode,
@@ -99,7 +108,7 @@ class LanguageAutoComplete extends StatelessWidget {
               return Align(
                 alignment: Alignment.topLeft,
                 child: SizedBox(
-                  width: width ?? searchBarWidth,
+                  width: width ?? A.filterInputWidth,
                   height: (options.length * 50) > 400
                       ? 400
                       : options.length * 50,

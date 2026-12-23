@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/full_window_mode_manager.dart';
 import '../../common/data/audio_type.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -73,7 +72,7 @@ class PlayerMainControls extends ConsumerWidget {
           : null,
     );
 
-    final radius = getBigAvatarButtonRadius(context.isYaruTheme);
+    final radius = _bigAvatarButtonRadius(context.isYaruTheme);
     final playButton = avatarPlayButton
         ? SizedBox.square(dimension: 2 * radius, child: rawPlayButton)
         : rawPlayButton;
@@ -142,7 +141,7 @@ class PlayerMainControls extends ConsumerWidget {
       mainAxisAlignment:
           mainAxisAlignment ??
           (isMobile ? MainAxisAlignment.spaceEvenly : MainAxisAlignment.center),
-      spacing: isMobile ? kSmallestSpace : kMediumSpace,
+      spacing: isMobile ? A.smallestSpacing : A.mediumSpacing,
       children: children,
     );
   }
@@ -173,7 +172,7 @@ class PlayerCompactControls extends ConsumerWidget {
       active: active,
     );
 
-    final radius = getSmallAvatarButtonRadius(context.isYaruTheme);
+    final radius = _smallAvatarButtonRadius(context.isYaruTheme);
     final playButtonWidget = CircleAvatar(
       radius: radius,
       backgroundColor:
@@ -184,7 +183,7 @@ class PlayerCompactControls extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Row(
-        spacing: kMediumSpace,
+        spacing: A.mediumSpacing,
         mainAxisSize: mainAxisSize,
         mainAxisAlignment: mainAxisAlignment,
         children: [
@@ -201,3 +200,17 @@ class PlayerCompactControls extends ConsumerWidget {
     );
   }
 }
+
+double _smallAvatarButtonRadius(bool useYaruTheme) =>
+    (useYaruTheme
+        ? A.titleBarItemHeight
+        : isMobile
+        ? 50
+        : 38) /
+    2;
+
+double _bigAvatarButtonRadius(bool useYaruTheme) => useYaruTheme
+    ? 22
+    : isMobile
+    ? 35
+    : 23;

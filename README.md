@@ -30,6 +30,8 @@ MusicPod is a local music, radio, television and podcast player for Linux Deskto
 | Discover radio stations, filtered as you like                                                | ![](.github/images/radio_dark_linux.png)      | ![](.github/images/radio_light_linux.png)      | ![](.github/images/radio_dark_macos.png)      | ![](.github/images/radio_light_macos.png)      |
 | Different view modes                                                                         | ![](.github/images/fullheight_dark_linux.png) | ![](.github/images/fullheight_light_linux.png) | ![](.github/images/fullheight_dark_macos.png) | ![](.github/images/fullheight_light_macos.png) |
 
+Also includes **UPnP/DLNA** casting to stream local audio, podcasts, and radio stations to compatible devices on your local network.
+
 
 ## Credits
 

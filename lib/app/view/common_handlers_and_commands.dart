@@ -8,7 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/adaptive_modal.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/object_x.dart';
@@ -163,7 +163,7 @@ mixin CommonHandlersAndCommandsMixin {
       if (next.isLoading) {
         context.toast(
           Row(
-            spacing: kMediumSpace,
+            spacing: A.mediumSpacing,
             children: [
               const SizedBox.square(
                 dimension: 16,

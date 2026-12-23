@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../extensions/platform_x.dart';
+import '../theme/app_dimens.dart';
+import '../theme/app_layout.dart';
 import 'sliver_filter_app_bar.dart';
-import 'theme.dart';
-import 'ui_constants.dart';
 
 class DefaultPageBody extends StatelessWidget {
   const DefaultPageBody({
@@ -29,22 +30,22 @@ class DefaultPageBody extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverFilterAppBar(
-            padding: kGridPadding.copyWith(
-              bottom: filterPanelPadding.bottom,
-              top: filterPanelPadding.top,
+            padding: AppLayout.gridPadding.copyWith(
+              bottom: A.mediumSpacing,
+              top: isMobile ? A.mediumSpacing : 0,
             ),
 
             title: controlPanel,
             actions: [
               if (controlPanelSuffix != null) ...[
                 controlPanelSuffix!,
-                const SizedBox(width: kSmallestSpace),
+                const SizedBox(width: A.smallestSpacing),
               ],
             ],
             onStretchTrigger: onStretchTrigger,
           ),
           SliverPadding(
-            padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+            padding: AppLayout.gridPadding,
             sliver: sliverContentBuilder(context, constraints),
           ),
         ],

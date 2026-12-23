@@ -7,14 +7,14 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/scrollable_horizontal_bar.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/data/podcast_genre.dart';
 import '../../podcasts/manager/podcast_charts_manager.dart';
-import '../../podcasts/view/podcast_charts_region_button.dart';
 import 'discover_podcast_card.dart';
 import 'discover_section_header.dart';
 import 'podcast_genre_charts_page.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
   const SliverDiscoverPodcastChartsCarousel({super.key});
@@ -26,31 +26,20 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
       podcastChartsManagerProvider(genre: PodcastGenre.all, limit: 20),
     );
     final carouselHeight =
-        audioCardDimension + A.audioCardBottomHeight + A.smallSpacing;
+        AppLayout.audioCardDimension + A.audioCardBottomHeight + A.smallSpacing;
 
     return SliverMainAxisGroup(
       slivers: [
         SliverToBoxAdapter(
           child: DiscoverSectionHeader(
-            title: '${l10n.podcasts} · ${l10n.charts}',
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: A.tinySpacing,
-              children: [
-                const PodcastChartsRegionButton(),
-                TextButton(
-                  onPressed: () => ref
-                      .read(routingManagerProvider.notifier)
-                      .push(
-                        pageId: PageIDs.podcastCharts(PodcastGenre.all.id),
-                        builder: (_) => const PodcastGenreChartsPage(
-                          genre: PodcastGenre.all,
-                        ),
-                      ),
-                  child: Text(l10n.all),
+            onTap: () => ref
+                .read(routingManagerProvider.notifier)
+                .push(
+                  pageId: PageIDs.podcastCharts(PodcastGenre.all.id),
+                  builder: (_) =>
+                      const PodcastGenreChartsPage(genre: PodcastGenre.all),
                 ),
-              ],
-            ),
+            title: '${l10n.podcasts} · ${l10n.charts}',
           ),
         ),
         SliverToBoxAdapter(
@@ -63,7 +52,7 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
                 separatorBuilder: (_, _) =>
                     const SizedBox(width: A.compactSpacing),
                 itemBuilder: (_, _) => SizedBox(
-                  width: audioCardDimension,
+                  width: AppLayout.audioCardDimension,
                   child: const AudioCard(bottom: AudioCardBottom(text: '')),
                 ),
               ),
@@ -87,7 +76,7 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
                   return Center(child: Text(l10n.noPodcastFound));
                 }
                 return ScrollableHorizontalBar(
-                  scrollStep: audioCardDimension * 2,
+                  scrollStep: AppLayout.audioCardDimension * 2,
                   scrollViewBuilder: (context, controller) =>
                       ListView.separated(
                         controller: controller,
@@ -98,7 +87,7 @@ class SliverDiscoverPodcastChartsCarousel extends ConsumerWidget {
                         itemBuilder: (context, index) {
                           final item = items[index];
                           return SizedBox(
-                            width: audioCardDimension,
+                            width: AppLayout.audioCardDimension,
                             child: DiscoverPodcastCard(
                               key: ValueKey(item.feedUrl ?? index),
                               item: item,

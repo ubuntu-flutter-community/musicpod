@@ -7,7 +7,6 @@ import '../../common/view/default_page_body.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
@@ -133,7 +132,7 @@ class LocalAudioPageBody extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(context.l10n.noLocalTitlesFound),
-            const SizedBox(height: kLargestSpace),
+            const SizedBox(height: A.largeSpacing),
             const SettingsButton.important(scrollIndex: 2),
           ],
         ),

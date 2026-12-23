@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:musicpod/common/view/common_widgets.dart';
 import 'package:musicpod/common/view/header_bar.dart';
-import 'package:musicpod/common/view/theme.dart';
-import 'package:musicpod/common/view/ui_constants.dart';
+import 'package:musicpod/common/theme/app_theme.dart';
+import 'package:musicpod/common/theme/yaru_theme_tweaks.dart';
+import 'package:musicpod/common/theme/app_colors.dart';
 import 'package:musicpod/dependencies.dart';
 import 'package:musicpod/l10n/app_localizations.dart';
 import 'package:musicpod/settings/service/settings_service.dart';
@@ -29,9 +30,10 @@ void main() {
   testWidgets('Switching between Phoenix and Yaru themes animates cleanly', (
     tester,
   ) async {
-    const color = kMusicPodDefaultColor;
-    final phoenixLight = applyChineseFontToTheme(theme: lightBaseTheme(color));
-    final phoenixDark = applyChineseFontToTheme(theme: lightDarkTheme(color));
+    const color = AppColors.defaultAccent;
+    final phoenix = phoenixTheme(color: color);
+    final phoenixLight = applyChineseFontToTheme(theme: phoenix.lightTheme);
+    final phoenixDark = applyChineseFontToTheme(theme: phoenix.darkTheme);
     final yaruLight = yaruWithTweaks(
       createYaruLightTheme(primaryColor: color),
     )!;

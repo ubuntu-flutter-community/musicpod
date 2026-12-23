@@ -153,6 +153,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get showAlbumPage => 'Ver página del álbum';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Álbum';
 
   @override

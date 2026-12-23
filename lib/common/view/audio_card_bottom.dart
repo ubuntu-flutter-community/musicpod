@@ -4,8 +4,9 @@ import 'package:shimmer/shimmer.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/color_x.dart';
 import '../../extensions/theme_data_x.dart';
-import 'theme.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
+
+import '../theme/app_layout.dart';
 
 class AudioCardBottom extends StatelessWidget {
   const AudioCardBottom({
@@ -36,12 +37,12 @@ class AudioCardBottom extends StatelessWidget {
           color: theme.colorScheme.onSurface.withValues(alpha: 0.9),
         );
     return SizedBox(
-      width: audioCardDimension,
-      height: kAudioCardBottomHeight,
+      width: AppLayout.audioCardDimension,
+      height: A.audioCardBottomHeight,
       child: Tooltip(
         message: text ?? '',
         child: Container(
-          width: audioCardDimension,
+          width: AppLayout.audioCardDimension,
           margin: const EdgeInsets.all(1),
           padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
           child: child != null

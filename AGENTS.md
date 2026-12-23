@@ -29,7 +29,7 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
 - **Widgets & Granularity**:
   - Prefer explicit inline function types (`void Function(T)`) over typedef aliases like `ValueChanged<T>` for widget callbacks.
   - Keep `build()` methods as small as possible. Always extract subtrees into dedicated `Widget` classes in their own files — **NEVER** write `_buildXxx()` helper methods.
-  - **Input Decoration**: Always use `createInputDecoration(theme: theme, ...)` (`lib/common/view/theme.dart`) instead of branching on Yaru vs. Material.
+  - **Input Decoration**: Rely on `ThemeData.inputDecorationTheme` (configured via `createInputDecorationTheme` in `lib/common/theme/app_theme.dart` and `lib/common/theme/yaru_theme_tweaks.dart`) with standard `InputDecoration(...)` instead of branching on Yaru vs. Material.
   - **Horizontal Scrolling**: Wrap horizontally scrollable rows/grids in `ScrollableHorizontalBar` (`lib/common/view/scrollable_horizontal_bar.dart`; use `scrollViewBuilder` for lazy `ListView`/`GridView`). Keep `showButtons: false` (default, edge-fade only) on multi-bar screens; enable `showButtons: true` only on standalone bars.
   - **Dropdown Chips**: Use `MenuAnchor` + `FilterChip` (avoid `PopupMenuButton` wrapping `IgnorePointer(child: FilterChip)`) for native rounded splashes without hover jitter.
   - **No Emoji Country Flags**: Do not render Unicode flag emojis (unsupported on Windows); display localized country names instead.

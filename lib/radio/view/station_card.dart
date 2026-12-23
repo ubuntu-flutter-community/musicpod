@@ -7,13 +7,14 @@ import '../../app/routing_manager.dart';
 import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
-import '../../common/view/theme.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
 import '../manager/station_manager.dart';
 import 'station_page_icon.dart';
 import 'station_title.dart';
 import '../../extensions/build_context_x.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class StationCard extends ConsumerWidget {
   const StationCard({super.key, required this.uuid});
@@ -56,7 +57,7 @@ class StationCard extends ConsumerWidget {
         child: StationPageIcon(
           uuid: uuid,
           selected: isSelected,
-          dimension: audioCardDimension,
+          dimension: AppLayout.audioCardDimension,
         ),
       ),
     );

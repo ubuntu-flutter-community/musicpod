@@ -5,7 +5,7 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 import '../../../common/data/audio.dart';
 import '../../../common/view/adaptive_modal.dart';
 import '../../../common/view/progress.dart';
-import '../../../common/view/ui_constants.dart';
+import '../../../common/theme/app_dimens.dart';
 import '../../../extensions/build_context_x.dart';
 import '../../../local_audio/data/playlist_action.dart';
 import '../../../local_audio/manager/playlist_ids_manager.dart';
@@ -123,7 +123,7 @@ class _QueueBodyState extends ConsumerState<QueueBody>
       width: 400,
       height: 500,
       child: Column(
-        spacing: kLargestSpace,
+        spacing: A.largeSpacing,
         children: [
           Expanded(
             child: Stack(
@@ -165,9 +165,9 @@ class _QueueBodyState extends ConsumerState<QueueBody>
             ),
           ),
           Padding(
-            padding: const EdgeInsets.only(left: 3 * kLargestSpace),
+            padding: const EdgeInsets.only(left: 3 * A.largeSpacing),
             child: Row(
-              spacing: kMediumSpace,
+              spacing: A.mediumSpacing,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 IconButton(
@@ -179,7 +179,7 @@ class _QueueBodyState extends ConsumerState<QueueBody>
                           title: Text(l10n.createNewPlaylist + '?'),
                           content: Column(
                             mainAxisSize: MainAxisSize.min,
-                            spacing: kMediumSpace,
+                            spacing: A.mediumSpacing,
                             children: [
                               Text(
                                 '"${l10n.queue} ${DateTime.now()}"',
@@ -243,7 +243,7 @@ class _QueueBodyState extends ConsumerState<QueueBody>
               ],
             ),
           ),
-          const SizedBox(height: kLargestSpace),
+          const SizedBox(height: A.largeSpacing),
         ],
       ),
     );

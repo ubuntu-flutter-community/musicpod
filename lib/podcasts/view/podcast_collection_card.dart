@@ -8,9 +8,10 @@ import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/safe_network_image.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../manager/podcast_short_info_manager.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class PodcastCollectionCard extends ConsumerWidget {
   const PodcastCollectionCard({
@@ -32,21 +33,21 @@ class PodcastCollectionCard extends ConsumerWidget {
           ? Center(
               child: Icon(
                 context.icons.podcast,
-                size: audioCardDimension * 0.7,
+                size: AppLayout.audioCardDimension * 0.7,
               ),
             )
           : SafeNetworkImage(
               url: trimmedUrl,
               fit: BoxFit.cover,
-              height: audioCardDimension,
-              width: audioCardDimension,
-              cacheHeight: (audioCardDimension * 2).toInt(),
-              cacheWidth: (audioCardDimension * 2).toInt(),
+              height: AppLayout.audioCardDimension,
+              width: AppLayout.audioCardDimension,
+              cacheHeight: (AppLayout.audioCardDimension * 2).toInt(),
+              cacheWidth: (AppLayout.audioCardDimension * 2).toInt(),
               loadingWidget: const Center(),
               errorWidget: Center(
                 child: Icon(
                   context.icons.podcast,
-                  size: audioCardDimension * 0.7,
+                  size: AppLayout.audioCardDimension * 0.7,
                 ),
               ),
             ),

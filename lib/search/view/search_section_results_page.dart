@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/header_bar.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_layout.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'sliver_search_results_local.dart';
@@ -52,17 +51,11 @@ class SearchSectionResultsPage extends ConsumerWidget with RadioConnectMixin {
               isPreview: false,
             ),
             SearchResultsSection.podcasts => SliverPadding(
-              padding: kGridPadding.copyWith(
-                top: 0,
-                bottom: bottomPlayerPageGap,
-              ),
+              padding: AppLayout.gridPadding.copyWith(top: 0),
               sliver: SliverSearchResultsPodcastsFull(query: trimmed),
             ),
             SearchResultsSection.radio => SliverPadding(
-              padding: kGridPadding.copyWith(
-                top: 0,
-                bottom: bottomPlayerPageGap,
-              ),
+              padding: AppLayout.gridPadding.copyWith(top: 0),
               sliver: SliverSearchResultsRadioFull(query: trimmed),
             ),
           },

@@ -131,13 +131,8 @@ ThemeData _phoenixTheme({
     snackBarTheme: _snackBarThemeData(colorScheme),
     cardTheme: _cardTheme(colorScheme),
     drawerTheme: _drawerTheme(colorScheme),
-    inputDecorationTheme: _inputDecorationTheme(colorScheme),
+    inputDecorationTheme: createInputDecorationTheme(colorScheme),
     listTileTheme: _createListTileTheme(colorScheme),
-    chipTheme: _createChipTheme(
-      selectedColor: colorScheme.primary,
-      colorScheme: colorScheme,
-      textStyle: const TextStyle(fontSize: 14, height: 1.08),
-    ),
     bottomSheetTheme: _createBottomSheetTheme(colorScheme),
   );
 }
@@ -294,19 +289,47 @@ SliderThemeData _sliderTheme(ColorScheme colorScheme) {
   );
 }
 
-InputDecorationTheme _inputDecorationTheme(ColorScheme colorScheme) {
+InputDecorationTheme createInputDecorationTheme(
+  ColorScheme colorScheme, {
+  Color? fillColor,
+  TextStyle? textStyle,
+}) {
+  final effectiveFill =
+      fillColor ??
+      colorScheme.surface.scale(lightness: colorScheme.isLight ? -0.07 : 0.03);
+  final defaultBorder = _inputBorder(colorScheme: colorScheme);
+  final focusedBorder = _inputBorder(
+    colorScheme: colorScheme,
+    state: WidgetState.focused,
+  );
   return InputDecorationTheme(
     isDense: !_isMobile,
     filled: true,
-    fillColor: colorScheme.surface.scale(
-      lightness: colorScheme.isLight ? -0.07 : 0.03,
+    fillColor: effectiveFill,
+    hoverColor: effectiveFill.scale(lightness: 0.1),
+    suffixIconConstraints: BoxConstraints(
+      maxHeight: _isMobile ? kToolbarHeight : A.titleBarItemHeight,
     ),
-    border: _inputBorder(colorScheme: colorScheme),
-    enabledBorder: _inputBorder(colorScheme: colorScheme),
-    focusedBorder: _inputBorder(
-      colorScheme: colorScheme,
-      state: WidgetState.focused,
-    ),
+    contentPadding: _isMobile
+        ? const EdgeInsets.only(
+            top: A.defaultSpacing,
+            bottom: 0,
+            left: A.mediumPlusSpacing,
+            right: A.mediumPlusSpacing,
+          )
+        : const EdgeInsets.symmetric(
+            horizontal: A.mediumPlusSpacing,
+            vertical: A.mediumSpacing,
+          ),
+    border: defaultBorder,
+    enabledBorder: defaultBorder,
+    errorBorder: defaultBorder,
+    disabledBorder: defaultBorder,
+    focusedBorder: focusedBorder,
+    focusedErrorBorder: focusedBorder,
+    helperStyle: _isMobile ? null : textStyle,
+    hintStyle: _isMobile ? null : textStyle,
+    labelStyle: _isMobile ? null : textStyle,
   );
 }
 
@@ -550,44 +573,5 @@ ListTileThemeData _createListTileTheme(ColorScheme colorScheme) {
       borderRadius: BorderRadius.all(Radius.circular(A.inputDecorationRadius)),
       side: BorderSide.none,
     ),
-  );
-}
-
-ChipThemeData _createChipTheme({
-  required Color selectedColor,
-  required ColorScheme colorScheme,
-  required TextStyle? textStyle,
-}) {
-  final isHC =
-      colorScheme.primary == Colors.black ||
-      colorScheme.primary == Colors.white;
-  final selectedBackgroundColor = isHC
-      ? colorScheme.inverseSurface
-      : selectedColor;
-  final selectedForeGroundColor = isHC
-      ? colorScheme.onInverseSurface
-      : colorScheme.onSurface;
-
-  return ChipThemeData(
-    selectedColor: selectedBackgroundColor.withValues(alpha: isHC ? 1 : 0.4),
-    labelStyle: textStyle?.copyWith(color: colorScheme.onSurface),
-    checkmarkColor: selectedForeGroundColor,
-    secondaryLabelStyle: textStyle?.copyWith(
-      color: selectedForeGroundColor,
-      fontWeight: isHC ? FontWeight.bold : FontWeight.normal,
-    ),
-    side: WidgetStateBorderSide.resolveWith(
-      (s) => BorderSide(
-        color: s.contains(WidgetState.selected)
-            ? selectedBackgroundColor.withValues(alpha: isHC ? 1 : 0.1)
-            : (isHC ? colorScheme.outlineVariant : colorScheme.outline)
-                  .withValues(
-                    alpha: s.contains(WidgetState.disabled)
-                        ? (isHC ? 0.3 : 0.7)
-                        : 1,
-                  ),
-      ),
-    ),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
   );
 }

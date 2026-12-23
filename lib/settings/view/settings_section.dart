@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 
 class SettingsSection extends StatelessWidget {
   const SettingsSection({
@@ -20,7 +20,7 @@ class SettingsSection extends StatelessWidget {
       children: [
         ListTile(
           title: Text(heading),
-          contentPadding: const EdgeInsets.only(bottom: kSmallestSpace),
+          contentPadding: const EdgeInsets.only(bottom: A.smallestSpacing),
         ),
         Column(
           mainAxisSize: MainAxisSize.min,

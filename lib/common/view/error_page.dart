@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:yaru/yaru.dart';
 
 import '../../app/app_config.dart';
-import '../../common/view/ui_constants.dart';
+import '../theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/object_x.dart';
 import '../../extensions/platform_x.dart';
@@ -82,7 +82,7 @@ class ErrorBody extends StatelessWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(kLargestSpace),
+        padding: const EdgeInsets.all(A.largeSpacing),
         child: SizedBox(
           width: 350,
           child: Column(
@@ -97,10 +97,10 @@ class ErrorBody extends StatelessWidget {
                     ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 2 * kLargestSpace),
+              const SizedBox(height: 2 * A.largeSpacing),
               Column(
                 mainAxisSize: MainAxisSize.min,
-                spacing: kMediumSpace,
+                spacing: A.mediumSpacing,
                 children: [
                   if (onRetry != null)
                     ...[

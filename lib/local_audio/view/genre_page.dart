@@ -4,9 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/page_ids.dart';
 import '../../app/routing_manager.dart';
 import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/view/radio_tag_page.dart';
 import '../manager/album_ids_of_genre_manager.dart';
@@ -23,7 +22,7 @@ class GenrePage extends ConsumerWidget {
     body: CustomScrollView(
       slivers: [
         SliverPadding(
-          padding: kGridPadding.copyWith(bottom: A.smallSpacing),
+          padding: AppLayout.gridPadding.copyWith(bottom: A.smallSpacing),
           sliver: SliverToBoxAdapter(
             child: Row(
               spacing: A.smallSpacing,
@@ -50,7 +49,7 @@ class GenrePage extends ConsumerWidget {
           ),
         ),
         SliverPadding(
-          padding: kGridPadding.copyWith(bottom: bottomPlayerPageGap),
+          padding: AppLayout.gridPadding,
           sliver: AlbumsView(
             albumIDs:
                 ref.watch(albumIDsOfGenreManagerProvider(genre)).value ?? [],

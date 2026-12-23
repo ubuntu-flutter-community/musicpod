@@ -10,9 +10,10 @@ import '../../common/view/audio_card.dart';
 import '../../common/view/audio_card_bottom.dart';
 import '../../common/view/audio_page_type.dart';
 import '../../common/view/safe_network_image.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
 import '../../podcasts/view/podcast_page.dart';
+
+import '../../common/theme/app_layout.dart';
 
 class DiscoverPodcastCard extends ConsumerWidget {
   const DiscoverPodcastCard({super.key, required this.item});
@@ -29,13 +30,16 @@ class DiscoverPodcastCard extends ConsumerWidget {
       image: SafeNetworkImage(
         url: item.artworkUrl600 ?? item.artworkUrl100 ?? '',
         fit: BoxFit.cover,
-        height: audioCardDimension,
-        width: audioCardDimension,
-        cacheHeight: audioCardDimension.toInt(),
-        cacheWidth: audioCardDimension.toInt(),
+        height: AppLayout.audioCardDimension,
+        width: AppLayout.audioCardDimension,
+        cacheHeight: AppLayout.audioCardDimension.toInt(),
+        cacheWidth: AppLayout.audioCardDimension.toInt(),
         loadingWidget: const Center(),
         errorWidget: Center(
-          child: Icon(context.icons.podcast, size: audioCardDimension * 0.7),
+          child: Icon(
+            context.icons.podcast,
+            size: AppLayout.audioCardDimension * 0.7,
+          ),
         ),
       ),
       onPlay: feedUrl == null

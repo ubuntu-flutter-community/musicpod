@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
-import '../../common/view/theme.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
 import '../page_ids.dart';
 import '../routing_manager.dart';
@@ -29,7 +29,7 @@ class MobileNavigationBar extends ConsumerWidget {
 
     final sizedBox = SizedBox(
       height:
-          navigationBarHeight -
+          (isMobile ? 68.0 : 90.0) -
           (context.isAndroidGestureNavigationEnabled ? 0 : A.smallSpacing),
       child: Padding(
         padding: context.isAndroidGestureNavigationEnabled

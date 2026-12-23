@@ -7,8 +7,6 @@ import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/share_button.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../extensions/theme_data_x.dart';
@@ -26,6 +24,8 @@ import 'player_track.dart';
 import 'player_view.dart';
 import 'stop_button.dart';
 import 'volume_popup.dart';
+
+double get _bottomPlayerDefaultHeight => isMobile ? 72.0 : 90.0;
 
 class BottomPlayer extends ConsumerWidget {
   const BottomPlayer({super.key});
@@ -72,7 +72,7 @@ class _BottomPlayerContent extends ConsumerWidget {
       firstChild: const SizedBox.shrink(),
       duration: const Duration(milliseconds: 100),
       secondChild: SizedBox(
-        height: bottomPlayerDefaultHeight,
+        height: _bottomPlayerDefaultHeight,
         child: Column(children: trackAndPlayer),
       ),
     );
@@ -110,12 +110,12 @@ class _BottomPlayerRowState extends State<_BottomPlayerRow> {
     final theme = context.theme;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final compact = constraints.maxWidth <= kMasterDetailBreakPoint + 110;
+        final compact = constraints.maxWidth <= A.masterDetailBreakPoint + 110;
         final veryNarrow = constraints.maxWidth < A.playerExplorerWidth;
         final verticalPadding = isMobile ? A.smallSpacing : A.mediumSpacing;
         final maxImageSize = isMobile
-            ? bottomPlayerDefaultHeight - A.defaultSpacing
-            : bottomPlayerDefaultHeight - A.bigSpacing;
+            ? _bottomPlayerDefaultHeight - A.defaultSpacing
+            : _bottomPlayerDefaultHeight - A.bigSpacing;
         final imageSize = constraints.hasBoundedHeight
             ? (constraints.maxHeight - 2 * verticalPadding).clamp(
                 0.0,

@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
+import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'sliver_search_results_local.dart';
@@ -38,20 +37,23 @@ class SearchResultsPage extends ConsumerWidget with RadioConnectMixin {
           ),
           if (trimmed.length >= 2) ...[
             SliverPadding(
-              padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+              padding: AppLayout.gridPadding.copyWith(
+                top: 0,
+                bottom: A.bigSpacing,
+              ),
               sliver: SliverSearchResultsPodcasts(query: trimmed),
             ),
             SliverPadding(
-              padding: kGridPadding.copyWith(top: 0, bottom: A.bigSpacing),
+              padding: AppLayout.gridPadding.copyWith(
+                top: 0,
+                bottom: A.bigSpacing,
+              ),
               sliver: const SliverToBoxAdapter(
                 child: Divider(height: 0.1, thickness: 0.0),
               ),
             ),
             SliverPadding(
-              padding: kGridPadding.copyWith(
-                top: 0,
-                bottom: bottomPlayerPageGap,
-              ),
+              padding: AppLayout.gridPadding.copyWith(top: 0),
               sliver: SliverSearchResultsRadio(query: trimmed),
             ),
           ],

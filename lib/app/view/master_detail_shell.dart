@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/theme/app_dimens.dart';
 import '../../common/view/global_keys.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/platform_x.dart';
 import '../../player/view/player_view.dart';
@@ -124,7 +123,7 @@ class _Drawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.paddingOf(context).top;
     return Drawer(
-      width: kMasterDetailSideBarWidth,
+      width: A.masterDetailSideBarWidth,
       child: Stack(
         children: [
           const SafeArea(top: false, child: MasterPanel()),

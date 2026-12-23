@@ -9,8 +9,6 @@ import '../../common/view/adaptive_modal.dart';
 import '../../common/view/audio_tile_image.dart';
 import '../../common/view/html_text.dart';
 import '../../common/view/share_button.dart';
-import '../../common/view/theme.dart';
-import '../../common/view/ui_constants.dart';
 import '../../extensions/build_context_x.dart';
 import '../../extensions/duration_x.dart';
 import '../../extensions/int_x.dart';
@@ -58,12 +56,12 @@ class PodcastAudioTile extends ConsumerWidget {
         2;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: kMediumSpace),
+      padding: const EdgeInsets.only(bottom: A.mediumSpacing),
       child: YaruExpandable(
         isExpanded: isExpanded,
         expandIconPadding: const EdgeInsets.only(
-          right: kSmallestSpace,
-          bottom: kMediumPlusSpace,
+          right: A.smallestSpacing,
+          bottom: A.mediumPlusSpacing,
         ),
         gapHeight: 0,
         header: MouseRegion(
@@ -71,13 +69,13 @@ class PodcastAudioTile extends ConsumerWidget {
           child: Padding(
             padding: const EdgeInsets.only(
               top: 0,
-              bottom: kMediumPlusSpace,
-              left: kMediumPlusSpace,
+              bottom: A.mediumPlusSpacing,
+              left: A.mediumPlusSpacing,
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
-              spacing: kMediumSpace,
+              spacing: A.mediumSpacing,
               children: [
                 PodcastTilePlayButton(
                   selected: selected,
@@ -109,7 +107,7 @@ class PodcastAudioTile extends ConsumerWidget {
           alignment: Alignment.centerLeft,
           child: Padding(
             padding: isMobile
-                ? const EdgeInsets.symmetric(horizontal: kMediumPlusSpace)
+                ? const EdgeInsets.symmetric(horizontal: A.mediumPlusSpacing)
                 : EdgeInsets.only(left: (radius * 2) + 30, right: 60),
             child: Column(
               children: [
@@ -119,27 +117,26 @@ class PodcastAudioTile extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 5),
                     child: Row(
-                      children: space(
-                        children: [
-                          DownloadButton(audio: audio, addPodcast: addPodcast),
-                          ShareButton(active: true, audio: audio),
-                          IconButton(
-                            tooltip: context.l10n.insertIntoQueue,
-                            onPressed: () {
-                              final text =
-                                  '${audio.title != null ? '${audio.podcastTitle} - ' : ''}${audio.title ?? ''}';
-                              ref
-                                  .read(queueManagerProvider.notifier)
-                                  .insertIntoQueue([audio]);
-                              context.toast(
-                                Text(context.l10n.insertedIntoQueue(text)),
-                              );
-                            },
-                            icon: Icon(context.icons.insertIntoQueue),
-                          ),
-                          EpisodeMarkDoneButton(episode: audio),
-                        ],
-                      ),
+                      spacing: A.smallestSpacing,
+                      children: [
+                        DownloadButton(audio: audio, addPodcast: addPodcast),
+                        ShareButton(active: true, audio: audio),
+                        IconButton(
+                          tooltip: context.l10n.insertIntoQueue,
+                          onPressed: () {
+                            final text =
+                                '${audio.title != null ? '${audio.podcastTitle} - ' : ''}${audio.title ?? ''}';
+                            ref
+                                .read(queueManagerProvider.notifier)
+                                .insertIntoQueue([audio]);
+                            context.toast(
+                              Text(context.l10n.insertedIntoQueue(text)),
+                            );
+                          },
+                          icon: Icon(context.icons.insertIntoQueue),
+                        ),
+                        EpisodeMarkDoneButton(episode: audio),
+                      ],
                     ),
                   ),
                 ),
@@ -207,7 +204,7 @@ class _Description extends StatelessWidget {
       onTap: () => AdaptiveModal.show<void>(
         context: context,
         title: Text(audio.title ?? ''),
-        headerIcon: AudioTileImage(size: kAudioTrackWidth, audio: audio),
+        headerIcon: AudioTileImage(size: A.audioTrackWidth, audio: audio),
         showConfirm: false,
         scrollable: true,
         cancelLabel: context.l10n.back,

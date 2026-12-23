@@ -152,6 +152,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get showAlbumPage => 'Vis albumside';
 
   @override
+  String get showStationPage => 'Show station page';
+
+  @override
   String get album => 'Album';
 
   @override

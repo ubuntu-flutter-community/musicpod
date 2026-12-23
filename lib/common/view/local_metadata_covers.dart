@@ -15,7 +15,7 @@ import '../../local_audio/manager/change_local_meta_data_manager.dart';
 import '../../local_audio/view/local_cover.dart';
 import '../data/audio.dart';
 import 'meta_data_dialog.dart';
-import 'ui_constants.dart';
+import '../theme/app_dimens.dart';
 
 class LocalMetadataCovers extends ConsumerWidget {
   const LocalMetadataCovers({super.key, required this.audio});
@@ -31,9 +31,9 @@ class LocalMetadataCovers extends ConsumerWidget {
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: kLargestSpace),
+      padding: const EdgeInsets.only(bottom: A.largeSpacing),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(kMediumSpace),
+        borderRadius: BorderRadius.circular(A.mediumSpacing),
         child: Stack(
           children: [
             draft?.pictures?.isEmpty ?? true
@@ -68,7 +68,7 @@ class LocalMetadataCovers extends ConsumerWidget {
                                     fit: BoxFit.cover,
                                   ),
                                   Positioned(
-                                    bottom: kMediumSpace,
+                                    bottom: A.mediumSpacing,
                                     child: Material(
                                       shape: RoundedRectangleBorder(
                                         side: BorderSide(
@@ -79,7 +79,7 @@ class LocalMetadataCovers extends ConsumerWidget {
                                       ),
                                       child: DropdownButton<PictureType>(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: kMediumSpace,
+                                          horizontal: A.mediumSpacing,
                                         ),
                                         borderRadius: BorderRadius.circular(20),
                                         isDense: true,
@@ -146,8 +146,8 @@ class LocalMetadataCovers extends ConsumerWidget {
                         [],
                   ),
             Positioned(
-              top: kMediumSpace,
-              right: kMediumSpace,
+              top: A.mediumSpacing,
+              right: A.mediumSpacing,
               child: FloatingActionButton.small(
                 child: Icon(context.icons.plus),
                 onPressed: () async {
@@ -172,8 +172,8 @@ class LocalMetadataCovers extends ConsumerWidget {
               ),
             ),
             Positioned(
-              top: kMediumSpace,
-              left: kMediumSpace,
+              top: A.mediumSpacing,
+              left: A.mediumSpacing,
               child: FloatingActionButton.small(
                 child: Icon(context.icons.refresh),
                 onPressed: () async {

@@ -18,13 +18,15 @@ import '../../local_audio/view/album_page.dart';
 import '../../local_audio/view/artist_page.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/queue_manager.dart';
+import '../../radio/manager/radio_star_station_manager.dart';
+import '../../radio/view/station_page.dart';
 import '../data/audio.dart';
+import '../theme/app_dimens.dart';
 import 'adaptive_menu_button.dart';
 import 'adaptive_modal.dart';
 import 'audio_tile_image.dart';
 import 'meta_data_dialog.dart';
 import 'stream_provider_share_button.dart';
-import 'ui_constants.dart';
 
 class AudioTileOptionButton extends ConsumerWidget {
   const AudioTileOptionButton({
@@ -59,15 +61,18 @@ class AudioTileOptionButton extends ConsumerWidget {
       title: title,
       subtitle: subTitle,
       headerLeading: audios.isNotEmpty
-          ? AudioTileImage(size: kAudioTrackWidth, audio: audios.first)
+          ? AudioTileImage(size: A.audioTrackWidth, audio: audios.first)
           : null,
 
       footer: hasNonRadio
-          ? StreamProviderRow(
-              iconColor: context.colorScheme.onSurface,
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              text: searchTerm,
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: A.mediumSpacing),
+              child: StreamProviderRow(
+                iconColor: context.colorScheme.onSurface,
+                mainAxisSize: MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                text: searchTerm,
+              ),
             )
           : null,
       actionsBuilder: (context) {
@@ -76,8 +81,38 @@ class AudioTileOptionButton extends ConsumerWidget {
         final currentlyLocalPlaying =
             currentAudio != null && currentAudio.isLocal;
         final isLocalOnly = audios.isNotEmpty && audios.every((e) => e.isLocal);
+        final singleStation = audios.length == 1 && audios.first.isRadio
+            ? audios.first
+            : null;
+        final isStarredStation =
+            singleStation?.uuid != null &&
+            (ref.read(radioStarStationManagerProvider).value ?? {}).contains(
+              singleStation!.uuid,
+            );
 
         return [
+          if (singleStation != null && singleStation.uuid != null) ...[
+            AdaptiveMenuAction(
+              icon: isStarredStation ? icons.starFilled : icons.star,
+              label: isStarredStation
+                  ? l10n.removeFromCollection
+                  : l10n.addToCollection,
+              selected: isStarredStation,
+              onTap: () => ref
+                  .read(radioStarStationManagerProvider.notifier)
+                  .toggleStarredStation(singleStation),
+            ),
+            AdaptiveMenuAction(
+              icon: icons.radio,
+              label: l10n.showStationPage,
+              onTap: () => ref
+                  .read(routingManagerProvider.notifier)
+                  .push(
+                    pageId: singleStation.uuid!,
+                    builder: (_) => StationPage(uuid: singleStation.uuid!),
+                  ),
+            ),
+          ],
           if (isLocalOnly)
             AdaptiveMenuAction(
               icon: icons.insertIntoQueue,

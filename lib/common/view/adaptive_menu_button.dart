@@ -130,12 +130,15 @@ class _AdaptiveMenuButtonState extends State<AdaptiveMenuButton> {
           showConfirm: false,
           showCancel: true,
           scrollable: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: A.mediumSpacing,
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
+            spacing: A.smallSpacing,
             children: [
               for (final action in actions)
                 ListTile(
-                  contentPadding: EdgeInsets.zero,
                   selected: action.selected,
                   selectedColor: colorScheme.primary,
                   leading: Icon(action.icon),

@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 
 import '../common/theme/app_dimens.dart';
 import '../common/theme/app_icons.dart';
-import '../common/view/ui_constants.dart';
 import '../l10n/app_localizations.dart';
 import 'navigator_state_x.dart';
 import 'theme_data_x.dart';
@@ -28,9 +27,9 @@ extension BuildContextX on BuildContext {
   }
 
   bool get compactBottomPlayer =>
-      mediaQuerySize.width <= kMasterDetailBreakPoint + 110;
+      mediaQuerySize.width <= A.masterDetailBreakPoint + 110;
 
-  bool get showMasterPanel => mediaQuerySize.width > kMasterDetailBreakPoint;
+  bool get showMasterPanel => mediaQuerySize.width > A.masterDetailBreakPoint;
 
   NavigatorState get navigator => Navigator.of(this);
   Future<T?> teleport<T extends Object?>(

@@ -12,7 +12,7 @@ import '../../common/view/audio_page_type.dart';
 import '../../common/view/genre_bar.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/local_audio_tile.dart';
-import '../../common/view/ui_constants.dart';
+import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
 import '../../player/data/queue.dart';
 import '../../player/manager/current_audio_manager.dart';
@@ -133,14 +133,14 @@ class _PlaylistPageBody extends ConsumerWidget {
       controlPanel: PlaylistControlPanel(pageId: pageId, audios: audios),
       secondSliverControlPanel: SliverPadding(
         padding: const EdgeInsetsGeometry.symmetric(
-          horizontal: 2 * kLargestSpace,
+          horizontal: 2 * A.largeSpacing,
         ),
         sliver: SliverToBoxAdapter(
           child: PlaylistAddAudioAutoCompleteOrShrink(pageId: pageId),
         ),
       ),
       secondControlPanel: Padding(
-        padding: const EdgeInsets.only(top: kLargestSpace),
+        padding: const EdgeInsets.only(top: A.largeSpacing),
         child: PlaylistAddAudioAutoCompleteOrShrink(pageId: pageId),
       ),
       sliverBody: (constraints) {
@@ -171,7 +171,7 @@ class _PlaylistPageBody extends ConsumerWidget {
                   style: width <= 500
                       ? AudioTileStyle.normal
                       : AudioTileStyle.compact,
-                  allowLeadingImage: audios.length < kShowLeadingThreshold,
+                  allowLeadingImage: audios.length < A.showLeadingThreshold,
                   onSubTitleTap: onArtistTap,
                   onSubSubTitleTap: onAlbumTap,
                   key: ValueKey(audio.path ?? audio.url),
