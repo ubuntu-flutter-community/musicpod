@@ -928,5 +928,18 @@
     },
     "codec": "Koodek",
     "stopPlayback": "Lõpeta esitus",
-    "more": "Näita veel"
+    "more": "Näita veel",
+    "castToDevice": "Meediumiedastus seadmesse",
+    "castingTo": "Meediumiedastus seadmesse: {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Katkesta ühendus",
+    "searchingForDevices": "Otsin seadmeid…",
+    "noCastDevicesFound": "Sinu kohtvõrgus ei leidunud UPnP/DLNA seadmeid.",
+    "refreshDevices": "Värskenda andmed"
 }
