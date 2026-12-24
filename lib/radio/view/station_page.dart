@@ -13,6 +13,7 @@ import '../../common/view/safe_network_image.dart';
 import '../../common/view/stared_station_icon_button.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../manager/station_manager.dart';
 import 'radio_history_list.dart';
 import 'radio_page_copy_histoy_button.dart';
@@ -21,16 +22,21 @@ import 'station_error_page.dart';
 
 import '../../common/theme/app_colors.dart';
 
-class StationPage extends StatelessWidget {
+class StationPage extends ConsumerWidget {
   const StationPage({super.key, required this.uuid});
 
   final String uuid;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: const HeaderBar(),
-    body: _StationPageBody(uuid: uuid),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final stationAsync = ref.watch(stationManagerProvider(uuid));
+    final hasStation = stationAsync.hasValue && stationAsync.value != null;
+
+    return Scaffold(
+      appBar: isMobile && hasStation ? null : const HeaderBar(),
+      body: _StationPageBody(uuid: uuid),
+    );
+  }
 }
 
 class _StationPageBody extends ConsumerWidget {

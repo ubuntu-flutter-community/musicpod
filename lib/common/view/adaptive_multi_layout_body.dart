@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../extensions/platform_x.dart';
 import '../theme/app_dimens.dart';
+import 'header_bar.dart';
 import 'sliver_audio_page_control_panel.dart';
 
 const _trashHold = 900.0;
@@ -83,6 +85,7 @@ class _SingleLayout extends StatelessWidget {
   Widget build(BuildContext context) => sliverBody != null
       ? CustomScrollView(
           slivers: [
+            if (isMobile) const SliverHeaderBar(),
             if (header != null) SliverToBoxAdapter(child: header),
             if (controlPanel != null)
               SliverAudioPageControlPanel(controlPanel: controlPanel!),
@@ -116,7 +119,7 @@ class _PanedLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final row = Row(
       children: [
         Flexible(
           flex: 2,
@@ -152,6 +155,15 @@ class _PanedLayout extends StatelessWidget {
             ],
           ),
         ),
+      ],
+    );
+
+    if (!isMobile) return row;
+
+    return Column(
+      children: [
+        const HeaderBar(),
+        Expanded(child: row),
       ],
     );
   }

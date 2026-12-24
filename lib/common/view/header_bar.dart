@@ -54,21 +54,13 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
       if (hideOnMobile) {
         return SizedBox(height: context.isPortrait ? 60 : 10);
       }
-      final mobileLeading =
-          leading ??
-          (showBackButton
-              ? const NavBackButton()
-              : showSidebarButton
-              ? const SidebarButton()
-              : null);
-      final mobileActions = [
-        ...?actions,
-        if (showSearchIcon) const MusicPodSearchBar.icon(),
-      ];
-      final hasActions = mobileActions.isNotEmpty;
-      final mobileTitlePadding = EdgeInsets.only(
-        left: mobileLeading == null ? A.defaultSpacing : A.tinySpacing,
-        right: hasActions ? A.smallSpacing : A.defaultSpacing,
+      final config = _resolveMobileHeaderConfig(
+        context,
+        leading: leading,
+        actions: actions,
+        includeBackButton: includeBackButton,
+        includeSidebarButton: includeSidebarButton,
+        showSearchBar: showSearchBar,
       );
       return AppBar(
         backgroundColor:
@@ -78,11 +70,11 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         titleSpacing: titleSpacing,
         centerTitle: true,
         automaticallyImplyLeading: false,
-        leading: mobileLeading,
+        leading: config.leading,
         title: title != null
-            ? Padding(padding: mobileTitlePadding, child: title)
+            ? Padding(padding: config.titlePadding, child: title)
             : null,
-        actions: mobileActions,
+        actions: config.actions,
         foregroundColor: foregroundColor,
       );
     }
@@ -160,6 +152,107 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize =>
       Size(0, style == YaruTitleBarStyle.hidden ? 0 : kToolbarHeight);
+}
+
+class SliverHeaderBar extends StatelessWidget {
+  const SliverHeaderBar({
+    super.key,
+    this.title,
+    this.actions,
+    this.titleSpacing = 0,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.includeBackButton = true,
+    this.includeSidebarButton = true,
+    this.leading,
+    this.showSearchBar = true,
+    this.floating = true,
+    this.snap = true,
+    this.pinned = false,
+  });
+
+  final Widget? title;
+  final List<Widget>? actions;
+  final double? titleSpacing;
+  final Color? foregroundColor;
+  final Color? backgroundColor;
+  final bool includeBackButton;
+  final bool includeSidebarButton;
+  final Widget? leading;
+  final bool showSearchBar;
+  final bool floating;
+  final bool snap;
+  final bool pinned;
+
+  @override
+  Widget build(BuildContext context) {
+    final config = _resolveMobileHeaderConfig(
+      context,
+      leading: leading,
+      actions: actions,
+      includeBackButton: includeBackButton,
+      includeSidebarButton: includeSidebarButton,
+      showSearchBar: showSearchBar,
+    );
+
+    return SliverAppBar(
+      floating: floating,
+      snap: snap,
+      pinned: pinned,
+      backgroundColor: backgroundColor ?? context.theme.scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      toolbarHeight: kToolbarHeight,
+      titleSpacing: titleSpacing,
+      centerTitle: true,
+      automaticallyImplyLeading: false,
+      leading: config.leading,
+      title: title != null
+          ? Padding(padding: config.titlePadding, child: title)
+          : null,
+      actions: config.actions,
+      foregroundColor: foregroundColor,
+    );
+  }
+}
+
+({Widget? leading, List<Widget> actions, EdgeInsets titlePadding})
+_resolveMobileHeaderConfig(
+  BuildContext context, {
+  required Widget? leading,
+  required List<Widget>? actions,
+  required bool includeBackButton,
+  required bool includeSidebarButton,
+  required bool showSearchBar,
+}) {
+  final showMasterPanel = context.showMasterPanel;
+  final showSidebarButton =
+      includeSidebarButton &&
+      !showMasterPanel &&
+      masterScaffoldKey.currentState?.isDrawerOpen == false;
+  final canPop = ModalRoute.of(context)?.canPop == true;
+  final showBackButton = includeBackButton && canPop;
+
+  final mobileLeading =
+      leading ??
+      (showBackButton
+          ? const NavBackButton()
+          : showSidebarButton
+          ? const SidebarButton()
+          : null);
+  final mobileActions = [
+    ...?actions,
+    if (showSearchBar) const MusicPodSearchBar.icon(),
+  ];
+  final mobileTitlePadding = EdgeInsets.only(
+    left: mobileLeading == null ? A.defaultSpacing : A.tinySpacing,
+    right: mobileActions.isNotEmpty ? A.smallSpacing : A.defaultSpacing,
+  );
+  return (
+    leading: mobileLeading,
+    actions: mobileActions,
+    titlePadding: mobileTitlePadding,
+  );
 }
 
 class SidebarButton extends StatelessWidget {

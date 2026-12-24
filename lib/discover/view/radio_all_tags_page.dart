@@ -8,6 +8,7 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../extensions/string_x.dart';
 import '../../radio/manager/radio_fav_tag_manager.dart';
 import '../../radio/manager/radio_load_tags_manager.dart';
@@ -46,16 +47,17 @@ class _RadioAllTagsPageState extends ConsumerState<RadioAllTagsPage> {
       borderSide: BorderSide(color: theme.dividerColor),
     );
 
+    final titleWidget = Text(
+      '${l10n.radio} · ${l10n.tags}',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(
-          '${l10n.radio} · ${l10n.tags}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+      appBar: isMobile ? null : HeaderBar(title: titleWidget),
       body: CustomScrollView(
         slivers: [
+          if (isMobile) SliverHeaderBar(title: titleWidget),
           SliverPadding(
             padding: AppLayout.gridPadding.copyWith(
               top: A.smallSpacing,

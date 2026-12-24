@@ -12,13 +12,11 @@ import '../manager/cast_manager.dart';
 class CastDeviceModal {
   const CastDeviceModal._();
 
-  static Future<void> show(BuildContext context) {
-    return AdaptiveModal.show<void>(
-      context: context,
-      builder: (context, asBottomSheet) =>
-          _CastDeviceModalBody(presentAsBottomSheet: asBottomSheet),
-    );
-  }
+  static Future<void> show(BuildContext context) => AdaptiveModal.show<void>(
+    context: context,
+    builder: (context, asBottomSheet) =>
+        _CastDeviceModalBody(presentAsBottomSheet: asBottomSheet),
+  );
 }
 
 class _CastDeviceModalBody extends ConsumerWidget {

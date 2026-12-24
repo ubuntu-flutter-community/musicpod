@@ -5,6 +5,7 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../radio/view/radio_connect_mixin.dart';
 import 'sliver_search_results_local.dart';
 import 'sliver_search_results_podcasts.dart';
@@ -21,16 +22,17 @@ class SearchResultsPage extends ConsumerWidget with RadioConnectMixin {
 
     final trimmed = query.trim();
 
+    final titleWidget = Text(
+      '${context.l10n.search}: $trimmed',
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(
-          '${context.l10n.search}: $trimmed',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-      ),
+      appBar: isMobile ? null : HeaderBar(title: titleWidget),
       body: CustomScrollView(
         slivers: [
+          if (isMobile) SliverHeaderBar(title: titleWidget),
           SliverSearchResultsLocal(
             query: trimmed,
             showTrailingDivider: trimmed.length >= 2,

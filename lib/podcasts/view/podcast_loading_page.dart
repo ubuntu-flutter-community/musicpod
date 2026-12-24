@@ -5,6 +5,7 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/progress.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import 'podcast_page_header.dart';
 
 class PodcastLoadingPage extends StatelessWidget {
@@ -19,7 +20,7 @@ class PodcastLoadingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const HeaderBar(),
+    appBar: isMobile ? null : const HeaderBar(),
     body: AdaptiveMultiLayoutBody(
       header: PodcastPageHeader(
         title: context.l10n.loadingPodcastFeed,

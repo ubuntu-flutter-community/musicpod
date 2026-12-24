@@ -7,6 +7,7 @@ import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/error_retry_body.dart';
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../manager/episodes_manager.dart';
 import 'podcast_page_header.dart';
 
@@ -24,7 +25,7 @@ class PodcastErrorPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: const HeaderBar(),
+    appBar: isMobile ? null : const HeaderBar(),
     body: AdaptiveMultiLayoutBody(
       header: PodcastPageHeader(
         title: context.l10n.oopsSomethingWentWrong,
