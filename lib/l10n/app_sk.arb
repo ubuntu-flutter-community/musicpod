@@ -941,5 +941,6 @@
     "disconnectCast": "Odpojiť",
     "searchingForDevices": "Hľadajú sa zariadenia...",
     "noCastDevicesFound": "V lokálnej sieti sa nenašli žiadne zariadenia UPnP/DLNA.",
-    "refreshDevices": "Obnoviť"
+    "refreshDevices": "Obnoviť",
+    "showStationPage": "Zobraziť stránku stanice"
 }

@@ -938,5 +938,7 @@
     },
     "more": "Mehr",
     "codec": "Codec",
-    "stopPlayback": "Wiedergabe stoppen"
+    "stopPlayback": "Wiedergabe stoppen",
+    "refreshDevices": "Auffrischen",
+    "disconnectCast": "Trennen"
 }
