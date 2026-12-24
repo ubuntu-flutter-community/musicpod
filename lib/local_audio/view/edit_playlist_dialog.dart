@@ -50,7 +50,6 @@ class _EditPlaylistDialogState extends ConsumerState<EditPlaylistDialog> {
     final router = ref.read(routerProvider);
     final l10n = context.l10n;
     return AdaptiveModal(
-      scrollable: true,
       content: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [

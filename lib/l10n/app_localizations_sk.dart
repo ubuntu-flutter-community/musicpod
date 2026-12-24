@@ -153,7 +153,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get showAlbumPage => 'Zobraziť stránku albumu';
 
   @override
-  String get showStationPage => 'Show station page';
+  String get showStationPage => 'Zobraziť stránku stanice';
 
   @override
   String get album => 'Album';

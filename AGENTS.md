@@ -60,7 +60,7 @@ MusicPod is a cross-platform music, radio, and podcast player built with Flutter
   - Calling `ref.watch(...)` on another provider inside a manager is permitted only when needed for pure derived state.
 - **Selective Watching & `AsyncValue.when`**:
   - In widgets, use `.select(...)` on Riverpod providers to watch **only** the exact fields the widget needs.
-  - Prefer `ref.watch(...).when(data: ..., loading: ..., error: ...)` for `AsyncValue` rendering.
+  - Prefer `ref.watch(...).when(data: ..., loading: ..., error: ...)` over `switch` for `AsyncValue` rendering; `switch` is acceptable only when pattern matching has clear advantages over `.when`.
   - Avoid prop-drilling state through widget constructors (exception: `ListView.builder` / `GridView.builder` item widgets).
 - **Off-Thread Parsing & `FutureBuilder`**:
   - Run heavy JSON/asset/metadata parsing off the UI isolate via `compute(...)` when appropriate.

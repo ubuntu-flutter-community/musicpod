@@ -27,7 +27,7 @@ extension BuildContextX on BuildContext {
   }
 
   bool get compactBottomPlayer =>
-      mediaQuerySize.width <= A.masterDetailBreakPoint + 110;
+      mediaQuerySize.width <= A.compactBottomPlayerBreakPoint;
 
   bool get showMasterPanel => mediaQuerySize.width > A.masterDetailBreakPoint;
 

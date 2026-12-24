@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lrc/lrc.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
-import 'package:yaru/yaru.dart';
 
 import '../../common/data/audio.dart';
 import '../../common/data/audio_type.dart';
 import '../../common/data/retry_capsule.dart';
-import '../../common/view/common_widgets.dart';
 import '../../common/view/error_retry_body.dart';
 import '../../common/view/progress.dart';
 import '../../common/theme/app_dimens.dart';
@@ -43,19 +41,21 @@ class LyricsViewer extends ConsumerWidget {
     final tryToFetchOnline =
         ref.watch(settingsBoolManagerProvider(SPKeys.tryToFetchLyricsOnline)) ??
         true;
+    final lyricsAutoScroll =
+        ref.watch(settingsBoolManagerProvider(SPKeys.lyricsAutoScroll)) ?? true;
 
     return _PlayerLyrics(
       audio: audio,
       title: title,
       artist: artist,
       tryToFetchOnline: tryToFetchOnline,
-      autoScroll: audio?.isLocal ?? false,
+      autoScroll: (audio?.isLocal ?? false) && lyricsAutoScroll,
       highlightCurrentLine: audio?.isLocal ?? false,
     );
   }
 }
 
-class _PlayerLyrics extends ConsumerStatefulWidget {
+class _PlayerLyrics extends ConsumerWidget {
   const _PlayerLyrics({
     this.audio,
     this.title,
@@ -73,129 +73,60 @@ class _PlayerLyrics extends ConsumerStatefulWidget {
   final bool highlightCurrentLine;
 
   @override
-  ConsumerState<_PlayerLyrics> createState() => _PlayerLyricsState();
-}
-
-class _PlayerLyricsState extends ConsumerState<_PlayerLyrics> {
-  late bool _autoScroll;
-
-  @override
-  void initState() {
-    super.initState();
-    _autoScroll = widget.autoScroll;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final retryViewId =
-        '${widget.audio?.toString() ?? ''}_${widget.title ?? ''}_${widget.artist ?? ''}';
-
-    final param = LyricsAndArtParam(
-      audio: widget.audio,
-      title: widget.title,
-      artist: widget.artist,
-      tryToFetchOnline: widget.tryToFetchOnline,
-    );
-    final lyricsAsync = ref.watch(lyricsManagerProvider(param));
-
-    const padding = EdgeInsets.symmetric(
-      vertical: A.largeSpacing,
-      horizontal: 2 * A.largeSpacing,
-    );
-
-    return Column(
-      spacing: A.largeSpacing,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: switch (lyricsAsync) {
-            AsyncLoading() => const Center(child: Progress()),
-            AsyncError(:final error, :final stackTrace) => Center(
-              child: ErrorRetryBody(
-                error: error,
-                errorText: context.l10n.fetchingLyricsOnlineFailed,
-                stackTrace: stackTrace,
-                errorTextStyle: context.textTheme.bodyLarge,
-                retryCapsule: RetryCapsule(
-                  retryViewId: retryViewId,
-                  onRetry: () => ref.invalidate(lyricsManagerProvider(param)),
-                ),
-              ),
-            ),
-            AsyncData(value: final result) =>
-              result == null
-                  ? const NoLyricsFound()
-                  : result.lrcLines != null && result.lrcLines!.isNotEmpty
-                  ? _LrcLineViewer(
-                      padding: padding,
-                      lrc: result.lrcLines!,
-                      autoScroll: _autoScroll,
-                      highlightCurrentLine: widget.highlightCurrentLine,
-                    )
-                  : result.plainLyrics != null && result.plainLyrics!.isNotEmpty
-                  ? SingleChildScrollView(
-                      padding: padding,
-                      child: SelectableText(
-                        result.plainLyrics!.trim(),
-                        style: _lyricsTextStyle(theme: context.theme),
-                      ),
-                    )
-                  : const NoLyricsFound(),
-          },
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 2 * A.largeSpacing + A.mediumPlusSpacing,
-          ),
-          child: YaruExpandable(
-            header: Text(l10n.settings),
-            child: Column(
-              children: [
-                Consumer(
-                  builder: (context, ref, _) {
-                    final tryToFetch =
-                        ref.watch(
-                          settingsBoolManagerProvider(
-                            SPKeys.tryToFetchLyricsOnline,
-                          ),
-                        ) ??
-                        true;
-                    return ListTile(
-                      title: Text(l10n.tryToFetchLyricsOnlineTitle),
-                      trailing: CommonSwitch(
-                        value: tryToFetch,
-                        onChanged: (v) => ref
-                            .read(
-                              settingsBoolManagerProvider(
-                                SPKeys.tryToFetchLyricsOnline,
-                              ).notifier,
-                            )
-                            .set(v),
-                      ),
-                    );
-                  },
-                ),
-                ListTile(
-                  trailing: CommonSwitch(
-                    value: _autoScroll,
-                    onChanged: (v) => setState(() => _autoScroll = v),
-                  ),
-                  title: Text(context.l10n.autoScrolling, maxLines: 1),
-                ),
-                const SizedBox(height: A.mediumSpacing),
-              ],
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(lyricsManagerProvider(_param()))
+      .when(
+        loading: () => const Center(child: Progress()),
+        error: (error, stackTrace) => Center(
+          child: ErrorRetryBody(
+            error: error,
+            errorText: context.l10n.fetchingLyricsOnlineFailed,
+            stackTrace: stackTrace,
+            errorTextStyle: context.textTheme.bodyLarge,
+            retryCapsule: RetryCapsule(
+              retryViewId:
+                  '${audio?.toString() ?? ''}_${title ?? ''}_${artist ?? ''}',
+              onRetry: () => ref.invalidate(lyricsManagerProvider(_param())),
             ),
           ),
         ),
-        const SizedBox(height: A.mediumSpacing),
-      ],
-    );
-  }
+        data: (result) => result == null
+            ? const _NoLyricsFound()
+            : result.lrcLines != null && result.lrcLines!.isNotEmpty
+            ? _LrcLineViewer(
+                padding: _padding(),
+                lrc: result.lrcLines!,
+                autoScroll: autoScroll,
+                highlightCurrentLine: highlightCurrentLine,
+              )
+            : result.plainLyrics != null && result.plainLyrics!.isNotEmpty
+            ? SingleChildScrollView(
+                padding: _padding(),
+                child: SelectableText(
+                  result.plainLyrics!.trim(),
+                  style: _lyricsTextStyle(theme: context.theme),
+                ),
+              )
+            : const _NoLyricsFound(),
+      );
+
+  LyricsAndArtParam _param() => LyricsAndArtParam(
+    audio: audio,
+    title: title,
+    artist: artist,
+    tryToFetchOnline: tryToFetchOnline,
+  );
+
+  EdgeInsets _padding() => const EdgeInsets.only(
+    top: A.bigSpacing,
+    bottom: A.bigSpacing,
+    left: A.bigSpacing,
+    right: A.bigSpacing,
+  );
 }
 
-class NoLyricsFound extends StatelessWidget {
-  const NoLyricsFound({super.key});
+class _NoLyricsFound extends StatelessWidget {
+  const _NoLyricsFound();
 
   @override
   Widget build(BuildContext context) => Padding(

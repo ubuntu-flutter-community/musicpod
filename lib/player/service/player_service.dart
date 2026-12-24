@@ -846,7 +846,7 @@ class PlayerService {
   _onSetMediaControlsMetaData;
   void Function(Duration? position)? _onSetMediaControlsPosition;
   void Function(Duration? duration)? _onSetMediaControlsDuration;
-  void Function()? _onStopMediaControls;
+  Future<void> Function()? _onStopMediaControls;
 
   void registerMediaControlsCallBacks({
     required Future<void> onIsPlaying({
@@ -857,7 +857,7 @@ class PlayerService {
     required void onSetMetaData({required Audio audio, required Uri? artUri}),
     required void onSetPosition(Duration? position),
     required void onSetDuration(Duration? duration)?,
-    required void Function()? onStop,
+    required Future<void> Function()? onStop,
   }) {
     _onSetMediaControlsIsPlaying = onIsPlaying;
     _onSetMediaControlsMetaData = onSetMetaData;
@@ -879,12 +879,13 @@ class PlayerService {
   void _setMediaControlDuration(Duration? duration) =>
       _onSetMediaControlsDuration?.call(duration);
 
-  void _setMediaControlsStop() => _onStopMediaControls?.call();
+  Future<void> _setMediaControlsStop() async => _onStopMediaControls?.call();
 
   Future<void> setMediaControlsMetaData({required Audio audio}) async {
     final artUri = await _localCoverService.createMediaControlsArtUri(
       audio: audio,
     );
+    if (_audio != audio) return;
     _onSetMediaControlsMetaData?.call(audio: audio, artUri: artUri);
   }
 
@@ -1015,15 +1016,15 @@ class PlayerService {
     }
     setRemoteImageUrl(null);
     _setColor(null);
+    await dispose(disposePlayer: false);
     await _backend.stop();
     _changesController.add(const ResetChange());
-    await dispose(disposePlayer: false);
-    _setMediaControlsStop();
+    await _setMediaControlsStop();
   }
 
   Future<void> shutdown() async {
     try {
-      _setMediaControlsStop();
+      await _setMediaControlsStop();
     } catch (e, s) {
       Logger.e(e, trace: s, tag: '$PlayerService');
     }

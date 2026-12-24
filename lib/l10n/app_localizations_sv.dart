@@ -152,7 +152,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get showAlbumPage => 'Visa album sida';
 
   @override
-  String get showStationPage => 'Show station page';
+  String get showStationPage => 'Visa stationssida';
 
   @override
   String get album => 'Album';

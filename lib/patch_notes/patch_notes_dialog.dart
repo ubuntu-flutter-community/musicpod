@@ -37,7 +37,6 @@ class _PatchNotesDialogState extends ConsumerState<PatchNotesDialog> {
   Widget build(BuildContext context) => AdaptiveModal(
     barrierDismissible: false,
     presentAsBottomSheet: widget.presentAsBottomSheet,
-    scrollable: true,
     content: FutureBuilder(
       future: _markdown,
       builder: (context, snapshot) => snapshot.hasError

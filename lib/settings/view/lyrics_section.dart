@@ -22,6 +22,9 @@ class LyricsSection extends ConsumerWidget {
         ref.watch(settingsBoolManagerProvider(SPKeys.tryToFetchLyricsOnline)) ??
         true;
 
+    final lyricsAutoScroll =
+        ref.watch(settingsBoolManagerProvider(SPKeys.lyricsAutoScroll)) ?? true;
+
     final sourceName = ref.watch(
       settingsStringManagerProvider(SPKeys.onlineLyricsSource),
     );
@@ -35,9 +38,7 @@ class LyricsSection extends ConsumerWidget {
       heading: l10n.lyrics,
       children: [
         SettingsListTile(
-          position: tryToFetchLyricsOnline
-              ? ListTilePosition.first
-              : ListTilePosition.single,
+          position: ListTilePosition.first,
           title: Text(l10n.tryToFetchLyricsOnlineTitle),
           subtitle: Text(l10n.tryToFetchLyricsOnlineDescription),
           trailing: CommonSwitch(
@@ -53,7 +54,7 @@ class LyricsSection extends ConsumerWidget {
         ),
         if (tryToFetchLyricsOnline)
           SettingsListTile(
-            position: ListTilePosition.last,
+            position: ListTilePosition.middle,
             title: Text(l10n.onlineLyricsSourceTitle),
             subtitle: Text(l10n.onlineLyricsSourceDescription),
             trailing: YaruPopupMenuButton<OnlineLyricsSource>(
@@ -74,6 +75,18 @@ class LyricsSection extends ConsumerWidget {
               }).toList(),
             ),
           ),
+        SettingsListTile(
+          position: ListTilePosition.last,
+          title: Text(l10n.autoScrolling),
+          trailing: CommonSwitch(
+            value: lyricsAutoScroll,
+            onChanged: (v) => ref
+                .read(
+                  settingsBoolManagerProvider(SPKeys.lyricsAutoScroll).notifier,
+                )
+                .set(v),
+          ),
+        ),
       ],
     );
   }
