@@ -4,6 +4,7 @@
 abstract final class A {
   // Breakpoints & Layout
   static const double masterDetailBreakPoint = 720.0;
+  static const double compactBottomPlayerBreakPoint = 830.0;
   static const double masterDetailSideBarWidth = 250.0;
   static const double desktopSearchBarWidth = 350.0;
   static const double mobileSearchBarWidth = 300.0;
@@ -54,6 +55,8 @@ abstract final class A {
   static const double titleBarItemHeight = 34.0;
   static const double desktopButtonHeight = 42.0;
   static const double mobileButtonHeight = 48.0;
+  static const double mobileBottomPlayerHeight = 72.0;
+  static const double desktopBottomPlayerHeight = 90.0;
 
   // Dialog Widths
   static const double dialogWidthSmall = 343.0;

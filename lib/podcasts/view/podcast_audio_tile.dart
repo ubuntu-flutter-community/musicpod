@@ -207,7 +207,6 @@ class _Description extends StatelessWidget {
         title: Text(audio.title ?? ''),
         headerIcon: AudioTileImage(size: A.audioTrackWidth, audio: audio),
         showConfirm: false,
-        scrollable: true,
         cancelLabel: context.l10n.back,
         content: HtmlText(
           text: audio.episodeDescription ?? '',

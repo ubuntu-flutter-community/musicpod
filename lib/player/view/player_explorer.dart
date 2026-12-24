@@ -89,7 +89,10 @@ class _PlayerExplorerState extends ConsumerState<PlayerExplorer>
                 const RadioHistoryList(simpleList: true)
               else
                 QueueBody(selectedColor: widget.selectedColor),
-              const LyricsViewer(),
+              const Padding(
+                padding: EdgeInsets.only(bottom: A.bigSpacing),
+                child: LyricsViewer(),
+              ),
             ],
           ),
         ),

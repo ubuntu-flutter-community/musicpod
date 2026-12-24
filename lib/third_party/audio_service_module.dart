@@ -48,7 +48,7 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
   final audioHandler = await AudioService.init(
     config: const AudioServiceConfig(
       androidNotificationOngoing: false,
-      androidStopForegroundOnPause: false,
+      androidStopForegroundOnPause: true,
       androidNotificationChannelName: AppConfig.appName,
       androidNotificationChannelId: AppConfig.androidChannelId,
       androidNotificationChannelDescription: 'MusicPod Media Controls',
@@ -69,6 +69,11 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
           audioHandler.playbackState.add(
             audioHandler.playbackState.value.copyWith(
               playing: isPlaying,
+              systemActions: const {
+                MediaAction.seek,
+                MediaAction.seekBackward,
+                MediaAction.seekForward,
+              },
               controls: [
                 if (audioType == AudioType.podcast && (isMacOS || isAndroid))
                   MediaControl.rewind
@@ -114,6 +119,7 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
       );
     },
     onSetPosition: (position) {
+      if (audioHandler.mediaItem.value == null) return;
       audioHandler.playbackState.add(
         audioHandler.playbackState.value.copyWith(
           updatePosition: position ?? Duration.zero,
@@ -185,10 +191,11 @@ class AudioServiceHandler extends BaseAudioHandler with SeekHandler {
   Future<void> stop() async {
     mediaItem.add(null);
     playbackState.add(
-      playbackState.value.copyWith(
+      PlaybackState(
         playing: false,
         processingState: AudioProcessingState.idle,
         controls: const [],
+        systemActions: const {},
         updatePosition: Duration.zero,
       ),
     );

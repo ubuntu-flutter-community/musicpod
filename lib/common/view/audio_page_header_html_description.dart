@@ -33,7 +33,6 @@ class AudioPageHeaderHtmlDescription extends StatelessWidget {
             title: Text(title),
             headerIcon: headerIcon,
             showConfirm: false,
-            scrollable: true,
             cancelLabel: context.l10n.back,
             content: HtmlText(
               text: description,

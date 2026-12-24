@@ -59,6 +59,7 @@ class SPKeys {
   static const showPlayerLyrics = 'showPlayerLyrics';
   static const lyricsGeniusAccessToken = 'lyricsGeniusAccessToken';
   static const tryToFetchLyricsOnline = 'tryToFetchLyricsOnline';
+  static const lyricsAutoScroll = 'lyricsAutoScroll';
   static const neverAskAgainForGeniusToken = 'neverAskAgainForGeniusToken';
   static const blockedIcyTitles = 'blockedIcyTitles';
   static const playerExplorerTabIndex = 'playerExplorerTabIndex';

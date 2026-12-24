@@ -162,7 +162,6 @@ class AudioTileOptionButton extends ConsumerWidget {
                 showCancel: false,
                 showConfirm: false,
                 content: AddToPlaylistNavigator(audios: audios),
-                scrollable: true,
               ),
             ),
           if (audios.length == 1 && isLocalOnly) ...[

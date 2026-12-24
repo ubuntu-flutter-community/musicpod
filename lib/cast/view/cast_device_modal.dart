@@ -38,9 +38,6 @@ class _CastDeviceModalBody extends ConsumerWidget {
           ? context.icons.castConnected
           : context.icons.cast,
       title: Text(l10n.castToDevice),
-      subtitle: activeDevice != null
-          ? Text(l10n.castingTo(activeDevice.name))
-          : null,
       showConfirm: activeDevice != null,
       confirmLabel: l10n.disconnectCast,
       onConfirm: activeDevice != null
@@ -48,12 +45,25 @@ class _CastDeviceModalBody extends ConsumerWidget {
                 .read(castManagerProvider.notifier)
                 .disconnect(resumeLocally: true)
           : null,
+      additionalActions: [
+        OutlinedButton.icon(
+          label: Text(l10n.refreshDevices),
+          onPressed: castState.isDiscovering
+              ? null
+              : ref.read(castManagerProvider.notifier).discoverDevices,
+          icon: castState.isDiscovering
+              ? const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: Progress(strokeWidth: 2),
+                )
+              : Icon(context.icons.refresh),
+        ),
+      ],
       content: _CastDeviceListContent(
         devices: castState.devices,
         activeDevice: activeDevice,
         isDiscovering: castState.isDiscovering,
-        onRefresh: () =>
-            ref.read(castManagerProvider.notifier).discoverDevices(),
         onSelectDevice: (device) async {
           await ref.read(castManagerProvider.notifier).connect(device);
           if (context.mounted) {
@@ -70,80 +80,44 @@ class _CastDeviceListContent extends StatelessWidget {
     required this.devices,
     required this.activeDevice,
     required this.isDiscovering,
-    required this.onRefresh,
     required this.onSelectDevice,
   });
 
   final List<CastDevice> devices;
   final CastDevice? activeDevice;
   final bool isDiscovering;
-  final VoidCallback onRefresh;
   final Future<void> Function(CastDevice) onSelectDevice;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final orderedDevices = activeDevice == null
+        ? devices
+        : [activeDevice!, ...devices.where((d) => d != activeDevice)];
+
+    if (orderedDevices.isEmpty && !isDiscovering) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: A.defaultSpacing),
+        child: Text(
+          l10n.noCastDevicesFound,
+          textAlign: TextAlign.center,
+          style: context.textTheme.bodyMedium?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
+          ),
+        ),
+      );
+    }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: A.tinySpacing,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            if (isDiscovering)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox.square(
-                    dimension: A.iconSize,
-                    child: Progress(),
-                  ),
-                  const SizedBox(width: A.smallSpacing),
-                  Text(l10n.searchingForDevices),
-                ],
-              )
-            else
-              const SizedBox.shrink(),
-            IconButton(
-              tooltip: l10n.refreshDevices,
-              onPressed: isDiscovering ? null : onRefresh,
-              icon: Icon(context.icons.refresh),
-            ),
-          ],
-        ),
-        const SizedBox(height: A.smallSpacing),
-        if (devices.isEmpty && !isDiscovering)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: A.defaultSpacing),
-            child: Text(
-              l10n.noCastDevicesFound,
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          )
-        else
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxHeight: A.fullWindowPlayerImageSize,
-            ),
-            child: ListView.separated(
-              shrinkWrap: true,
-              itemCount: devices.length,
-              separatorBuilder: (_, __) =>
-                  const SizedBox(height: A.tinySpacing),
-              itemBuilder: (context, index) {
-                final device = devices[index];
-                final isSelected = device == activeDevice;
-                return _CastDeviceTile(
-                  device: device,
-                  isSelected: isSelected,
-                  onTap: () => onSelectDevice(device),
-                );
-              },
-            ),
+        for (final device in orderedDevices)
+          _CastDeviceTile(
+            device: device,
+            isSelected: device == activeDevice,
+            onTap: () => onSelectDevice(device),
           ),
       ],
     );

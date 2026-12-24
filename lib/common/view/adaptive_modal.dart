@@ -25,7 +25,6 @@ class AdaptiveModal<T> extends StatefulWidget {
     this.content,
     this.showCancel = true,
     this.showConfirm = true,
-    this.scrollable = false,
     this.confirmLabel,
     this.cancelLabel,
     this.confirmEnabled = true,
@@ -62,7 +61,6 @@ class AdaptiveModal<T> extends StatefulWidget {
   final Widget? content;
   final bool showCancel;
   final bool showConfirm;
-  final bool scrollable;
   final String? confirmLabel;
   final String? cancelLabel;
   final bool confirmEnabled;
@@ -110,7 +108,6 @@ class AdaptiveModal<T> extends StatefulWidget {
     String? cancelLabel,
     bool barrierDismissible = true,
     bool confirmEnabled = true,
-    bool scrollable = false,
     List<Widget>? additionalActions,
     dynamic Function()? onCancel,
     bool showCancel = true,
@@ -149,7 +146,6 @@ class AdaptiveModal<T> extends StatefulWidget {
           confirmLabel: confirmLabel,
           cancelLabel: cancelLabel,
           confirmEnabled: confirmEnabled,
-          scrollable: scrollable,
           additionalActions: additionalActions,
           onCancel: onCancel,
           showCancel: showCancel,
@@ -592,8 +588,13 @@ class _AdaptiveModalState<T> extends State<AdaptiveModal<T>> {
               ),
           ],
         ),
-        scrollable: widget.scrollable,
-        content: content,
+        scrollable: false,
+        content: content != null
+            ? SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                child: content,
+              )
+            : null,
         contentPadding:
             widget.contentPadding ??
             const EdgeInsets.only(

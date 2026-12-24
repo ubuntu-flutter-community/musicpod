@@ -129,7 +129,6 @@ class _AdaptiveMenuButtonState extends State<AdaptiveMenuButton> {
           ],
           showConfirm: false,
           showCancel: true,
-          scrollable: true,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: A.mediumSpacing,
           ),

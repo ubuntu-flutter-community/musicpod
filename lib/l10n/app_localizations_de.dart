@@ -2519,7 +2519,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => 'Trennen';
 
   @override
   String get searchingForDevices => 'Searching for devices...';
@@ -2529,5 +2529,5 @@ class AppLocalizationsDe extends AppLocalizations {
       'No UPnP/DLNA devices found on your local network.';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => 'Auffrischen';
 }

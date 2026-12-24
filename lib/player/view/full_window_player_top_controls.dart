@@ -12,6 +12,7 @@ import '../../extensions/platform_x.dart';
 import '../manager/current_audio_manager.dart';
 import 'playback_rate_button.dart';
 import 'player_pause_timer_button.dart';
+import 'stop_button.dart';
 import 'volume_popup.dart';
 
 class FullWindowPlayerTopControls extends ConsumerWidget {
@@ -46,6 +47,8 @@ class FullWindowPlayerTopControls extends ConsumerWidget {
           if ((video && !isMobile) || (isMobile && isCasting))
             VolumeSliderPopup(color: iconColor),
           if (video) PlayerPauseTimerButton(iconColor: iconColor),
+          if (context.compactBottomPlayer || isMobile || video)
+            StopButton(active: audio != null, color: iconColor),
           CastButton(color: iconColor),
           if (!isFullScreen)
             IconButton(
