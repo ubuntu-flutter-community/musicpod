@@ -9,6 +9,7 @@ import '../../common/view/error_page.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../podcasts/data/podcast_charts_filter.dart';
 import '../../podcasts/data/podcast_genre.dart';
 import '../../podcasts/manager/podcast_charts_manager.dart';
@@ -40,13 +41,18 @@ class _PodcastGenreChartsPageState
         ? '${l10n.podcasts} · ${l10n.charts}'
         : widget.genre.localize(l10n);
 
+    final titleWidget = Text(
+      title,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+    const actions = [PodcastChartsRegionButton.icon()];
+
     return Scaffold(
-      appBar: HeaderBar(
-        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: const [PodcastChartsRegionButton.icon()],
-      ),
+      appBar: isMobile ? null : HeaderBar(title: titleWidget, actions: actions),
       body: CustomScrollView(
         slivers: [
+          if (isMobile) SliverHeaderBar(title: titleWidget, actions: actions),
           SliverPadding(
             padding: AppLayout.gridPadding,
             sliver: chartsAsync.when(

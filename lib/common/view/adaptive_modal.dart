@@ -582,6 +582,7 @@ class _AdaptiveModalState<T> extends State<AdaptiveModal<T>> {
                   icon: Icon(
                     context.icons.close,
                     color: context.colorScheme.onSurfaceVariant,
+                    size: A.tinyButtonIconSize,
                   ),
                   onPressed: _cancelCallback,
                 ),

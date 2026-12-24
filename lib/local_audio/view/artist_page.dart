@@ -15,6 +15,7 @@ import '../../common/view/sliver_local_audio_tile_list.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../dependencies.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../manager/album_ids_of_artist_manager.dart';
 import '../manager/artist_grid_view_manager.dart';
 import '../manager/find_titles_of_artist_manager.dart';
@@ -24,16 +25,21 @@ import 'artist_image.dart';
 
 import '../../app/app_router.dart';
 
-class ArtistPage extends StatelessWidget {
+class ArtistPage extends ConsumerWidget {
   const ArtistPage({super.key, required this.pageId});
 
   final String pageId;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: const HeaderBar(),
-    body: _ArtistPageBody(pageId: pageId),
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final results = ref.watch(findTitlesOfArtistManagerProvider(pageId));
+    final hasData = !results.isLoading && !results.hasError;
+
+    return Scaffold(
+      appBar: isMobile && hasData ? null : const HeaderBar(),
+      body: _ArtistPageBody(pageId: pageId),
+    );
+  }
 }
 
 class _ArtistPageBody extends ConsumerWidget {

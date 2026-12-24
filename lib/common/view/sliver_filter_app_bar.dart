@@ -22,8 +22,11 @@ class SliverFilterAppBar extends StatelessWidget {
     return SliverPadding(
       padding: padding,
       sliver: SliverAppBar(
+        primary: false,
         shape: const RoundedRectangleBorder(side: BorderSide.none),
         elevation: 0,
+        scrolledUnderElevation: 0,
+        surfaceTintColor: Colors.transparent,
         backgroundColor: context.theme.scaffoldBackgroundColor,
         automaticallyImplyLeading: false,
         pinned: isDesktop,

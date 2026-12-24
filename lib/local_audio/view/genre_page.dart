@@ -5,6 +5,7 @@ import '../../common/theme/app_dimens.dart';
 import '../../common/theme/app_layout.dart';
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../manager/album_ids_of_genre_manager.dart';
 import 'album_view.dart';
 
@@ -17,9 +18,10 @@ class GenrePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: const HeaderBar(),
+    appBar: isMobile ? null : const HeaderBar(),
     body: CustomScrollView(
       slivers: [
+        if (isMobile) const SliverHeaderBar(),
         SliverPadding(
           padding: AppLayout.gridPadding.copyWith(bottom: A.smallSpacing),
           sliver: SliverToBoxAdapter(

@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../common/view/default_page_body.dart';
+import '../../common/view/header_bar.dart';
+import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../settings/view/settings_action.dart';
 import '../data/radio_collection_view.dart';
 import '../manager/radio_collection_view_manager.dart';
@@ -22,6 +25,9 @@ class RadioLibPage extends ConsumerWidget with RadioConnectMixin {
     final radioCollectionView = ref.watch(radioCollectionViewManagerProvider);
 
     return DefaultPageBody(
+      sliverAppBar: isMobile
+          ? SliverHeaderBar(title: Text(context.l10n.radio))
+          : null,
       controlPanel: const RadioLibPageControlPanel(),
       controlPanelSuffix: const SettingsButton.icon(scrollIndex: 3),
       sliverContentBuilder: (context, constraints) =>

@@ -7,6 +7,7 @@ import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../common/theme/app_layout.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../manager/radio_fav_tag_manager.dart';
 import '../manager/radio_tag_stations_manager.dart';
 import 'radio_connect_mixin.dart';
@@ -36,21 +37,26 @@ class _RadioTagPageState extends ConsumerState<RadioTagPage>
     final favTags = ref.watch(radioFavTagManagerProvider).value ?? const {};
     final isFav = favTags.contains(normalizedTag);
 
-    return Scaffold(
-      appBar: HeaderBar(
-        title: Text(widget.tag, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          IconButton(
-            tooltip: context.l10n.tags,
-            onPressed: () => ref
-                .read(radioFavTagManagerProvider.notifier)
-                .toggleFavRadioTag(normalizedTag),
-            icon: Icon(isFav ? context.icons.starFilled : context.icons.star),
-          ),
-        ],
+    final titleWidget = Text(
+      widget.tag,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+    final actions = [
+      IconButton(
+        tooltip: context.l10n.tags,
+        onPressed: () => ref
+            .read(radioFavTagManagerProvider.notifier)
+            .toggleFavRadioTag(normalizedTag),
+        icon: Icon(isFav ? context.icons.starFilled : context.icons.star),
       ),
+    ];
+
+    return Scaffold(
+      appBar: isMobile ? null : HeaderBar(title: titleWidget, actions: actions),
       body: CustomScrollView(
         slivers: [
+          if (isMobile) SliverHeaderBar(title: titleWidget, actions: actions),
           SliverPadding(
             padding: AppLayout.gridPadding,
             sliver: stationsAsync.when(

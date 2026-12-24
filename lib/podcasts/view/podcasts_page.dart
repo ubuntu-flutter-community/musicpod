@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import 'podcasts_collection_body.dart';
 
 class PodcastsPage extends StatelessWidget {
@@ -9,7 +10,7 @@ class PodcastsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: HeaderBar(title: Text(context.l10n.podcasts)),
+    appBar: isMobile ? null : HeaderBar(title: Text(context.l10n.podcasts)),
     body: const PodcastsCollectionBody(),
   );
 }

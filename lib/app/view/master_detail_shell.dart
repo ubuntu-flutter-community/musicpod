@@ -89,7 +89,20 @@ class _MasterDetailShellContentState
                     const VerticalDivider(width: 1),
                   ],
                 ],
-                Expanded(child: widget.child),
+                Expanded(
+                  child: isMobile
+                      ? MediaQuery.removePadding(
+                          context: context,
+                          removeLeft: context.showMasterPanel,
+                          child: SafeArea(
+                            left: false,
+                            right: false,
+                            bottom: false,
+                            child: widget.child,
+                          ),
+                        )
+                      : widget.child,
+                ),
               ],
             ),
             if (widget.isInFullWindowMode)

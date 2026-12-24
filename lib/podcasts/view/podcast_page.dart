@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../common/view/adaptive_multi_layout_body.dart';
 import '../../common/view/header_bar.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../player/manager/audio_progress_manager.dart';
 import '../data/podcast_update_capsule.dart';
 import '../manager/episodes_manager.dart';
@@ -104,7 +105,7 @@ class _PodcastPage extends ConsumerWidget {
         false;
 
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: isMobile ? null : const HeaderBar(),
       body: RefreshIndicator(
         onRefresh: isSubscribed
             ? () => ref

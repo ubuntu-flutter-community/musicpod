@@ -169,7 +169,11 @@ class CastService implements PlaybackBackend {
     } finally {
       await deviceSub?.cancel();
       await errorSub?.cancel();
-      _discoverer.stop();
+      try {
+        _discoverer.stop();
+      } catch (e) {
+        Logger.w('UPnP discoverer stop warning: $e', tag: '$CastService');
+      }
       _isDiscovering = false;
       _emit(const CastDiscoveringChange(false));
     }

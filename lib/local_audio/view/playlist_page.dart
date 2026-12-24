@@ -13,6 +13,7 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/local_audio_tile.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../player/data/queue.dart';
 import '../../player/manager/current_audio_manager.dart';
 import '../../player/manager/play_pause_manager.dart';
@@ -68,7 +69,7 @@ class PlaylistPage extends ConsumerWidget {
             ),
           ),
       child: Scaffold(
-        appBar: const HeaderBar(),
+        appBar: isMobile && !isInitializing ? null : const HeaderBar(),
         body: isInitializing
             ? const Center(child: CircularProgressIndicator())
             : _PlaylistPageBody(

@@ -6,6 +6,7 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 import '../../common/view/header_bar.dart';
 import '../../common/theme/app_dimens.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 
 import '../manager/settings_manager.dart';
 import 'about_section.dart';
@@ -52,43 +53,50 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final horizontalPaddinValue = width > maxListViewWidth
         ? (width - maxListViewWidth) / 2
         : 0;
+    final titleWidget = Text(context.l10n.settings);
+
     return Scaffold(
-      appBar: HeaderBar(title: Text(context.l10n.settings)),
-      body: Center(
-        child: ListView(
-          padding: EdgeInsets.symmetric(
-            horizontal: horizontalPaddinValue.toDouble(),
-          ),
-          controller: _scrollController,
-          children:
-              const [
-                    ThemeSection(),
-                    PodcastSection(),
-                    LocalAudioSection(),
-                    RadioSection(),
-                    ExposeOnlineSection(),
-                    ResourceSection(),
-                    ResetSection(),
-                    LyricsSection(),
-                    AboutSection(),
-                  ]
-                  .mapIndexed(
-                    (i, e) => AutoScrollTag(
-                      key: ValueKey(i),
-                      controller: _scrollController,
-                      index: i,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          bottom: A.largeSpacing,
-                          left: A.largeSpacing,
-                          right: A.largeSpacing,
+      appBar: isMobile ? null : HeaderBar(title: titleWidget),
+      body: CustomScrollView(
+        controller: _scrollController,
+        slivers: [
+          if (isMobile) SliverHeaderBar(title: titleWidget),
+          SliverPadding(
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPaddinValue.toDouble(),
+            ),
+            sliver: SliverList.list(
+              children:
+                  const [
+                        ThemeSection(),
+                        PodcastSection(),
+                        LocalAudioSection(),
+                        RadioSection(),
+                        ExposeOnlineSection(),
+                        ResourceSection(),
+                        ResetSection(),
+                        LyricsSection(),
+                        AboutSection(),
+                      ]
+                      .mapIndexed(
+                        (i, e) => AutoScrollTag(
+                          key: ValueKey(i),
+                          controller: _scrollController,
+                          index: i,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              bottom: A.largeSpacing,
+                              left: A.largeSpacing,
+                              right: A.largeSpacing,
+                            ),
+                            child: e,
+                          ),
                         ),
-                        child: e,
-                      ),
-                    ),
-                  )
-                  .toList(),
-        ),
+                      )
+                      .toList(),
+            ),
+          ),
+        ],
       ),
     );
   }

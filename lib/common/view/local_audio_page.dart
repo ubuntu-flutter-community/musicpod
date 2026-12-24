@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../data/audio.dart';
 import 'adaptive_multi_layout_body.dart';
 import 'audio_page_header.dart';
@@ -52,7 +53,7 @@ class LocalAudioPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const HeaderBar(),
+      appBar: isMobile ? null : const HeaderBar(),
       body: AdaptiveMultiLayoutBody(
         header: AudioPageHeader(
           title: pageTitle ?? context.l10n.album,
