@@ -40,16 +40,6 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final showMasterPanel = context.showMasterPanel;
-    final showSidebarButton =
-        includeSidebarButton &&
-        !showMasterPanel &&
-        masterScaffoldKey.currentState?.isDrawerOpen == false;
-    final canPop = ModalRoute.of(context)?.canPop == true;
-    final showBackButton = includeBackButton && canPop;
-
-    final showSearchIcon = showSearchBar;
-
     if (isMobile) {
       if (hideOnMobile) {
         return SizedBox(height: context.isPortrait ? 60 : 10);
@@ -78,6 +68,16 @@ class HeaderBar extends StatelessWidget implements PreferredSizeWidget {
         foregroundColor: foregroundColor,
       );
     }
+
+    final showMasterPanel = context.showMasterPanel;
+    final showSidebarButton =
+        includeSidebarButton &&
+        !showMasterPanel &&
+        masterScaffoldKey.currentState?.isDrawerOpen == false;
+    final canPop = ModalRoute.of(context)?.canPop == true;
+    final showBackButton = includeBackButton && canPop;
+
+    final showSearchIcon = showSearchBar;
 
     final effectiveTitle = title ?? const SizedBox.shrink();
 

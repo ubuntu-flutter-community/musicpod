@@ -9,9 +9,11 @@ import '../../common/view/adaptive_modal.dart';
 import '../../common/view/clean_up_caches.dart';
 import '../../common/view/default_page_body.dart';
 import '../../common/view/error_page.dart';
+import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../settings/view/settings_action.dart';
 import '../data/podcast_update_capsule.dart';
 import '../manager/podcast_clean_manager.dart';
@@ -54,15 +56,24 @@ class _PodcastsCollectionBodyState
     final progress = updatesState.progress;
 
     final subsAsync = ref.watch(subscribedPodcastsManagerProvider);
+    final mobileHeader = isMobile
+        ? SliverHeaderBar(title: Text(context.l10n.podcasts))
+        : null;
     if (subsAsync.hasError) {
-      return SliverFillRemaining(
-        hasScrollBody: false,
-        child: ErrorBody(
-          error: subsAsync.error!,
-          stackTrace: subsAsync.stackTrace,
-          onRetry: () =>
-              ref.read(subscribedPodcastsManagerProvider.notifier).refresh(),
-        ),
+      return CustomScrollView(
+        slivers: [
+          if (mobileHeader != null) mobileHeader,
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: ErrorBody(
+              error: subsAsync.error!,
+              stackTrace: subsAsync.stackTrace,
+              onRetry: () => ref
+                  .read(subscribedPodcastsManagerProvider.notifier)
+                  .refresh(),
+            ),
+          ),
+        ],
       );
     }
 
@@ -80,6 +91,7 @@ class _PodcastsCollectionBodyState
         : (downloadsOnly ? feedsWithDownloadLength : subsLength);
 
     return DefaultPageBody(
+      sliverAppBar: mobileHeader,
       controlPanel: const PodcastCollectionControlPanel(),
       controlPanelSuffix: const SettingsButton.icon(scrollIndex: 1),
       onStretchTrigger: () async {

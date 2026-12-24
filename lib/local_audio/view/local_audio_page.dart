@@ -8,6 +8,7 @@ import '../../common/view/header_bar.dart';
 import '../../common/view/no_search_result_page.dart';
 import '../../common/view/progress.dart';
 import '../../extensions/build_context_x.dart';
+import '../../extensions/platform_x.dart';
 import '../../settings/data/shared_preferences_keys.dart';
 import '../../settings/manager/settings_manager.dart';
 import '../../settings/view/settings_action.dart';
@@ -72,7 +73,9 @@ class LocalAudioPage extends StatelessWidget {
         final progress = (audioAsync.progress as double?) ?? 0.0;
 
         return Scaffold(
-          appBar: HeaderBar(title: Text(l10n.localAudio)),
+          appBar: isMobile && !isRunning
+              ? null
+              : HeaderBar(title: Text(l10n.localAudio)),
           body: isRunning
               ? Center(
                   child: Padding(
@@ -98,6 +101,9 @@ class LocalAudioPage extends StatelessWidget {
                   ),
                 )
               : DefaultPageBody(
+                  sliverAppBar: isMobile
+                      ? SliverHeaderBar(title: Text(l10n.localAudio))
+                      : null,
                   controlPanel: const LocalAudioControlPanel(),
                   sliverContentBuilder: (context, constraints) =>
                       LocalAudioPageBody(

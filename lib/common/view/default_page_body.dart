@@ -10,6 +10,7 @@ class DefaultPageBody extends StatelessWidget {
     super.key,
     required this.controlPanel,
     required this.sliverContentBuilder,
+    this.sliverAppBar,
     this.onStretchTrigger,
     this.controlPanelSuffix,
     this.onNotification,
@@ -17,6 +18,7 @@ class DefaultPageBody extends StatelessWidget {
 
   final Widget controlPanel;
   final Widget? controlPanelSuffix;
+  final Widget? sliverAppBar;
 
   final Widget Function(BuildContext context, BoxConstraints constraints)
   sliverContentBuilder;
@@ -29,6 +31,7 @@ class DefaultPageBody extends StatelessWidget {
       onNotification: onNotification,
       child: CustomScrollView(
         slivers: [
+          if (sliverAppBar != null) sliverAppBar!,
           SliverFilterAppBar(
             padding: AppLayout.gridPadding.copyWith(
               bottom: A.mediumSpacing,
