@@ -362,8 +362,8 @@
     "exportPlaylistsAndAlbumsToM3UFiles": "プレイリストとアルバムを M3Uファイルにエクスポート",
     "exportPodcastsToOpmlFile": "ポッドキャストを OPMLファイルにエクスポート",
     "importPodcastsFromOpmlFile": "ポッドキャストを OPMLファイルからインポート",
-    "exportStarredStationsToOpmlFile": "スター付きラジオ局を OPMLファイルにエクスポート",
-    "importStarredStationsFromOpmlFile": "スター付きラジオ局を OPMLファイルからインポート",
+    "exportStarredStationsToOpmlFile": "スター付きラジオ局を OPML ファイルにエクスポート",
+    "importStarredStationsFromOpmlFile": "スター付きラジオ局を OPML ファイルからインポート",
     "removeAllStarredStations": "すべてのスター付きラジオ局を削除",
     "removeAllStarredStationsConfirm": "本当にすべてのスター付きラジオ局を削除しますか？",
     "removeAllStarredStationsDescription": "これにより、すべてのスター付きラジオ局が削除されます。",
@@ -371,7 +371,7 @@
     "removeAllPodcastsConfirm": "本当にすべてのポッドキャストを削除しますか？",
     "removeAllPodcastsDescription": "これにより、すべてのポッドキャストの購読と再生状況が削除されます。",
     "customContentTitle": "カスタムコンテンツを追加",
-    "customContentDescription": "ラジオブラウザやポッドキャスト検索機能を使用したくない場合は、ここに独自のコンテンツを追加したり、空のプレイリストを作成したり、M3UファイルやPLSファイルからプレイリストをインポートしたりできます。",
+    "customContentDescription": "ラジオブラウザやポッドキャスト検索機能を使用したくない場合は、ここに独自のコンテンツを追加したり、空のプレイリストを作成したり、M3U ファイルや PLS ファイルからプレイリストをインポートしたりできます。",
     "setPlaylistNameAndAddMoreLater": "プレイリスト名を設定し、後でタイトルを追加する",
     "or": "または",
     "loadMore": "さらに読み込み",
@@ -941,5 +941,6 @@
     "disconnectCast": "切断",
     "searchingForDevices": "デバイスの検索中...",
     "noCastDevicesFound": "ローカルネットワーク上で UPnP/DLNA 対応デバイスは見つかりませんでした。",
-    "refreshDevices": "更新"
+    "refreshDevices": "更新",
+    "showStationPage": "放送局のページを表示"
 }

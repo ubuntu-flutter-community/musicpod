@@ -935,5 +935,20 @@
         }
     },
     "codec": "Codec",
-    "stopPlayback": "Stop riproduzione"
+    "stopPlayback": "Stop riproduzione",
+    "showStationPage": "Visualizza pagina stazione",
+    "more": "Altro",
+    "castToDevice": "Trasmetti a dispositivo",
+    "castingTo": "Trasmissione a {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Disconnetti",
+    "searchingForDevices": "Ricerca dispositivi...",
+    "noCastDevicesFound": "Nessun dispositivo UPnP/DLNA trovato nella rete locale.",
+    "refreshDevices": "Aggiorna"
 }
