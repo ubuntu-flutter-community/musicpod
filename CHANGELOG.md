@@ -1,5 +1,34 @@
 # Changelog
 
+## [3.2.0](https://github.com/ubuntu-flutter-community/musicpod/compare/v3.1.1...v3.2.0) (2026-12-25)
+
+
+### Features
+
+* add mobile SliverHeaderBar to CustomScrollView and AdaptiveMult… ([#1780](https://github.com/ubuntu-flutter-community/musicpod/issues/1780)) ([ad9ae6c](https://github.com/ubuntu-flutter-community/musicpod/commit/ad9ae6c0061b83886fa049bf66a22fb4cd085721))
+* **cast:** add UPnP/DLNA casting support ([#247](https://github.com/ubuntu-flutter-community/musicpod/issues/247)) ([#1768](https://github.com/ubuntu-flutter-community/musicpod/issues/1768)) ([bc999cc](https://github.com/ubuntu-flutter-community/musicpod/commit/bc999cc3a09d13338e2fe3e4f16bcee00b0f58d1))
+* polish search results, header spacing, routing, audio stop, and l10n ([#1760](https://github.com/ubuntu-flutter-community/musicpod/issues/1760)) ([7973686](https://github.com/ubuntu-flutter-community/musicpod/commit/79736865c10650f66b92e58a32cdefbe98b8f803))
+* reworked search ux and cover caching ([#1758](https://github.com/ubuntu-flutter-community/musicpod/issues/1758)) ([0523fa2](https://github.com/ubuntu-flutter-community/musicpod/commit/0523fa2cf25f3202f74343f6a9522a290abd96b5))
+* Translated using Weblate (Basque) ([#1742](https://github.com/ubuntu-flutter-community/musicpod/issues/1742)) ([d54fc32](https://github.com/ubuntu-flutter-community/musicpod/commit/d54fc32a0a544b288619cf2a11737ab1bb469019))
+* Translated using Weblate (French) ([#1769](https://github.com/ubuntu-flutter-community/musicpod/issues/1769)) ([0112934](https://github.com/ubuntu-flutter-community/musicpod/commit/01129340c601719d90a2ba0e6de66e81128ac9b3))
+* Translated using Weblate (Slovak) ([#1748](https://github.com/ubuntu-flutter-community/musicpod/issues/1748)) ([7d04157](https://github.com/ubuntu-flutter-community/musicpod/commit/7d041570dc009f98a44260069bdcdc28d7a5d6dd))
+* Translations update from Hosted Weblate ([#1761](https://github.com/ubuntu-flutter-community/musicpod/issues/1761)) ([395e20a](https://github.com/ubuntu-flutter-community/musicpod/commit/395e20a631715f07f0397d68e0aab27fb805b36c))
+* Translations update from Hosted Weblate ([#1764](https://github.com/ubuntu-flutter-community/musicpod/issues/1764)) ([1b8a3c1](https://github.com/ubuntu-flutter-community/musicpod/commit/1b8a3c1e8c51ad91c25928d7f899ab0b36f6aa46))
+* Translations update from Hosted Weblate ([#1774](https://github.com/ubuntu-flutter-community/musicpod/issues/1774)) ([90dc58b](https://github.com/ubuntu-flutter-community/musicpod/commit/90dc58bdf8238c066a8bfeaf351e565f779c1a5e))
+* Translations update from Hosted Weblate ([#1777](https://github.com/ubuntu-flutter-community/musicpod/issues/1777)) ([f6fc0ed](https://github.com/ubuntu-flutter-community/musicpod/commit/f6fc0edf24dc46954ca17f6ccb3c832818853a01))
+* Translations update from Hosted Weblate ([#1781](https://github.com/ubuntu-flutter-community/musicpod/issues/1781)) ([f9e8c1e](https://github.com/ubuntu-flutter-community/musicpod/commit/f9e8c1e7b1b87de7100711f4dbe01f09099a7a68))
+
+
+### Bug Fixes
+
+* improve bottom player, cast modal, lyrics settings, and Android stop behavior ([#1779](https://github.com/ubuntu-flutter-community/musicpod/issues/1779)) ([13c325f](https://github.com/ubuntu-flutter-community/musicpod/commit/13c325f97443b19363f544abf416527cd52b15b9))
+* improve podcast updates ([#1766](https://github.com/ubuntu-flutter-community/musicpod/issues/1766)) ([38df170](https://github.com/ubuntu-flutter-community/musicpod/commit/38df1705d33ae0609209c2d941dc86caea3d909d))
+* media tile cards and radio offline fixes ([#1759](https://github.com/ubuntu-flutter-community/musicpod/issues/1759)) ([bfb4a4d](https://github.com/ubuntu-flutter-community/musicpod/commit/bfb4a4dea2ebe2f68a68f3c8bf30ab3b86ccaa2e))
+* mobile layout, AudioCard 1:1 ratio, routing persistence, and local audio scan ([#1762](https://github.com/ubuntu-flutter-community/musicpod/issues/1762)) ([2c04e8d](https://github.com/ubuntu-flutter-community/musicpod/commit/2c04e8df17ca0a5ed5fc0e7183b3ea523a387c4d))
+* podcast image errors ([#1753](https://github.com/ubuntu-flutter-community/musicpod/issues/1753)) ([234604f](https://github.com/ubuntu-flutter-community/musicpod/commit/234604f6a1912e54271ba4087dab35bb8abaf696))
+* polish monochrome cards, search bar, macOS sidebar & settings tiles ([#1763](https://github.com/ubuntu-flutter-community/musicpod/issues/1763)) ([39b77f2](https://github.com/ubuntu-flutter-community/musicpod/commit/39b77f2a1511b57b19e8dddd7a6c488922cdb23d))
+* UI polish ([#1778](https://github.com/ubuntu-flutter-community/musicpod/issues/1778)) ([c4e58ff](https://github.com/ubuntu-flutter-community/musicpod/commit/c4e58ffbb03885355d6a2f6431a208a7d12f7ea0))
+
 ## [3.1.1](https://github.com/ubuntu-flutter-community/musicpod/compare/v3.1.0...v3.1.1) (2026-10-17)
 
 
