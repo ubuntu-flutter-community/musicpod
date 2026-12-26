@@ -48,7 +48,9 @@ Future<AudioServiceHandler> _registerAudioServiceHandler(
   final audioHandler = await AudioService.init(
     config: const AudioServiceConfig(
       androidNotificationOngoing: false,
-      androidStopForegroundOnPause: true,
+      // Keep false: track transitions briefly emit playing=false; stopping the
+      // foreground service on pause breaks background auto-advance (local & DLNA).
+      androidStopForegroundOnPause: false,
       androidNotificationChannelName: AppConfig.appName,
       androidNotificationChannelId: AppConfig.androidChannelId,
       androidNotificationChannelDescription: 'MusicPod Media Controls',
