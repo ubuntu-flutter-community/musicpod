@@ -529,6 +529,14 @@ class PlayerService {
   }
 
   Future<void> playOrPause() async {
+    // Allow resuming from OS media controls (e.g. Android Media Resumption)
+    // after stop() cleared in-memory audio and unbound backend streams.
+    if (_audio == null) {
+      await init();
+      if (_audio == null) return;
+    } else if (_isPlayingSub == null) {
+      await _bindBackend(_backend);
+    }
     return _firstPlay ? _play(newPosition: _position) : _backend.playOrPause();
   }
 
@@ -659,8 +667,10 @@ class PlayerService {
   }) async {
     if (audios.isEmpty) return;
 
+    // Re-bind backend directly instead of init() so stop()'s _firstPlay=true
+    // does not briefly reload the previously stopped track before playing the new one.
     if (_isPlayingSub == null) {
-      await init();
+      await _bindBackend(_backend);
     }
 
     if (audios.length == _queue.audios.length &&
@@ -984,7 +994,11 @@ class PlayerService {
   }
 
   Future<void> stop() async {
-    await persistPlayerState();
+    // Only persist while an audio is loaded so repeated stop() calls do not
+    // overwrite the last played track needed for OS media-tray resume.
+    if (_audio != null) {
+      await persistPlayerState();
+    }
     await _setAudio(null);
 
     await _exposeService.exposeTitleOnline(
@@ -1016,6 +1030,9 @@ class PlayerService {
     }
     setRemoteImageUrl(null);
     _setColor(null);
+    // Mark for reload so a subsequent playOrPause() (e.g. from Android tray)
+    // restores the persisted track and re-opens the backend.
+    _firstPlay = true;
     await dispose(disposePlayer: false);
     await _backend.stop();
     _changesController.add(const ResetChange());
