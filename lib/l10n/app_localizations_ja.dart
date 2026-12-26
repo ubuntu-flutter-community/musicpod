@@ -150,7 +150,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get showAlbumPage => 'アルバムページを表示';
 
   @override
-  String get showStationPage => 'Show station page';
+  String get showStationPage => '放送局のページを表示';
 
   @override
   String get album => 'アルバム';
@@ -998,10 +998,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importPodcastsFromOpmlFile => 'ポッドキャストを OPMLファイルからインポート';
 
   @override
-  String get exportStarredStationsToOpmlFile => 'スター付きラジオ局を OPMLファイルにエクスポート';
+  String get exportStarredStationsToOpmlFile => 'スター付きラジオ局を OPML ファイルにエクスポート';
 
   @override
-  String get importStarredStationsFromOpmlFile => 'スター付きラジオ局を OPMLファイルからインポート';
+  String get importStarredStationsFromOpmlFile => 'スター付きラジオ局を OPML ファイルからインポート';
 
   @override
   String get removeAllStarredStations => 'すべてのスター付きラジオ局を削除';
@@ -1028,7 +1028,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get customContentDescription =>
-      'ラジオブラウザやポッドキャスト検索機能を使用したくない場合は、ここに独自のコンテンツを追加したり、空のプレイリストを作成したり、M3UファイルやPLSファイルからプレイリストをインポートしたりできます。';
+      'ラジオブラウザやポッドキャスト検索機能を使用したくない場合は、ここに独自のコンテンツを追加したり、空のプレイリストを作成したり、M3U ファイルや PLS ファイルからプレイリストをインポートしたりできます。';
 
   @override
   String get setPlaylistNameAndAddMoreLater => 'プレイリスト名を設定し、後でタイトルを追加する';
