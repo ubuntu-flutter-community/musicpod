@@ -153,7 +153,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get showAlbumPage => 'Visualizza pagina album';
 
   @override
-  String get showStationPage => 'Show station page';
+  String get showStationPage => 'Visualizza pagina stazione';
 
   @override
   String get album => 'Album';
@@ -2494,26 +2494,26 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stopPlayback => 'Stop riproduzione';
 
   @override
-  String get more => 'More';
+  String get more => 'Altro';
 
   @override
-  String get castToDevice => 'Cast to device';
+  String get castToDevice => 'Trasmetti a dispositivo';
 
   @override
   String castingTo(String device) {
-    return 'Casting to $device';
+    return 'Trasmissione a $device';
   }
 
   @override
-  String get disconnectCast => 'Disconnect';
+  String get disconnectCast => 'Disconnetti';
 
   @override
-  String get searchingForDevices => 'Searching for devices...';
+  String get searchingForDevices => 'Ricerca dispositivi...';
 
   @override
   String get noCastDevicesFound =>
-      'No UPnP/DLNA devices found on your local network.';
+      'Nessun dispositivo UPnP/DLNA trovato nella rete locale.';
 
   @override
-  String get refreshDevices => 'Refresh';
+  String get refreshDevices => 'Aggiorna';
 }
