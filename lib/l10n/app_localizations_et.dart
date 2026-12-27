@@ -151,7 +151,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get showAlbumPage => 'Näita albumi lehte';
 
   @override
-  String get showStationPage => 'Show station page';
+  String get showStationPage => 'Näita raadiojaama veebilehte';
 
   @override
   String get album => 'Album';
