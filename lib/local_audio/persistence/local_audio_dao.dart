@@ -129,10 +129,20 @@ class LocalAudioDao {
     return rows.map((r) => r.id).toList();
   }
 
+  String _artistKey(String name) => name.trim().toLowerCase();
+
+  List<String> _dedupeArtists(Iterable<String> names) {
+    final seen = <String>{};
+    return [
+      for (final name in names)
+        if (seen.add(_artistKey(name))) name,
+    ];
+  }
+
   Future<List<int>> findAlbumIDsOfArtist(String artist) async {
     final rows = await (_db.select(
       _db.albumTable,
-    )..where((t) => t.artist.equals(artist))).get();
+    )..where((t) => t.artist.lower().equals(_artistKey(artist)))).get();
     return rows.map((r) => r.id).toList();
   }
 
@@ -165,27 +175,26 @@ class LocalAudioDao {
 
   Future<void> persistAudios(List<Audio> audioList) => _db.transaction(
     () async {
-      // ── 1. Artists: batch-insert new, then bulk-load IDs ──
-      final artistNameToId = <String, String>{};
+      // ── 1. Artists: batch-insert new (case-insensitive) ──
+      final artistKeyToName = <String, String>{};
 
       // Load existing artists
       final existingArtists = await _db.select(_db.artistTable).get();
       for (final a in existingArtists) {
-        artistNameToId[a.name] = a.name;
+        artistKeyToName.putIfAbsent(_artistKey(a.name), () => a.name);
       }
 
       // Collect & batch-insert new artists
       final newArtistNames = <String>[];
-      final uniqueArtists = <String>{};
       for (final a in audioList) {
-        if (a.artist?.isNotEmpty == true) uniqueArtists.add(a.artist!);
-        if (a.albumArtist?.isNotEmpty == true) {
-          uniqueArtists.add(a.albumArtist!);
-        }
-      }
-      for (final name in uniqueArtists) {
-        if (!artistNameToId.containsKey(name)) {
-          newArtistNames.add(name);
+        for (final raw in [a.artist, a.albumArtist]) {
+          final trimmed = raw?.trim();
+          if (trimmed == null || trimmed.isEmpty) continue;
+          final key = _artistKey(trimmed);
+          if (!artistKeyToName.containsKey(key)) {
+            artistKeyToName[key] = trimmed;
+            newArtistNames.add(trimmed);
+          }
         }
       }
       if (newArtistNames.isNotEmpty) {
@@ -193,14 +202,8 @@ class LocalAudioDao {
           batch.insertAll(_db.artistTable, [
             for (final name in newArtistNames)
               ArtistTableCompanion.insert(name: name),
-          ]);
+          ], mode: InsertMode.insertOrIgnore);
         });
-        // Re-load to get generated IDs
-        final allArtists = await _db.select(_db.artistTable).get();
-        artistNameToId.clear();
-        for (final a in allArtists) {
-          artistNameToId[a.name] = a.name;
-        }
       }
 
       // ── 2. Genres: batch-insert new, then bulk-load IDs ──
@@ -250,7 +253,9 @@ class LocalAudioDao {
       for (final a in audioList) {
         final albumName = _albumNameFor(a);
         if (albumName == null) continue;
-        final artistId = a.artist != null ? artistNameToId[a.artist!] : null;
+        final artistId = a.artist?.trim().isNotEmpty == true
+            ? artistKeyToName[_artistKey(a.artist!)]
+            : null;
         final key = '${artistId ?? ''}_$albumName';
         if (albumKeyToId.containsKey(key) || !seenAlbumKeys.add(key)) continue;
         newAlbumCompanions.add(
@@ -282,11 +287,11 @@ class LocalAudioDao {
       for (final audio in audioList) {
         if (audio.path == null || existingPaths.contains(audio.path)) continue;
 
-        final artistId = audio.artist != null
-            ? artistNameToId[audio.artist!]
+        final artistId = audio.artist?.trim().isNotEmpty == true
+            ? artistKeyToName[_artistKey(audio.artist!)]
             : null;
-        final albumArtistId = audio.albumArtist != null
-            ? artistNameToId[audio.albumArtist!]
+        final albumArtistId = audio.albumArtist?.trim().isNotEmpty == true
+            ? artistKeyToName[_artistKey(audio.albumArtist!)]
             : null;
         final albumName = _albumNameFor(audio);
         final albumKey = '${artistId ?? ''}_${albumName ?? ''}';
@@ -582,7 +587,9 @@ class LocalAudioDao {
     final artists = await (_db.select(
       _db.artistTable,
     )..orderBy([(t) => OrderingTerm.asc(t.name)])).get();
-    return artists.map((a) => a.name).toList();
+    final names = artists.map((a) => a.name).toList()
+      ..sort(compareCaseInsensitive);
+    return _dedupeArtists(names);
   }
 
   Future<List<String>> loadAllGenres() async {
@@ -643,7 +650,7 @@ class LocalAudioDao {
         _db.genreTable.name.equalsExp(_db.trackTable.genre),
       ),
     ]);
-    query.where(_db.artistTable.name.equals(artist));
+    query.where(_db.artistTable.name.lower().equals(_artistKey(artist)));
 
     switch (audioFilter) {
       case AudioFilter.album:
@@ -705,7 +712,7 @@ class LocalAudioDao {
     ]);
 
     query.where(_db.trackTable.name.equals(title));
-    query.where(_db.artistTable.name.equals(artist));
+    query.where(_db.artistTable.name.lower().equals(_artistKey(artist)));
     if (album != null) {
       query.where(_db.albumTable.name.equals(album));
     } else {
@@ -741,15 +748,29 @@ class LocalAudioDao {
       )..where((t) => t.path.equals(audio.path!))).getSingleOrNull();
       if (trackRow == null) return null;
 
-      final resolvedArtist = artist ?? trackRow.artist;
+      final rawArtist = artist ?? trackRow.artist;
+      final trimmedArtist = rawArtist?.trim();
+      String? resolvedArtist;
 
-      if (resolvedArtist != null && resolvedArtist.isNotEmpty) {
-        await _db
-            .into(_db.artistTable)
-            .insert(
-              ArtistTableCompanion.insert(name: resolvedArtist),
-              mode: InsertMode.insertOrIgnore,
-            );
+      if (trimmedArtist != null && trimmedArtist.isNotEmpty) {
+        final existingArtist =
+            await (_db.select(_db.artistTable)
+                  ..where(
+                    (t) => t.name.lower().equals(_artistKey(trimmedArtist)),
+                  )
+                  ..limit(1))
+                .getSingleOrNull();
+        if (existingArtist != null) {
+          resolvedArtist = existingArtist.name;
+        } else {
+          resolvedArtist = trimmedArtist;
+          await _db
+              .into(_db.artistTable)
+              .insert(
+                ArtistTableCompanion.insert(name: resolvedArtist),
+                mode: InsertMode.insertOrIgnore,
+              );
+        }
       } else {
         await _db
             .into(_db.artistTable)
@@ -809,8 +830,10 @@ class LocalAudioDao {
 
       final trackCompanion = TrackTableCompanion(
         name: title != null ? Value(title) : const Value.absent(),
-        artist: artist != null ? Value(artist) : const Value.absent(),
-        albumArtist: artist != null ? Value(artist) : const Value.absent(),
+        artist: artist != null ? Value(resolvedArtist) : const Value.absent(),
+        albumArtist: artist != null
+            ? Value(resolvedArtist)
+            : const Value.absent(),
         genre: genre != null ? Value(genre.trim()) : const Value.absent(),
         discNumber: discNumber != null
             ? Value(discNumber.isEmpty ? null : int.tryParse(discNumber))
@@ -871,7 +894,12 @@ class LocalAudioDao {
   }) async {
     final result =
         await (_db.select(_db.albumTable)
-              ..where((a) => a.artist.equals(artist) & a.name.equals(album)))
+              ..where(
+                (a) =>
+                    a.artist.lower().equals(_artistKey(artist)) &
+                    a.name.equals(album),
+              )
+              ..limit(1))
             .getSingleOrNull();
     return result?.id;
   }
@@ -880,7 +908,7 @@ class LocalAudioDao {
     final rows = await _db.select(_db.artistTable).get();
     final names = rows.map((r) => r.name).toList();
     names.sort(compareCaseInsensitive);
-    return names;
+    return _dedupeArtists(names);
   }
 
   Future<List<String>?> findAllGenres() async {
@@ -912,7 +940,7 @@ class LocalAudioDao {
     final artistRows = await (_db.select(
       _db.artistTable,
     )..where((t) => t.name.lower().like(likeQuery))).get();
-    final artists = artistRows.map((r) => r.name).toList();
+    final artists = _dedupeArtists(artistRows.map((r) => r.name));
 
     final albumRows = await (_db.select(
       _db.albumTable,
