@@ -7,14 +7,19 @@ import 'package:media_kit_video/media_kit_video.dart';
 import '../data/icy_meta_data.dart';
 import '../data/observe_property/observe_property.dart';
 import '../data/play_timeout_exception.dart';
+import 'hls_playlist_sanitizer.dart';
 import 'playback_backend.dart';
 
 @lazySingleton
 class MediaKitService implements PlaybackBackend {
-  MediaKitService({required VideoController controller})
-    : _controller = controller;
+  MediaKitService({
+    required VideoController controller,
+    required HlsPlaylistSanitizer hlsPlaylistSanitizer,
+  }) : _controller = controller,
+       _hlsPlaylistSanitizer = hlsPlaylistSanitizer;
 
   final VideoController _controller;
+  final HlsPlaylistSanitizer _hlsPlaylistSanitizer;
   final StreamController<IcyMetaData> _metadataController =
       StreamController<IcyMetaData>.broadcast();
   Timer? _metadataDebounceTimer;
@@ -99,18 +104,18 @@ class MediaKitService implements PlaybackBackend {
     Duration? startPosition,
     double? volume,
   }) async {
-    final Media? media = source.path != null
-        ? Media('file://${source.path!}')
-        : (source.url != null)
-        ? Media(source.url!)
-        : null;
+    await _hlsPlaylistSanitizer.cleanup();
 
-    if (media == null) {
-      throw Exception('No valid media source found for: ${source.title}');
-    }
+    final uri = switch (source) {
+      PlaybackSource(:final path?) => 'file://$path',
+      PlaybackSource(:final url?, isLiveStream: true) =>
+        await _hlsPlaylistSanitizer.resolvePlayableUri(url),
+      PlaybackSource(:final url?) => url,
+      _ => throw Exception('No valid media source found for: ${source.title}'),
+    };
 
     await _player
-        .open(media)
+        .open(Media(uri))
         .timeout(
           PlayTimeoutException.timeoutDuration,
           onTimeout: () {
@@ -153,10 +158,11 @@ class MediaKitService implements PlaybackBackend {
   }
 
   @override
-  Future<void> stop() {
+  Future<void> stop() async {
     _observeLiveMetadata = false;
     _setObserveMetadata(false);
-    return _player.stop();
+    await _player.stop();
+    await _hlsPlaylistSanitizer.cleanup();
   }
 
   @override
@@ -173,5 +179,6 @@ class MediaKitService implements PlaybackBackend {
     _setObserveMetadata(false);
     await _metadataController.close();
     await _player.dispose();
+    await _hlsPlaylistSanitizer.cleanup();
   }
 }

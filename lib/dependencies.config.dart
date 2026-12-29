@@ -37,6 +37,7 @@ import 'local_audio/service/local_cover_service.dart' as _i582;
 import 'lyrics/lyrics_service.dart' as _i546;
 import 'notifications/notifications_service.dart' as _i57;
 import 'player/persistence/player_dao.dart' as _i443;
+import 'player/service/hls_playlist_sanitizer.dart' as _i629;
 import 'player/service/media_kit_service.dart' as _i913;
 import 'player/service/player_service.dart' as _i456;
 import 'podcasts/persistence/podcast_dao.dart' as _i597;
@@ -105,6 +106,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i115.Database>(() => databaseModule.database);
     gh.lazySingleton<_i150.VideoController>(() => mediaKitModule.mediaKit);
     gh.lazySingleton<_i781.DeviceDiscoverer>(() => upnpModule.deviceDiscoverer);
+    gh.lazySingleton<_i629.HlsPlaylistSanitizer>(
+      () => _i629.HlsPlaylistSanitizer(dio: gh<_i361.Dio>()),
+    );
     gh.lazySingleton<_i852.OnlineArtService>(
       () => _i852.OnlineArtService(dio: gh<_i361.Dio>()),
     );
@@ -127,14 +131,17 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       dispose: (i) => i.dispose(),
     );
+    gh.lazySingleton<_i913.MediaKitService>(
+      () => _i913.MediaKitService(
+        controller: gh<_i150.VideoController>(),
+        hlsPlaylistSanitizer: gh<_i629.HlsPlaylistSanitizer>(),
+      ),
+    );
     gh.lazySingleton<_i57.NotificationsService>(
       () => _i57.NotificationsService(localNotifier: gh<_i527.LocalNotifier>()),
     );
     gh.lazySingleton<_i582.LocalCoverService>(
       () => _i582.LocalCoverService(dao: gh<_i688.LocalAudioDao>()),
-    );
-    gh.lazySingleton<_i913.MediaKitService>(
-      () => _i913.MediaKitService(controller: gh<_i150.VideoController>()),
     );
     gh.lazySingleton<_i1034.CastService>(
       () => _i1034.CastService(
