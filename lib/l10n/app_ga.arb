@@ -948,5 +948,22 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "showStationPage": "Taispeáin leathanach an stáisiúin",
+    "codec": "Códec",
+    "stopPlayback": "Stad an athsheinm",
+    "more": "Tuilleadh",
+    "castToDevice": "Caith chuig gléas",
+    "castingTo": "Ag teilgean chuig {device}",
+    "@castingTo": {
+        "placeholders": {
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "disconnectCast": "Dícheangail",
+    "searchingForDevices": "Ag cuardach gléasanna...",
+    "noCastDevicesFound": "Níor aimsíodh aon ghléasanna UPnP/DLNA ar do líonra áitiúil.",
+    "refreshDevices": "Athnuaigh"
 }
