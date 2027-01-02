@@ -33,7 +33,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  flutter_markdown_plus: ^1.0.5
+  flutter_markdown_plus: ^2.0.0
   flutter_riverpod: ^3.5.0
   flutter_tabler_icons: ^1.43.0
   flutter_widget_from_html_core: ^0.18.0
